@@ -1,0 +1,554 @@
+{
+  "run_id": "smoke-enterprise",
+  "metadata": {
+    "run_id": "smoke-enterprise",
+    "mode": "stub",
+    "namespace": "admission-smoke-enterprise-0cb781",
+    "host_iface": "admh0cb781e7",
+    "guest_iface": "admg0cb781e7",
+    "host_ip": "192.168.0.2",
+    "guest_ip": "192.168.0.1",
+    "sink_ip": "192.168.0.250",
+    "prefix": 24,
+    "pcap_path": "data\\shadownet\\smoke-enterprise\\capture.pcap",
+    "nft_table": "admission_0cb781e7",
+    "dns_hosts": [
+      "api.vendor.example",
+      "telemetry.thirdparty.example",
+      "update.vendor.example"
+    ],
+    "deferred_services": [
+      "ntp",
+      "https"
+    ],
+    "scenario": {
+      "id": "enterprise",
+      "name": "企业内网",
+      "profile": "enterprise_intranet",
+      "egress_default": "deny",
+      "ingress_default": "deny",
+      "ingress_rules": [
+        {
+          "id": "in-https",
+          "action": "allow",
+          "src": "mgmt",
+          "dst": "iot",
+          "proto": "tcp",
+          "port": 443
+        }
+      ],
+      "egress_allow": [
+        {
+          "id": "internal-nvr",
+          "action": "allow",
+          "host": "10.99.99.10",
+          "port": 554,
+          "scheme": "http",
+          "reason": "internal-nvr",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "update-server",
+          "action": "allow",
+          "host": "update.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "update",
+          "vendor": "vendor",
+          "asn": "AS64500"
+        }
+      ],
+      "egress_deny": [
+        {
+          "id": "vendor-cloud",
+          "action": "deny",
+          "host": "api.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "vendor-cloud-blocked",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "telemetry",
+          "action": "deny",
+          "host": "telemetry.thirdparty.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "telemetry",
+          "vendor": null,
+          "asn": null
+        }
+      ],
+      "assurance_min": 0.7,
+      "required_checks": [
+        "EGRESS_FIXED_CLOUD_ENDPOINT",
+        "EGRESS_PLAINTEXT_CHANNEL",
+        "UNAUTH_MGMT_ENDPOINT"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "mkdir-pcap",
+      "argv": [
+        "mkdir",
+        "-p",
+        "data\\shadownet\\smoke-enterprise"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "netns-add",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admission-smoke-enterprise-0cb781"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "veth-add",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admh0cb781e7",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admg0cb781e7"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "veth-move",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admg0cb781e7",
+        "netns",
+        "admission-smoke-enterprise-0cb781"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "veth-host-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.2/24",
+        "dev",
+        "admh0cb781e7"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "veth-host-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admh0cb781e7",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-loopback",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "veth-guest-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.1/24",
+        "dev",
+        "admg0cb781e7"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "veth-guest-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admg0cb781e7",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-default-route",
+      "argv": [
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "192.168.0.2",
+        "dev",
+        "admg0cb781e7"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "dnsmasq",
+      "argv": [
+        "dnsmasq",
+        "--no-daemon",
+        "--conf-file=/dev/null",
+        "--listen-address=192.168.0.2",
+        "--bind-interfaces",
+        "--no-resolv",
+        "--no-hosts",
+        "--address=/#/192.168.0.250",
+        "--log-queries",
+        "--log-facility=-"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": "data\\shadownet\\smoke-enterprise\\dnsmasq.log",
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "sink-http-http",
+      "argv": [
+        "python3",
+        "-m",
+        "http.server",
+        "80",
+        "--bind",
+        "192.168.0.250"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": "data\\shadownet\\smoke-enterprise\\http-http.log",
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-table",
+      "argv": [
+        "nft",
+        "add",
+        "table",
+        "inet",
+        "admission_0cb781e7"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-forward-chain",
+      "argv": [
+        "nft",
+        "add chain inet admission_0cb781e7 forward { type filter hook forward priority 0; policy accept; }"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-drop-in",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_0cb781e7",
+        "forward",
+        "iifname",
+        "admh0cb781e7",
+        "counter",
+        "drop"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-drop-out",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_0cb781e7",
+        "forward",
+        "oifname",
+        "admh0cb781e7",
+        "counter",
+        "drop"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "capture",
+      "argv": [
+        "tcpdump",
+        "-i",
+        "admh0cb781e7",
+        "-U",
+        "-s",
+        "0",
+        "-w",
+        "data\\shadownet\\smoke-enterprise\\capture.pcap",
+        "ip or arp"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": "data\\shadownet\\smoke-enterprise\\tcpdump.log",
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-dns-1-api.vendor.example",
+      "argv": [
+        "dig",
+        "+short",
+        "+time=2",
+        "+tries=1",
+        "@192.168.0.2",
+        "api.vendor.example"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 5,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-dns-2-telemetry.thirdparty",
+      "argv": [
+        "dig",
+        "+short",
+        "+time=2",
+        "+tries=1",
+        "@192.168.0.2",
+        "telemetry.thirdparty.example"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 5,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-dns-3-update.vendor.exampl",
+      "argv": [
+        "dig",
+        "+short",
+        "+time=2",
+        "+tries=1",
+        "@192.168.0.2",
+        "update.vendor.example"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 5,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-sink-http",
+      "argv": [
+        "curl",
+        "-sS",
+        "-f",
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{http_code}",
+        "--max-time",
+        "5",
+        "http://192.168.0.250:80/"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-smoke-enterprise-0cb781",
+      "timeout_s": 10,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    }
+  ],
+  "teardown": [
+    {
+      "id": "td-netns",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admission-smoke-enterprise-0cb781 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-veth",
+      "argv": [
+        "sh",
+        "-c",
+        "ip link del admh0cb781e7 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-nft",
+      "argv": [
+        "sh",
+        "-c",
+        "nft delete table inet admission_0cb781e7 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    }
+  ]
+}

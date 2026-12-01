@@ -1,0 +1,101 @@
+{
+  "mode": "dry-run",
+  "evidence_eligible": false,
+  "result": {
+    "run_id": "dryrun-smoke",
+    "ok": true,
+    "error": null,
+    "results": [
+      {
+        "id": "setup",
+        "argv": [
+          "ip",
+          "netns",
+          "add",
+          "admission"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip netns add admission",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "capture",
+        "argv": [
+          "tcpdump",
+          "-i",
+          "tap2_0",
+          "-w",
+          "/tmp/x.pcap"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "apply",
+        "argv": [
+          "nft",
+          "add",
+          "table",
+          "inet",
+          "spike"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add table inet spike",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      }
+    ],
+    "teardown_results": [
+      {
+        "id": "capture",
+        "argv": [
+          "tcpdump",
+          "-i",
+          "tap2_0",
+          "-w",
+          "/tmp/x.pcap"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "del-ns",
+        "argv": [
+          "ip",
+          "netns",
+          "del",
+          "admission"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip netns del admission",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "del-table",
+        "argv": [
+          "nft",
+          "delete",
+          "table",
+          "inet",
+          "spike"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft delete table inet spike",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      }
+    ]
+  }
+}

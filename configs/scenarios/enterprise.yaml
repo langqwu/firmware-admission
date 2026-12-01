@@ -1,0 +1,133 @@
+# 企业内网场景模板（SN-1）
+# 与 campus 相同的设备段/假服务；差别在默认拒绝、只放内部服务、管理口只开 443。
+
+meta:
+  id: enterprise
+  name: 企业内网
+  version: 1
+  profile: enterprise_intranet
+
+guest:
+  ip: 192.168.0.1
+  prefix: 24
+  sink_ip: 192.168.0.250
+  tap_pattern: "tap*_0"
+  ownership: firmae
+
+segments:
+  - id: iot
+    cidr: 192.168.0.0/24
+    gateway: 192.168.0.2
+    role: guest
+    attach: firmware
+  - id: mgmt
+    cidr: 10.10.10.0/24
+    gateway: 10.10.10.1
+    role: management
+    attach: none
+  - id: shadow
+    cidr: 10.99.0.0/24
+    gateway: 10.99.0.1
+    role: services
+    attach: none
+  - id: internet
+    cidr: 10.99.99.0/24
+    gateway: 10.99.99.1
+    role: internet
+    attach: none
+
+services:
+  - name: dns
+    listen: 10.99.0.53
+    port: 53
+    proto: udp
+    kind: dns
+    records:
+      api.vendor.example: 192.168.0.250
+      telemetry.thirdparty.example: 192.168.0.250
+  - name: ntp
+    listen: 10.99.0.123
+    port: 123
+    proto: udp
+    kind: ntp
+  - name: http
+    listen: 192.168.0.250
+    port: 80
+    proto: tcp
+    kind: http
+    routes:
+      - path: /
+        status: 200
+  - name: https
+    listen: 192.168.0.250
+    port: 443
+    proto: tcp
+    kind: https
+
+ingress:
+  default: deny
+  rules:
+    - id: in-https
+      action: allow
+      src: mgmt
+      dst: iot
+      proto: tcp
+      port: 443
+
+egress:
+  default: deny
+  allow:
+    - id: internal-nvr
+      host: 10.99.99.10
+      port: 554
+      scheme: http
+      reason: internal-nvr
+    - id: update-server
+      host: update.vendor.example
+      port: 443
+      scheme: https
+      reason: update
+      vendor: vendor
+      asn: AS64500
+  deny:
+    - id: vendor-cloud
+      host: api.vendor.example
+      port: 443
+      scheme: https
+      reason: vendor-cloud-blocked
+    - id: telemetry
+      host: telemetry.thirdparty.example
+      port: 443
+      scheme: https
+      reason: telemetry
+
+compliance:
+  profile: enterprise_intranet
+  assurance_min: 0.7
+  required_checks:
+    - EGRESS_FIXED_CLOUD_ENDPOINT
+    - EGRESS_PLAINTEXT_CHANNEL
+    - UNAUTH_MGMT_ENDPOINT
+
+risk:
+  overrides:
+    EGRESS_FIXED_CLOUD_ENDPOINT:
+      severity: High
+      weight: 0.8
+    EGRESS_UNREGISTERED_THIRD_PARTY:
+      severity: High
+      weight: 0.8
+    EGRESS_PLAINTEXT_CHANNEL:
+      severity: Critical
+      weight: 1.0
+  unknown_egress: deny
+
+capture:
+  ifaces:
+    - guest_tap
+  snaplen: 0
+  filter: "ip or arp"
+
+limits:
+  boot_timeout_s: 600
+  capture_timeout_s: 120

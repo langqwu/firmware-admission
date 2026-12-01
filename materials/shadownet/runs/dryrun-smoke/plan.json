@@ -1,0 +1,95 @@
+{
+  "run_id": "dryrun-smoke",
+  "commands": [
+    {
+      "id": "setup",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admission"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "capture",
+      "argv": [
+        "tcpdump",
+        "-i",
+        "tap2_0",
+        "-w",
+        "/tmp/x.pcap"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission",
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "apply",
+      "argv": [
+        "nft",
+        "add",
+        "table",
+        "inet",
+        "spike"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    }
+  ],
+  "teardown": [
+    {
+      "id": "del-table",
+      "argv": [
+        "nft",
+        "delete",
+        "table",
+        "inet",
+        "spike"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "del-ns",
+      "argv": [
+        "ip",
+        "netns",
+        "del",
+        "admission"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    }
+  ]
+}

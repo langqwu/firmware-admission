@@ -1,0 +1,15 @@
+# run_id=dryrun-smoke
+
+# commands
+# id=setup kind=foreground
+ip netns add admission
+# id=capture kind=background
+ip netns exec admission tcpdump -i tap2_0 -w /tmp/x.pcap &
+# id=apply kind=foreground
+nft add table inet spike
+
+# teardown (LIFO)
+# id=del-ns kind=foreground
+ip netns del admission
+# id=del-table kind=foreground
+nft delete table inet spike

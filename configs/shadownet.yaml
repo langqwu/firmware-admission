@@ -1,0 +1,9 @@
+# 场景化影子网络默认配置（SN-1）
+# 真实执行默认走 dry-run；只有显式 --backend netns 才会动系统网络。
+
+backend: dry-run
+scenario_dir: configs/scenarios
+output_dir: materials/shadownet/runs
+pcap_dir: data/shadownet
+default_capture_s: 120
+default_boot_timeout_s: 600

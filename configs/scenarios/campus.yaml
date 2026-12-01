@@ -1,0 +1,126 @@
+# 校园网场景模板（SN-1）
+# 设备段保持 192.168.0.0/24，与 FirmAE guest 默认网段一致；
+# sink 192.168.0.250 与 guest 同网段，所有外联先落到这里，便于抓包/阻断。
+
+meta:
+  id: campus
+  name: 校园网
+  version: 1
+  profile: campus_guest
+
+guest:
+  ip: 192.168.0.1
+  prefix: 24
+  sink_ip: 192.168.0.250
+  tap_pattern: "tap*_0"
+  ownership: firmae
+
+segments:
+  - id: iot
+    cidr: 192.168.0.0/24
+    gateway: 192.168.0.2
+    role: guest
+    attach: firmware
+  - id: mgmt
+    cidr: 10.10.10.0/24
+    gateway: 10.10.10.1
+    role: management
+    attach: none
+  - id: shadow
+    cidr: 10.99.0.0/24
+    gateway: 10.99.0.1
+    role: services
+    attach: none
+  - id: internet
+    cidr: 10.99.99.0/24
+    gateway: 10.99.99.1
+    role: internet
+    attach: none
+
+services:
+  - name: dns
+    listen: 10.99.0.53
+    port: 53
+    proto: udp
+    kind: dns
+    records:
+      api.vendor.example: 192.168.0.250
+      telemetry.thirdparty.example: 192.168.0.250
+  - name: ntp
+    listen: 10.99.0.123
+    port: 123
+    proto: udp
+    kind: ntp
+  - name: http
+    listen: 192.168.0.250
+    port: 80
+    proto: tcp
+    kind: http
+    routes:
+      - path: /
+        status: 200
+  - name: https
+    listen: 192.168.0.250
+    port: 443
+    proto: tcp
+    kind: https
+
+ingress:
+  default: deny
+  rules:
+    - id: in-web
+      action: allow
+      src: mgmt
+      dst: iot
+      proto: tcp
+      port: 80
+    - id: in-https
+      action: allow
+      src: mgmt
+      dst: iot
+      proto: tcp
+      port: 443
+
+egress:
+  default: allow
+  allow:
+    - id: cloud
+      host: api.vendor.example
+      port: 443
+      scheme: https
+      reason: cloud
+      vendor: vendor
+      asn: AS64500
+  deny:
+    - id: telemetry
+      host: telemetry.thirdparty.example
+      port: 443
+      scheme: https
+      reason: telemetry
+
+compliance:
+  profile: campus_guest
+  assurance_min: 0.6
+  required_checks:
+    - EGRESS_FIXED_CLOUD_ENDPOINT
+    - UNAUTH_MGMT_ENDPOINT
+
+risk:
+  overrides:
+    EGRESS_UNREGISTERED_THIRD_PARTY:
+      severity: Medium
+      weight: 0.6
+    EGRESS_PLAINTEXT_CHANNEL:
+      severity: High
+      weight: 0.8
+  unknown_egress: conditional
+
+capture:
+  ifaces:
+    - guest_tap
+  snaplen: 0
+  filter: "ip or arp"
+
+limits:
+  boot_timeout_s: 600
+  capture_timeout_s: 120

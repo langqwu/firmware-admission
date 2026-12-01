@@ -1,0 +1,454 @@
+{
+  "mode": "dry-run",
+  "evidence_eligible": false,
+  "result": {
+    "run_id": "smoke-enterprise",
+    "ok": true,
+    "error": null,
+    "results": [
+      {
+        "id": "mkdir-pcap",
+        "argv": [
+          "mkdir",
+          "-p",
+          "data\\shadownet\\smoke-enterprise"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN mkdir -p 'data\\shadownet\\smoke-enterprise'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "netns-add",
+        "argv": [
+          "ip",
+          "netns",
+          "add",
+          "admission-smoke-enterprise-0cb781"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip netns add admission-smoke-enterprise-0cb781",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-add",
+        "argv": [
+          "ip",
+          "link",
+          "add",
+          "admh0cb781e7",
+          "type",
+          "veth",
+          "peer",
+          "name",
+          "admg0cb781e7"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link add admh0cb781e7 type veth peer name admg0cb781e7",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-move",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "admg0cb781e7",
+          "netns",
+          "admission-smoke-enterprise-0cb781"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set admg0cb781e7 netns admission-smoke-enterprise-0cb781",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-host-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.2/24",
+          "dev",
+          "admh0cb781e7"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.2/24 dev admh0cb781e7",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-host-up",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "admh0cb781e7",
+          "up"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set admh0cb781e7 up",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "ns-loopback",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "lo",
+          "up"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set lo up",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-guest-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.1/24",
+          "dev",
+          "admg0cb781e7"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.1/24 dev admg0cb781e7",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-guest-up",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "admg0cb781e7",
+          "up"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set admg0cb781e7 up",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "ns-default-route",
+        "argv": [
+          "ip",
+          "route",
+          "replace",
+          "default",
+          "via",
+          "192.168.0.2",
+          "dev",
+          "admg0cb781e7"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip route replace default via 192.168.0.2 dev admg0cb781e7",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "dnsmasq",
+        "argv": [
+          "dnsmasq",
+          "--no-daemon",
+          "--conf-file=/dev/null",
+          "--listen-address=192.168.0.2",
+          "--bind-interfaces",
+          "--no-resolv",
+          "--no-hosts",
+          "--address=/#/192.168.0.250",
+          "--log-queries",
+          "--log-facility=-"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http",
+        "argv": [
+          "python3",
+          "-m",
+          "http.server",
+          "80",
+          "--bind",
+          "192.168.0.250"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-table",
+        "argv": [
+          "nft",
+          "add",
+          "table",
+          "inet",
+          "admission_0cb781e7"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add table inet admission_0cb781e7",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-forward-chain",
+        "argv": [
+          "nft",
+          "add chain inet admission_0cb781e7 forward { type filter hook forward priority 0; policy accept; }"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft 'add chain inet admission_0cb781e7 forward { type filter hook forward priority 0; policy accept; }'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-drop-in",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0cb781e7",
+          "forward",
+          "iifname",
+          "admh0cb781e7",
+          "counter",
+          "drop"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0cb781e7 forward iifname admh0cb781e7 counter drop",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-drop-out",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0cb781e7",
+          "forward",
+          "oifname",
+          "admh0cb781e7",
+          "counter",
+          "drop"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0cb781e7 forward oifname admh0cb781e7 counter drop",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "capture",
+        "argv": [
+          "tcpdump",
+          "-i",
+          "admh0cb781e7",
+          "-U",
+          "-s",
+          "0",
+          "-w",
+          "data\\shadownet\\smoke-enterprise\\capture.pcap",
+          "ip or arp"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-dns-1-api.vendor.example",
+        "argv": [
+          "dig",
+          "+short",
+          "+time=2",
+          "+tries=1",
+          "@192.168.0.2",
+          "api.vendor.example"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN dig +short +time=2 +tries=1 @192.168.0.2 api.vendor.example",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-dns-2-telemetry.thirdparty",
+        "argv": [
+          "dig",
+          "+short",
+          "+time=2",
+          "+tries=1",
+          "@192.168.0.2",
+          "telemetry.thirdparty.example"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN dig +short +time=2 +tries=1 @192.168.0.2 telemetry.thirdparty.example",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-dns-3-update.vendor.exampl",
+        "argv": [
+          "dig",
+          "+short",
+          "+time=2",
+          "+tries=1",
+          "@192.168.0.2",
+          "update.vendor.example"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN dig +short +time=2 +tries=1 @192.168.0.2 update.vendor.example",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-sink-http",
+        "argv": [
+          "curl",
+          "-sS",
+          "-f",
+          "-o",
+          "/dev/null",
+          "-w",
+          "%{http_code}",
+          "--max-time",
+          "5",
+          "http://192.168.0.250:80/"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 http://192.168.0.250:80/",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      }
+    ],
+    "teardown_results": [
+      {
+        "id": "capture",
+        "argv": [
+          "tcpdump",
+          "-i",
+          "admh0cb781e7",
+          "-U",
+          "-s",
+          "0",
+          "-w",
+          "data\\shadownet\\smoke-enterprise\\capture.pcap",
+          "ip or arp"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http",
+        "argv": [
+          "python3",
+          "-m",
+          "http.server",
+          "80",
+          "--bind",
+          "192.168.0.250"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "dnsmasq",
+        "argv": [
+          "dnsmasq",
+          "--no-daemon",
+          "--conf-file=/dev/null",
+          "--listen-address=192.168.0.2",
+          "--bind-interfaces",
+          "--no-resolv",
+          "--no-hosts",
+          "--address=/#/192.168.0.250",
+          "--log-queries",
+          "--log-facility=-"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "td-nft",
+        "argv": [
+          "sh",
+          "-c",
+          "nft delete table inet admission_0cb781e7 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN sh -c 'nft delete table inet admission_0cb781e7 2>/dev/null || true'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "td-veth",
+        "argv": [
+          "sh",
+          "-c",
+          "ip link del admh0cb781e7 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN sh -c 'ip link del admh0cb781e7 2>/dev/null || true'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "td-netns",
+        "argv": [
+          "sh",
+          "-c",
+          "ip netns del admission-smoke-enterprise-0cb781 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN sh -c 'ip netns del admission-smoke-enterprise-0cb781 2>/dev/null || true'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      }
+    ]
+  }
+}
