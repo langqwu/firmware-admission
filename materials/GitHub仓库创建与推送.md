@@ -150,7 +150,7 @@ git ls-files | Select-String -Pattern 'data/|sources/|\.env|token|secret'
 
 - `data/`、`sources/`、`*.bin`、`*.zip` 不被跟踪；
 - 没有任何 token/密钥被 git 跟踪；
-- 未跟踪的 `docs/03`、`docs/04`、`.arts/` 是否要推，由你决定；它们目前不在提交里，不会被 push。
+- `docs/03`、`docs/04`、`.arts/` 已于 2026-12-01 清理，无需再决定是否推送。
 
 ## 队友 clone
 
