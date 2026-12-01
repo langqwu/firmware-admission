@@ -169,7 +169,7 @@ def build_logical_plan(
         guest_ip=scenario.guest.ip,
         sink_ip=scenario.guest.sink_ip,
         prefix=scenario.guest.prefix,
-        pcap_path=str(pcap),
+        pcap_path=pcap.as_posix(),
         nft_table=f"admission_{digest[:8]}",
         dns_hosts=_dns_hosts(scenario),
         deferred_services=_deferred_services(scenario),
@@ -203,7 +203,7 @@ def _http_services(scenario: Scenario) -> tuple[ServiceSpec, ...]:
 
 
 def _log_path(pcap_path: str, name: str) -> str:
-    return str(Path(pcap_path).parent / f"{name}.log")
+    return (Path(pcap_path).parent / f"{name}.log").as_posix()
 
 
 def render_command_plan(logical: LogicalPlan) -> CommandPlan:
@@ -211,7 +211,7 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
     namespace = logical.namespace
     pcap_dir = Path(logical.pcap_path).parent
     commands: list[PlannedCommand] = [
-        _cmd("mkdir-pcap", "mkdir", "-p", str(pcap_dir)),
+        _cmd("mkdir-pcap", "mkdir", "-p", pcap_dir.as_posix()),
     ]
 
     if logical.mode == "stub":
@@ -251,6 +251,15 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
                     logical.host_iface,
                 ),
                 _cmd("veth-host-up", "ip", "link", "set", logical.host_iface, "up"),
+                _cmd(
+                    "host-sink-addr",
+                    "ip",
+                    "addr",
+                    "replace",
+                    f"{logical.sink_ip}/{logical.prefix}",
+                    "dev",
+                    logical.host_iface,
+                ),
                 _cmd("ns-loopback", "ip", "link", "set", "lo", "up", namespace=namespace),
                 _cmd(
                     "veth-guest-addr",

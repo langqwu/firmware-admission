@@ -32,13 +32,14 @@ def _ids(plan):
 
 def test_stub_plan_has_full_topology_in_order():
     plan = build_command_plan(_campus(), "run-1")
-    assert _ids(plan)[:10] == [
+    assert _ids(plan)[:11] == [
         "mkdir-pcap",
         "netns-add",
         "veth-add",
         "veth-move",
         "veth-host-addr",
         "veth-host-up",
+        "host-sink-addr",
         "ns-loopback",
         "veth-guest-addr",
         "veth-guest-up",
@@ -170,12 +171,41 @@ def test_custom_pcap_path_overrides_default():
     logical = build_logical_plan(
         _campus(), "run-1", pcap_path="materials/shadownet/runs/run-1/capture.pcap"
     )
-    assert logical.pcap_path == str(
-        Path("materials/shadownet/runs/run-1/capture.pcap")
-    )
+    assert logical.pcap_path == Path(
+        "materials/shadownet/runs/run-1/capture.pcap"
+    ).as_posix()
     plan = render_command_plan(logical)
     capture = next(c for c in plan.commands if c.id == "capture")
     assert capture.argv[capture.argv.index("-w") + 1] == logical.pcap_path
+
+
+def test_stub_assigns_sink_ip_to_host():
+    """P0-1：host 侧必须持有 sink IP，否则 dnsmasq/http 绑定 192.168.0.250 会失败。"""
+    plan = build_command_plan(_campus(), "run-1")
+    logical = build_logical_plan(_campus(), "run-1")
+    sink = next(c for c in plan.commands if c.id == "host-sink-addr")
+    assert sink.argv == (
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.250/24",
+        "dev",
+        logical.host_iface,
+    )
+    ids = _ids(plan)
+    assert ids.index("veth-host-up") < ids.index("host-sink-addr")
+    assert ids.index("host-sink-addr") < ids.index("dnsmasq")
+    assert ids.index("host-sink-addr") < ids.index("sink-http-http")
+
+
+def test_command_args_use_posix_paths():
+    """P0-2：命令里不能出现 Windows 反斜杠，否则 WSL 下会被当字面文件名。"""
+    plan = build_command_plan(_campus(), "run-1")
+    for command in (*plan.commands, *plan.teardown):
+        for arg in command.argv:
+            assert "\\" not in arg, f"{command.id} 含反斜杠: {arg!r}"
+        if command.artifact:
+            assert "\\" not in command.artifact, f"{command.id} artifact 含反斜杠"
 
 
 def test_dry_run_backend_persists_metadata(tmp_path):
