@@ -1,0 +1,28 @@
+{
+  "replay": {
+    "allowed_total": 2,
+    "allowed_blocked": 0,
+    "denied_total": 2,
+    "denied_passed": 0,
+    "false_block_rate": 0.0,
+    "miss_rate": 0.0
+  },
+  "counters": {
+    "allow-dns": {
+      "packets": 2,
+      "bytes": 138
+    },
+    "allow-allowed": {
+      "packets": 1,
+      "bytes": 76
+    },
+    "deny-denied": {
+      "packets": 4,
+      "bytes": 240
+    },
+    "deny-unknown": {
+      "packets": 0,
+      "bytes": 0
+    }
+  }
+}

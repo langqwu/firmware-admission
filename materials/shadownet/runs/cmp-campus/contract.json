@@ -1,0 +1,15 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "cmp-campus",
+  "scenario": "campus",
+  "evidence_eligible": false,
+  "artifacts": {
+    "flows": "materials/shadownet/runs/cmp-campus/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/cmp-campus/flows_summary.json",
+    "evidence": "materials/shadownet/runs/cmp-campus/evidence.json",
+    "decision": "materials/shadownet/runs/cmp-campus/decision.json",
+    "policy": "materials/shadownet/runs/cmp-campus/policy.json"
+  },
+  "verdict": "conditional",
+  "out_dir": "materials/shadownet/runs/cmp-campus"
+}

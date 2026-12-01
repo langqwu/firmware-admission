@@ -1,0 +1,7 @@
+{
+  "replay": {
+    "skipped": true,
+    "reason": "firmae 模式无 netns，回放测不到设备行为"
+  },
+  "counters": {}
+}

@@ -1,0 +1,76 @@
+{
+  "run_id": "dcs-runtime",
+  "mode": "netns",
+  "executed": true,
+  "scenario": "campus",
+  "profile": "campus_guest",
+  "evidence_eligible": true,
+  "decision_basis": "static+runtime",
+  "plan_commands": 19,
+  "policy_table": "admission_29ceb1f1",
+  "ok": true,
+  "error": null,
+  "replay": {
+    "skipped": true,
+    "reason": "firmae 模式无 netns，回放测不到设备行为"
+  },
+  "observations": [],
+  "nft_counters": {},
+  "artifacts": {
+    "flows": "materials/shadownet/runs/dcs-runtime/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/dcs-runtime/flows_summary.json",
+    "evidence": "materials/shadownet/runs/dcs-runtime/evidence.json",
+    "decision": "materials/shadownet/runs/dcs-runtime/decision.json",
+    "policy": "materials/shadownet/runs/dcs-runtime/policy.json",
+    "report": "materials/shadownet/runs/dcs-runtime/report.md"
+  },
+  "flows": 175,
+  "flow_stats": {
+    "packets": 423,
+    "flows": 175,
+    "warnings": [],
+    "with_domain": 153,
+    "with_sni": 0,
+    "with_dns_correlation": 35,
+    "with_http": 0
+  },
+  "evidence": 7,
+  "evidence_stats": {
+    "mapped_flows": 153,
+    "unmapped_flows": 22,
+    "unattributed_flows": 22,
+    "evidence": 2,
+    "by_code": {
+      "EGRESS_UNREGISTERED_THIRD_PARTY": 2
+    },
+    "hosts": {
+      "ntp1.dlink.com": "unknown",
+      "signal.auto.mydlink.com": "unknown"
+    },
+    "static": 5,
+    "runtime": 2
+  },
+  "decision": {
+    "firmware_id": "A2",
+    "verdict": "reject",
+    "confidence": 0.9,
+    "exposure": 0.9323943661971832,
+    "reasons": [
+      "红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝",
+      "证据不足：加权保障度 assurance=0.341 < 0.60，未测项或弱证据占比较高，不能直接放行",
+      "风险项 4 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.90)；UNAUTH_MGMT_ENDPOINT(E2,c=0.70)；UNAUTH_INFO_DISCLOSURE(E2,c=0.70)；EGRESS_UNREGISTERED_THIRD_PARTY(E1,c=0.90)"
+    ],
+    "evidence_ids": [
+      "E-A2-0001",
+      "E-A2-0002",
+      "E-A2-E1-0001",
+      "E-A2-E2-0001",
+      "E-A2-E2-0002",
+      "E-RT-A2-E2-001",
+      "E-RT-A2-E1-002"
+    ]
+  },
+  "policy_rules": 2,
+  "endpoints": 2,
+  "firmware": "A2"
+}

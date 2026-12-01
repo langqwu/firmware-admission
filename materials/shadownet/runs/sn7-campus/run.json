@@ -1,0 +1,974 @@
+{
+  "mode": "dry-run",
+  "evidence_eligible": false,
+  "result": {
+    "run_id": "sn7-campus",
+    "ok": true,
+    "error": null,
+    "results": [
+      {
+        "id": "mkdir-pcap",
+        "argv": [
+          "mkdir",
+          "-p",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN mkdir -p /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "cert-gen",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "cert",
+          "--out-dir",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs",
+          "--hosts",
+          "api.vendor.example,telemetry.thirdparty.example"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN python3 -m src.shadownet.services cert --out-dir /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs --hosts api.vendor.example,telemetry.thirdparty.example",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "netns-add",
+        "argv": [
+          "ip",
+          "netns",
+          "add",
+          "admission-sn7-campus-0ca599"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip netns add admission-sn7-campus-0ca599",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-add",
+        "argv": [
+          "ip",
+          "link",
+          "add",
+          "admh0ca59977",
+          "type",
+          "veth",
+          "peer",
+          "name",
+          "admg0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link add admh0ca59977 type veth peer name admg0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-move",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "admg0ca59977",
+          "netns",
+          "admission-sn7-campus-0ca599"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set admg0ca59977 netns admission-sn7-campus-0ca599",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-host-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.2/24",
+          "dev",
+          "admh0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.2/24 dev admh0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-host-up",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "admh0ca59977",
+          "up"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set admh0ca59977 up",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "host-sink-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.250/24",
+          "dev",
+          "admh0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.250/24 dev admh0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "host-deny-sink-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.251/24",
+          "dev",
+          "admh0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.251/24 dev admh0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "host-unknown-sink-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.252/24",
+          "dev",
+          "admh0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.252/24 dev admh0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "ns-loopback",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "lo",
+          "up"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set lo up",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-guest-addr",
+        "argv": [
+          "ip",
+          "addr",
+          "replace",
+          "192.168.0.1/24",
+          "dev",
+          "admg0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip addr replace 192.168.0.1/24 dev admg0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "veth-guest-up",
+        "argv": [
+          "ip",
+          "link",
+          "set",
+          "admg0ca59977",
+          "up"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip link set admg0ca59977 up",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "ns-default-route",
+        "argv": [
+          "ip",
+          "route",
+          "replace",
+          "default",
+          "via",
+          "192.168.0.2",
+          "dev",
+          "admg0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN ip route replace default via 192.168.0.2 dev admg0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "dnsmasq",
+        "argv": [
+          "dnsmasq",
+          "--no-daemon",
+          "--conf-file=/dev/null",
+          "--listen-address=192.168.0.2",
+          "--bind-interfaces",
+          "--no-resolv",
+          "--no-hosts",
+          "--address=/api.vendor.example/192.168.0.250",
+          "--address=/telemetry.thirdparty.example/192.168.0.251",
+          "--address=/#/192.168.0.252",
+          "--log-queries",
+          "--log-facility=-"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-ntp-ntp",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "ntp",
+          "--bind",
+          "192.168.0.250",
+          "--port",
+          "123",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/ntp-ntp.log"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "http",
+          "--bind",
+          "192.168.0.250",
+          "--port",
+          "80",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http.log"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http-deny",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "http",
+          "--bind",
+          "192.168.0.251",
+          "--port",
+          "80",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-deny.log"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http-unknown",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "http",
+          "--bind",
+          "192.168.0.252",
+          "--port",
+          "80",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-unknown.log"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-https-https",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "https",
+          "--bind",
+          "192.168.0.250",
+          "--port",
+          "443",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https.log",
+          "--cert",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem",
+          "--key",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-https-https-deny",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "https",
+          "--bind",
+          "192.168.0.251",
+          "--port",
+          "443",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-deny.log",
+          "--cert",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem",
+          "--key",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-https-https-unknown",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "https",
+          "--bind",
+          "192.168.0.252",
+          "--port",
+          "443",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-unknown.log",
+          "--cert",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem",
+          "--key",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-table",
+        "argv": [
+          "nft",
+          "add",
+          "table",
+          "inet",
+          "admission_0ca59977"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add table inet admission_0ca59977",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-forward-chain",
+        "argv": [
+          "nft",
+          "add chain inet admission_0ca59977 forward { type filter hook forward priority 0; policy accept; }"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft 'add chain inet admission_0ca59977 forward { type filter hook forward priority 0; policy accept; }'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-input-chain",
+        "argv": [
+          "nft",
+          "add chain inet admission_0ca59977 input { type filter hook input priority -10; policy accept; }"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft 'add chain inet admission_0ca59977 input { type filter hook input priority -10; policy accept; }'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-allow-dns",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "input",
+          "iifname",
+          "admh0ca59977",
+          "udp",
+          "dport",
+          "53",
+          "counter",
+          "accept",
+          "comment",
+          "\"allow-dns\""
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 udp dport 53 counter accept comment '\"allow-dns\"'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-allow-allowed",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "input",
+          "iifname",
+          "admh0ca59977",
+          "ip",
+          "daddr",
+          "192.168.0.250/32",
+          "tcp",
+          "dport",
+          "{ 80,443 }",
+          "counter",
+          "accept",
+          "comment",
+          "\"allow-allowed\""
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '\"allow-allowed\"'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-allow-ntp",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "input",
+          "iifname",
+          "admh0ca59977",
+          "ip",
+          "daddr",
+          "192.168.0.250/32",
+          "udp",
+          "dport",
+          "123",
+          "counter",
+          "accept",
+          "comment",
+          "\"allow-allowed\""
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '\"allow-allowed\"'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-deny-denied",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "input",
+          "iifname",
+          "admh0ca59977",
+          "ip",
+          "daddr",
+          "192.168.0.251/32",
+          "counter",
+          "drop",
+          "comment",
+          "\"deny-denied\""
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.251/32 counter drop comment '\"deny-denied\"'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-deny-unknown",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "input",
+          "iifname",
+          "admh0ca59977",
+          "ip",
+          "daddr",
+          "192.168.0.252/32",
+          "counter",
+          "accept",
+          "comment",
+          "\"deny-unknown\""
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.252/32 counter accept comment '\"deny-unknown\"'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-drop-in",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "forward",
+          "iifname",
+          "admh0ca59977",
+          "counter",
+          "drop"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 forward iifname admh0ca59977 counter drop",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "nft-drop-out",
+        "argv": [
+          "nft",
+          "add",
+          "rule",
+          "inet",
+          "admission_0ca59977",
+          "forward",
+          "oifname",
+          "admh0ca59977",
+          "counter",
+          "drop"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 forward oifname admh0ca59977 counter drop",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "capture",
+        "argv": [
+          "tcpdump",
+          "-i",
+          "admh0ca59977",
+          "-U",
+          "-s",
+          "0",
+          "-w",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/capture.pcap",
+          "ip or arp"
+        ],
+        "returncode": 0,
+        "stdout": "spawned",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-dns-1-api.vendor.example",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "dns-probe",
+          "--server",
+          "192.168.0.2",
+          "--name",
+          "api.vendor.example",
+          "--timeout",
+          "3"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-dns-2-telemetry.thirdparty",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "dns-probe",
+          "--server",
+          "192.168.0.2",
+          "--name",
+          "telemetry.thirdparty.example",
+          "--timeout",
+          "3"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name telemetry.thirdparty.example --timeout 3",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-sink-ntp-ntp",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "ntp-probe",
+          "--server",
+          "192.168.0.250",
+          "--timeout",
+          "3"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN python3 -m src.shadownet.services ntp-probe --server 192.168.0.250 --timeout 3",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-sink-http-http",
+        "argv": [
+          "curl",
+          "-sS",
+          "-f",
+          "-o",
+          "/dev/null",
+          "-w",
+          "%{http_code}",
+          "--max-time",
+          "5",
+          "--resolve",
+          "api.vendor.example:80:192.168.0.250",
+          "http://api.vendor.example:80/"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "probe-sink-https-https",
+        "argv": [
+          "curl",
+          "-sS",
+          "-f",
+          "-k",
+          "-o",
+          "/dev/null",
+          "-w",
+          "%{http_code}",
+          "--max-time",
+          "5",
+          "--resolve",
+          "api.vendor.example:443:192.168.0.250",
+          "https://api.vendor.example:443/"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      }
+    ],
+    "teardown_results": [
+      {
+        "id": "capture",
+        "argv": [
+          "tcpdump",
+          "-i",
+          "admh0ca59977",
+          "-U",
+          "-s",
+          "0",
+          "-w",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/capture.pcap",
+          "ip or arp"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-https-https-unknown",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "https",
+          "--bind",
+          "192.168.0.252",
+          "--port",
+          "443",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-unknown.log",
+          "--cert",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem",
+          "--key",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-https-https-deny",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "https",
+          "--bind",
+          "192.168.0.251",
+          "--port",
+          "443",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-deny.log",
+          "--cert",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem",
+          "--key",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-https-https",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "https",
+          "--bind",
+          "192.168.0.250",
+          "--port",
+          "443",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https.log",
+          "--cert",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem",
+          "--key",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http-unknown",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "http",
+          "--bind",
+          "192.168.0.252",
+          "--port",
+          "80",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-unknown.log"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http-deny",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "http",
+          "--bind",
+          "192.168.0.251",
+          "--port",
+          "80",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-deny.log"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-http-http",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "http",
+          "--bind",
+          "192.168.0.250",
+          "--port",
+          "80",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http.log"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "sink-ntp-ntp",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "ntp",
+          "--bind",
+          "192.168.0.250",
+          "--port",
+          "123",
+          "--log",
+          "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/ntp-ntp.log"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "dnsmasq",
+        "argv": [
+          "dnsmasq",
+          "--no-daemon",
+          "--conf-file=/dev/null",
+          "--listen-address=192.168.0.2",
+          "--bind-interfaces",
+          "--no-resolv",
+          "--no-hosts",
+          "--address=/api.vendor.example/192.168.0.250",
+          "--address=/telemetry.thirdparty.example/192.168.0.251",
+          "--address=/#/192.168.0.252",
+          "--log-queries",
+          "--log-facility=-"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "td-nft",
+        "argv": [
+          "sh",
+          "-c",
+          "nft delete table inet admission_0ca59977 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN sh -c 'nft delete table inet admission_0ca59977 2>/dev/null || true'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "td-veth",
+        "argv": [
+          "sh",
+          "-c",
+          "ip link del admh0ca59977 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN sh -c 'ip link del admh0ca59977 2>/dev/null || true'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
+        "id": "td-netns",
+        "argv": [
+          "sh",
+          "-c",
+          "ip netns del admission-sn7-campus-0ca599 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN sh -c 'ip netns del admission-sn7-campus-0ca599 2>/dev/null || true'",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      }
+    ]
+  }
+}

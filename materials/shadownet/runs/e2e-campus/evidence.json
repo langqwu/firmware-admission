@@ -1,0 +1,20 @@
+[
+  {
+    "id": "E-RT-A2-E1-001",
+    "firmware_id": "A2",
+    "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/e2e-campus/flows.jsonl#flow=1",
+    "detail": "host=api.vendor.example http://api.vendor.example:80 class=allowed signals=app_response,dns,http_request,tcp rule=cloud-endpoint-observed flows=7"
+  },
+  {
+    "id": "E-RT-A2-E1-002",
+    "firmware_id": "A2",
+    "check_code": "EGRESS_PLAINTEXT_CHANNEL",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/e2e-campus/flows.jsonl#flow=1",
+    "detail": "host=api.vendor.example http://api.vendor.example:80 class=allowed signals=app_response,dns,http_request,tcp rule=plaintext-http flows=7"
+  }
+]

@@ -1,0 +1,47 @@
+# run_id=dcs-runtime
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p data/shadownet/dcs-runtime
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir data/shadownet/dcs-runtime/certs --hosts api.vendor.example,telemetry.thirdparty.example
+# id=tap-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.250/24 dev tap2_0
+# id=tap-deny-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.251/24 dev tap2_0
+# id=tap-unknown-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.252/24 dev tap2_0
+# id=tap-up kind=foreground timeout=15
+ip link set tap2_0 up
+# id=dnsmasq kind=background artifact=data/shadownet/dcs-runtime/dnsmasq.log
+dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --address=/api.vendor.example/192.168.0.250 --address=/telemetry.thirdparty.example/192.168.0.251 '--address=/#/192.168.0.252' --log-queries --log-facility=- &
+# id=sink-ntp-ntp kind=background
+python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log data/shadownet/dcs-runtime/ntp-ntp.log &
+# id=sink-http-http kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log data/shadownet/dcs-runtime/http-http.log &
+# id=sink-http-http-deny kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.251 --port 80 --log data/shadownet/dcs-runtime/http-http-deny.log &
+# id=sink-http-http-unknown kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.252 --port 80 --log data/shadownet/dcs-runtime/http-http-unknown.log &
+# id=sink-https-https kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log data/shadownet/dcs-runtime/https-https.log --cert data/shadownet/dcs-runtime/certs/cert.pem --key data/shadownet/dcs-runtime/certs/key.pem &
+# id=sink-https-https-deny kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log data/shadownet/dcs-runtime/https-https-deny.log --cert data/shadownet/dcs-runtime/certs/cert.pem --key data/shadownet/dcs-runtime/certs/key.pem &
+# id=sink-https-https-unknown kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log data/shadownet/dcs-runtime/https-https-unknown.log --cert data/shadownet/dcs-runtime/certs/cert.pem --key data/shadownet/dcs-runtime/certs/key.pem &
+# id=nft-table kind=foreground timeout=15
+nft add table inet admission_29ceb1f1
+# id=nft-forward-chain kind=foreground timeout=15
+nft 'add chain inet admission_29ceb1f1 forward { type filter hook forward priority 0; policy accept; }'
+# id=nft-drop-in kind=foreground timeout=15
+nft add rule inet admission_29ceb1f1 forward iifname tap2_0 counter drop
+# id=nft-drop-out kind=foreground timeout=15
+nft add rule inet admission_29ceb1f1 forward oifname tap2_0 counter drop
+# id=capture kind=background artifact=data/shadownet/dcs-runtime/tcpdump.log
+tcpdump -i tap2_0 -U -s 0 -w data/shadownet/dcs-runtime/capture.pcap 'ip or arp' &
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c 'nft delete table inet admission_29ceb1f1 2>/dev/null || true'
+# id=td-sink-addr kind=foreground timeout=15
+sh -c 'ip addr del 192.168.0.250/24 dev tap2_0 2>/dev/null || true'

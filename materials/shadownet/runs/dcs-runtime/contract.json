@@ -1,0 +1,16 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "dcs-runtime",
+  "scenario": "campus",
+  "evidence_eligible": true,
+  "artifacts": {
+    "flows": "materials/shadownet/runs/dcs-runtime/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/dcs-runtime/flows_summary.json",
+    "evidence": "materials/shadownet/runs/dcs-runtime/evidence.json",
+    "decision": "materials/shadownet/runs/dcs-runtime/decision.json",
+    "policy": "materials/shadownet/runs/dcs-runtime/policy.json",
+    "report": "materials/shadownet/runs/dcs-runtime/report.md"
+  },
+  "verdict": "reject",
+  "out_dir": "materials/shadownet/runs/dcs-runtime"
+}

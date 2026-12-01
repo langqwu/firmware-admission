@@ -1,0 +1,105 @@
+# SN-7 策略回放 2026-12-01T10:25:07+08:00
+allowed_sink=192.168.0.250 deny_sink=192.168.0.251 unknown_sink=192.168.0.252 table=admission_0ca59977
+
+## 0. 前置
+  netns: 0  veth: 0  nft: 0
+
+## 1. 回放（采集 6s，策略已下发）
+[fg ] mkdir -p /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus
+[fg ] python3 -m src.shadownet.services cert --out-dir /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs --hosts api.vendor.example,telemetry.thirdparty.example
+{"event": "cert", "cert": "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem", "key": "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem"}
+[fg ] ip netns add admission-sn7-campus-0ca599
+[fg ] ip link add admh0ca59977 type veth peer name admg0ca59977
+[fg ] ip link set admg0ca59977 netns admission-sn7-campus-0ca599
+[fg ] ip addr replace 192.168.0.2/24 dev admh0ca59977
+[fg ] ip link set admh0ca59977 up
+[fg ] ip addr replace 192.168.0.250/24 dev admh0ca59977
+[fg ] ip addr replace 192.168.0.251/24 dev admh0ca59977
+[fg ] ip addr replace 192.168.0.252/24 dev admh0ca59977
+[fg ] ip netns exec admission-sn7-campus-0ca599 ip link set lo up
+[fg ] ip netns exec admission-sn7-campus-0ca599 ip addr replace 192.168.0.1/24 dev admg0ca59977
+[fg ] ip netns exec admission-sn7-campus-0ca599 ip link set admg0ca59977 up
+[fg ] ip netns exec admission-sn7-campus-0ca599 ip route replace default via 192.168.0.2 dev admg0ca59977
+[bg ] dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --address=/api.vendor.example/192.168.0.250 --address=/telemetry.thirdparty.example/192.168.0.251 '--address=/#/192.168.0.252' --log-queries --log-facility=- &  -> /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/dnsmasq.log
+[bg ] python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/ntp-ntp.log &
+[bg ] python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http.log &
+[bg ] python3 -m src.shadownet.services http --bind 192.168.0.251 --port 80 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-deny.log &
+[bg ] python3 -m src.shadownet.services http --bind 192.168.0.252 --port 80 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-unknown.log &
+[bg ] python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+[bg ] python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-deny.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+[bg ] python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-unknown.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+[fg ] nft add table inet admission_0ca59977
+[fg ] nft 'add chain inet admission_0ca59977 forward { type filter hook forward priority 0; policy accept; }'
+[fg ] nft 'add chain inet admission_0ca59977 input { type filter hook input priority -10; policy accept; }'
+[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 udp dport 53 counter accept comment '"allow-dns"'
+[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '"allow-allowed"'
+[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-allowed"'
+[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.251/32 counter drop comment '"deny-denied"'
+[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.252/32 counter accept comment '"deny-unknown"'
+[fg ] nft add rule inet admission_0ca59977 forward iifname admh0ca59977 counter drop
+[fg ] nft add rule inet admission_0ca59977 forward oifname admh0ca59977 counter drop
+[bg ] tcpdump -i admh0ca59977 -U -s 0 -w /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/capture.pcap 'ip or arp' &  -> /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/tcpdump.log
+[fg ] ip netns exec admission-sn7-campus-0ca599 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3
+{"rcode": 0, "answers": 1, "address": "192.168.0.250", "qname": "api.vendor.example", "event": "dns-probe", "ok": true}
+[fg ] ip netns exec admission-sn7-campus-0ca599 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name telemetry.thirdparty.example --timeout 3
+{"rcode": 0, "answers": 1, "address": "192.168.0.251", "qname": "telemetry.thirdparty.example", "event": "dns-probe", "ok": true}
+[fg ] ip netns exec admission-sn7-campus-0ca599 python3 -m src.shadownet.services ntp-probe --server 192.168.0.250 --timeout 3
+{"event": "ntp-probe", "ok": true}
+[fg ] ip netns exec admission-sn7-campus-0ca599 curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/
+200[fg ] ip netns exec admission-sn7-campus-0ca599 curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/
+200[phase] 采集 6s 后执行 teardown
+[hook] 执行收尾前检查
+--- round 1
+  [allow] http://api.vendor.example -> code=200 blocked=0
+  [allow] https://api.vendor.example -> code=200 blocked=0
+  [deny] http://telemetry.thirdparty.example -> code=000000 blocked=1
+  [allow] http://collector.random.example -> code=200 blocked=0
+--- round 2
+  [allow] http://api.vendor.example -> code=200 blocked=0
+  [allow] https://api.vendor.example -> code=200 blocked=0
+  [deny] http://telemetry.thirdparty.example -> code=000000 blocked=1
+  [allow] http://collector.random.example -> code=200 blocked=0
+--- round 3
+  [allow] http://api.vendor.example -> code=200 blocked=0
+  [allow] https://api.vendor.example -> code=200 blocked=0
+  [deny] http://telemetry.thirdparty.example -> code=000000 blocked=1
+  [allow] http://collector.random.example -> code=200 blocked=0
+--- nft 计数
+Traceback (most recent call last):
+  File "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/nft.json", line 1, in <module>
+    {"nftables": [{"metainfo": {"version": "1.0.2", "release_name": "Lester Gooch", "json_schema_version": 1}}, {"table": {"family": "inet", "name": "admission_0ca59977", "handle": 7}}, {"chain": {"family": "inet", "table": "admission_0ca59977", "name": "forward", "handle": 1, "type": "filter", "hook": "forward", "prio": 0, "policy": "accept"}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "forward", "handle": 9, "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"counter": {"packets": 0, "bytes": 0}}, {"drop": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "forward", "handle": 10, "expr": [{"match": {"op": "==", "left": {"meta": {"key": "oifname"}}, "right": "admh0ca59977"}}, {"counter": {"packets": 0, "bytes": 0}}, {"drop": null}]}}, {"chain": {"family": "inet", "table": "admission_0ca59977", "name": "input", "handle": 2, "type": "filter", "hook": "input", "prio": -10, "policy": "accept"}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 3, "comment": "allow-dns", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "udp", "field": "dport"}}, "right": 53}}, {"counter": {"packets": 2, "bytes": 138}}, {"accept": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 5, "comment": "allow-allowed", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.250"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "tcp", "field": "dport"}}, "right": {"set": [80, 443]}}}, {"counter": {"packets": 72, "bytes": 7036}}, {"accept": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 6, "comment": "allow-allowed", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.250"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "udp", "field": "dport"}}, "right": 123}}, {"counter": {"packets": 1, "bytes": 76}}, {"accept": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 7, "comment": "deny-denied", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.251"}}, {"counter": {"packets": 6, "bytes": 360}}, {"drop": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 8, "comment": "deny-unknown", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.252"}}, {"counter": {"packets": 21, "bytes": 1380}}, {"accept": null}]}}]}
+NameError: name 'null' is not defined
+[hook] rc=1
+{"event": "listen", "kind": "ntp", "bind": "192.168.0.250", "port": 123}
+{"event": "listen", "kind": "http", "bind": "192.168.0.250", "port": 80}
+{"event": "listen", "kind": "http", "bind": "192.168.0.251", "port": 80}
+{"event": "listen", "kind": "http", "bind": "192.168.0.252", "port": 80}
+{"event": "listen", "kind": "https", "bind": "192.168.0.250", "port": 443}
+{"event": "listen", "kind": "https", "bind": "192.168.0.251", "port": 443}
+{"event": "listen", "kind": "https", "bind": "192.168.0.252", "port": 443}
+[fg ] sh -c 'nft delete table inet admission_0ca59977 2>/dev/null || true'
+[fg ] sh -c 'ip link del admh0ca59977 2>/dev/null || true'
+[fg ] sh -c 'ip netns del admission-sn7-campus-0ca599 2>/dev/null || true'
+[replay] exit=0
+
+## 2. 回放统计
+expect=allow host=api.vendor.example scheme=http code=200 blocked=0
+expect=allow host=api.vendor.example scheme=https code=200 blocked=0
+expect=deny host=telemetry.thirdparty.example scheme=http code=000000 blocked=1
+expect=allow host=collector.random.example scheme=http code=200 blocked=0
+expect=allow host=api.vendor.example scheme=http code=200 blocked=0
+expect=allow host=api.vendor.example scheme=https code=200 blocked=0
+expect=deny host=telemetry.thirdparty.example scheme=http code=000000 blocked=1
+expect=allow host=collector.random.example scheme=http code=200 blocked=0
+expect=allow host=api.vendor.example scheme=http code=200 blocked=0
+expect=allow host=api.vendor.example scheme=https code=200 blocked=0
+expect=deny host=telemetry.thirdparty.example scheme=http code=000000 blocked=1
+expect=allow host=collector.random.example scheme=http code=200 blocked=0
+rates: {"allowed_total": 9, "allowed_blocked": 0, "denied_total": 3, "denied_passed": 0, "false_block_rate": 0.0, "miss_rate": 0.0}
+
+## 3. 回滚后残留（应全 0）
+  netns: 0  veth: 0  nft: 0
+--- 遗留进程
+无
+
+## 结论 replay_exit=0

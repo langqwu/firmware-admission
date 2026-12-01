@@ -1,0 +1,87 @@
+# run_id=e2e-campus
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p data/shadownet/e2e-campus
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir data/shadownet/e2e-campus/certs --hosts api.vendor.example,telemetry.thirdparty.example
+# id=netns-add kind=foreground timeout=15
+ip netns add admission-e2e-campus-c2d07a
+# id=veth-add kind=foreground timeout=15
+ip link add admhc2d07ade type veth peer name admgc2d07ade
+# id=veth-move kind=foreground timeout=15
+ip link set admgc2d07ade netns admission-e2e-campus-c2d07a
+# id=veth-host-addr kind=foreground timeout=15
+ip addr replace 192.168.0.2/24 dev admhc2d07ade
+# id=veth-host-up kind=foreground timeout=15
+ip link set admhc2d07ade up
+# id=host-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.250/24 dev admhc2d07ade
+# id=host-deny-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.251/24 dev admhc2d07ade
+# id=host-unknown-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.252/24 dev admhc2d07ade
+# id=ns-loopback kind=foreground timeout=15
+ip netns exec admission-e2e-campus-c2d07a ip link set lo up
+# id=veth-guest-addr kind=foreground timeout=15
+ip netns exec admission-e2e-campus-c2d07a ip addr replace 192.168.0.1/24 dev admgc2d07ade
+# id=veth-guest-up kind=foreground timeout=15
+ip netns exec admission-e2e-campus-c2d07a ip link set admgc2d07ade up
+# id=ns-default-route kind=foreground timeout=15
+ip netns exec admission-e2e-campus-c2d07a ip route replace default via 192.168.0.2 dev admgc2d07ade
+# id=dnsmasq kind=background artifact=data/shadownet/e2e-campus/dnsmasq.log
+dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --address=/api.vendor.example/192.168.0.250 --address=/telemetry.thirdparty.example/192.168.0.251 '--address=/#/192.168.0.252' --log-queries --log-facility=- &
+# id=sink-ntp-ntp kind=background
+python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log data/shadownet/e2e-campus/ntp-ntp.log &
+# id=sink-http-http kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log data/shadownet/e2e-campus/http-http.log &
+# id=sink-http-http-deny kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.251 --port 80 --log data/shadownet/e2e-campus/http-http-deny.log &
+# id=sink-http-http-unknown kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.252 --port 80 --log data/shadownet/e2e-campus/http-http-unknown.log &
+# id=sink-https-https kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log data/shadownet/e2e-campus/https-https.log --cert data/shadownet/e2e-campus/certs/cert.pem --key data/shadownet/e2e-campus/certs/key.pem &
+# id=sink-https-https-deny kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log data/shadownet/e2e-campus/https-https-deny.log --cert data/shadownet/e2e-campus/certs/cert.pem --key data/shadownet/e2e-campus/certs/key.pem &
+# id=sink-https-https-unknown kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log data/shadownet/e2e-campus/https-https-unknown.log --cert data/shadownet/e2e-campus/certs/cert.pem --key data/shadownet/e2e-campus/certs/key.pem &
+# id=nft-table kind=foreground timeout=15
+nft add table inet admission_c2d07ade
+# id=nft-forward-chain kind=foreground timeout=15
+nft 'add chain inet admission_c2d07ade forward { type filter hook forward priority 0; policy accept; }'
+# id=nft-input-chain kind=foreground timeout=15
+nft 'add chain inet admission_c2d07ade input { type filter hook input priority -10; policy accept; }'
+# id=nft-allow-dns kind=foreground timeout=15
+nft add rule inet admission_c2d07ade input iifname admhc2d07ade udp dport 53 counter accept comment '"allow-dns"'
+# id=nft-allow-allowed kind=foreground timeout=15
+nft add rule inet admission_c2d07ade input iifname admhc2d07ade ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '"allow-allowed"'
+# id=nft-allow-ntp kind=foreground timeout=15
+nft add rule inet admission_c2d07ade input iifname admhc2d07ade ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-allowed"'
+# id=nft-deny-denied kind=foreground timeout=15
+nft add rule inet admission_c2d07ade input iifname admhc2d07ade ip daddr 192.168.0.251/32 counter drop comment '"deny-denied"'
+# id=nft-deny-unknown kind=foreground timeout=15
+nft add rule inet admission_c2d07ade input iifname admhc2d07ade ip daddr 192.168.0.252/32 counter accept comment '"deny-unknown"'
+# id=nft-drop-in kind=foreground timeout=15
+nft add rule inet admission_c2d07ade forward iifname admhc2d07ade counter drop
+# id=nft-drop-out kind=foreground timeout=15
+nft add rule inet admission_c2d07ade forward oifname admhc2d07ade counter drop
+# id=capture kind=background artifact=data/shadownet/e2e-campus/tcpdump.log
+tcpdump -i admhc2d07ade -U -s 0 -w data/shadownet/e2e-campus/capture.pcap 'ip or arp' &
+# id=probe-dns-1-api.vendor.example kind=foreground timeout=10
+ip netns exec admission-e2e-campus-c2d07a python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3
+# id=probe-dns-2-telemetry.thirdparty kind=foreground timeout=10
+ip netns exec admission-e2e-campus-c2d07a python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name telemetry.thirdparty.example --timeout 3
+# id=probe-sink-ntp-ntp kind=foreground timeout=10
+ip netns exec admission-e2e-campus-c2d07a python3 -m src.shadownet.services ntp-probe --server 192.168.0.250 --timeout 3
+# id=probe-sink-http-http kind=foreground timeout=10
+ip netns exec admission-e2e-campus-c2d07a curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/
+# id=probe-sink-https-https kind=foreground timeout=10
+ip netns exec admission-e2e-campus-c2d07a curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c 'nft delete table inet admission_c2d07ade 2>/dev/null || true'
+# id=td-veth kind=foreground timeout=15
+sh -c 'ip link del admhc2d07ade 2>/dev/null || true'
+# id=td-netns kind=foreground timeout=15
+sh -c 'ip netns del admission-e2e-campus-c2d07a 2>/dev/null || true'

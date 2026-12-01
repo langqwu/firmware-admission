@@ -1,0 +1,10 @@
+{
+  "firmware_id": "runtime",
+  "granularity": "fqdn",
+  "rule_format": "acl",
+  "rules": [
+    "permit tcp any host api.vendor.example eq 80"
+  ],
+  "asn_fallback": false,
+  "rollback_ref": "nft delete table inet admission_5df00333"
+}

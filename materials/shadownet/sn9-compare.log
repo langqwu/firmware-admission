@@ -1,0 +1,85 @@
+# SN-9 场景对比 2026-12-01T14:17:22+08:00
+
+## 0. 前置
+  netns: 0  veth: 0  nft: 0
+
+## 1.campus 跑 campus
+run_id=cmp-campus mode=netns scenario=campus
+ok=True evidence_eligible=False
+verdict=conditional exposure=1.0
+false_block_rate=0.0 miss_rate=0.0
+artifacts: {'flows': 'materials/shadownet/runs/cmp-campus/flows.jsonl', 'flows_summary': 'materials/shadownet/runs/cmp-campus/flows_summary.json', 'evidence': 'materials/shadownet/runs/cmp-campus/evidence.json', 'decision': 'materials/shadownet/runs/cmp-campus/decision.json', 'policy': 'materials/shadownet/runs/cmp-campus/policy.json'}
+[campus] exit=0
+
+## 1.enterprise 跑 enterprise
+run_id=cmp-enterprise mode=netns scenario=enterprise
+ok=True evidence_eligible=False
+verdict=conditional exposure=1.0
+false_block_rate=0.0 miss_rate=0.0
+artifacts: {'flows': 'materials/shadownet/runs/cmp-enterprise/flows.jsonl', 'flows_summary': 'materials/shadownet/runs/cmp-enterprise/flows_summary.json', 'evidence': 'materials/shadownet/runs/cmp-enterprise/evidence.json', 'decision': 'materials/shadownet/runs/cmp-enterprise/decision.json', 'policy': 'materials/shadownet/runs/cmp-enterprise/policy.json'}
+[enterprise] exit=0
+
+## 2. 差异表（生成两次，逐字比对）
+written: /mnt/e/dsh_talking/firmware-admission/materials/shadownet/scenario-compare.md
+[确定性] 两次输出逐字一致 PASS
+
+## 3. 差异表内容
+# 场景对比：同一固件，两种接入环境
+
+| 维度 | campus | enterprise | 是否不同 | 说明 |
+|---|---|---|---|---|
+| 场景 | campus | enterprise | **是** |  |
+| 配置档位 | campus_guest | enterprise_intranet | **是** |  |
+| 出向默认动作 | allow | deny | **是** | 校园宽松、企业收敛 |
+| 入向默认动作 | deny | deny | 否 |  |
+| 入向放行条数 | 2 | 1 | **是** |  |
+| 出向允许清单 | 1 | 2 | **是** |  |
+| 出向拒绝清单 | 1 | 2 | **是** |  |
+| 未登记域名处置 | accept | drop | **是** | 同一条未知外联，两种场景结论不同 |
+| 保障度下限 | 0.6 | 0.7 | **是** |  |
+| 必检项 | EGRESS_FIXED_CLOUD_ENDPOINT、UNAUTH_MGMT_ENDPOINT | EGRESS_FIXED_CLOUD_ENDPOINT、EGRESS_PLAINTEXT_CHANNEL、UNAUTH_MGMT_ENDPOINT | **是** |  |
+| 判定 | conditional | conditional | 否 |  |
+| 置信度 | 0.9 | 0.9 | 否 |  |
+| 敞口 | 1.0 | 1.0 | 否 |  |
+| 运行时证据条数 | 2 | 4 | **是** |  |
+| 策略规则条数 | 1 | 2 | **是** | 条数随场景放行清单变化 |
+
+共 15 个维度，其中 **11** 个不同。
+
+> 口径：本表只读两次运行的 `run.json`，不含时间戳；输入相同则输出逐字一致。
+
+## 4. 两侧判定
+--- campus
+verdict conditional exposure 1.0 evidence 2
+unknown_action accept
+{
+  "firmware_id": "runtime",
+  "granularity": "fqdn",
+  "rule_format": "acl",
+  "rules": [
+    "permit tcp any host api.vendor.example eq 80"
+  ],
+  "asn_fallback": false,
+  "rollback_ref": "nft delete table inet admission_5df00333"
+}
+--- enterprise
+verdict conditional exposure 1.0 evidence 4
+unknown_action drop
+{
+  "firmware_id": "runtime",
+  "granularity": "fqdn",
+  "rule_format": "acl",
+  "rules": [
+    "permit tcp any host api.vendor.example eq 443",
+    "permit tcp any host update.vendor.example eq 80"
+  ],
+  "asn_fallback": false,
+  "rollback_ref": "nft delete table inet admission_3cb628ab"
+}
+
+## 5. 回滚后残留（应全 0）
+  netns: 0  veth: 0  nft: 0
+--- 遗留进程
+无
+
+## 结论 done

@@ -1,0 +1,148 @@
+# SN-4 stub smoke 2026-12-01T10:14:32+08:00
+ns=admission-sn4-dryrun-d0881d hif=admhd0881dde host=192.168.0.2 sink=192.168.0.250 vhost=api.vendor.example
+
+## 0. 依赖检查
+yaml 5.4.1
+
+## 0.1 前置残留
+  netns: 0  veth: 0  nft: 0
+
+## 1. 回放计划（采集 10s）
+[fg ] mkdir -p data/shadownet/sn4-dryrun
+[fg ] python3 -m src.shadownet.services cert --out-dir data/shadownet/sn4-dryrun/certs --hosts api.vendor.example,telemetry.thirdparty.example
+{"event": "cert", "cert": "data/shadownet/sn4-dryrun/certs/cert.pem", "key": "data/shadownet/sn4-dryrun/certs/key.pem"}
+[fg ] ip netns add admission-sn4-dryrun-d0881d
+[fg ] ip link add admhd0881dde type veth peer name admgd0881dde
+[fg ] ip link set admgd0881dde netns admission-sn4-dryrun-d0881d
+[fg ] ip addr replace 192.168.0.2/24 dev admhd0881dde
+[fg ] ip link set admhd0881dde up
+[fg ] ip addr replace 192.168.0.250/24 dev admhd0881dde
+[fg ] ip netns exec admission-sn4-dryrun-d0881d ip link set lo up
+[fg ] ip netns exec admission-sn4-dryrun-d0881d ip addr replace 192.168.0.1/24 dev admgd0881dde
+[fg ] ip netns exec admission-sn4-dryrun-d0881d ip link set admgd0881dde up
+[fg ] ip netns exec admission-sn4-dryrun-d0881d ip route replace default via 192.168.0.2 dev admgd0881dde
+[bg ] dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts '--address=/#/192.168.0.250' --log-queries --log-facility=- &  -> data/shadownet/sn4-dryrun/dnsmasq.log
+[bg ] python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log data/shadownet/sn4-dryrun/ntp-ntp.log &
+[bg ] python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log data/shadownet/sn4-dryrun/http-http.log &
+[bg ] python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log data/shadownet/sn4-dryrun/https-https.log --cert data/shadownet/sn4-dryrun/certs/cert.pem --key data/shadownet/sn4-dryrun/certs/key.pem &
+[fg ] nft add table inet admission_d0881dde
+[fg ] nft 'add chain inet admission_d0881dde forward { type filter hook forward priority 0; policy accept; }'
+[fg ] nft add rule inet admission_d0881dde forward iifname admhd0881dde counter drop
+[fg ] nft add rule inet admission_d0881dde forward oifname admhd0881dde counter drop
+[bg ] tcpdump -i admhd0881dde -U -s 0 -w data/shadownet/sn4-dryrun/capture.pcap 'ip or arp' &  -> data/shadownet/sn4-dryrun/tcpdump.log
+[fg ] ip netns exec admission-sn4-dryrun-d0881d python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3
+{"rcode": 0, "answers": 1, "address": "192.168.0.250", "qname": "api.vendor.example", "event": "dns-probe", "ok": true}
+[fg ] ip netns exec admission-sn4-dryrun-d0881d python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name telemetry.thirdparty.example --timeout 3
+{"rcode": 0, "answers": 1, "address": "192.168.0.250", "qname": "telemetry.thirdparty.example", "event": "dns-probe", "ok": true}
+[fg ] ip netns exec admission-sn4-dryrun-d0881d python3 -m src.shadownet.services ntp-probe --server 192.168.0.250 --timeout 3
+{"event": "ntp-probe", "ok": true}
+[fg ] ip netns exec admission-sn4-dryrun-d0881d curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/
+200[fg ] ip netns exec admission-sn4-dryrun-d0881d curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/
+200[phase] 采集 10s 后执行 teardown
+[hook] 执行收尾前检查
+--- host 侧地址
+7: admhd0881dde    inet 192.168.0.2/24 scope global admhd0881dde\       valid_lft forever preferred_lft forever
+7: admhd0881dde    inet 192.168.0.250/24 scope global secondary admhd0881dde\       valid_lft forever preferred_lft forever
+--- ns 内地址/路由
+1: lo    inet 127.0.0.1/8 scope host lo\       valid_lft forever preferred_lft forever
+6: admgd0881dde    inet 192.168.0.1/24 scope global admgd0881dde\       valid_lft forever preferred_lft forever
+default via 192.168.0.2 dev admgd0881dde 
+192.168.0.0/24 dev admgd0881dde proto kernel scope link src 192.168.0.1 
+--- 监听端口
+udp   UNCONN 0      0         192.168.0.2:53         0.0.0.0:*    users:(("dnsmasq",pid=1036,fd=4))       
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=96,fd=13))
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                            
+udp   UNCONN 0      0       192.168.0.250:123        0.0.0.0:*    users:(("python3",pid=1035,fd=3))       
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                            
+tcp   LISTEN 0      5       192.168.0.250:80         0.0.0.0:*    users:(("python3",pid=1038,fd=3))       
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=96,fd=14))
+tcp   LISTEN 0      5       192.168.0.250:443        0.0.0.0:*    users:(("python3",pid=1040,fd=3))       
+tcp   LISTEN 0      32        192.168.0.2:53         0.0.0.0:*    users:(("dnsmasq",pid=1036,fd=5))       
+--- HTTP
+http=200
+--- HTTPS
+https=200
+--- DNS
+{"rcode": 0, "answers": 1, "address": "192.168.0.250", "qname": "api.vendor.example", "event": "dns-probe", "ok": true}
+--- NTP
+{"event": "ntp-probe", "ok": true}
+--- TLS 握手（openssl s_client）
+subject=CN = shadownet.local
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Verify return code: 18 (self-signed certificate)
+[hook] rc=0
+{"event": "listen", "kind": "ntp", "bind": "192.168.0.250", "port": 123}
+{"event": "listen", "kind": "http", "bind": "192.168.0.250", "port": 80}
+{"event": "listen", "kind": "https", "bind": "192.168.0.250", "port": 443}
+[fg ] sh -c 'nft delete table inet admission_d0881dde 2>/dev/null || true'
+[fg ] sh -c 'ip link del admhd0881dde 2>/dev/null || true'
+[fg ] sh -c 'ip netns del admission-sn4-dryrun-d0881d 2>/dev/null || true'
+[replay] exit=0
+
+## 2. 产物
+pcap: 6524 bytes / 39 包
+SNI 明文命中 'api.vendor.example' 的包行数: 4
+10:14:34.514271 IP 192.168.0.1.53632 > 192.168.0.2.53: 21320+ A? api.vendor.example. (36)
+10:14:34.515730 IP 192.168.0.2.53 > 192.168.0.1.53632: 21320* 1/0/0 A 192.168.0.250 (52)
+10:14:34.830733 IP 192.168.0.1.57716 > 192.168.0.2.53: 21320+ A? telemetry.thirdparty.example. (46)
+10:14:34.832735 IP 192.168.0.2.53 > 192.168.0.1.57716: 21320* 1/0/0 A 192.168.0.250 (62)
+10:14:35.127270 IP 192.168.0.1.35455 > 192.168.0.250.123: NTPv4, Client, length 48
+10:14:35.127559 IP 192.168.0.250.123 > 192.168.0.1.35455: NTPv4, Server, length 48
+10:14:35.175547 IP 192.168.0.1.45478 > 192.168.0.250.80: Flags [S], seq 2789593494, win 64240, options [mss 1460,sackOK,TS val 71841027 ecr 0,nop,wscale 10], length 0
+10:14:35.175643 IP 192.168.0.250.80 > 192.168.0.1.45478: Flags [S.], seq 3177109376, ack 2789593495, win 65160, options [mss 1460,sackOK,TS val 1615362239 ecr 71841027,nop,wscale 10], length 0
+10:14:35.175679 IP 192.168.0.1.45478 > 192.168.0.250.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 71841027 ecr 1615362239], length 0
+10:14:35.175778 IP 192.168.0.1.45478 > 192.168.0.250.80: Flags [P.], seq 1:83, ack 1, win 63, options [nop,nop,TS val 71841027 ecr 1615362239], length 82: HTTP: GET / HTTP/1.1
+10:14:35.175786 IP 192.168.0.250.80 > 192.168.0.1.45478: Flags [.], ack 83, win 64, options [nop,nop,TS val 1615362239 ecr 71841027], length 0
+10:14:35.176879 IP 192.168.0.250.80 > 192.168.0.1.45478: Flags [P.], seq 1:143, ack 83, win 64, options [nop,nop,TS val 1615362240 ecr 71841027], length 142: HTTP: HTTP/1.1 200 OK
+--- 证书
+total 8
+-rwxrwxrwx 1 rmua rmua 1216 Dec  1 10:14 cert.pem
+-rwxrwxrwx 1 rmua rmua 1704 Dec  1 10:14 key.pem
+--- https 日志
+{"ts": "2026-12-01T10:02:38.876+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+{"ts": "2026-12-01T10:02:38.883+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:02:48.995+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+{"ts": "2026-12-01T10:02:49.004+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:02:49.583+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+{"ts": "2026-12-01T10:14:35.196+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+{"ts": "2026-12-01T10:14:35.204+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:14:45.333+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+{"ts": "2026-12-01T10:14:45.339+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:14:45.931+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+--- http 日志
+{"ts": "2026-12-01T10:02:38.858+08:00", "event": "request", "service": "http", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:02:48.981+08:00", "event": "request", "service": "http", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:14:35.177+08:00", "event": "request", "service": "http", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-01T10:14:45.318+08:00", "event": "request", "service": "http", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+--- ntp 日志
+{"ts": "2026-12-01T10:02:38.820+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3}
+{"ts": "2026-12-01T10:02:49.556+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3}
+{"ts": "2026-12-01T10:14:35.127+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3}
+{"ts": "2026-12-01T10:14:45.906+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3}
+--- dnsmasq 日志
+Dec  1 10:14:34 dnsmasq[1036]: started, version 2.91 cachesize 150
+Dec  1 10:14:34 dnsmasq[1036]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset no-nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  1 10:14:34 dnsmasq[1036]: warning: no upstream servers configured
+Dec  1 10:14:34 dnsmasq[1036]: cleared cache
+Dec  1 10:14:34 dnsmasq[1036]: query[A] api.vendor.example from 192.168.0.1
+Dec  1 10:14:34 dnsmasq[1036]: config api.vendor.example is 192.168.0.250
+Dec  1 10:14:34 dnsmasq[1036]: query[A] telemetry.thirdparty.example from 192.168.0.1
+Dec  1 10:14:34 dnsmasq[1036]: config telemetry.thirdparty.example is 192.168.0.250
+Dec  1 10:14:45 dnsmasq[1036]: query[A] api.vendor.example from 192.168.0.1
+Dec  1 10:14:45 dnsmasq[1036]: config api.vendor.example is 192.168.0.250
+
+## 3. teardown 后残留（应全 0）
+  netns: 0  veth: 0  nft: 0
+--- 遗留进程
+无
+
+## 4. flows 解析（SN-5）
+{"ok": true, "pcap": "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn4-dryrun/capture.pcap", "out": "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn4-dryrun/flows.jsonl", "flows": 10, "stats": {"packets": 35, "flows": 10, "warnings": [], "with_domain": 4, "with_sni": 1, "with_http": 1}}
+{"flows": 10, "by_proto": {"udp": 6, "tcp": 4}, "by_dport": {"53": 2, "53632": 1, "57716": 1, "123": 1, "35455": 1, "80": 1, "45478": 1, "443": 1, "45134": 1}, "by_domain": {"api.vendor.example": 4, "telemetry.thirdparty.example": 2}, "with_response": 10}
+flows.jsonl 行数: 10
+--- 前 3 条 flow
+{"flow_id": 1, "first_frame": 3, "last_frame": 3, "ts_first": 1796091274.514271, "proto": "udp", "src": "192.168.0.1", "sport": 53632, "dst": "192.168.0.2", "dport": 53, "packets": 1, "bytes": 36, "domain": "api.vendor.example", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "tcp_flags": "", "response_seen": true, "frames": [3]}
+{"flow_id": 2, "first_frame": 4, "last_frame": 4, "ts_first": 1796091274.51573, "proto": "udp", "src": "192.168.0.2", "sport": 53, "dst": "192.168.0.1", "dport": 53632, "packets": 1, "bytes": 52, "domain": "api.vendor.example", "dns_answer": "192.168.0.250", "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "tcp_flags": "", "response_seen": true, "frames": [4]}
+{"flow_id": 3, "first_frame": 5, "last_frame": 5, "ts_first": 1796091274.830733, "proto": "udp", "src": "192.168.0.1", "sport": 57716, "dst": "192.168.0.2", "dport": 53, "packets": 1, "bytes": 46, "domain": "telemetry.thirdparty.example", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "tcp_flags": "", "response_seen": true, "frames": [5]}
+
+## 结论 replay_exit=0

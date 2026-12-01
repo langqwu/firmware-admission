@@ -1,0 +1,38 @@
+[
+  {
+    "id": "E-RT-runtime-E1-001",
+    "firmware_id": "runtime",
+    "check_code": "EGRESS_PLAINTEXT_CHANNEL",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/cmp-enterprise/flows.jsonl#flow=1",
+    "detail": "host=api.vendor.example https://api.vendor.example:443 class=denied signals=dns,http_request,peer_reply,tcp via=tls-sni rule=plaintext-http flows=4"
+  },
+  {
+    "id": "E-RT-runtime-E1-002",
+    "firmware_id": "runtime",
+    "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+    "level": "E1",
+    "confidence": 0.95,
+    "raw_ref": "materials/shadownet/runs/cmp-enterprise/flows.jsonl#flow=1",
+    "detail": "host=api.vendor.example https://api.vendor.example:443 class=denied signals=dns,http_request,peer_reply,tcp via=tls-sni rule=denied-endpoint-contact flows=4"
+  },
+  {
+    "id": "E-RT-runtime-E1-003",
+    "firmware_id": "runtime",
+    "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/cmp-enterprise/flows.jsonl#flow=5",
+    "detail": "host=update.vendor.example http://update.vendor.example:80 class=allowed signals=dns,http_request,peer_reply,tcp,udp via=http-host rule=cloud-endpoint-observed flows=5"
+  },
+  {
+    "id": "E-RT-runtime-E1-004",
+    "firmware_id": "runtime",
+    "check_code": "EGRESS_PLAINTEXT_CHANNEL",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/cmp-enterprise/flows.jsonl#flow=5",
+    "detail": "host=update.vendor.example http://update.vendor.example:80 class=allowed signals=dns,http_request,peer_reply,tcp,udp via=http-host rule=plaintext-http flows=5"
+  }
+]

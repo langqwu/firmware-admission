@@ -1,0 +1,130 @@
+{
+  "run_id": "cmp-campus",
+  "mode": "netns",
+  "executed": true,
+  "scenario": "campus",
+  "profile": "campus_guest",
+  "evidence_eligible": false,
+  "decision_basis": "stub-self-test",
+  "plan_commands": 38,
+  "scenario_facts": {
+    "egress_default": "allow",
+    "ingress_default": "deny",
+    "ingress_rules": 2,
+    "egress_allow": 1,
+    "egress_deny": 1,
+    "assurance_min": 0.6,
+    "required_checks": [
+      "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "UNAUTH_MGMT_ENDPOINT"
+    ],
+    "unknown_sink_action": "accept"
+  },
+  "policy_table": "admission_5df00333",
+  "ok": true,
+  "error": null,
+  "replay": {
+    "allowed_total": 2,
+    "allowed_blocked": 0,
+    "denied_total": 2,
+    "denied_passed": 0,
+    "false_block_rate": 0.0,
+    "miss_rate": 0.0
+  },
+  "observations": [
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "200",
+      "blocked": false
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "000",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "200",
+      "blocked": false
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "000",
+      "blocked": true
+    }
+  ],
+  "nft_counters": {
+    "allow-dns": {
+      "packets": 2,
+      "bytes": 138
+    },
+    "allow-allowed": {
+      "packets": 1,
+      "bytes": 76
+    },
+    "deny-denied": {
+      "packets": 4,
+      "bytes": 240
+    },
+    "deny-unknown": {
+      "packets": 0,
+      "bytes": 0
+    }
+  },
+  "artifacts": {
+    "flows": "materials/shadownet/runs/cmp-campus/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/cmp-campus/flows_summary.json",
+    "evidence": "materials/shadownet/runs/cmp-campus/evidence.json",
+    "decision": "materials/shadownet/runs/cmp-campus/decision.json",
+    "policy": "materials/shadownet/runs/cmp-campus/policy.json"
+  },
+  "flows": 16,
+  "flow_stats": {
+    "packets": 63,
+    "flows": 16,
+    "warnings": [],
+    "with_domain": 5,
+    "with_sni": 1,
+    "with_dns_correlation": 1,
+    "with_http": 3
+  },
+  "evidence": 2,
+  "evidence_stats": {
+    "mapped_flows": 7,
+    "unmapped_flows": 9,
+    "unattributed_flows": 7,
+    "evidence": 2,
+    "by_code": {
+      "EGRESS_FIXED_CLOUD_ENDPOINT": 1,
+      "EGRESS_PLAINTEXT_CHANNEL": 1
+    },
+    "hosts": {
+      "api.vendor.example": "allowed",
+      "telemetry.thirdparty.example": "denied"
+    },
+    "static": 0,
+    "runtime": 2
+  },
+  "decision": {
+    "firmware_id": "runtime",
+    "verdict": "conditional",
+    "confidence": 0.9,
+    "exposure": 1.0,
+    "reasons": [
+      "下限：EGRESS_PLAINTEXT_CHANNEL（High）为 E1 风险，至少条件放行",
+      "证据不足：加权保障度 assurance=0.197 < 0.60，未测项或弱证据占比较高，不能直接放行",
+      "风险项 2 个：EGRESS_FIXED_CLOUD_ENDPOINT(E1,c=0.90)；EGRESS_PLAINTEXT_CHANNEL(E1,c=0.90)"
+    ],
+    "evidence_ids": [
+      "E-RT-runtime-E1-001",
+      "E-RT-runtime-E1-002"
+    ]
+  },
+  "policy_rules": 1,
+  "endpoints": 1,
+  "firmware": null
+}

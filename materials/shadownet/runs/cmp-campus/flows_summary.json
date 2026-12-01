@@ -1,0 +1,25 @@
+{
+  "flows": 16,
+  "by_proto": {
+    "udp": 6,
+    "tcp": 10
+  },
+  "by_dport": {
+    "53": 2,
+    "48853": 1,
+    "50054": 1,
+    "123": 1,
+    "36929": 1,
+    "80": 5,
+    "50678": 1,
+    "443": 1,
+    "54586": 1,
+    "40452": 1,
+    "40454": 1
+  },
+  "by_domain": {
+    "api.vendor.example": 7,
+    "telemetry.thirdparty.example": 2
+  },
+  "with_response": 14
+}

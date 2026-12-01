@@ -1,0 +1,301 @@
+# SN-11 DCS 黄金路径 v2 2026-12-01T12:59:19+08:00
+firmae=/home/rmua/t12/FirmAE tap=tap2_0 guest=192.168.0.1→192.168.0.20 capture=120s
+
+## 0. 前置
+  tap: 1  nft: 0  firmAe: 0
+0
+
+## 1. 起 FirmAE 影子设备（复用 scratch 镜像）
+tap 是空壳（设备无响应），先清掉再重启
+FirmAE 日志: /mnt/e/dsh_talking/firmware-admission/data/shadownet/firmae-run.log
+tap 就绪（10s）
+21: tap2_0    inet 192.168.0.2/24 scope global tap2_0\       valid_lft forever preferred_lft forever
+
+## 2. 等设备起来（最多 150s）
+192.168.0.1 可达（HTTP 401，约 30s）
+
+## 3. 注入网关/DNS（把设备 DNS 指到 sink，才能观测外联）
+< Content-Type: text/plain
+< Connection: close
+< Expires: Mon, 01 Jul 1980 00:00:00 GMT
+< Cache-Control: no-cache, no-store, must-revalidate
+< Pragma: no-cache
+< Content-Length: 4
+< 
+{ [4 bytes data]
+* Closing connection 0
+OK
+
+HTTP:200
+192.168.0.20 可达（HTTP 401，约 10s）
+
+## 4. 一条命令体检（真设备模式，采集 120s）
+run_id=dcs-runtime mode=netns scenario=campus
+ok=True evidence_eligible=True
+verdict=reject exposure=0.9323943661971832
+replay=skipped（firmae 无 netns，回放测不到设备行为）
+artifacts: {'flows': 'materials/shadownet/runs/dcs-runtime/flows.jsonl', 'flows_summary': 'materials/shadownet/runs/dcs-runtime/flows_summary.json', 'evidence': 'materials/shadownet/runs/dcs-runtime/evidence.json', 'decision': 'materials/shadownet/runs/dcs-runtime/decision.json', 'policy': 'materials/shadownet/runs/dcs-runtime/policy.json', 'report': 'materials/shadownet/runs/dcs-runtime/report.md'}
+[cli] exit=0 用时=188s
+
+## 5. 产物
+total 108
+-rwxrwxrwx 1 rmua rmua  3292 Dec  1 13:00 commands.txt
+-rwxrwxrwx 1 rmua rmua   631 Dec  1 13:02 contract.json
+-rwxrwxrwx 1 rmua rmua   664 Dec  1 13:02 decision.json
+-rwxrwxrwx 1 rmua rmua  2468 Dec  1 13:02 evidence.json
+-rwxrwxrwx 1 rmua rmua 73774 Dec  1 13:02 flows.jsonl
+-rwxrwxrwx 1 rmua rmua  1534 Dec  1 13:02 flows_summary.json
+-rwxrwxrwx 1 rmua rmua 11520 Dec  1 13:00 plan.json
+-rwxrwxrwx 1 rmua rmua   286 Dec  1 13:02 policy.json
+-rwxrwxrwx 1 rmua rmua  2909 Dec  1 13:02 report.md
+-rwxrwxrwx 1 rmua rmua  2184 Dec  1 13:02 run.json
+-rwxrwxrwx 1 rmua rmua   130 Dec  1 13:02 verify.json
+--- flows.jsonl（前 10 条）
+{"flow_id": 1, "first_frame": 1, "last_frame": 403, "ts_first": 1796101229.357582, "proto": "udp", "src": "192.168.0.20", "sport": 5353, "dst": "224.0.0.251", "dport": 5353, "packets": 46, "bytes": 7627, "domain": null, "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": false, "frames": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 36, 37, 38, 45, 46, 47, 54, 80, 81, 82, 116, 117, 120, 141, 142, 143, 186, 187, 211, 230, 278, 283, 288, 289, 343, 344, 345, 346, 400, 401, 402, 403]}
+{"flow_id": 2, "first_frame": 16, "last_frame": 44, "ts_first": 1796101230.258315, "proto": "udp", "src": "192.168.0.20", "sport": 1900, "dst": "239.255.255.250", "dport": 1900, "packets": 26, "bytes": 6138, "domain": null, "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": false, "frames": [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 39, 40, 41, 42, 43, 44]}
+{"flow_id": 3, "first_frame": 48, "last_frame": 48, "ts_first": 1796101230.593651, "proto": "udp", "src": "192.168.0.20", "sport": 41381, "dst": "192.168.0.2", "dport": 53, "packets": 1, "bytes": 32, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [48]}
+{"flow_id": 4, "first_frame": 49, "last_frame": 49, "ts_first": 1796101230.595553, "proto": "udp", "src": "192.168.0.2", "sport": 53, "dst": "192.168.0.20", "dport": 41381, "packets": 1, "bytes": 48, "domain": "ntp1.dlink.com", "dns_answer": "192.168.0.252", "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [49]}
+{"flow_id": 5, "first_frame": 52, "last_frame": 52, "ts_first": 1796101230.600176, "proto": "udp", "src": "192.168.0.20", "sport": 47475, "dst": "192.168.0.252", "dport": 123, "packets": 1, "bytes": 48, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": "dns-correlation", "tcp_flags": "", "response_seen": false, "frames": [52]}
+{"flow_id": 6, "first_frame": 55, "last_frame": 55, "ts_first": 1796101230.64221, "proto": "udp", "src": "192.168.0.20", "sport": 33312, "dst": "192.168.0.2", "dport": 53, "packets": 1, "bytes": 32, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [55]}
+{"flow_id": 7, "first_frame": 56, "last_frame": 56, "ts_first": 1796101230.644631, "proto": "udp", "src": "192.168.0.2", "sport": 53, "dst": "192.168.0.20", "dport": 33312, "packets": 1, "bytes": 32, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [56]}
+{"flow_id": 8, "first_frame": 57, "last_frame": 57, "ts_first": 1796101230.646656, "proto": "udp", "src": "192.168.0.20", "sport": 45519, "dst": "192.168.0.2", "dport": 53, "packets": 1, "bytes": 32, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [57]}
+{"flow_id": 9, "first_frame": 58, "last_frame": 58, "ts_first": 1796101230.648168, "proto": "udp", "src": "192.168.0.2", "sport": 53, "dst": "192.168.0.20", "dport": 45519, "packets": 1, "bytes": 32, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [58]}
+{"flow_id": 10, "first_frame": 59, "last_frame": 59, "ts_first": 1796101230.649186, "proto": "udp", "src": "192.168.0.20", "sport": 60859, "dst": "192.168.0.2", "dport": 53, "packets": 1, "bytes": 32, "domain": "ntp1.dlink.com", "dns_answer": null, "http_method": null, "http_host": null, "tls_sni": null, "tls_alert": null, "domain_source": null, "tcp_flags": "", "response_seen": true, "frames": [59]}
+--- flows_summary.json
+{
+  "flows": 175,
+  "by_proto": {
+    "udp": 137,
+    "tcp": 38
+  },
+  "by_dport": {
+    "5353": 1,
+    "1900": 1,
+    "53": 59,
+    "41381": 1,
+    "123": 16,
+    "33312": 1,
+    "45519": 1,
+    "60859": 1,
+    "51717": 1,
+    "58824": 1,
+    "34329": 1,
+    "37357": 1,
+    "54191": 1,
+    "45375": 1,
+    "47979": 1,
+    "41641": 1,
+    "56930": 1,
+    "53378": 1,
+    "52092": 1,
+    "57254": 1,
+    "54798": 1,
+    "36599": 1,
+    "46862": 1,
+    "34730": 1,
+    "59615": 1,
+    "443": 19,
+    "55466": 1,
+    "62976": 1,
+    "50912": 1,
+    "51906": 1,
+    "53322": 1,
+    "55296": 1,
+    "38282": 1,
+    "42116": 1,
+    "55467": 1,
+    "38597": 1,
+    "55468": 1,
+    "34464": 1,
+    "38994": 1,
+    "37479": 1,
+    "45859": 1,
+    "44903": 1,
+    "40432": 1,
+    "54176": 1,
+    "54698": 1,
+    "45409": 1,
+    "37140": 1,
+    "39280": 1,
+    "55469": 1,
+    "38514": 1,
+    "57572": 1,
+    "39129": 1,
+    "53841": 1,
+    "54547": 1,
+    "35727": 1,
+    "55470": 1,
+    "60448": 1,
+    "55471": 1,
+    "37922": 1,
+    "55472": 1,
+    "52134": 1,
+    "55473": 1,
+    "60161": 1,
+    "55474": 1,
+    "42197": 1,
+    "55475": 1,
+    "54713": 1,
+    "55476": 1,
+    "35933": 1,
+    "55477": 1,
+    "44663": 1,
+    "55478": 1,
+    "46883": 1,
+    "55479": 1,
+    "45710": 1,
+    "55480": 1,
+    "49273": 1,
+    "55481": 1,
+    "35816": 1,
+    "55482": 1,
+    "37732": 1,
+    "55483": 1,
+    "51605": 1,
+    "55484": 1
+  },
+  "by_domain": {
+    "ntp1.dlink.com": 92,
+    "signal.auto.mydlink.com": 61
+  },
+  "with_response": 156
+}
+--- evidence.json
+[
+  {
+    "id": "E-A2-0001",
+    "firmware_id": "A2",
+    "check_code": "UNAUTH_MGMT_ENDPOINT",
+    "level": "E3",
+    "confidence": 0.3,
+    "raw_ref": "etc/httpd.ini:2",
+    "detail": "静态发现接口 /hnap/hnap_service；鉴权状态未验证，需影子设备实测 TODO(measure)"
+  },
+  {
+    "id": "E-A2-0002",
+    "firmware_id": "A2",
+    "check_code": "UNAUTH_MGMT_ENDPOINT",
+    "level": "E3",
+    "confidence": 0.3,
+    "raw_ref": "usr/sbin/eventd@0x22690",
+    "detail": "静态发现接口 /cgi-bin/lang；鉴权状态未验证，需影子设备实测 TODO(measure)"
+  },
+  {
+    "id": "E-A2-E1-0001",
+    "firmware_id": "A2",
+    "check_code": "CRED_DEFAULT_ADMIN_WEB",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/firmae/dcs_login_home_headers.txt:1",
+    "detail": "DCS-960L 1.07.102 影子设备；HTTP Basic admin/空口令返回 200，/home.asp 返回 38,782 字节管理页；默认口令实测复现"
+  },
+  {
+    "id": "E-A2-E2-0001",
+    "firmware_id": "A2",
+    "check_code": "UNAUTH_MGMT_ENDPOINT",
+    "level": "E2",
+    "confidence": 0.7,
+    "raw_ref": "materials/firmae/dcs_login_hnap.txt:1",
+    "detail": "DCS-960L 1.07.102 影子设备；未认证 GET /HNAP1/ 返回 200 与 GetDeviceSettingsResponse；单次请求，未形成完整利用链 TODO(measure)"
+  },
+  {
+    "id": "E-A2-E2-0002",
+    "firmware_id": "A2",
+    "check_code": "UNAUTH_INFO_DISCLOSURE",
+    "level": "E2",
+    "confidence": 0.7,
+    "raw_ref": "materials/firmae/dcs_login_hnap.txt:1",
+    "detail": "未认证 HNAP 响应泄露型号/固件/硬件/MAC（DCS-960L / A1 / 1.07 / 52:54:00:12:34:56）；单次请求 TODO(measure)"
+  },
+  {
+    "id": "E-RT-A2-E2-001",
+    "firmware_id": "A2",
+    "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+    "level": "E2",
+    "confidence": 0.7,
+    "raw_ref": "materials/shadownet/runs/dcs-runtime/flows.jsonl#flow=3",
+    "detail": "host=ntp1.dlink.com udp://ntp1.dlink.com:123 class=unknown signals=dns,udp via=dns-correlation rule=unregistered-third-party-udp flows=92"
+  },
+  {
+    "id": "E-RT-A2-E1-002",
+    "firmware_id": "A2",
+    "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/dcs-runtime/flows.jsonl#flow=41",
+    "detail": "host=signal.auto.mydlink.com https://signal.auto.mydlink.com:443 class=unknown signals=dns,peer_reply,tcp,udp via=dns-correlation rule=unregistered-third-party flows=61"
+  }
+]
+
+--- decision.json
+{
+  "firmware_id": "A2",
+  "verdict": "reject",
+  "confidence": 0.9,
+  "exposure": 0.9323943661971832,
+  "reasons": [
+    "红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝",
+    "证据不足：加权保障度 assurance=0.341 < 0.60，未测项或弱证据占比较高，不能直接放行",
+    "风险项 4 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.90)；UNAUTH_MGMT_ENDPOINT(E2,c=0.70)；UNAUTH_INFO_DISCLOSURE(E2,c=0.70)；EGRESS_UNREGISTERED_THIRD_PARTY(E1,c=0.90)"
+  ],
+  "evidence_ids": [
+    "E-A2-0001",
+    "E-A2-0002",
+    "E-A2-E1-0001",
+    "E-A2-E2-0001",
+    "E-A2-E2-0002",
+    "E-RT-A2-E2-001",
+    "E-RT-A2-E1-002"
+  ]
+}
+--- report.md（前 30 行）
+# 入网体检报告：A2
+
+## 1. 结论
+
+| 项 | 值 |
+|---|---|
+| 厂商 / 型号 | D-Link / DCS-960L |
+| 固件版本 | 1.07.102 |
+| 判定 | **reject** |
+| 置信度 | 0.900 |
+| 风险敞口 | 0.932 |
+| 加权保障度 | 0.341 |
+
+**判定理由**
+
+- 红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝
+- 证据不足：加权保障度 assurance=0.341 < 0.60，未测项或弱证据占比较高，不能直接放行
+- 风险项 4 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.90)；UNAUTH_MGMT_ENDPOINT(E2,c=0.70)；UNAUTH_INFO_DISCLOSURE(E2,c=0.70)；EGRESS_UNREGISTERED_THIRD_PARTY(E1,c=0.90)
+
+## 2. 证据清单
+
+共 **7** 条；按等级：E1=2 / E2=3 / E3=2；按类别：CRED=1 / UNAUTH=4 / EGRESS=2。
+
+| 编号 | 检查项 | 等级 | 置信度 | raw_ref | 说明 |
+|---|---|---|---|---|---|
+| E-A2-0001 | UNAUTH_MGMT_ENDPOINT | E3 | 0.300 | etc/httpd.ini:2 | 静态发现接口 /hnap/hnap_service；鉴权状态未验证，需影子设备实测 TODO(measure) |
+| E-A2-0002 | UNAUTH_MGMT_ENDPOINT | E3 | 0.300 | usr/sbin/eventd@0x22690 | 静态发现接口 /cgi-bin/lang；鉴权状态未验证，需影子设备实测 TODO(measure) |
+| E-A2-E1-0001 | CRED_DEFAULT_ADMIN_WEB | E1 | 0.900 | materials/firmae/dcs_login_home_headers.txt:1 | DCS-960L 1.07.102 影子设备；HTTP Basic admin/空口令返回 200，/home.asp 返回 38,782 字节管理页；默认口令实测复现 |
+| E-A2-E2-0001 | UNAUTH_MGMT_ENDPOINT | E2 | 0.700 | materials/firmae/dcs_login_hnap.txt:1 | DCS-960L 1.07.102 影子设备；未认证 GET /HNAP1/ 返回 200 与 GetDeviceSettingsResponse；单次请求，未形成完整利用链 TODO(measure) |
+| E-A2-E2-0002 | UNAUTH_INFO_DISCLOSURE | E2 | 0.700 | materials/firmae/dcs_login_hnap.txt:1 | 未认证 HNAP 响应泄露型号/固件/硬件/MAC（DCS-960L / A1 / 1.07 / 52:54:00:12:34:56）；单次请求 TODO(measure) |
+--- dnsmasq 查询数: 59
+Dec  1 13:00:30 dnsmasq[3930]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec  1 13:00:30 dnsmasq[3930]: query[A] ntp1.dlink.com from 192.168.0.20
+
+## 6. 收尾
+Terminated
+  tap: 1  nft: 0  firmAe: 0
+0
+--- 遗留进程
+无
+
+## 结论 cli_exit=0

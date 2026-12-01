@@ -1,0 +1,232 @@
+# SN-8 端到端 2026-12-01T11:35:38+08:00
+
+## 0. 前置
+  netns: 0  veth: 0  nft: 0
+
+## 1. 一条命令
+run_id=e2e-campus mode=netns scenario=campus
+ok=True evidence_eligible=False
+verdict=conditional exposure=1.0
+false_block_rate=0.0 miss_rate=0.0
+artifacts: {'flows': 'materials/shadownet/runs/e2e-campus/flows.jsonl', 'flows_summary': 'materials/shadownet/runs/e2e-campus/flows_summary.json', 'evidence': 'materials/shadownet/runs/e2e-campus/evidence.json', 'decision': 'materials/shadownet/runs/e2e-campus/decision.json', 'policy': 'materials/shadownet/runs/e2e-campus/policy.json', 'report': 'materials/shadownet/runs/e2e-campus/report.md'}
+[cli] exit=0  用时=14s
+
+## 2. 产物清单
+total 52
+-rwxrwxrwx 1 rmua rmua  6420 Dec  1 11:35 commands.txt
+-rwxrwxrwx 1 rmua rmua   629 Dec  1 11:35 contract.json
+-rwxrwxrwx 1 rmua rmua   486 Dec  1 11:35 decision.json
+-rwxrwxrwx 1 rmua rmua   767 Dec  1 11:35 evidence.json
+-rwxrwxrwx 1 rmua rmua  7447 Dec  1 11:35 flows.jsonl
+-rwxrwxrwx 1 rmua rmua   381 Dec  1 11:35 flows_summary.json
+-rwxrwxrwx 1 rmua rmua 20667 Dec  1 11:35 plan.json
+-rwxrwxrwx 1 rmua rmua   231 Dec  1 11:35 policy.json
+-rwxrwxrwx 1 rmua rmua  1842 Dec  1 11:35 report.md
+-rwxrwxrwx 1 rmua rmua  3051 Dec  1 11:35 run.json
+-rwxrwxrwx 1 rmua rmua   455 Dec  1 11:35 verify.json
+
+## 3. 关键产物
+--- run.json
+{
+  "run_id": "e2e-campus",
+  "mode": "netns",
+  "executed": true,
+  "scenario": "campus",
+  "profile": "campus_guest",
+  "evidence_eligible": false,
+  "decision_basis": "stub-self-test",
+  "plan_commands": 38,
+  "policy_table": "admission_c2d07ade",
+  "ok": true,
+  "error": null,
+  "replay": {
+    "allowed_total": 3,
+    "allowed_blocked": 0,
+    "denied_total": 3,
+    "denied_passed": 0,
+    "false_block_rate": 0.0,
+    "miss_rate": 0.0
+  },
+  "observations": [
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "200",
+      "blocked": false
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "000",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "200",
+      "blocked": false
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "000",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "200",
+      "blocked": false
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "000",
+      "blocked": true
+    }
+ 
+--- verify.json
+{
+  "replay": {
+    "allowed_total": 3,
+    "allowed_blocked": 0,
+    "denied_total": 3,
+    "denied_passed": 0,
+    "false_block_rate": 0.0,
+    "miss_rate": 0.0
+  },
+  "counters": {
+    "allow-dns": {
+      "packets": 2,
+      "bytes": 138
+    },
+    "allow-allowed": {
+      "packets": 1,
+      "bytes": 76
+    },
+    "deny-denied": {
+      "packets": 6,
+      "bytes": 360
+    },
+    "deny-unknown": {
+      "packets": 0,
+      "bytes": 0
+    }
+  }
+}
+
+--- decision.json
+{
+  "firmware_id": "A2",
+  "verdict": "conditional",
+  "confidence": 0.9,
+  "exposure": 1.0,
+  "reasons": [
+    "下限：EGRESS_PLAINTEXT_CHANNEL（High）为 E1 风险，至少条件放行",
+    "证据不足：加权保障度 assurance=0.197 < 0.60，未测项或弱证据占比较高，不能直接放行",
+    "风险项 2 个：EGRESS_FIXED_CLOUD_ENDPOINT(E1,c=0.90)；EGRESS_PLAINTEXT_CHANNEL(E1,c=0.90)"
+  ],
+  "evidence_ids": [
+    "E-RT-A2-E1-001",
+    "E-RT-A2-E1-002"
+  ]
+}
+
+--- policy.json
+{
+  "firmware_id": "A2",
+  "granularity": "fqdn",
+  "rule_format": "acl",
+  "rules": [
+    "permit tcp any host api.vendor.example eq 80"
+  ],
+  "asn_fallback": false,
+  "rollback_ref": "nft delete table inet admission_c2d07ade"
+}
+
+--- flows_summary.json
+{
+  "flows": 19,
+  "by_proto": {
+    "udp": 6,
+    "tcp": 13
+  },
+  "by_dport": {
+    "53": 2,
+    "47713": 1,
+    "52627": 1,
+    "123": 1,
+    "35439": 1,
+    "80": 7,
+    "45484": 1,
+    "443": 1,
+    "43046": 1,
+    "38324": 1,
+    "38332": 1,
+    "38344": 1
+  },
+  "by_domain": {
+    "api.vendor.example": 7,
+    "telemetry.thirdparty.example": 2
+  },
+  "with_response": 16
+}
+
+--- contract.json
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "e2e-campus",
+  "scenario": "campus",
+  "evidence_eligible": false,
+  "artifacts": {
+    "flows": "materials/shadownet/runs/e2e-campus/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/e2e-campus/flows_summary.json",
+    "evidence": "materials/shadownet/runs/e2e-campus/evidence.json",
+    "decision": "materials/shadownet/runs/e2e-campus/decision.json",
+    "policy": "materials/shadownet/runs/e2e-campus/policy.json",
+    "report": "materials/shadownet/runs/e2e-campus/report.md"
+  },
+  "verdict": "conditional",
+  "out_dir": "materials/shadownet/runs/e2e-campus"
+}
+
+--- report.md（前 30 行）
+> **注意**：本次为 stub 自测流量（探测由本工具发出），判定仅用于验证流水线可用，不作为该设备的结论。
+
+# 入网体检报告：A2
+
+## 1. 结论
+
+| 项 | 值 |
+|---|---|
+| 厂商 / 型号 | D-Link / DCS-960L |
+| 固件版本 | 1.07.102 |
+| 判定 | **conditional** |
+| 置信度 | 0.900 |
+| 风险敞口 | 1.000 |
+| 加权保障度 | 0.197 |
+
+**判定理由**
+
+- 下限：EGRESS_PLAINTEXT_CHANNEL（High）为 E1 风险，至少条件放行
+- 证据不足：加权保障度 assurance=0.197 < 0.60，未测项或弱证据占比较高，不能直接放行
+- 风险项 2 个：EGRESS_FIXED_CLOUD_ENDPOINT(E1,c=0.90)；EGRESS_PLAINTEXT_CHANNEL(E1,c=0.90)
+
+## 2. 证据清单
+
+共 **2** 条；按等级：E1=2 / E2=0 / E3=0；按类别：CRED=0 / UNAUTH=0 / EGRESS=2。
+
+| 编号 | 检查项 | 等级 | 置信度 | raw_ref | 说明 |
+|---|---|---|---|---|---|
+| E-RT-A2-E1-001 | EGRESS_FIXED_CLOUD_ENDPOINT | E1 | 0.900 | materials/shadownet/runs/e2e-campus/flows.jsonl#flow=1 | host=api.vendor.example http://api.vendor.example:80 class=allowed signals=app_response,dns,http_request,tcp rule=cloud-endpoint-observed flows=7 |
+| E-RT-A2-E1-002 | EGRESS_PLAINTEXT_CHANNEL | E1 | 0.900 | materials/shadownet/runs/e2e-campus/flows.jsonl#flow=1 | host=api.vendor.example http://api.vendor.example:80 class=allowed signals=app_response,dns,http_request,tcp rule=plaintext-http flows=7 |
+
+--- flows.jsonl 行数: 19
+--- evidence.json 条数: 2
+
+## 4. 回滚后残留（应全 0）
+  netns: 0  veth: 0  nft: 0
+--- 遗留进程
+无
+
+## 结论 cli_exit=0

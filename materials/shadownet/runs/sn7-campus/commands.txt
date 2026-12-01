@@ -1,0 +1,87 @@
+# run_id=sn7-campus
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs --hosts api.vendor.example,telemetry.thirdparty.example
+# id=netns-add kind=foreground timeout=15
+ip netns add admission-sn7-campus-0ca599
+# id=veth-add kind=foreground timeout=15
+ip link add admh0ca59977 type veth peer name admg0ca59977
+# id=veth-move kind=foreground timeout=15
+ip link set admg0ca59977 netns admission-sn7-campus-0ca599
+# id=veth-host-addr kind=foreground timeout=15
+ip addr replace 192.168.0.2/24 dev admh0ca59977
+# id=veth-host-up kind=foreground timeout=15
+ip link set admh0ca59977 up
+# id=host-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.250/24 dev admh0ca59977
+# id=host-deny-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.251/24 dev admh0ca59977
+# id=host-unknown-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.252/24 dev admh0ca59977
+# id=ns-loopback kind=foreground timeout=15
+ip netns exec admission-sn7-campus-0ca599 ip link set lo up
+# id=veth-guest-addr kind=foreground timeout=15
+ip netns exec admission-sn7-campus-0ca599 ip addr replace 192.168.0.1/24 dev admg0ca59977
+# id=veth-guest-up kind=foreground timeout=15
+ip netns exec admission-sn7-campus-0ca599 ip link set admg0ca59977 up
+# id=ns-default-route kind=foreground timeout=15
+ip netns exec admission-sn7-campus-0ca599 ip route replace default via 192.168.0.2 dev admg0ca59977
+# id=dnsmasq kind=background artifact=/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/dnsmasq.log
+dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --address=/api.vendor.example/192.168.0.250 --address=/telemetry.thirdparty.example/192.168.0.251 '--address=/#/192.168.0.252' --log-queries --log-facility=- &
+# id=sink-ntp-ntp kind=background
+python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/ntp-ntp.log &
+# id=sink-http-http kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http.log &
+# id=sink-http-http-deny kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.251 --port 80 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-deny.log &
+# id=sink-http-http-unknown kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.252 --port 80 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/http-http-unknown.log &
+# id=sink-https-https kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+# id=sink-https-https-deny kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-deny.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+# id=sink-https-https-unknown kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-unknown.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+# id=nft-table kind=foreground timeout=15
+nft add table inet admission_0ca59977
+# id=nft-forward-chain kind=foreground timeout=15
+nft 'add chain inet admission_0ca59977 forward { type filter hook forward priority 0; policy accept; }'
+# id=nft-input-chain kind=foreground timeout=15
+nft 'add chain inet admission_0ca59977 input { type filter hook input priority -10; policy accept; }'
+# id=nft-allow-dns kind=foreground timeout=15
+nft add rule inet admission_0ca59977 input iifname admh0ca59977 udp dport 53 counter accept comment '"allow-dns"'
+# id=nft-allow-allowed kind=foreground timeout=15
+nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '"allow-allowed"'
+# id=nft-allow-ntp kind=foreground timeout=15
+nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-allowed"'
+# id=nft-deny-denied kind=foreground timeout=15
+nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.251/32 counter drop comment '"deny-denied"'
+# id=nft-deny-unknown kind=foreground timeout=15
+nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.252/32 counter accept comment '"deny-unknown"'
+# id=nft-drop-in kind=foreground timeout=15
+nft add rule inet admission_0ca59977 forward iifname admh0ca59977 counter drop
+# id=nft-drop-out kind=foreground timeout=15
+nft add rule inet admission_0ca59977 forward oifname admh0ca59977 counter drop
+# id=capture kind=background artifact=/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/tcpdump.log
+tcpdump -i admh0ca59977 -U -s 0 -w /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/capture.pcap 'ip or arp' &
+# id=probe-dns-1-api.vendor.example kind=foreground timeout=10
+ip netns exec admission-sn7-campus-0ca599 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3
+# id=probe-dns-2-telemetry.thirdparty kind=foreground timeout=10
+ip netns exec admission-sn7-campus-0ca599 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name telemetry.thirdparty.example --timeout 3
+# id=probe-sink-ntp-ntp kind=foreground timeout=10
+ip netns exec admission-sn7-campus-0ca599 python3 -m src.shadownet.services ntp-probe --server 192.168.0.250 --timeout 3
+# id=probe-sink-http-http kind=foreground timeout=10
+ip netns exec admission-sn7-campus-0ca599 curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/
+# id=probe-sink-https-https kind=foreground timeout=10
+ip netns exec admission-sn7-campus-0ca599 curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c 'nft delete table inet admission_0ca59977 2>/dev/null || true'
+# id=td-veth kind=foreground timeout=15
+sh -c 'ip link del admh0ca59977 2>/dev/null || true'
+# id=td-netns kind=foreground timeout=15
+sh -c 'ip netns del admission-sn7-campus-0ca599 2>/dev/null || true'

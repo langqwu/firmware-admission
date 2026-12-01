@@ -1,0 +1,68 @@
+# SN-3.5 stub smoke 2026-12-01T09:42:56+08:00
+plan: /mnt/e/dsh_talking/firmware-admission/materials/shadownet/runs/sn35-dryrun/commands.txt
+
+## 0. 前置残留
+  netns : 0
+  veth  : 0
+  nft   : 0
+
+## 1. 回放计划（采集 8s）
+[fg ] 
+bash: line 1: $'\r': command not found
+[err] rc=127 :: 
+[phase] 采集 8s 后执行 teardown
+[hook] 
+    NS=$(grep -m1 "netns add" "$PLAN" | cut -d" " -f4)
+    HIF=$(grep -m1 "link add" "$PLAN" | cut -d" " -f4)
+    echo "ns=$NS hif=$HIF"
+    echo "--- host 侧地址"
+    ip -4 -o addr show dev "$HIF"
+    echo "--- ns 内地址与路由"
+    ip netns exec "$NS" ip -4 -o addr show
+    ip netns exec "$NS" ip route
+    echo "--- ns 内 http 探测"
+    ip netns exec "$NS" curl -sS -o /dev/null -w "http_code=%{http_code}\n" --max-time 5 http://192.168.0.250/
+    echo "--- ns 内连通性"
+    ip netns exec "$NS" ping -c1 -W2 192.168.0.250 || echo "ping 失败（不致命）"
+  
+ns=admission-sn35-dryrun-f02f50 hif=admhf02f5004
+--- host 侧地址
+Device "admhf02f5004" does not exist.
+--- ns 内地址与路由
+Cannot open network namespace "admission-sn35-dryrun-f02f50": No such file or directory
+Cannot open network namespace "admission-sn35-dryrun-f02f50": No such file or directory
+--- ns 内 http 探测
+Cannot open network namespace "admission-sn35-dryrun-f02f50": No such file or directory
+--- ns 内连通性
+Cannot open network namespace "admission-sn35-dryrun-f02f50": No such file or directory
+ping 失败（不致命）
+[hook] rc=0
+[fg ] sh -c 'nft delete table inet admission_f02f5004 2>/dev/null || true'
+sh: 1: true: not found
+[err] rc=127 :: sh -c 'nft delete table inet admission_f02f5004 2>/dev/null || true'
+[fg ] sh -c 'ip link del admhf02f5004 2>/dev/null || true'
+sh: 1: true: not found
+[err] rc=127 :: sh -c 'ip link del admhf02f5004 2>/dev/null || true'
+[fg ] sh -c 'ip netns del admission-sn35-dryrun-f02f50 2>/dev/null || true'
+sh: 1: true: not found
+[err] rc=127 :: sh -c 'ip netns del admission-sn35-dryrun-f02f50 2>/dev/null || true'
+[replay] exit=127
+
+## 2. 产物
+pcap 缺失或为空: /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn35-dryrun/capture.pcap
+--- dnsmasq.log
+无
+--- http-http.log
+无
+--- tcpdump.log
+无
+
+## 3. teardown 后残留（应全为 0）
+  netns : 0
+  veth  : 0
+  nft   : 0
+--- 遗留进程
+无
+
+## 结论
+replay_exit=127

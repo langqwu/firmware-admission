@@ -1,0 +1,16 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "e2e-campus",
+  "scenario": "campus",
+  "evidence_eligible": false,
+  "artifacts": {
+    "flows": "materials/shadownet/runs/e2e-campus/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/e2e-campus/flows_summary.json",
+    "evidence": "materials/shadownet/runs/e2e-campus/evidence.json",
+    "decision": "materials/shadownet/runs/e2e-campus/decision.json",
+    "policy": "materials/shadownet/runs/e2e-campus/policy.json",
+    "report": "materials/shadownet/runs/e2e-campus/report.md"
+  },
+  "verdict": "conditional",
+  "out_dir": "materials/shadownet/runs/e2e-campus"
+}
