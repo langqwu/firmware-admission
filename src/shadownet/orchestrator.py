@@ -91,6 +91,58 @@ def _dump(path: Path, payload: Any) -> Path:
     return _write(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
 
 
+def _stub_address_conflict(logical: Any) -> str | None:
+    """stub 模式下 host_ip 若已被别的网卡占用（典型是 FirmAE 遗留的 tap），
+    dnsmasq 会绑到那张网卡上，设备查询永远收不到应答。"""
+    import shutil
+    import subprocess
+
+    if logical.namespace is None or shutil.which("ip") is None:
+        return None
+    try:
+        text = subprocess.run(
+            ["ip", "-o", "-4", "addr", "show"], capture_output=True, text=True, timeout=10
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) < 4 or "inet" not in parts:
+            continue
+        if not parts[parts.index("inet") + 1].startswith(f"{logical.host_ip}/"):
+            continue
+        iface = parts[1].rstrip(":")
+        if iface != logical.host_iface:
+            return f"{logical.host_ip} 已被 {iface} 占用（FirmAE tap 未停？）"
+    return None
+
+
+def _stub_address_conflict(logical: Any) -> str | None:
+    """stub 模式下 host_ip 若已被别的网卡占用（典型是 FirmAE 遗留的 tap），
+    dnsmasq 会绑到那张网卡上，设备查询永远收不到应答。"""
+    import shutil
+    import subprocess
+
+    if logical.namespace is None or shutil.which("ip") is None:
+        return None
+    try:
+        text = subprocess.run(
+            ["ip", "-o", "-4", "addr", "show"], capture_output=True, text=True, timeout=10
+        ).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in text.splitlines():
+        parts = line.split()
+        if len(parts) < 4 or "inet" not in parts:
+            continue
+        if not parts[parts.index("inet") + 1].startswith(f"{logical.host_ip}/"):
+            continue
+        iface = parts[1].rstrip(":")
+        if iface != logical.host_iface:
+            return f"{logical.host_ip} 已被 {iface} 占用（FirmAE tap 未停？）"
+    return None
+
+
 def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
     scenario = load_scenario(options.scenario_path)
     pcap = Path(options.pcap_root) / options.run_id / "capture.pcap"
@@ -98,6 +150,9 @@ def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
     logical = build_logical_plan(scenario, options.run_id, tap=options.tap, pcap_path=pcap)
     plan = build_command_plan(scenario, options.run_id, tap=options.tap, pcap_path=pcap)
     if logical.mode == "stub":
+        conflict = _stub_address_conflict(logical)
+        if conflict:
+            raise ValueError(f"地址冲突：{conflict}；请先停掉 FirmAE 或改用 --tap")
         plan = plan_with_policy(plan, logical)
     return scenario, logical, plan, out_dir
 
@@ -109,6 +164,8 @@ def _execute(
     stack = TeardownStack(plan.teardown)
     results: list[Any] = []
     ok, error = True, None
+    failures: list[str] = []
+    failures: list[str] = []
     try:
         for command in plan.commands:
             if command.kind == "background":
@@ -118,8 +175,16 @@ def _execute(
             result = runner.run(command)
             results.append(result)
             if result.returncode != 0:
-                ok, error = False, f"{command.id} 失败，returncode={result.returncode}"
-                break
+                # 继续跑完：单条 probe 失败不该让整次运行没有任何产物
+                detail = (result.stderr or result.stdout or "").strip().splitlines()
+                tail = detail[-1][:120] if detail else ""
+                failures.append(
+                    f"{command.id}(rc={result.returncode}{', ' + tail if tail else ''})"
+                )
+        if failures:
+            ok, error = False, "执行失败: " + "；".join(failures[:3])
+        if failures:
+            ok, error = False, "执行失败: " + "；".join(failures[:3])
         if ok:
             time.sleep(options.capture_s)
             if logical.namespace is None:
@@ -354,10 +419,12 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
     result, observations, counters = _execute(
         plan, runner or SubprocessRunner(), options, logical
     )
-    replay = evaluate_replay(observations).to_dict() if observations else {
-        "skipped": True,
-        "reason": "firmae 模式无 netns，回放测不到设备行为",
-    } if observations else {
+    if observations:
+        replay = evaluate_replay(observations).to_dict()
+    elif logical.namespace is None:
+        replay = {"skipped": True, "reason": "firmae 模式无 netns，回放测不到设备行为"}
+    else:
+        replay = {"skipped": True, "reason": "回放未执行（前置步骤失败）"} if observations else {
         "skipped": True,
         "reason": "firmae 模式无 netns，回放测不到设备行为",
     }

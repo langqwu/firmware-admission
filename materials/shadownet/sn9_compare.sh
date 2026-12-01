@@ -13,6 +13,14 @@ OUT_MD="$REPO/materials/shadownet/scenario-compare.md"
 
 [[ "$(id -u)" == "0" ]] || { echo "需要 root：sudo bash $0"; exit 2; }
 
+release_tap() {
+  # FirmAE 的 tap 会一直占着 192.168.0.2，stub 再绑同一地址会让 dnsmasq 绑错网卡
+  pkill -f 'scratch/2/run.sh' 2>/dev/null || true
+  pkill -f 'qemu-system' 2>/dev/null || true
+  sleep 2
+  ip link del tap2_0 2>/dev/null || true
+}
+
 cleanup_stale() {
   pkill -f 'src.shadownet.services (http|https|ntp)' 2>/dev/null || true
   pkill -f 'dnsmasq .*--listen-address=192.168.0.2' 2>/dev/null || true
@@ -28,6 +36,7 @@ residue() {
   echo
   echo "## 0. 前置"
   cleanup_stale
+  release_tap
   residue
 
   for name in campus enterprise; do
