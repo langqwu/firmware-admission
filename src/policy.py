@@ -30,8 +30,10 @@ __all__ = [
 ]
 
 _HOST_RE = re.compile(r"host=([A-Za-z0-9_.:-]+)")
-_SCHEME_RE = re.compile(r"\b(https?)://")
+_SCHEME_RE = re.compile(r"\b(https?|udp|tcp)://")
 _SCHEME_TEXT_RE = re.compile(r"\b(https?)\s+外联地址")
+_PORT_RE = re.compile(r"\b[0-9a-z.-]+:(\d{1,5})\b")
+_PORT_RE = re.compile(r"\b[0-9a-z.-]+:(\d{1,5})\b")
 _DOMAIN_LABEL_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
 
 
@@ -52,8 +54,10 @@ class Endpoint:
         if not 1 <= self.port <= 65535:
             raise ValueError(f"Endpoint.port 必须在 1..65535，收到 {self.port}")
         scheme = self.scheme.lower()
-        if scheme not in {"http", "https"}:
-            raise ValueError(f"Endpoint.scheme 只接受 http/https，收到 {self.scheme!r}")
+        if scheme not in {"http", "https", "udp", "tcp"}:
+            raise ValueError(
+                f"Endpoint.scheme 只接受 http/https/udp/tcp，收到 {self.scheme!r}"
+            )
         object.__setattr__(self, "host", self.host.strip().lower().rstrip("."))
         object.__setattr__(self, "scheme", scheme)
 
@@ -130,11 +134,23 @@ def _as_rule_format(value: RuleFormat | str) -> RuleFormat:
     return value if isinstance(value, RuleFormat) else RuleFormat(value)
 
 
+def _proto(endpoint: Endpoint) -> str:
+    """UDP 端点（NTP/SSDP 等）放宽要写 udp，否则策略会把该服务误杀。"""
+    return "udp" if endpoint.scheme == "udp" else "tcp"
+
+
+def _proto(endpoint: Endpoint) -> str:
+    """UDP 端点（NTP/SSDP 等）放宽要写 udp，否则策略会把该服务误杀。"""
+    return "udp" if endpoint.scheme == "udp" else "tcp"
+
+
 def _acl_rules(endpoints: Sequence[Endpoint], granularity: Granularity) -> list[str]:
     rules: set[str] = set()
     if granularity is Granularity.FQDN:
         for endpoint in endpoints:
-            rules.add(f"permit tcp any host {endpoint.host} eq {endpoint.port}")
+            rules.add(
+                f"permit {_proto(endpoint)} any host {endpoint.host} eq {endpoint.port}"
+            )
     elif granularity is Granularity.VENDOR_GROUP:
         for endpoint in endpoints:
             if not endpoint.vendor:
@@ -221,7 +237,11 @@ def endpoints_from_evidence(evidence: Sequence[Evidence]) -> list[Endpoint]:
             continue
         scheme_match = _SCHEME_RE.search(item.detail) or _SCHEME_TEXT_RE.search(item.detail)
         scheme = scheme_match.group(1).lower() if scheme_match else "https"
-        port = 443 if scheme == "https" else 80
+        port_match = _PORT_RE.search(item.detail)
+        if port_match:
+            port = int(port_match.group(1))
+        else:
+            port = 443 if scheme == "https" else 80
         endpoint = Endpoint(
             host=host_match.group(1).rstrip(".,;"),
             port=port,

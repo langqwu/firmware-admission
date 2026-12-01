@@ -7,10 +7,10 @@ rules:
   - id: cloud-endpoint-observed
     check_code: EGRESS_FIXED_CLOUD_ENDPOINT
     host_class: allowed
-    require: [dns, tcp, app_response]
+    require: [dns, tcp, peer_reply]
     level: E1
     confidence: 0.9
-    note: 允许清单内的云端端点，DNS + TCP + 应用响应齐全
+    note: 允许清单内的云端端点，DNS + TCP + 对端回包齐全
 
   - id: cloud-endpoint-partial
     check_code: EGRESS_FIXED_CLOUD_ENDPOINT

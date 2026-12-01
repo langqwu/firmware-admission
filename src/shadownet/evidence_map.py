@@ -30,7 +30,7 @@ __all__ = [
 DEFAULT_MAPPING_PATH = Path("configs/shadownet/runtime_mapping.yaml")
 
 _HOST_CLASSES = frozenset({"allowed", "denied", "unknown", "any"})
-_SIGNALS = frozenset({"dns", "tcp", "udp", "app_response", "http_request"})
+_SIGNALS = frozenset({"dns", "tcp", "udp", "peer_reply", "http_request"})
 _LEVELS = frozenset({"E1", "E2", "E3"})
 
 
@@ -151,6 +151,8 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
                 "first_flow": flow.flow_id,
                 "port": flow.dport,
                 "scheme": "https" if flow.dport == 443 else "http",
+                "proto": flow.proto,
+                "proto": flow.proto,
                 "source": _source_of(flow),
             },
         )
@@ -159,6 +161,8 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
         if flow.proto == "udp" and 53 in (flow.sport, flow.dport):
             profile["signals"].add("dns")
         elif flow.proto == "udp":
+            profile["scheme"] = "udp" if flow.dport != 443 else profile["scheme"]
+            profile["scheme"] = "udp" if flow.dport != 443 else profile["scheme"]
             # 非 DNS 的 UDP 出向（NTP/SSDP 等）：域名靠 DNS 关联，端口是真实目的端口
             profile["signals"].add("udp")
             profile["l7_port"] = profile.get("l7_port") or flow.dport
@@ -169,7 +173,8 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
                 profile["scheme"] = "https" if flow.dport == 443 else "http"
                 profile["scheme"] = "https" if flow.dport == 443 else "http"
             if flow.response_seen and flow.bytes > 0:
-                profile["signals"].add("app_response")
+                # 对端有数据回包（TLS 握手也算），但不代表应用层成功
+                profile["signals"].add("peer_reply")
             if flow.http_method:
                 profile["signals"].add("http_request")
                 profile["l7_port"] = flow.dport
