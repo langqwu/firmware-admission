@@ -43,8 +43,12 @@ stop_firmae() {
 trap 'stop_firmae' EXIT INT TERM
 
 # DCS 摄像头会直接丢 ICMP，ping 不通≠设备没起来；用 Web 端口探测更可靠
-probe_http() {  # 打印状态码，000 表示连不上
-  curl -s -o /dev/null -m 3 -w '%{http_code}' "http://$1/" 2>/dev/null || echo 000
+probe_http() {  # 打印 3 位状态码，000 表示连不上
+  local code
+  code=$(curl -s -o /dev/null -m 3 -w '%{http_code}' "http://$1/" 2>/dev/null || echo 000)
+  code=${code: -3}
+  [[ -z "$code" ]] && code=000
+  echo "$code"
 }
 
 wait_http() {  # $1=ip $2=轮数（每轮 5s）
