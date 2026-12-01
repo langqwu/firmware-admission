@@ -187,3 +187,14 @@ def test_stub_mode_rejects_address_conflict(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError, match="地址冲突"):
         run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
+
+
+def test_stub_mode_rejects_address_conflict(tmp_path, monkeypatch):
+    """FirmAE 的 tap 占着 192.168.0.2 时，stub 必须直接报错而不是静默错绑。"""
+    from src.shadownet import orchestrator
+
+    monkeypatch.setattr(
+        orchestrator, "_stub_address_conflict", lambda logical: "192.168.0.2 已被 tap2_0 占用"
+    )
+    with pytest.raises(ValueError, match="地址冲突"):
+        run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
