@@ -46,7 +46,10 @@ def test_dry_run_writes_plan_and_marks_ineligible(tmp_path):
 def test_netns_mode_writes_full_artifact_set(tmp_path):
     summary = run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
     assert summary["ok"] is True
-    assert summary["evidence_eligible"] is True
+    # stub 里没有真设备，流量全是我们自己的探测 → 不算设备证据
+    assert summary["executed"] is True
+    assert summary["evidence_eligible"] is False
+    assert summary["decision_basis"] == "stub-self-test"
     out = tmp_path / "runs" / "t1"
     for name in ("plan.json", "commands.txt", "run.json", "flows.jsonl", "evidence.json",
                  "decision.json", "policy.json", "verify.json", "contract.json"):
@@ -55,7 +58,7 @@ def test_netns_mode_writes_full_artifact_set(tmp_path):
     assert summary["decision"]["verdict"] in {"pass", "conditional", "reject"}
     contract = json.loads((out / "contract.json").read_text(encoding="utf-8"))
     assert contract["schema"] == "shadownet.contract/1"
-    assert contract["evidence_eligible"] is True
+    assert contract["evidence_eligible"] is False
 
 
 def test_netns_mode_with_firmware_writes_report(tmp_path):
@@ -82,7 +85,7 @@ def test_firmware_from_anchors_does_not_invent_sha():
 def test_summarize_run_contains_verdict(tmp_path):
     summary = run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
     text = "\n".join(summarize_run(summary))
-    assert "evidence_eligible=True" in text
+    assert "evidence_eligible=False" in text
     assert "verdict=" in text
 
 

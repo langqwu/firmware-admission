@@ -59,7 +59,10 @@ class ProcessHandle:
                             process.wait(timeout=grace_s)
                         except Exception:
                             pass
-                returncode = process.returncode if process.returncode is not None else 0
+                # 被信号终止时 returncode 为负（如 SIGINT=-2）；这是我们主动收工，
+                # 不是失败，否则每次 teardown 都会被判成 error。
+                code = process.returncode if process.returncode is not None else 0
+                returncode = code if code >= 0 else 0
         finally:
             if self.log_handle is not None:
                 self.log_handle.close()

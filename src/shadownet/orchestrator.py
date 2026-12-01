@@ -158,7 +158,7 @@ def _replay(
 
 
 def _collect(
-    options: RunOptions, logical: Any, out_dir: Path, pcap: Path
+    options: RunOptions, logical: Any, out_dir: Path, pcap: Path, *, device_tap: bool
 ) -> dict[str, Any]:
     firmware = (
         firmware_from_anchors(options.firmware_id) if options.firmware_id else None
@@ -199,7 +199,13 @@ def _collect(
 
     if firmware is not None:
         report = build_report(firmware, decision, evidence, policy, exposure)
-        artifacts["report"] = str(_write(out_dir / "report.md", render_markdown(report)))
+        text = render_markdown(report)
+        if not device_tap:
+            text = (
+                "> **注意**：本次为 stub 自测流量（探测由本工具发出），"
+                "判定仅用于验证流水线可用，不作为该设备的结论。\n\n" + text
+            )
+        artifacts["report"] = str(_write(out_dir / "report.md", text))
 
     return {
         "artifacts": artifacts,
@@ -243,12 +249,17 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
     _dump(out_dir / "plan.json", plan.to_dict())
     _write(out_dir / "commands.txt", plan.render())
 
+    # stub 里没有真设备：抓到的流量全是我们自己的探测，只能证明流水线通，
+    # 不能当“设备行为”的证据。只有接真 tap（firmae）才够格计入判定。
+    device_tap = logical.mode == "firmae"
     summary: dict[str, Any] = {
         "run_id": options.run_id,
         "mode": options.mode,
+        "executed": options.mode == "netns",
         "scenario": scenario.meta.id,
         "profile": scenario.meta.profile,
-        "evidence_eligible": options.mode == "netns",
+        "evidence_eligible": device_tap,
+        "decision_basis": "device-tap" if device_tap else "stub-self-test",
         "plan_commands": len(plan.commands),
         "policy_table": logical.nft_table,
     }
@@ -264,6 +275,8 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
             {
                 "ok": result.ok,
                 "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
+                "decision_basis": "none",
+                "decision_basis": "none",
                 "observations": observations,
             }
         )
@@ -284,7 +297,7 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
             "nft_counters": counters,
         }
     )
-    summary.update(_collect(options, logical, out_dir, pcap))
+    summary.update(_collect(options, logical, out_dir, pcap, device_tap=device_tap))
     _dump(out_dir / "verify.json", {"replay": replay, "counters": counters})
     _dump(out_dir / "run.json", summary)
     _dump(out_dir / "contract.json", _contract(summary, out_dir))
