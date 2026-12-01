@@ -29,6 +29,8 @@ def build_parser() -> argparse.ArgumentParser:
     item.add_argument("--firmware", default=None, help="锚点 ID（如 A2），用于生成报告")
     item.add_argument("--capture-s", type=int, default=8)
     item.add_argument("--rounds", type=int, default=3, help="回放轮数")
+    item.add_argument("--tap", default=None, help="FirmAE 已存在的 tap 网卡（走真设备模式）")
+    item.add_argument("--static-evidence", default=None, help="静态证据 JSON，与运行时合并判定")
     item.add_argument("--out-root", default="materials/shadownet/runs")
     item.add_argument("--pcap-root", default="data/shadownet")
     return parser
@@ -50,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
             firmware_id=args.firmware,
             capture_s=args.capture_s,
             replay_rounds=args.rounds,
+            tap=args.tap,
+            static_evidence=Path(args.static_evidence) if args.static_evidence else None,
             out_root=Path(args.out_root),
             pcap_root=Path(args.pcap_root),
         )

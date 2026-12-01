@@ -51,7 +51,8 @@ def _rule(
 
 def build_policy_commands(logical: LogicalPlan) -> list[PlannedCommand]:
     """生成 input 链策略：DNS 必放、allowed 放行、denied/unknown 按场景处理。"""
-    assert logical.namespace is not None, "策略只用于 stub 模式"
+    if logical.namespace is None:
+        raise ValueError("策略下发只用于 stub 模式（firmae 复用真设备网卡，不建 netns）")
     iface = logical.host_iface
     table = logical.nft_table
     unknown_action = "accept" if logical.scenario.egress_default == "allow" else "drop"
@@ -143,8 +144,11 @@ def _find(rule: dict[str, Any], key: str) -> Any:
 
 
 def replay_commands(logical: LogicalPlan, *, rounds: int = 3) -> list[PlannedCommand]:
-    """回放：allowed 端点应通、denied 端点应断。返回的命令由 orchestrator 执行。"""
-    assert logical.namespace is not None, "回放只用于 stub 模式"
+    """回放：allowed 端点应通、denied 端点应断。返回的命令由 orchestrator 执行。
+
+    stub 在 netns 里回放；firmae 直接对真设备所在 tap 回放，不需要 netns 前缀。
+    """
+    prefix = ("ip", "netns", "exec", logical.namespace) if logical.namespace else ()
     commands: list[PlannedCommand] = []
     targets = [
         ("allow", rule.host, logical.sink_ip)
@@ -161,10 +165,7 @@ def replay_commands(logical: LogicalPlan, *, rounds: int = 3) -> list[PlannedCom
                 PlannedCommand(
                     id=f"replay-{prefix}-{_slug(host)}-r{round_index}",
                     argv=(
-                        "ip",
-                        "netns",
-                        "exec",
-                        logical.namespace,
+                        *prefix,
                         "curl",
                         "-sS",
                         "-o",

@@ -19,7 +19,7 @@ from src.config import ANCHORS_PATH, load_yaml
 from src.exposure import assess_exposure, load_checks
 from src.policy import build_policy, endpoints_from_evidence
 from src.report import build_report, decision_from_exposure, render_markdown
-from src.schema import Firmware
+from src.schema import Evidence, Firmware
 from src.shadownet.capture import flows_from_pcap, summarize, write_flows
 from src.shadownet.enforce import (
     evaluate_replay,
@@ -54,6 +54,8 @@ class RunOptions:
     firmware_id: str | None = None
     capture_s: int = 8
     replay_rounds: int = 3
+    tap: str | None = None
+    static_evidence: Path | None = None
     out_root: Path = DEFAULT_OUT_ROOT
     pcap_root: Path = DEFAULT_PCAP_ROOT
 
@@ -93,8 +95,8 @@ def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
     scenario = load_scenario(options.scenario_path)
     pcap = Path(options.pcap_root) / options.run_id / "capture.pcap"
     out_dir = Path(options.out_root) / options.run_id
-    logical = build_logical_plan(scenario, options.run_id, pcap_path=pcap)
-    plan = build_command_plan(scenario, options.run_id, pcap_path=pcap)
+    logical = build_logical_plan(scenario, options.run_id, tap=options.tap, pcap_path=pcap)
+    plan = build_command_plan(scenario, options.run_id, tap=options.tap, pcap_path=pcap)
     if logical.mode == "stub":
         plan = plan_with_policy(plan, logical)
     return scenario, logical, plan, out_dir
@@ -170,13 +172,20 @@ def _collect(
     artifacts["flows"] = str(write_flows(flows, out_dir / "flows.jsonl"))
     artifacts["flows_summary"] = str(_dump(out_dir / "flows_summary.json", summarize(flows)))
 
-    evidence, evidence_stats = evidence_from_flows(
+    runtime_evidence, evidence_stats = evidence_from_flows(
         flows,
         load_mapping(),
         logical.scenario,
         firmware_id=firmware_id,
         run_id=options.run_id,
     )
+    static_evidence = _load_static(options.static_evidence) if options.static_evidence else []
+    evidence = static_evidence + runtime_evidence
+    evidence_stats = {
+        **evidence_stats,
+        "static": len(static_evidence),
+        "runtime": len(runtime_evidence),
+    }
     artifacts["evidence"] = str(
         _dump(out_dir / "evidence.json", [item.__dict__ for item in evidence])
     )
@@ -220,6 +229,26 @@ def _collect(
     }
 
 
+def _load_static(path: Path | None) -> list[Any]:
+    """读静态证据 JSON（list 或 {"evidence": [...]}），供静态+运行时合并判定。"""
+    if path is None:
+        return []
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = data.get("evidence", []) if isinstance(data, dict) else data
+    return [
+        Evidence(
+            id=item["id"],
+            firmware_id=item["firmware_id"],
+            check_code=item["check_code"],
+            level=item["level"],
+            confidence=item["confidence"],
+            raw_ref=item["raw_ref"],
+            detail=item.get("detail", ""),
+        )
+        for item in items
+    ]
+
+
 def _decision_payload(decision: Any) -> dict[str, Any]:
     return {
         "firmware_id": decision.firmware_id,
@@ -259,7 +288,11 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
         "scenario": scenario.meta.id,
         "profile": scenario.meta.profile,
         "evidence_eligible": device_tap,
-        "decision_basis": "device-tap" if device_tap else "stub-self-test",
+        "decision_basis": (
+            "static+runtime"
+            if (device_tap and options.static_evidence)
+            else ("device-tap" if device_tap else "stub-self-test")
+        ),
         "plan_commands": len(plan.commands),
         "policy_table": logical.nft_table,
     }

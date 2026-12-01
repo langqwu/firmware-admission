@@ -106,3 +106,73 @@ def test_cli_dry_run_exit_zero(tmp_path, capsys):
 
 def test_cli_missing_scenario_exit_two(tmp_path):
     assert main(["run", "--scenario", str(tmp_path / "nope.yaml"), "--run-id", "x"]) == 2
+
+
+def test_tap_mode_counts_as_device_tap(tmp_path):
+    summary = run(
+        _options(tmp_path, mode="netns", tap="tap2_0", firmware_id="A2"),
+        runner=DryRunRunner(),
+    )
+    assert summary["evidence_eligible"] is True
+    assert summary["decision_basis"] == "device-tap"
+
+
+def test_static_evidence_is_merged_with_runtime(tmp_path):
+    static = tmp_path / "static.json"
+    static.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "E-ST-A2-E3-001",
+                    "firmware_id": "A2",
+                    "check_code": "CRED_HARDCODED_SECRET",
+                    "level": "E3",
+                    "confidence": 0.3,
+                    "raw_ref": "static.json#1",
+                    "detail": "静态导出",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    summary = run(
+        _options(tmp_path, mode="netns", tap="tap2_0", static_evidence=static),
+        runner=DryRunRunner(),
+    )
+    assert summary["evidence_stats"]["static"] == 1
+    assert summary["decision_basis"] == "static+runtime"
+
+
+def test_tap_mode_counts_as_device_tap(tmp_path):
+    summary = run(
+        _options(tmp_path, mode="netns", tap="tap2_0", firmware_id="A2"),
+        runner=DryRunRunner(),
+    )
+    assert summary["evidence_eligible"] is True
+    assert summary["decision_basis"] == "device-tap"
+
+
+def test_static_evidence_is_merged_with_runtime(tmp_path):
+    static = tmp_path / "static.json"
+    static.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "E-ST-A2-E3-001",
+                    "firmware_id": "A2",
+                    "check_code": "CRED_HARDCODED_SECRET",
+                    "level": "E3",
+                    "confidence": 0.3,
+                    "raw_ref": "static.json#1",
+                    "detail": "静态导出",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    summary = run(
+        _options(tmp_path, mode="netns", tap="tap2_0", static_evidence=static),
+        runner=DryRunRunner(),
+    )
+    assert summary["evidence_stats"]["static"] == 1
+    assert summary["decision_basis"] == "static+runtime"
