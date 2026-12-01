@@ -42,18 +42,24 @@ stop_firmae() {
 }
 trap 'stop_firmae' EXIT INT TERM
 
-wait_ping() {  # $1=ip $2=轮数（每轮 5s）
-  local i
+# DCS 摄像头会直接丢 ICMP，ping 不通≠设备没起来；用 Web 端口探测更可靠
+probe_http() {  # 打印状态码，000 表示连不上
+  curl -s -o /dev/null -m 3 -w '%{http_code}' "http://$1/" 2>/dev/null || echo 000
+}
+
+wait_http() {  # $1=ip $2=轮数（每轮 5s）
+  local i code
   for i in $(seq 1 "$2"); do
-    ping -c1 -W2 "$1" >/dev/null 2>&1 && { echo "$1 可达（约 $((i * 5))s）"; return 0; }
+    code=$(probe_http "$1")
+    [[ "$code" != "000" ]] && { echo "$1 可达（HTTP $code，约 $((i * 5))s）"; return 0; }
     sleep 5
   done
-  echo "$1 不可达"
+  echo "$1 不可达（HTTP 000）"
   return 1
 }
 
 guest_alive() {
-  ping -c1 -W2 "$ORIG_GUEST" >/dev/null 2>&1 || ping -c1 -W2 "$NEW_GUEST" >/dev/null 2>&1
+  [[ "$(probe_http "$ORIG_GUEST")" != "000" ]] || [[ "$(probe_http "$NEW_GUEST")" != "000" ]]
 }
 
 START=$(date +%s)
@@ -76,8 +82,14 @@ START=$(date +%s)
       pkill -f 'scratch/2/run.sh' 2>/dev/null || true
       pkill -f 'qemu-system' 2>/dev/null || true
       sleep 5
+      # 残留 tap 可能带着上一轮的 .251/.252 地址，删掉让 run.sh 重新建
+      ip link del "$TAP" 2>/dev/null || true
+      sleep 1
     fi
-    ( cd "$FIRMAE" && setsid ./scratch/2/run.sh > /tmp/dcs_sn11_run.log 2>&1 < /dev/null & )
+    FIRMAE_LOG="$REPO/data/shadownet/firmae-run.log"
+    mkdir -p "$(dirname "$FIRMAE_LOG")"
+    ( cd "$FIRMAE" && setsid ./scratch/2/run.sh > "$FIRMAE_LOG" 2>&1 < /dev/null & )
+    echo "FirmAE 日志: $FIRMAE_LOG"
     STOP_FIRMAE=1
   fi
   for i in $(seq 1 60); do
@@ -89,17 +101,22 @@ START=$(date +%s)
   echo
   echo "## 2. 等设备起来（最多 150s）"
   GUEST_OK=0
-  wait_ping "$ORIG_GUEST" 30 && GUEST_OK=1
+  wait_http "$ORIG_GUEST" 40 && GUEST_OK=1
   if [[ "$GUEST_OK" == "0" ]]; then
     echo "原始地址不通，试 $NEW_GUEST"
-    wait_ping "$NEW_GUEST" 12 && GUEST_OK=2
+    wait_http "$NEW_GUEST" 12 && GUEST_OK=2
+  fi
+  if [[ "$GUEST_OK" == "0" ]]; then
+    echo "--- qemu 进程"; pgrep -af qemu-system | head -3 || echo "无 qemu"
+    echo "--- 邻居表"; ip neigh show dev "$TAP" 2>/dev/null | head -5 || echo "无"
+    echo "--- FirmAE 日志尾部"; tail -30 "$REPO/data/shadownet/firmae-run.log" 2>/dev/null || echo "无日志"
   fi
 
   echo
   echo "## 3. 注入网关/DNS（把设备 DNS 指到 sink，才能观测外联）"
   if [[ "$GUEST_OK" == "1" ]]; then
     bash "$SELF_DIR/dcs_set_dns.sh" 2>&1 | tail -12
-    wait_ping "$NEW_GUEST" 40 || echo "换址后仍不可达，继续尝试体检"
+    wait_http "$NEW_GUEST" 40 || echo "换址后仍不可达，继续尝试体检"
   else
     echo "设备地址未确认，跳过注入（DNS 可能仍指向外部，取证会偏少）"
   fi
