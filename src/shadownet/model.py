@@ -40,6 +40,16 @@ class GuestSpec:
     sink_ip: str
     tap_pattern: str
     ownership: str
+    deny_sink_ip: str | None = None
+    unknown_sink_ip: str | None = None
+
+    @property
+    def deny_sink(self) -> str:
+        return self.deny_sink_ip or self.sink_ip
+
+    @property
+    def unknown_sink(self) -> str:
+        return self.unknown_sink_ip or self.sink_ip
 
 
 @dataclass(frozen=True)

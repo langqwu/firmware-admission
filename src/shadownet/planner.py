@@ -48,6 +48,8 @@ class LogicalPlan:
     host_ip: str
     guest_ip: str
     sink_ip: str
+    deny_sink_ip: str
+    unknown_sink_ip: str
     prefix: int
     pcap_path: str
     cert_dir: str
@@ -67,6 +69,8 @@ class LogicalPlan:
             "host_ip": self.host_ip,
             "guest_ip": self.guest_ip,
             "sink_ip": self.sink_ip,
+            "deny_sink_ip": self.deny_sink_ip,
+            "unknown_sink_ip": self.unknown_sink_ip,
             "prefix": self.prefix,
             "pcap_path": self.pcap_path,
             "cert_dir": self.cert_dir,
@@ -175,6 +179,8 @@ def build_logical_plan(
         host_ip=firmware.gateway,
         guest_ip=scenario.guest.ip,
         sink_ip=scenario.guest.sink_ip,
+        deny_sink_ip=scenario.guest.deny_sink,
+        unknown_sink_ip=scenario.guest.unknown_sink,
         prefix=scenario.guest.prefix,
         pcap_path=pcap.as_posix(),
         cert_dir=cert_dir.as_posix(),
@@ -215,6 +221,34 @@ def _sink_services(scenario: Scenario) -> tuple[ServiceSpec, ...]:
     return tuple(service for service in scenario.services if service.kind in _SINK_KINDS)
 
 
+def _sink_targets(logical: LogicalPlan) -> list[tuple[str, str]]:
+    """三类 sink IP：allowed / denied / unknown，按 IP 去重。"""
+    seen: dict[str, str] = {}
+    for label, ip in (
+        ("allowed", logical.sink_ip),
+        ("deny", logical.deny_sink_ip),
+        ("unknown", logical.unknown_sink_ip),
+    ):
+        seen.setdefault(ip, label)
+    return [(label, ip) for ip, label in seen.items()]
+
+
+def _dns_args(logical: LogicalPlan) -> list[str]:
+    """allowed/denied 域名按类回答，其余一律落到 unknown sink。"""
+    args = [
+        f"--address=/{rule.host}/{logical.sink_ip}"
+        for rule in logical.scenario.egress_allow
+        if _is_hostname(rule.host)
+    ]
+    args += [
+        f"--address=/{rule.host}/{logical.deny_sink_ip}"
+        for rule in logical.scenario.egress_deny
+        if _is_hostname(rule.host)
+    ]
+    args.append(f"--address=/#/{logical.unknown_sink_ip}")
+    return args
+
+
 def _log_path(pcap_path: str, name: str) -> str:
     return (Path(pcap_path).parent / f"{name}.log").as_posix()
 
@@ -235,20 +269,23 @@ def _cert_command(logical: LogicalPlan) -> PlannedCommand:
     )
 
 
-def _service_command(logical: LogicalPlan, service: ServiceSpec) -> PlannedCommand:
+def _service_command(
+    logical: LogicalPlan, service: ServiceSpec, bind_ip: str, label: str
+) -> PlannedCommand:
     """假服务自身把 JSONL 写入 --log；因此不设 artifact，避免 spawn 时截断日志。
 
-    stub 只有一对 veth + 一个 sink IP，服务一律绑在 sink IP 上；
+    stub 只有一对 veth + 若干 sink IP，服务一律绑在 sink IP 上；
     场景里的 listen（如 10.99.0.53）描述的是理想分段，当前拓扑不可达。
     """
-    log_path = _log_path(logical.pcap_path, f"{service.kind}-{service.name}")
+    suffix = "" if label == "allowed" else f"-{label}"
+    log_path = _log_path(logical.pcap_path, f"{service.kind}-{service.name}{suffix}")
     argv = [
         "python3",
         "-m",
         "src.shadownet.services",
         service.kind,
         "--bind",
-        logical.sink_ip,
+        bind_ip,
         "--port",
         str(service.port),
         "--log",
@@ -257,8 +294,24 @@ def _service_command(logical: LogicalPlan, service: ServiceSpec) -> PlannedComma
     if service.kind == "https":
         argv.extend(["--cert", logical.cert_path, "--key", logical.key_path])
     return _cmd(
-        f"sink-{service.kind}-{service.name}", *argv, kind="background", timeout_s=None
+        f"sink-{service.kind}-{service.name}{suffix}",
+        *argv,
+        kind="background",
+        timeout_s=None,
     )
+
+
+def _sink_service_commands(logical: LogicalPlan) -> list[PlannedCommand]:
+    """HTTP/HTTPS 在每类 sink IP 上都起一份：没有这份“应答方”，就分不清
+    “策略拦住了”和“对面本来就没服务”，误杀率/漏放率也就无从验证。"""
+    commands: list[PlannedCommand] = []
+    for service in _sink_services(logical.scenario):
+        if service.kind == "ntp":
+            commands.append(_service_command(logical, service, logical.sink_ip, "allowed"))
+            continue
+        for label, ip in _sink_targets(logical):
+            commands.append(_service_command(logical, service, ip, label))
+    return commands
 
 
 def _probe_commands(logical: LogicalPlan) -> list[PlannedCommand]:
@@ -384,6 +437,19 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
                     "dev",
                     logical.host_iface,
                 ),
+                *[
+                    _cmd(
+                        f"host-{label}-sink-addr",
+                        "ip",
+                        "addr",
+                        "replace",
+                        f"{ip}/{logical.prefix}",
+                        "dev",
+                        logical.host_iface,
+                    )
+                    for label, ip in _sink_targets(logical)
+                    if ip != logical.sink_ip
+                ],
                 _cmd("ns-loopback", "ip", "link", "set", "lo", "up", namespace=namespace),
                 _cmd(
                     "veth-guest-addr",
@@ -444,7 +510,7 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
             "--bind-interfaces",
             "--no-resolv",
             "--no-hosts",
-            f"--address=/#/{logical.sink_ip}",
+            *_dns_args(logical),
             "--log-queries",
             "--log-facility=-",
             kind="background",
@@ -453,8 +519,7 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
         )
     )
 
-    for service in _sink_services(logical.scenario):
-        commands.append(_service_command(logical, service))
+    commands.extend(_sink_service_commands(logical))
 
     commands.extend(
         [

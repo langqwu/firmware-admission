@@ -33,8 +33,7 @@ def _ids(plan):
 def test_stub_plan_has_full_topology_in_order():
     plan = build_command_plan(_campus(), "run-1")
     ids = _ids(plan)
-    topology = [item for item in ids if item != "cert-gen"]
-    assert topology[:11] == [
+    topology = [
         "mkdir-pcap",
         "netns-add",
         "veth-add",
@@ -46,7 +45,10 @@ def test_stub_plan_has_full_topology_in_order():
         "veth-guest-addr",
         "veth-guest-up",
         "ns-default-route",
+        "dnsmasq",
     ]
+    positions = [ids.index(item) for item in topology]
+    assert positions == sorted(positions), positions
     assert ids.index("cert-gen") < ids.index("netns-add")
     assert plan.metadata["mode"] == "stub"
     assert plan.metadata["namespace"].startswith("admission-run-1-")
@@ -82,7 +84,9 @@ def test_stub_plan_has_dns_http_nft_capture_and_probes():
     assert ids.index("capture") < ids.index("probe-dns-1-api.vendor.example")
     dnsmasq = next(c for c in plan.commands if c.id == "dnsmasq")
     assert dnsmasq.kind == "background"
-    assert "--address=/#/192.168.0.250" in dnsmasq.argv
+    assert "--address=/#/192.168.0.252" in dnsmasq.argv
+    assert "--address=/api.vendor.example/192.168.0.250" in dnsmasq.argv
+    assert "--address=/telemetry.thirdparty.example/192.168.0.251" in dnsmasq.argv
     capture = next(c for c in plan.commands if c.id == "capture")
     assert capture.kind == "background"
     assert capture.argv[0] == "tcpdump"

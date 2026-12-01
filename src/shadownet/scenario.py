@@ -140,12 +140,23 @@ def _parse_guest(data: Mapping[str, Any]) -> GuestSpec:
     sink_ip = _ip(guest.get("sink_ip"), "guest.sink_ip")
     if guest_ip == sink_ip:
         raise ValueError("guest.sink_ip 不能等于 guest.ip")
+    deny_raw = guest.get("deny_sink_ip")
+    unknown_raw = guest.get("unknown_sink_ip")
+    deny_sink = _ip(deny_raw, "guest.deny_sink_ip") if deny_raw is not None else None
+    unknown_sink = (
+        _ip(unknown_raw, "guest.unknown_sink_ip") if unknown_raw is not None else None
+    )
+    sinks = [ip for ip in (sink_ip, deny_sink, unknown_sink) if ip is not None]
+    if len(set(sinks)) != len(sinks):
+        raise ValueError("sink_ip / deny_sink_ip / unknown_sink_ip 不能重复")
     return GuestSpec(
         ip=str(guest_ip),
         prefix=_int(guest.get("prefix"), "guest.prefix", minimum=0, maximum=32),
         sink_ip=str(sink_ip),
         tap_pattern=_str(guest.get("tap_pattern"), "guest.tap_pattern"),
         ownership=_choice(guest.get("ownership"), "guest.ownership", _OWNERSHIP),
+        deny_sink_ip=str(deny_sink) if deny_sink is not None else None,
+        unknown_sink_ip=str(unknown_sink) if unknown_sink is not None else None,
     )
 
 
@@ -392,6 +403,17 @@ def parse_scenario(data: Mapping[str, Any], source: str | None = None) -> Scenar
     sink_ip = ipaddress.ip_address(guest.sink_ip)
     if not any(sink_ip in ipaddress.ip_network(segment.cidr) for segment in firmware_segments):
         raise ValueError("guest.sink_ip 必须落在 attach=firmware 的网段内")
+    for label, value in (
+        ("deny_sink_ip", guest.deny_sink_ip),
+        ("unknown_sink_ip", guest.unknown_sink_ip),
+    ):
+        if value is None:
+            continue
+        if not any(
+            ipaddress.ip_address(value) in ipaddress.ip_network(segment.cidr)
+            for segment in firmware_segments
+        ):
+            raise ValueError(f"guest.{label} 必须落在 attach=firmware 的网段内")
     services = _parse_services(root)
     for service in services:
         listen = ipaddress.ip_address(service.listen)

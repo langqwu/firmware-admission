@@ -11,7 +11,9 @@ meta:
 guest:
   ip: 192.168.0.1
   prefix: 24
-  sink_ip: 192.168.0.250
+  sink_ip: 192.168.0.250          # allowed 类
+  deny_sink_ip: 192.168.0.251     # denied 类
+  unknown_sink_ip: 192.168.0.252  # 未登记类
   tap_pattern: "tap*_0"
   ownership: firmae
 
