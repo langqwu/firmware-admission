@@ -11,6 +11,7 @@ from src.shadownet.enforce import (
     evaluate_replay,
     parse_nft_counters,
     plan_with_policy,
+    replay_commands,
     rollback_commands,
 )
 from src.shadownet.planner import build_command_plan, build_logical_plan
@@ -141,3 +142,43 @@ def test_rollback_is_idempotent_command():
 
 def test_enforce_exports_stable():
     assert enforce.COMMENT_DENY_DENIED == "deny-denied"
+
+
+def test_replay_commands_prefix_namespace_once():
+    """回归：循环变量曾把 netns 前缀覆盖成 "allow"/"deny" 两个字符串。"""
+    logical = _logical()
+    commands = replay_commands(logical, rounds=1)
+    assert commands
+    for command in commands:
+        assert command.argv[:5] == ("ip", "netns", "exec", logical.namespace, "curl")
+        assert command.argv[-1].startswith("http://")
+    assert [c.id for c in commands] == [
+        "replay-allow-api.vendor.example-r1",
+        "replay-deny-telemetry.thirdparty-r1",
+    ]
+
+
+def test_replay_commands_without_namespace():
+    logical = build_logical_plan(_campus(), "run-tap", tap="tap2_0")
+    commands = replay_commands(logical, rounds=1)
+    assert commands[0].argv[0] == "curl"
+
+
+def test_replay_commands_prefix_namespace_once():
+    """回归：循环变量曾把 netns 前缀覆盖成 "allow"/"deny" 两个字符串。"""
+    logical = _logical()
+    commands = replay_commands(logical, rounds=1)
+    assert commands
+    for command in commands:
+        assert command.argv[:5] == ("ip", "netns", "exec", logical.namespace, "curl")
+        assert command.argv[-1].startswith("http://")
+    assert [c.id for c in commands] == [
+        "replay-allow-api.vendor.example-r1",
+        "replay-deny-telemetry.thirdparty-r1",
+    ]
+
+
+def test_replay_commands_without_namespace():
+    logical = build_logical_plan(_campus(), "run-tap", tap="tap2_0")
+    commands = replay_commands(logical, rounds=1)
+    assert commands[0].argv[0] == "curl"

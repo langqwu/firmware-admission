@@ -122,14 +122,19 @@ def _execute(
                 break
         if ok:
             time.sleep(options.capture_s)
-            ok, error, observations, counters = _replay(plan, runner, options, logical)
+            if logical.namespace is None:
+                # firmae 模式没有 netns，回放只能从宿主发，测不到设备行为 → 不做
+                observations, counters = [], {}
+            else:
+                ok, error, observations, counters = _replay(plan, runner, options, logical)
         else:
             observations, counters = [], {}
     finally:
         for item in stack.run_all(runner):
             if getattr(item, "returncode", 0) != 0:
                 ok = False
-                error = f"{error}；清理失败: {item.id}" if error else f"清理失败: {item.id}"
+                msg = f"清理失败: {item.id}(rc={item.returncode})"
+                error = f"{error}；{msg}" if error else msg
     return (
         ExecutionResult(run_id=plan.run_id, ok=ok, results=tuple(results), error=error),
         observations,
@@ -320,7 +325,13 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
     result, observations, counters = _execute(
         plan, runner or SubprocessRunner(), options, logical
     )
-    replay = evaluate_replay(observations).to_dict()
+    replay = evaluate_replay(observations).to_dict() if observations else {
+        "skipped": True,
+        "reason": "firmae 模式无 netns，回放测不到设备行为",
+    } if observations else {
+        "skipped": True,
+        "reason": "firmae 模式无 netns，回放测不到设备行为",
+    }
     summary.update(
         {
             "ok": result.ok,

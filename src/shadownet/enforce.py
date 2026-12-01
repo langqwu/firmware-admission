@@ -160,10 +160,10 @@ def replay_commands(logical: LogicalPlan, *, rounds: int = 3) -> list[PlannedCom
         if _is_name(rule.host)
     ]
     for round_index in range(1, rounds + 1):
-        for prefix, host, ip in targets:
+        for kind, host, ip in targets:
             commands.append(
                 PlannedCommand(
-                    id=f"replay-{prefix}-{_slug(host)}-r{round_index}",
+                    id=f"replay-{kind}-{_slug(host)}-r{round_index}",
                     argv=(
                         *prefix,
                         "curl",

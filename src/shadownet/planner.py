@@ -496,6 +496,19 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
                     "dev",
                     logical.host_iface,
                 ),
+                *[
+                    _cmd(
+                        f"tap-{label}-sink-addr",
+                        "ip",
+                        "addr",
+                        "replace",
+                        f"{ip}/{logical.prefix}",
+                        "dev",
+                        logical.host_iface,
+                    )
+                    for label, ip in _sink_targets(logical)
+                    if ip != logical.sink_ip
+                ],
                 _cmd("tap-up", "ip", "link", "set", logical.host_iface, "up"),
             ]
         )
