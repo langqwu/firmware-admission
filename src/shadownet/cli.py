@@ -37,11 +37,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     item.add_argument("--out-root", default="materials/shadownet/runs")
     item.add_argument("--pcap-root", default="data/shadownet")
+
+    cmp_item = sub.add_parser("compare", help="对比两次运行（场景差异表）")
+    cmp_item.add_argument("--left", required=True, help="左侧运行目录（含 run.json）")
+    cmp_item.add_argument("--right", required=True)
+    cmp_item.add_argument("--out", default=None, help="输出 Markdown 路径")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "compare":
+        from src.shadownet.compare import main as compare_main
+
+        return compare_main(["--left", args.left, "--right", args.right, *(["--out", args.out] if args.out else [])])
     if args.command != "run":
         return 2
     scenario_path = Path(args.scenario)

@@ -304,6 +304,30 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
             else ("device-tap" if device_tap else "stub-self-test")
         ),
         "plan_commands": len(plan.commands),
+        "scenario_facts": {
+            "egress_default": scenario.egress_default,
+            "ingress_default": scenario.ingress_default,
+            "ingress_rules": len(scenario.ingress_rules),
+            "egress_allow": len(scenario.egress_allow),
+            "egress_deny": len(scenario.egress_deny),
+            "assurance_min": scenario.compliance.assurance_min,
+            "required_checks": list(scenario.compliance.required_checks),
+            "unknown_sink_action": (
+                "accept" if scenario.egress_default == "allow" else "drop"
+            ),
+        },
+        "scenario_facts": {
+            "egress_default": scenario.egress_default,
+            "ingress_default": scenario.ingress_default,
+            "ingress_rules": len(scenario.ingress_rules),
+            "egress_allow": len(scenario.egress_allow),
+            "egress_deny": len(scenario.egress_deny),
+            "assurance_min": scenario.compliance.assurance_min,
+            "required_checks": list(scenario.compliance.required_checks),
+            "unknown_sink_action": (
+                "accept" if scenario.egress_default == "allow" else "drop"
+            ),
+        },
         "policy_table": logical.nft_table,
     }
 
