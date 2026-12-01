@@ -108,7 +108,9 @@ def parse_pcap(path: str | Path) -> tuple[list[Packet], list[str]]:
         ts = sec + frac / (1_000_000_000 if nanosecond else 1_000_000)
         packet = _decode_frame(data, frame, ts)
         if packet is None:
-            if _is_ipv4(data):
+            # 只对“本该解析却没解析出来”的 TCP/UDP 报警；IGMP 等无关协议静默跳过
+            proto = _l4_proto(data) if _is_ipv4(data) else None
+            if _is_ipv4(data) and (proto is None or proto in (6, 17)):
                 warnings.append(f"frame {frame} 无法解析，跳过")
             continue
         packets.append(packet)
@@ -126,6 +128,24 @@ def _ethertype(data: bytes) -> int | None:
 
 def _is_ipv4(data: bytes) -> bool:
     return _ethertype(data) == 0x0800
+
+
+def _l4_proto(data: bytes) -> int | None:
+    if len(data) < 14:
+        return None
+    offset = 18 if _u16(data, 12) == 0x8100 else 14
+    if len(data) < offset + 10:
+        return None
+    return data[offset + 9]
+
+
+def _l4_proto(data: bytes) -> int | None:
+    if len(data) < 14:
+        return None
+    offset = 18 if _u16(data, 12) == 0x8100 else 14
+    if len(data) < offset + 10:
+        return None
+    return data[offset + 9]
 
 
 def _decode_frame(data: bytes, frame: int, ts: float) -> Packet | None:

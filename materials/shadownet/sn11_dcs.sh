@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SN-11 DCS 黄金路径：起 FirmAE 影子设备 → 在 tap 上跑体检 → 静态+运行时合并判定 → 收尾
+# SN-11 DCS 黄金路径 v2：起 FirmAE → 注入 DNS/网关 → 跑体检 → 静态+历史运行时+本次运行时合并判定
 # 用法（WSL, root）：bash /mnt/e/dsh_talking/firmware-admission/materials/shadownet/sn11_dcs.sh
 # 产物：materials/shadownet/sn11-dcs.log + materials/shadownet/runs/dcs-runtime/
 set -u
@@ -11,11 +11,14 @@ cd "$REPO" || exit 2
 FIRMAE="${FIRMAE_DIR:-/home/rmua/t12/FirmAE}"
 SCRATCH="${FIRMAE_SCRATCH:-$FIRMAE/scratch/2}"
 TAP="${FIRMAE_TAP:-tap2_0}"
-GUEST="${FIRMAE_GUEST:-192.168.0.20}"
+ORIG_GUEST=192.168.0.1
+NEW_GUEST="${FIRMAE_GUEST:-192.168.0.20}"
+CAPTURE_S="${CAPTURE_S:-120}"
 RUN_ID=dcs-runtime
 OUT="$REPO/materials/shadownet/runs/$RUN_ID"
 LOG="$REPO/materials/shadownet/sn11-dcs.log"
 STATIC="$REPO/materials/evidence_sample_a2.json"
+RUNTIME_HIST="$REPO/materials/evidence_runtime_dcs.json"
 
 [[ "$(id -u)" == "0" ]] || { echo "需要 root：sudo bash $0"; exit 2; }
 [[ -x "$SCRATCH/run.sh" ]] || { echo "找不到 FirmAE scratch: $SCRATCH/run.sh"; exit 2; }
@@ -27,7 +30,7 @@ cleanup_stale() {
 }
 
 residue() {
-  echo "  tap: $(ip -o link show "$TAP" 2>/dev/null | wc -l)  nft: $(nft list tables 2>/dev/null | grep -c 'admission_')  firmAe: $(pgrep -fc 'scratch/2/run.sh|qemu-system' 2>/dev/null || echo 0)"
+  echo "  tap: $(ip -o link show "$TAP" 2>/dev/null | wc -l)  nft: $(nft list tables 2>/dev/null | grep -c 'admission_')  firmAe: $(pgrep -fc 'scratch/2/run.sh' 2>/dev/null || echo 0)"
 }
 
 STOP_FIRMAE=0
@@ -37,20 +40,29 @@ stop_firmae() {
   sleep 3
   pkill -f 'qemu-system' 2>/dev/null || true
 }
-
 trap 'stop_firmae' EXIT INT TERM
+
+wait_ping() {  # $1=ip $2=轮数（每轮 5s）
+  local i
+  for i in $(seq 1 "$2"); do
+    ping -c1 -W2 "$1" >/dev/null 2>&1 && { echo "$1 可达（约 $((i * 5))s）"; return 0; }
+    sleep 5
+  done
+  echo "$1 不可达"
+  return 1
+}
 
 START=$(date +%s)
 {
-  echo "# SN-11 DCS 黄金路径 $(date -Is)"
-  echo "firmae=$FIRMAE tap=$TAP guest=$GUEST static=$STATIC"
+  echo "# SN-11 DCS 黄金路径 v2 $(date -Is)"
+  echo "firmae=$FIRMAE tap=$TAP guest=$ORIG_GUEST→$NEW_GUEST capture=${CAPTURE_S}s"
   echo
   echo "## 0. 前置"
   cleanup_stale
   residue
 
   echo
-  echo "## 1. 起 FirmAE 影子设备（复用 scratch 镜像，不重跑网络推断）"
+  echo "## 1. 起 FirmAE 影子设备（复用 scratch 镜像）"
   if ip link show "$TAP" >/dev/null 2>&1; then
     echo "tap 已存在，跳过启动"
   else
@@ -58,43 +70,56 @@ START=$(date +%s)
     STOP_FIRMAE=1
   fi
   for i in $(seq 1 60); do
-    ip link show "$TAP" >/dev/null 2>&1 && { echo "tap 就绪（${i}0s）"; break; }
+    ip link show "$TAP" >/dev/null 2>&1 && { echo "tap 就绪（$((i * 5))s）"; break; }
     sleep 5
   done
   ip -4 -o addr show "$TAP" 2>/dev/null || echo "tap 未就绪"
 
   echo
-  echo "## 2. 等 guest 起来（最多 300s）"
-  for i in $(seq 1 60); do
-    ping -c1 -W2 "$GUEST" >/dev/null 2>&1 && { echo "guest $GUEST 可达（约 $((i*5))s）"; break; }
-    sleep 5
-  done
-  ping -c2 -W2 "$GUEST" 2>&1 | tail -2
+  echo "## 2. 等设备原始地址 $ORIG_GUEST"
+  GUEST_OK=0
+  wait_ping "$ORIG_GUEST" 60 && GUEST_OK=1
+  if [[ "$GUEST_OK" == "0" ]]; then
+    echo "原始地址不通，试 $NEW_GUEST"
+    wait_ping "$NEW_GUEST" 12 && GUEST_OK=2
+  fi
 
   echo
-  echo "## 3. 一条命令体检（真设备模式，采集 90s）"
+  echo "## 3. 注入网关/DNS（把设备 DNS 指到 sink，才能观测外联）"
+  if [[ "$GUEST_OK" == "1" ]]; then
+    bash "$SELF_DIR/dcs_set_dns.sh" 2>&1 | tail -12
+    wait_ping "$NEW_GUEST" 40 || echo "换址后仍不可达，继续尝试体检"
+  else
+    echo "设备地址未确认，跳过注入（DNS 可能仍指向外部，取证会偏少）"
+  fi
+
+  echo
+  echo "## 4. 一条命令体检（真设备模式，采集 ${CAPTURE_S}s）"
   python3 -m src.shadownet run \
     --scenario configs/scenarios/campus.yaml \
     --run-id "$RUN_ID" \
     --mode netns \
     --tap "$TAP" \
     --firmware A2 \
-    --static-evidence "$STATIC" \
-    --capture-s 90
+    --static-evidence "$STATIC,$RUNTIME_HIST" \
+    --capture-s "$CAPTURE_S"
   RC=$?
   END=$(date +%s)
   echo "[cli] exit=$RC 用时=$((END - START))s"
 
   echo
-  echo "## 4. 产物"
+  echo "## 5. 产物"
   ls -l "$OUT" 2>/dev/null || echo "无产物"
-  for f in run.json evidence.json decision.json policy.json flows_summary.json; do
-    echo "--- $f"; head -c 1500 "$OUT/$f" 2>/dev/null; echo
-  done
-  echo "--- report.md（前 25 行）"; head -25 "$OUT/report.md" 2>/dev/null
+  echo "--- flows.jsonl（前 10 条）"; head -10 "$OUT/flows.jsonl" 2>/dev/null
+  echo "--- flows_summary.json"; cat "$OUT/flows_summary.json" 2>/dev/null
+  echo "--- evidence.json"; head -c 2500 "$OUT/evidence.json" 2>/dev/null; echo
+  echo "--- decision.json"; cat "$OUT/decision.json" 2>/dev/null
+  echo "--- report.md（前 30 行）"; head -30 "$OUT/report.md" 2>/dev/null
+  echo "--- dnsmasq 查询数: $(grep -c 'query\[' "$REPO/data/shadownet/$RUN_ID/dnsmasq.log" 2>/dev/null || echo 0)"
+  grep "query\[" "$REPO/data/shadownet/$RUN_ID/dnsmasq.log" 2>/dev/null | head -10
 
   echo
-  echo "## 5. 收尾"
+  echo "## 6. 收尾"
   stop_firmae
   residue
   echo "--- 遗留进程"; pgrep -af 'shadownet.services|dnsmasq|tcpdump' | grep -v pgrep || echo "无"
@@ -104,4 +129,4 @@ START=$(date +%s)
 } > "$LOG" 2>&1
 
 echo "written: $LOG"
-grep -E "tap 就绪|guest |\[cli\]|verdict|evidence|netns:|结论|Error|Traceback" "$LOG" | head -20
+grep -E "tap 就绪|可达|\[cli\]|verdict|TOKEN_LEN|query\[A\]|netns:|结论" "$LOG" | head -25

@@ -55,7 +55,7 @@ class RunOptions:
     capture_s: int = 8
     replay_rounds: int = 3
     tap: str | None = None
-    static_evidence: Path | None = None
+    static_evidence: Sequence[Path] | Path | None = None
     out_root: Path = DEFAULT_OUT_ROOT
     pcap_root: Path = DEFAULT_PCAP_ROOT
 
@@ -184,7 +184,12 @@ def _collect(
         firmware_id=firmware_id,
         run_id=options.run_id,
     )
-    static_evidence = _load_static(options.static_evidence) if options.static_evidence else []
+    static_paths = options.static_evidence
+    if isinstance(static_paths, (str, Path)):
+        static_paths = [Path(static_paths)]
+    static_evidence: list[Any] = []
+    for item in static_paths or []:
+        static_evidence.extend(_load_static(Path(item)))
     evidence = static_evidence + runtime_evidence
     evidence_stats = {
         **evidence_stats,
@@ -372,10 +377,13 @@ def summarize_run(summary: dict[str, Any]) -> Sequence[str]:
                 summary["decision"]["verdict"], summary["decision"]["exposure"]
             )
         )
-    if "replay" in summary:
+    replay = summary.get("replay") or {}
+    if "false_block_rate" in replay:
         lines.append(
             "false_block_rate={} miss_rate={}".format(
-                summary["replay"]["false_block_rate"], summary["replay"]["miss_rate"]
+                replay["false_block_rate"], replay["miss_rate"]
             )
         )
+    elif replay.get("skipped"):
+        lines.append("replay=skipped（firmae 无 netns，回放测不到设备行为）")
     return lines
