@@ -67,6 +67,7 @@ class Flow:
     http_host: str | None = None
     tls_sni: str | None = None
     tls_alert: str | None = None
+    domain_source: str | None = None
     tcp_flags: str = ""
     response_seen: bool = False
     frames: list[int] = field(default_factory=list)
@@ -345,15 +346,54 @@ def flows_from_pcap(pcap_path: str | Path) -> tuple[list[Flow], dict]:
         flow.response_seen = bool(reverse is not None and reverse.bytes > 0)
         result.append(flow)
 
+    _attribute_by_dns(result)
+
     stats = {
         "packets": len(packets),
         "flows": len(result),
         "warnings": warnings,
         "with_domain": sum(1 for flow in result if flow.domain),
         "with_sni": sum(1 for flow in result if flow.tls_sni),
+        "with_dns_correlation": sum(
+            1 for flow in result if flow.domain_source == "dns-correlation"
+        ),
         "with_http": sum(1 for flow in result if flow.http_host),
     }
     return result, stats
+
+
+_DNS_WINDOW_S = 3.0
+
+
+def _name_of(flow: Flow) -> str | None:
+    return flow.tls_sni or flow.http_host or flow.domain
+
+
+def _attribute_by_dns(flows: list[Flow]) -> None:
+    """没有 SNI / Host 的连接，按“刚解析过这个 IP”的 DNS 应答归因。
+
+    很多 IoT 设备直接连 IP，ClientHello 里不带 SNI；但它在连之前一定会先解析域名。
+    只在应答后 10 秒内、且取最近一次应答，避免把同 IP 上的其它连接张冠李戴。
+    """
+    answers = sorted(
+        (flow.ts_first, flow.dns_answer, flow.domain)
+        for flow in flows
+        if flow.domain and flow.dns_answer and 53 in (flow.sport, flow.dport)
+    )
+    if not answers:
+        return
+    for flow in flows:
+        if _name_of(flow) or 53 in (flow.sport, flow.dport):
+            continue
+        best: str | None = None
+        for ts, address, name in answers:
+            if ts > flow.ts_first + 0.5:
+                break
+            if address == flow.dst and flow.ts_first - ts <= _DNS_WINDOW_S:
+                best = name
+        if best:
+            flow.domain = best
+            flow.domain_source = "dns-correlation"
 
 
 def _attach_l7(flow: Flow, packet: Packet) -> None:

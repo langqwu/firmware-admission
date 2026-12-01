@@ -30,7 +30,7 @@ __all__ = [
 DEFAULT_MAPPING_PATH = Path("configs/shadownet/runtime_mapping.yaml")
 
 _HOST_CLASSES = frozenset({"allowed", "denied", "unknown", "any"})
-_SIGNALS = frozenset({"dns", "tcp", "app_response", "http_request"})
+_SIGNALS = frozenset({"dns", "tcp", "udp", "app_response", "http_request"})
 _LEVELS = frozenset({"E1", "E2", "E3"})
 
 
@@ -125,6 +125,17 @@ def _flow_host(flow: Flow) -> str | None:
     return flow.tls_sni or flow.http_host or flow.domain
 
 
+def _source_of(flow: Flow) -> str:
+    """证据可信度的一部分：域名是直接看到的，还是由 DNS 关联推断的。"""
+    if flow.tls_sni:
+        return "tls-sni"
+    if flow.http_host:
+        return "http-host"
+    if flow.domain_source == "dns-correlation":
+        return "dns-correlation"
+    return "dns-query"
+
+
 def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
     """把 flow 按域名聚合，得到信号集合与首个 flow_id。"""
     profiles: dict[str, dict[str, Any]] = {}
@@ -140,23 +151,34 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
                 "first_flow": flow.flow_id,
                 "port": flow.dport,
                 "scheme": "https" if flow.dport == 443 else "http",
+                "source": _source_of(flow),
             },
         )
         profile["flow_ids"].append(flow.flow_id)
         profile["first_flow"] = min(profile["first_flow"], flow.flow_id)
-        if flow.proto == "udp" and flow.dport == 53:
+        if flow.proto == "udp" and 53 in (flow.sport, flow.dport):
             profile["signals"].add("dns")
+        elif flow.proto == "udp":
+            # 非 DNS 的 UDP 出向（NTP/SSDP 等）：域名靠 DNS 关联，端口是真实目的端口
+            profile["signals"].add("udp")
+            profile["l7_port"] = profile.get("l7_port") or flow.dport
         if flow.proto == "tcp":
             profile["signals"].add("tcp")
+            if flow.dport in (80, 443):
+                profile["l7_port"] = flow.dport
+                profile["scheme"] = "https" if flow.dport == 443 else "http"
+                profile["scheme"] = "https" if flow.dport == 443 else "http"
             if flow.response_seen and flow.bytes > 0:
                 profile["signals"].add("app_response")
             if flow.http_method:
                 profile["signals"].add("http_request")
-                profile["port"] = flow.dport
+                profile["l7_port"] = flow.dport
                 profile["scheme"] = "http"
         if flow.tls_sni:
-            profile["port"] = flow.dport
+            profile["l7_port"] = flow.dport
             profile["scheme"] = "https"
+        if profile.get("source") != "tls-sni":
+            profile["source"] = _source_of(flow)
     return profiles
 
 
@@ -200,8 +222,10 @@ def evidence_from_flows(
                     confidence=rule.confidence,
                     raw_ref=f"{ref_base}#flow={profile['first_flow']}",
                     detail=(
-                        f"host={host} {profile['scheme']}://{host}:{profile['port']} "
+                        f"host={host} {profile['scheme']}://{host}:"
+                        f"{profile.get('l7_port') or profile['port']} "
                         f"class={host_class} signals={','.join(sorted(profile['signals']))} "
+                        f"via={profile.get('source', 'dns-query')} "
                         f"rule={rule.id} flows={len(profile['flow_ids'])}"
                     ),
                 )

@@ -36,6 +36,14 @@ rules:
     confidence: 0.9
     note: 场景 allow/deny 清单外的第三方域名被连接
 
+  - id: unregistered-third-party-udp
+    check_code: EGRESS_UNREGISTERED_THIRD_PARTY
+    host_class: unknown
+    require: [dns, udp]
+    level: E2
+    confidence: 0.7
+    note: 未登记第三方以 UDP 出向（NTP/SSDP 等），只有 DNS 与端口证据
+
   - id: denied-endpoint-contact
     check_code: EGRESS_UNREGISTERED_THIRD_PARTY
     host_class: denied
