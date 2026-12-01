@@ -52,6 +52,10 @@ wait_ping() {  # $1=ip $2=轮数（每轮 5s）
   return 1
 }
 
+guest_alive() {
+  ping -c1 -W2 "$ORIG_GUEST" >/dev/null 2>&1 || ping -c1 -W2 "$NEW_GUEST" >/dev/null 2>&1
+}
+
 START=$(date +%s)
 {
   echo "# SN-11 DCS 黄金路径 v2 $(date -Is)"
@@ -63,9 +67,16 @@ START=$(date +%s)
 
   echo
   echo "## 1. 起 FirmAE 影子设备（复用 scratch 镜像）"
-  if ip link show "$TAP" >/dev/null 2>&1; then
-    echo "tap 已存在，跳过启动"
+  # tap 存在 ≠ 设备活着：上一轮结束时 QEMU 被杀，网卡会残留成“空壳”，必须按可达性判断
+  if ip link show "$TAP" >/dev/null 2>&1 && guest_alive; then
+    echo "tap 存在且设备可达，跳过启动"
   else
+    if ip link show "$TAP" >/dev/null 2>&1; then
+      echo "tap 是空壳（设备无响应），先清掉再重启"
+      pkill -f 'scratch/2/run.sh' 2>/dev/null || true
+      pkill -f 'qemu-system' 2>/dev/null || true
+      sleep 5
+    fi
     ( cd "$FIRMAE" && setsid ./scratch/2/run.sh > /tmp/dcs_sn11_run.log 2>&1 < /dev/null & )
     STOP_FIRMAE=1
   fi
@@ -76,9 +87,9 @@ START=$(date +%s)
   ip -4 -o addr show "$TAP" 2>/dev/null || echo "tap 未就绪"
 
   echo
-  echo "## 2. 等设备原始地址 $ORIG_GUEST"
+  echo "## 2. 等设备起来（最多 150s）"
   GUEST_OK=0
-  wait_ping "$ORIG_GUEST" 60 && GUEST_OK=1
+  wait_ping "$ORIG_GUEST" 30 && GUEST_OK=1
   if [[ "$GUEST_OK" == "0" ]]; then
     echo "原始地址不通，试 $NEW_GUEST"
     wait_ping "$NEW_GUEST" 12 && GUEST_OK=2
