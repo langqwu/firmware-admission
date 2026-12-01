@@ -32,7 +32,9 @@ def _ids(plan):
 
 def test_stub_plan_has_full_topology_in_order():
     plan = build_command_plan(_campus(), "run-1")
-    assert _ids(plan)[:11] == [
+    ids = _ids(plan)
+    topology = [item for item in ids if item != "cert-gen"]
+    assert topology[:11] == [
         "mkdir-pcap",
         "netns-add",
         "veth-add",
@@ -45,6 +47,7 @@ def test_stub_plan_has_full_topology_in_order():
         "veth-guest-up",
         "ns-default-route",
     ]
+    assert ids.index("cert-gen") < ids.index("netns-add")
     assert plan.metadata["mode"] == "stub"
     assert plan.metadata["namespace"].startswith("admission-run-1-")
     assert plan.metadata["host_ip"] == "192.168.0.2"
@@ -69,11 +72,12 @@ def test_stub_plan_has_dns_http_nft_capture_and_probes():
     ids = _ids(plan)
     assert "dnsmasq" in ids
     assert "sink-http-http" in ids
-    assert ids[-4:] == [
-        "capture",
+    assert ids[-5:] == [
         "probe-dns-1-api.vendor.example",
         "probe-dns-2-telemetry.thirdparty",
-        "probe-sink-http",
+        "probe-sink-ntp-ntp",
+        "probe-sink-http-http",
+        "probe-sink-https-https",
     ]
     assert ids.index("capture") < ids.index("probe-dns-1-api.vendor.example")
     dnsmasq = next(c for c in plan.commands if c.id == "dnsmasq")
@@ -145,14 +149,38 @@ def test_dns_hosts_differ_between_scenarios():
         "telemetry.thirdparty.example",
         "update.vendor.example",
     )
-    assert campus.deferred_services == ("ntp", "https")
-    assert enterprise.deferred_services == ("ntp", "https")
+    assert campus.deferred_services == ()
+    assert enterprise.deferred_services == ()
 
 
-def test_scenario_services_beyond_dns_http_are_deferred():
+def test_plan_contains_https_and_ntp_services():
+    plan = build_command_plan(_campus(), "run-1")
+    commands = {command.id: command for command in plan.commands}
+    assert "sink-https-https" in commands
+    assert "sink-ntp-ntp" in commands
+    assert "cert-gen" in commands
+    https = commands["sink-https-https"]
+    assert https.argv[:4] == ("python3", "-m", "src.shadownet.services", "https")
+    assert "--cert" in https.argv and https.argv[https.argv.index("--cert") + 1].endswith(
+        "certs/cert.pem"
+    )
+    order = _ids(plan)
+    assert order.index("cert-gen") < order.index("sink-https-https")
+    assert order.index("sink-ntp-ntp") < order.index("probe-sink-ntp-ntp")
+
+
+def test_probes_do_not_require_dig():
+    plan = build_command_plan(_campus(), "run-1")
+    for command in plan.commands:
+        assert command.argv[0] != "dig"
+    dns_probe = next(c for c in plan.commands if c.id.startswith("probe-dns-1"))
+    assert dns_probe.argv[3] == "dns-probe"
+    assert dns_probe.namespace is not None
+
+
+def test_all_scenario_service_kinds_are_handled():
     logical = build_logical_plan(_campus(), "run-1")
-    assert "ntp" in logical.deferred_services
-    assert "https" in logical.deferred_services
+    assert logical.deferred_services == ()
 
 
 def test_invalid_run_id_rejected():

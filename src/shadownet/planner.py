@@ -34,7 +34,7 @@ __all__ = [
 DEFAULT_OUTPUT_DIR = Path("materials/shadownet/runs")
 DEFAULT_PCAP_DIR = Path("data/shadownet")
 
-_HANDLED_SERVICE_KINDS = frozenset({"dns", "http"})
+_HANDLED_SERVICE_KINDS = frozenset({"dns", "http", "https", "ntp"})
 
 
 @dataclass(frozen=True)
@@ -50,6 +50,9 @@ class LogicalPlan:
     sink_ip: str
     prefix: int
     pcap_path: str
+    cert_dir: str
+    cert_path: str
+    key_path: str
     nft_table: str
     dns_hosts: tuple[str, ...]
     deferred_services: tuple[str, ...]
@@ -66,6 +69,9 @@ class LogicalPlan:
             "sink_ip": self.sink_ip,
             "prefix": self.prefix,
             "pcap_path": self.pcap_path,
+            "cert_dir": self.cert_dir,
+            "cert_path": self.cert_path,
+            "key_path": self.key_path,
             "nft_table": self.nft_table,
             "dns_hosts": list(self.dns_hosts),
             "deferred_services": list(self.deferred_services),
@@ -158,6 +164,7 @@ def build_logical_plan(
     host_iface = _check_iface(tap, "tap") if tap is not None else f"admh{digest[:8]}"
     guest_iface = None if tap is not None else f"admg{digest[:8]}"
     pcap = Path(pcap_path) if pcap_path is not None else DEFAULT_PCAP_DIR / run_id / "capture.pcap"
+    cert_dir = pcap.parent / "certs"
     return LogicalPlan(
         run_id=run_id,
         scenario=scenario,
@@ -170,6 +177,9 @@ def build_logical_plan(
         sink_ip=scenario.guest.sink_ip,
         prefix=scenario.guest.prefix,
         pcap_path=pcap.as_posix(),
+        cert_dir=cert_dir.as_posix(),
+        cert_path=(cert_dir / "cert.pem").as_posix(),
+        key_path=(cert_dir / "key.pem").as_posix(),
         nft_table=f"admission_{digest[:8]}",
         dns_hosts=_dns_hosts(scenario),
         deferred_services=_deferred_services(scenario),
@@ -198,12 +208,124 @@ def _idempotent(cid: str, script: str) -> PlannedCommand:
     return PlannedCommand(id=cid, argv=("sh", "-c", script), timeout_s=15)
 
 
-def _http_services(scenario: Scenario) -> tuple[ServiceSpec, ...]:
-    return tuple(service for service in scenario.services if service.kind == "http")
+_SINK_KINDS = ("http", "https", "ntp")
+
+
+def _sink_services(scenario: Scenario) -> tuple[ServiceSpec, ...]:
+    return tuple(service for service in scenario.services if service.kind in _SINK_KINDS)
 
 
 def _log_path(pcap_path: str, name: str) -> str:
     return (Path(pcap_path).parent / f"{name}.log").as_posix()
+
+
+def _cert_command(logical: LogicalPlan) -> PlannedCommand:
+    hosts = ",".join(logical.dns_hosts) or "shadownet.local"
+    return _cmd(
+        "cert-gen",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "cert",
+        "--out-dir",
+        logical.cert_dir,
+        "--hosts",
+        hosts,
+        timeout_s=60,
+    )
+
+
+def _service_command(logical: LogicalPlan, service: ServiceSpec) -> PlannedCommand:
+    """假服务自身把 JSONL 写入 --log；因此不设 artifact，避免 spawn 时截断日志。
+
+    stub 只有一对 veth + 一个 sink IP，服务一律绑在 sink IP 上；
+    场景里的 listen（如 10.99.0.53）描述的是理想分段，当前拓扑不可达。
+    """
+    log_path = _log_path(logical.pcap_path, f"{service.kind}-{service.name}")
+    argv = [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        service.kind,
+        "--bind",
+        logical.sink_ip,
+        "--port",
+        str(service.port),
+        "--log",
+        log_path,
+    ]
+    if service.kind == "https":
+        argv.extend(["--cert", logical.cert_path, "--key", logical.key_path])
+    return _cmd(
+        f"sink-{service.kind}-{service.name}", *argv, kind="background", timeout_s=None
+    )
+
+
+def _probe_commands(logical: LogicalPlan) -> list[PlannedCommand]:
+    """stub 模式下自测：DNS 解析、HTTP/HTTPS/NTP 应答是否真的通。"""
+    assert logical.namespace is not None
+    probes: list[PlannedCommand] = []
+    for index, host in enumerate(logical.dns_hosts, start=1):
+        probes.append(
+            _cmd(
+                f"probe-dns-{index}-{_slug(host, 20)}",
+                "python3",
+                "-m",
+                "src.shadownet.services",
+                "dns-probe",
+                "--server",
+                logical.host_ip,
+                "--name",
+                host,
+                "--timeout",
+                "3",
+                namespace=logical.namespace,
+                timeout_s=10,
+            )
+        )
+    vhost = logical.dns_hosts[0] if logical.dns_hosts else logical.sink_ip
+    for service in _sink_services(logical.scenario):
+        if service.kind == "ntp":
+            probes.append(
+                _cmd(
+                    f"probe-sink-{service.kind}-{service.name}",
+                    "python3",
+                    "-m",
+                    "src.shadownet.services",
+                    "ntp-probe",
+                    "--server",
+                    logical.sink_ip,
+                    "--timeout",
+                    "3",
+                    namespace=logical.namespace,
+                    timeout_s=10,
+                )
+            )
+            continue
+        scheme = "https" if service.kind == "https" else "http"
+        extra = ["-k"] if scheme == "https" else []
+        # --resolve 让请求带上真实 Host/SNI，而不是裸 IP
+        probes.append(
+            _cmd(
+                f"probe-sink-{service.kind}-{service.name}",
+                "curl",
+                "-sS",
+                "-f",
+                *extra,
+                "-o",
+                "/dev/null",
+                "-w",
+                "%{http_code}",
+                "--max-time",
+                "5",
+                "--resolve",
+                f"{vhost}:{service.port}:{logical.sink_ip}",
+                f"{scheme}://{vhost}:{service.port}/",
+                namespace=logical.namespace,
+                timeout_s=10,
+            )
+        )
+    return probes
 
 
 def render_command_plan(logical: LogicalPlan) -> CommandPlan:
@@ -213,6 +335,8 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
     commands: list[PlannedCommand] = [
         _cmd("mkdir-pcap", "mkdir", "-p", pcap_dir.as_posix()),
     ]
+    if any(service.kind == "https" for service in logical.scenario.services):
+        commands.append(_cert_command(logical))
 
     if logical.mode == "stub":
         assert logical.guest_iface is not None
@@ -329,21 +453,8 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
         )
     )
 
-    for service in _http_services(logical.scenario):
-        commands.append(
-            _cmd(
-                f"sink-http-{service.name}",
-                "python3",
-                "-m",
-                "http.server",
-                str(service.port),
-                "--bind",
-                service.listen,
-                kind="background",
-                timeout_s=None,
-                artifact=_log_path(logical.pcap_path, f"http-{service.name}"),
-            )
-        )
+    for service in _sink_services(logical.scenario):
+        commands.append(_service_command(logical, service))
 
     commands.extend(
         [
@@ -402,40 +513,7 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
     )
 
     if logical.mode == "stub":
-        for index, host in enumerate(logical.dns_hosts, start=1):
-            commands.append(
-                _cmd(
-                    f"probe-dns-{index}-{_slug(host, 20)}",
-                    "dig",
-                    "+short",
-                    "+time=2",
-                    "+tries=1",
-                    f"@{logical.host_ip}",
-                    host,
-                    namespace=namespace,
-                    timeout_s=5,
-                )
-            )
-        http_services = _http_services(logical.scenario)
-        if http_services:
-            service = http_services[0]
-            commands.append(
-                _cmd(
-                    "probe-sink-http",
-                    "curl",
-                    "-sS",
-                    "-f",
-                    "-o",
-                    "/dev/null",
-                    "-w",
-                    "%{http_code}",
-                    "--max-time",
-                    "5",
-                    f"http://{service.listen}:{service.port}/",
-                    namespace=namespace,
-                    timeout_s=10,
-                )
-            )
+        commands.extend(_probe_commands(logical))
 
     teardown: list[PlannedCommand] = []
     if logical.mode == "stub":
