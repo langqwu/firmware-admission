@@ -1,0 +1,45 @@
+# 运行时 flow → 证据的映射规则（SN-6）
+# 每条规则：命中 host_class 且 require 的信号齐全时，产出对应 check_code 的证据。
+# 规则按顺序匹配，同一 (check_code, host) 只取第一条命中的规则（强规则在前）。
+version: 1
+
+rules:
+  - id: cloud-endpoint-observed
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    host_class: allowed
+    require: [dns, tcp, app_response]
+    level: E1
+    confidence: 0.9
+    note: 允许清单内的云端端点，DNS + TCP + 应用响应齐全
+
+  - id: cloud-endpoint-partial
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    host_class: allowed
+    require: [dns]
+    level: E2
+    confidence: 0.7
+    note: 只观测到域名解析，未见连接或响应
+
+  - id: plaintext-http
+    check_code: EGRESS_PLAINTEXT_CHANNEL
+    host_class: any
+    require: [http_request]
+    level: E1
+    confidence: 0.9
+    note: 明文 HTTP 请求被完整观测
+
+  - id: unregistered-third-party
+    check_code: EGRESS_UNREGISTERED_THIRD_PARTY
+    host_class: unknown
+    require: [dns, tcp]
+    level: E1
+    confidence: 0.9
+    note: 场景 allow/deny 清单外的第三方域名被连接
+
+  - id: denied-endpoint-contact
+    check_code: EGRESS_UNREGISTERED_THIRD_PARTY
+    host_class: denied
+    require: [dns, tcp]
+    level: E1
+    confidence: 0.95
+    note: 场景显式拒绝的端点仍被连接
