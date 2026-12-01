@@ -37,7 +37,19 @@ residue() {
   echo "# SN-4 stub smoke $(date -Is)"
   echo "ns=$NS hif=$HIF host=$HOST sink=$SINK vhost=$VHOST"
   echo
-  echo "## 0. 前置残留"
+  echo "## 0. 依赖检查"
+  if ! python3 -c "import yaml" 2>/dev/null; then
+    echo "缺少 python3-yaml（requirements.txt 已声明），尝试安装…"
+    DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-yaml 2>&1 | tail -3
+    python3 -c "import yaml" 2>/dev/null || {
+      echo "包列表可能过期，先 update 再装"
+      DEBIAN_FRONTEND=noninteractive apt-get update -q 2>&1 | tail -2
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-yaml 2>&1 | tail -3
+    }
+  fi
+  python3 -c "import yaml; print('yaml', yaml.__version__)" 2>&1
+  echo
+  echo "## 0.1 前置残留"
   residue
 
   echo
@@ -76,9 +88,21 @@ residue() {
   echo "## 3. teardown 后残留（应全 0）"
   residue
   echo "--- 遗留进程"; pgrep -af 'shadownet.services|dnsmasq|tcpdump' | grep -v pgrep || echo "无"
+
+  echo
+  echo "## 4. flows 解析（SN-5）"
+  if [[ -s "$PCAP" ]]; then
+    python3 -m src.shadownet.capture "$PCAP" --out "$RUNDIR/flows.jsonl" --summary
+    echo "flows.jsonl 行数: $(wc -l < "$RUNDIR/flows.jsonl" 2>/dev/null || echo 0)"
+    echo "--- 前 3 条 flow"
+    head -3 "$RUNDIR/flows.jsonl" 2>/dev/null
+  else
+    echo "无 pcap，跳过 flows 解析"
+  fi
+
   echo
   echo "## 结论 replay_exit=$RC"
 } > "$LOG" 2>&1
 
 echo "written: $LOG"
-grep -E "^(http|https)=|SNI 明文|netns:|结论|\[replay\]" "$LOG"
+grep -E "^(http|https)=|SNI 明文|netns:|结论|\[replay\]|flows\"|flows.jsonl 行数" "$LOG"
