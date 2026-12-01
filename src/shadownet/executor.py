@@ -42,11 +42,17 @@ class ProcessHandle:
     log_handle: TextIO | None = None
 
     def stop(self, grace_s: float = 3.0) -> CommandResult:
+        """主动停止后台进程。
+
+        区分两种情况：我们自己把它停掉（不管它退 0 还是 5，都是成功收工），
+        和它在我们动手前就已经死了（那才是异常，保留退出码供排查）。
+        """
         process = self.process
         returncode = 0
+        was_running = process is not None and process.poll() is None
         try:
             if process is not None:
-                if process.poll() is None:
+                if was_running:
                     try:
                         if os.name == "posix":
                             process.send_signal(signal.SIGINT)
@@ -59,10 +65,11 @@ class ProcessHandle:
                             process.wait(timeout=grace_s)
                         except Exception:
                             pass
-                # 被信号终止时 returncode 为负（如 SIGINT=-2）；这是我们主动收工，
-                # 不是失败，否则每次 teardown 都会被判成 error。
-                code = process.returncode if process.returncode is not None else 0
-                returncode = code if code >= 0 else 0
+                if was_running:
+                    returncode = 0
+                else:
+                    code = process.returncode if process.returncode is not None else 0
+                    returncode = code if code >= 0 else 0
         finally:
             if self.log_handle is not None:
                 self.log_handle.close()

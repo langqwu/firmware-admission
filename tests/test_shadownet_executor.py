@@ -201,3 +201,87 @@ def test_planned_command_validation():
         PlannedCommand(id="x", argv=())
     with pytest.raises(ValueError):
         PlannedCommand(id="x", argv=("echo",), kind="weird")
+
+
+class _FakeProcess:
+    def __init__(self, running: bool, code: int):
+        self._running = running
+        self.returncode = code
+        self.signals = []
+
+    def poll(self):
+        return None if self._running else self.returncode
+
+    def send_signal(self, sig):
+        self.signals.append(sig)
+        self._running = False
+
+    def terminate(self):
+        self.send_signal("terminate")
+
+    def wait(self, timeout=None):
+        return self.returncode
+
+    def kill(self):
+        self.send_signal("kill")
+
+
+def test_stop_running_process_is_not_failure_even_with_nonzero_exit():
+    """dnsmasq 被 SIGINT 停掉会退 5；这是我们主动收工，不能判成失败。"""
+    from src.shadownet.executor import ProcessHandle
+
+    process = _FakeProcess(running=True, code=5)
+    handle = ProcessHandle(id="dnsmasq", argv=("dnsmasq",), process=process)
+    result = handle.stop()
+    assert result.returncode == 0
+    assert process.signals  # POSIX 下是 SIGINT，Windows 下是 terminate
+
+
+def test_stop_already_dead_process_keeps_exit_code():
+    from src.shadownet.executor import ProcessHandle
+
+    process = _FakeProcess(running=False, code=1)
+    handle = ProcessHandle(id="http", argv=("python3",), process=process)
+    assert handle.stop().returncode == 1
+
+
+class _FakeProcess:
+    def __init__(self, running: bool, code: int):
+        self._running = running
+        self.returncode = code
+        self.signals = []
+
+    def poll(self):
+        return None if self._running else self.returncode
+
+    def send_signal(self, sig):
+        self.signals.append(sig)
+        self._running = False
+
+    def terminate(self):
+        self.send_signal("terminate")
+
+    def wait(self, timeout=None):
+        return self.returncode
+
+    def kill(self):
+        self.send_signal("kill")
+
+
+def test_stop_running_process_is_not_failure_even_with_nonzero_exit():
+    """dnsmasq 被 SIGINT 停掉会退 5；这是我们主动收工，不能判成失败。"""
+    from src.shadownet.executor import ProcessHandle
+
+    process = _FakeProcess(running=True, code=5)
+    handle = ProcessHandle(id="dnsmasq", argv=("dnsmasq",), process=process)
+    result = handle.stop()
+    assert result.returncode == 0
+    assert process.signals  # POSIX 下是 SIGINT，Windows 下是 terminate
+
+
+def test_stop_already_dead_process_keeps_exit_code():
+    from src.shadownet.executor import ProcessHandle
+
+    process = _FakeProcess(running=False, code=1)
+    handle = ProcessHandle(id="http", argv=("python3",), process=process)
+    assert handle.stop().returncode == 1
