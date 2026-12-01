@@ -3,6 +3,7 @@
   "run_id": "cmp-campus",
   "scenario": "campus",
   "evidence_eligible": false,
+  "degraded": false,
   "artifacts": {
     "flows": "materials/shadownet/runs/cmp-campus/flows.jsonl",
     "flows_summary": "materials/shadownet/runs/cmp-campus/flows_summary.json",

@@ -24,6 +24,16 @@ cleanup_stale() {
   pkill -f 'tcpdump -i adm' 2>/dev/null || true
 }
 
+# stub 独占 192.168.0.2：FirmAE 的 tap 还在就先释放，否则地址冲突
+release_tap() {
+  ip link show tap2_0 >/dev/null 2>&1 || return 0
+  echo "[tap] 检测到 tap2_0，释放 FirmAE 以独占 192.168.0.2"
+  pkill -f 'scratch/2/run.sh' 2>/dev/null || true
+  pkill -f 'qemu-system' 2>/dev/null || true
+  sleep 2
+  ip link del tap2_0 2>/dev/null || true
+}
+
 residue() {
   echo "  netns: $(ip netns list | grep -c 'admission-')  veth: $(ip -o link show | grep -c 'admg\|admh')  nft: $(nft list tables 2>/dev/null | grep -c 'admission_')"
 }
@@ -67,6 +77,7 @@ export NS HIF SINK DENY UNK HOST VHOST TABLE OBS RUNDIR
   echo
   echo "## 0. 前置"
   cleanup_stale
+  release_tap
   residue
 
   echo
@@ -91,15 +102,19 @@ export NS HIF SINK DENY UNK HOST VHOST TABLE OBS RUNDIR
       probe allow collector.random.example 80 http "$UNK"
     done
     echo "--- nft 计数"
-    nft -j list table inet "$TABLE" > "$RUNDIR/nft.json" 2>&1 || true
-    python3 - "$RUNDIR/nft.json" <<PY
+    if nft -j list table inet "$TABLE" > "$RUNDIR/nft.json" 2> "$RUNDIR/nft.err"; then
+      python3 - "$RUNDIR/nft.json" <<PY
 import json, sys
 from src.shadownet.enforce import parse_nft_counters
 counters = parse_nft_counters(open(sys.argv[1], encoding="utf-8").read())
 print(json.dumps(counters, ensure_ascii=False))
-for key in ("allow-dns", "allow-allowed", "deny-denied", "deny-unknown"):
+for key in ("allow-dns", "allow-allowed", "allow-ntp", "deny-denied", "deny-unknown"):
     print(f"  counter[{key}] = {counters.get(key)}")
 PY
+      [[ $? -eq 0 ]] || echo "nft 计数解析失败（见 $RUNDIR/nft.json）"
+    else
+      echo "nft list 失败（见 $RUNDIR/nft.err），跳过计数解析"
+    fi
   ' bash "$SELF_DIR/replay_plan.sh" "$PLAN" 6
   RC=$?
   echo "[replay] exit=$RC"
@@ -134,3 +149,4 @@ PY
 
 echo "written: $LOG"
 grep -E "allowed_sink|\[allow\]|\[deny\]|rates:|netns:|结论|\[replay\]" "$LOG"
+exit "$RC"

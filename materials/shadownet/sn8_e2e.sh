@@ -20,6 +20,16 @@ cleanup_stale() {
   pkill -f 'tcpdump -i adm' 2>/dev/null || true
 }
 
+# stub 独占 192.168.0.2：FirmAE 的 tap 还在就先释放，否则地址冲突
+release_tap() {
+  ip link show tap2_0 >/dev/null 2>&1 || return 0
+  echo "[tap] 检测到 tap2_0，释放 FirmAE 以独占 192.168.0.2"
+  pkill -f 'scratch/2/run.sh' 2>/dev/null || true
+  pkill -f 'qemu-system' 2>/dev/null || true
+  sleep 2
+  ip link del tap2_0 2>/dev/null || true
+}
+
 residue() {
   echo "  netns: $(ip netns list | grep -c 'admission-')  veth: $(ip -o link show | grep -c 'admg\|admh')  nft: $(nft list tables 2>/dev/null | grep -c 'admission_')"
 }
@@ -30,6 +40,7 @@ START=$(date +%s)
   echo
   echo "## 0. 前置"
   cleanup_stale
+  release_tap
   residue
 
   echo

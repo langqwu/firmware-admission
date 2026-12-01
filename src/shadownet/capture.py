@@ -140,15 +140,6 @@ def _l4_proto(data: bytes) -> int | None:
     return data[offset + 9]
 
 
-def _l4_proto(data: bytes) -> int | None:
-    if len(data) < 14:
-        return None
-    offset = 18 if _u16(data, 12) == 0x8100 else 14
-    if len(data) < offset + 10:
-        return None
-    return data[offset + 9]
-
-
 def _decode_frame(data: bytes, frame: int, ts: float) -> Packet | None:
     try:
         return _decode_ipv4(data, frame, ts)

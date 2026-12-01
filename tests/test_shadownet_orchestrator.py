@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
 from src.shadownet.cli import main
-from src.shadownet.executor import DryRunRunner
+from src.shadownet.executor import DryRunRunner, ProcessHandle
 from src.shadownet.orchestrator import (
     RunOptions,
     firmware_from_anchors,
@@ -143,50 +144,66 @@ def test_static_evidence_is_merged_with_runtime(tmp_path):
     assert summary["decision_basis"] == "static+runtime"
 
 
-def test_tap_mode_counts_as_device_tap(tmp_path):
+class _FailingRunner:
+    def run(self, command):
+        return SimpleNamespace(id=command.id, returncode=1, stdout="", stderr="boom")
+
+    def spawn(self, command):
+        stop = lambda: SimpleNamespace(
+            id=command.id, argv=command.argv, returncode=0, stdout="", stderr=""
+        )
+        return SimpleNamespace(id=command.id, argv=command.argv, stop=stop)
+
+
+def test_failed_run_is_degraded_and_still_writes_decision(tmp_path):
+    summary = run(_options(tmp_path, mode="netns"), runner=_FailingRunner())
+    assert summary["schema"] == "shadownet.run/2"
+    assert summary["ok"] is False
+    assert summary["degraded"] is True
+    assert summary["evidence_eligible"] is False
+    assert summary["replay"] == {"skipped": True, "reason": "前置步骤失败，未回放"}
+    assert "decision" in summary
+    out = tmp_path / "runs" / "t1"
+    assert (out / "decision.json").exists()
+    contract = json.loads((out / "contract.json").read_text(encoding="utf-8"))
+    assert contract["degraded"] is True
+    assert contract["evidence_eligible"] is False
+
+
+def test_failed_device_tap_run_is_not_evidence_eligible(tmp_path):
     summary = run(
-        _options(tmp_path, mode="netns", tap="tap2_0", firmware_id="A2"),
-        runner=DryRunRunner(),
+        _options(tmp_path, mode="netns", tap="tap2_0"),
+        runner=_FailingRunner(),
     )
-    assert summary["evidence_eligible"] is True
+    assert summary["degraded"] is True
+    assert summary["evidence_eligible"] is False
     assert summary["decision_basis"] == "device-tap"
 
 
-def test_static_evidence_is_merged_with_runtime(tmp_path):
-    static = tmp_path / "static.json"
-    static.write_text(
-        json.dumps(
-            [
-                {
-                    "id": "E-ST-A2-E3-001",
-                    "firmware_id": "A2",
-                    "check_code": "CRED_HARDCODED_SECRET",
-                    "level": "E3",
-                    "confidence": 0.3,
-                    "raw_ref": "static.json#1",
-                    "detail": "静态导出",
-                }
-            ]
-        ),
-        encoding="utf-8",
-    )
-    summary = run(
-        _options(tmp_path, mode="netns", tap="tap2_0", static_evidence=static),
-        runner=DryRunRunner(),
-    )
-    assert summary["evidence_stats"]["static"] == 1
-    assert summary["decision_basis"] == "static+runtime"
+class _DeadProcess:
+    returncode = 7
+
+    def poll(self):
+        return 7
 
 
-def test_stub_mode_rejects_address_conflict(tmp_path, monkeypatch):
-    """FirmAE 的 tap 占着 192.168.0.2 时，stub 必须直接报错而不是静默错绑。"""
-    from src.shadownet import orchestrator
+class _DeadSinkRunner:
+    """后台假服务一启动就退出（典型是端口被旧进程占用）。"""
 
-    monkeypatch.setattr(
-        orchestrator, "_stub_address_conflict", lambda logical: "192.168.0.2 已被 tap2_0 占用"
-    )
-    with pytest.raises(ValueError, match="地址冲突"):
-        run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
+    def run(self, command):
+        return SimpleNamespace(id=command.id, returncode=0, stdout="", stderr="")
+
+    def spawn(self, command):
+        return ProcessHandle(id=command.id, argv=command.argv, process=_DeadProcess())
+
+
+def test_dead_background_service_fails_readiness_gate(tmp_path):
+    summary = run(_options(tmp_path, mode="netns"), runner=_DeadSinkRunner())
+    assert summary["ok"] is False
+    assert summary["degraded"] is True
+    assert "后台进程已退出" in summary["error"]
+    assert summary["evidence_eligible"] is False
+    assert summary["replay"] == {"skipped": True, "reason": "前置步骤失败，未回放"}
 
 
 def test_stub_mode_rejects_address_conflict(tmp_path, monkeypatch):

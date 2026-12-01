@@ -16,8 +16,10 @@
 | 置信度 | 0.9 | 0.9 | 否 |  |
 | 敞口 | 1.0 | 1.0 | 否 |  |
 | 运行时证据条数 | 2 | 4 | **是** |  |
+| 判定依据 | stub-self-test | stub-self-test | 否 | stub 自测流量不作设备结论 |
+| 放行规则 | permit tcp any host api.vendor.example eq 80 | permit tcp any host api.vendor.example eq 443；permit tcp any host update.vendor.example eq 80 | **是** | 同一固件，两场景可放行的端点不同 |
 | 策略规则条数 | 1 | 2 | **是** | 条数随场景放行清单变化 |
 
-共 15 个维度，其中 **11** 个不同。
+共 17 个维度，其中 **12** 个不同。
 
 > 口径：本表只读两次运行的 `run.json`，不含时间戳；输入相同则输出逐字一致。

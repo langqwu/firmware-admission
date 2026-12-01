@@ -17,6 +17,7 @@ from src.shadownet.services import (
     parse_dns_answer,
     serve_http,
     serve_https,
+    wait_listen,
 )
 
 HAS_OPENSSL = shutil.which("openssl") is not None
@@ -83,6 +84,29 @@ def test_https_service_logs_sni(tmp_path):
         json.loads(line)["event"] for line in log.read_text(encoding="utf-8").splitlines()
     ]
     assert "sni" in events
+
+
+def test_wait_listen_returns_once_port_is_listening():
+    server = serve_http("127.0.0.1", 0, None)
+    _start(server)
+    try:
+        port = server.server_address[1]
+        assert wait_listen([("127.0.0.1", port)], timeout=5.0) == []
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_wait_listen_reports_pending_port_after_timeout():
+    held = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    held.bind(("127.0.0.1", 0))
+    port = held.getsockname()[1]
+    try:
+        assert wait_listen([("127.0.0.1", port)], timeout=0.3, interval=0.05) == [
+            ("127.0.0.1", port)
+        ]
+    finally:
+        held.close()
 
 
 def test_ntp_reply_is_valid_server_response():

@@ -1,4 +1,5 @@
 {
+  "schema": "shadownet.run/2",
   "run_id": "cmp-enterprise",
   "mode": "netns",
   "executed": true,
@@ -6,7 +7,7 @@
   "profile": "enterprise_intranet",
   "evidence_eligible": false,
   "decision_basis": "stub-self-test",
-  "plan_commands": 39,
+  "plan_commands": 40,
   "scenario_facts": {
     "egress_default": "deny",
     "ingress_default": "deny",
@@ -23,6 +24,7 @@
   },
   "policy_table": "admission_3cb628ab",
   "ok": true,
+  "degraded": false,
   "error": null,
   "replay": {
     "allowed_total": 2,
@@ -76,6 +78,10 @@
       "bytes": 205
     },
     "allow-allowed": {
+      "packets": 32,
+      "bytes": 2673
+    },
+    "allow-ntp": {
       "packets": 1,
       "bytes": 76
     },
@@ -142,6 +148,10 @@
     ]
   },
   "policy_rules": 2,
+  "policy_rule_texts": [
+    "permit tcp any host api.vendor.example eq 443",
+    "permit tcp any host update.vendor.example eq 80"
+  ],
   "endpoints": 2,
   "firmware": null
 }

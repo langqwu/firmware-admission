@@ -103,6 +103,24 @@ def test_parse_nft_counters_by_comment():
     assert counters["allow-allowed"]["bytes"] == 180
 
 
+def test_policy_comments_are_unique_per_rule():
+    comments = [command.argv[-1] for command in build_policy_commands(_logical())[1:]]
+    assert len(comments) == len(set(comments))
+    assert '"allow-ntp"' in comments
+
+
+def test_ntp_counter_does_not_overwrite_allowed_counter():
+    payload = {
+        "nftables": [
+            {"rule": {"comment": "allow-allowed", "counter": {"packets": 3, "bytes": 180}}},
+            {"rule": {"comment": "allow-ntp", "counter": {"packets": 9, "bytes": 900}}},
+        ]
+    }
+    counters = parse_nft_counters(json.dumps(payload))
+    assert counters["allow-allowed"]["packets"] == 3
+    assert counters["allow-ntp"]["packets"] == 9
+
+
 def test_parse_nft_counters_ignores_rules_without_counter():
     payload = {"nftables": [{"rule": {"expr": [{"comment": "x"}]}}]}
     assert parse_nft_counters(json.dumps(payload)) == {}
@@ -142,26 +160,6 @@ def test_rollback_is_idempotent_command():
 
 def test_enforce_exports_stable():
     assert enforce.COMMENT_DENY_DENIED == "deny-denied"
-
-
-def test_replay_commands_prefix_namespace_once():
-    """回归：循环变量曾把 netns 前缀覆盖成 "allow"/"deny" 两个字符串。"""
-    logical = _logical()
-    commands = replay_commands(logical, rounds=1)
-    assert commands
-    for command in commands:
-        assert command.argv[:5] == ("ip", "netns", "exec", logical.namespace, "curl")
-        assert command.argv[-1].startswith("http://")
-    assert [c.id for c in commands] == [
-        "replay-allow-api.vendor.example-r1",
-        "replay-deny-telemetry.thirdparty-r1",
-    ]
-
-
-def test_replay_commands_without_namespace():
-    logical = build_logical_plan(_campus(), "run-tap", tap="tap2_0")
-    commands = replay_commands(logical, rounds=1)
-    assert commands[0].argv[0] == "curl"
 
 
 def test_replay_commands_prefix_namespace_once():

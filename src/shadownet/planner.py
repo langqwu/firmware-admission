@@ -15,7 +15,6 @@ from typing import Any
 
 from src.shadownet.model import (
     CommandPlan,
-    EgressRule,
     PlannedCommand,
     Scenario,
     Segment,
@@ -314,6 +313,22 @@ def _sink_service_commands(logical: LogicalPlan) -> list[PlannedCommand]:
     return commands
 
 
+def _sink_ready_command(logical: LogicalPlan) -> PlannedCommand | None:
+    """等 HTTP/HTTPS 假服务真正在监听后再发探针，避免冷启动被误判成拦截。"""
+    addrs = [
+        f"{ip}:{service.port}"
+        for service in _sink_services(logical.scenario)
+        if service.kind != "ntp"
+        for _label, ip in _sink_targets(logical)
+    ]
+    if not addrs:
+        return None
+    argv = ["python3", "-m", "src.shadownet.services", "wait-listen"]
+    for addr in dict.fromkeys(addrs):
+        argv.extend(["--addr", addr])
+    return _cmd("sink-ready", *argv, timeout_s=25)
+
+
 def _probe_commands(logical: LogicalPlan) -> list[PlannedCommand]:
     """stub 模式下自测：DNS 解析、HTTP/HTTPS/NTP 应答是否真的通。"""
     assert logical.namespace is not None
@@ -533,6 +548,9 @@ def render_command_plan(logical: LogicalPlan) -> CommandPlan:
     )
 
     commands.extend(_sink_service_commands(logical))
+    ready = _sink_ready_command(logical)
+    if ready is not None:
+        commands.append(ready)
 
     commands.extend(
         [

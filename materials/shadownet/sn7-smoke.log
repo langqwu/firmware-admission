@@ -1,4 +1,4 @@
-# SN-7 策略回放 2026-12-01T10:25:07+08:00
+# SN-7 策略回放 2026-12-01T15:17:17+08:00
 allowed_sink=192.168.0.250 deny_sink=192.168.0.251 unknown_sink=192.168.0.252 table=admission_0ca59977
 
 ## 0. 前置
@@ -28,12 +28,14 @@ allowed_sink=192.168.0.250 deny_sink=192.168.0.251 unknown_sink=192.168.0.252 ta
 [bg ] python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
 [bg ] python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-deny.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
 [bg ] python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/https-https-unknown.log --cert /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/cert.pem --key /mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/certs/key.pem &
+[fg ] python3 -m src.shadownet.services wait-listen --addr 192.168.0.250:80 --addr 192.168.0.251:80 --addr 192.168.0.252:80 --addr 192.168.0.250:443 --addr 192.168.0.251:443 --addr 192.168.0.252:443
+{"event": "wait-listen", "ok": true, "pending": []}
 [fg ] nft add table inet admission_0ca59977
 [fg ] nft 'add chain inet admission_0ca59977 forward { type filter hook forward priority 0; policy accept; }'
 [fg ] nft 'add chain inet admission_0ca59977 input { type filter hook input priority -10; policy accept; }'
 [fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 udp dport 53 counter accept comment '"allow-dns"'
 [fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '"allow-allowed"'
-[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-allowed"'
+[fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-ntp"'
 [fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.251/32 counter drop comment '"deny-denied"'
 [fg ] nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.252/32 counter accept comment '"deny-unknown"'
 [fg ] nft add rule inet admission_0ca59977 forward iifname admh0ca59977 counter drop
@@ -52,24 +54,26 @@ allowed_sink=192.168.0.250 deny_sink=192.168.0.251 unknown_sink=192.168.0.252 ta
 --- round 1
   [allow] http://api.vendor.example -> code=200 blocked=0
   [allow] https://api.vendor.example -> code=200 blocked=0
-  [deny] http://telemetry.thirdparty.example -> code=000000 blocked=1
+  [deny] http://telemetry.thirdparty.example -> code=000 blocked=1
   [allow] http://collector.random.example -> code=200 blocked=0
 --- round 2
   [allow] http://api.vendor.example -> code=200 blocked=0
   [allow] https://api.vendor.example -> code=200 blocked=0
-  [deny] http://telemetry.thirdparty.example -> code=000000 blocked=1
+  [deny] http://telemetry.thirdparty.example -> code=000 blocked=1
   [allow] http://collector.random.example -> code=200 blocked=0
 --- round 3
   [allow] http://api.vendor.example -> code=200 blocked=0
   [allow] https://api.vendor.example -> code=200 blocked=0
-  [deny] http://telemetry.thirdparty.example -> code=000000 blocked=1
+  [deny] http://telemetry.thirdparty.example -> code=000 blocked=1
   [allow] http://collector.random.example -> code=200 blocked=0
 --- nft 计数
-Traceback (most recent call last):
-  File "/mnt/e/dsh_talking/firmware-admission/data/shadownet/sn7-campus/nft.json", line 1, in <module>
-    {"nftables": [{"metainfo": {"version": "1.0.2", "release_name": "Lester Gooch", "json_schema_version": 1}}, {"table": {"family": "inet", "name": "admission_0ca59977", "handle": 7}}, {"chain": {"family": "inet", "table": "admission_0ca59977", "name": "forward", "handle": 1, "type": "filter", "hook": "forward", "prio": 0, "policy": "accept"}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "forward", "handle": 9, "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"counter": {"packets": 0, "bytes": 0}}, {"drop": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "forward", "handle": 10, "expr": [{"match": {"op": "==", "left": {"meta": {"key": "oifname"}}, "right": "admh0ca59977"}}, {"counter": {"packets": 0, "bytes": 0}}, {"drop": null}]}}, {"chain": {"family": "inet", "table": "admission_0ca59977", "name": "input", "handle": 2, "type": "filter", "hook": "input", "prio": -10, "policy": "accept"}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 3, "comment": "allow-dns", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "udp", "field": "dport"}}, "right": 53}}, {"counter": {"packets": 2, "bytes": 138}}, {"accept": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 5, "comment": "allow-allowed", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.250"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "tcp", "field": "dport"}}, "right": {"set": [80, 443]}}}, {"counter": {"packets": 72, "bytes": 7036}}, {"accept": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 6, "comment": "allow-allowed", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.250"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "udp", "field": "dport"}}, "right": 123}}, {"counter": {"packets": 1, "bytes": 76}}, {"accept": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 7, "comment": "deny-denied", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.251"}}, {"counter": {"packets": 6, "bytes": 360}}, {"drop": null}]}}, {"rule": {"family": "inet", "table": "admission_0ca59977", "chain": "input", "handle": 8, "comment": "deny-unknown", "expr": [{"match": {"op": "==", "left": {"meta": {"key": "iifname"}}, "right": "admh0ca59977"}}, {"match": {"op": "==", "left": {"payload": {"protocol": "ip", "field": "daddr"}}, "right": "192.168.0.252"}}, {"counter": {"packets": 21, "bytes": 1380}}, {"accept": null}]}}]}
-NameError: name 'null' is not defined
-[hook] rc=1
+{"allow-dns": {"packets": 2, "bytes": 138}, "allow-allowed": {"packets": 72, "bytes": 7036}, "allow-ntp": {"packets": 1, "bytes": 76}, "deny-denied": {"packets": 6, "bytes": 360}, "deny-unknown": {"packets": 21, "bytes": 1380}}
+  counter[allow-dns] = {'packets': 2, 'bytes': 138}
+  counter[allow-allowed] = {'packets': 72, 'bytes': 7036}
+  counter[allow-ntp] = {'packets': 1, 'bytes': 76}
+  counter[deny-denied] = {'packets': 6, 'bytes': 360}
+  counter[deny-unknown] = {'packets': 21, 'bytes': 1380}
+[hook] rc=0
 {"event": "listen", "kind": "ntp", "bind": "192.168.0.250", "port": 123}
 {"event": "listen", "kind": "http", "bind": "192.168.0.250", "port": 80}
 {"event": "listen", "kind": "http", "bind": "192.168.0.251", "port": 80}
@@ -85,15 +89,15 @@ NameError: name 'null' is not defined
 ## 2. 回放统计
 expect=allow host=api.vendor.example scheme=http code=200 blocked=0
 expect=allow host=api.vendor.example scheme=https code=200 blocked=0
-expect=deny host=telemetry.thirdparty.example scheme=http code=000000 blocked=1
+expect=deny host=telemetry.thirdparty.example scheme=http code=000 blocked=1
 expect=allow host=collector.random.example scheme=http code=200 blocked=0
 expect=allow host=api.vendor.example scheme=http code=200 blocked=0
 expect=allow host=api.vendor.example scheme=https code=200 blocked=0
-expect=deny host=telemetry.thirdparty.example scheme=http code=000000 blocked=1
+expect=deny host=telemetry.thirdparty.example scheme=http code=000 blocked=1
 expect=allow host=collector.random.example scheme=http code=200 blocked=0
 expect=allow host=api.vendor.example scheme=http code=200 blocked=0
 expect=allow host=api.vendor.example scheme=https code=200 blocked=0
-expect=deny host=telemetry.thirdparty.example scheme=http code=000000 blocked=1
+expect=deny host=telemetry.thirdparty.example scheme=http code=000 blocked=1
 expect=allow host=collector.random.example scheme=http code=200 blocked=0
 rates: {"allowed_total": 9, "allowed_blocked": 0, "denied_total": 3, "denied_passed": 0, "false_block_rate": 0.0, "miss_rate": 0.0}
 

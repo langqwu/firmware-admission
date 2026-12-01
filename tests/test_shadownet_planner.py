@@ -82,6 +82,17 @@ def test_stub_plan_has_dns_http_nft_capture_and_probes():
         "probe-sink-https-https",
     ]
     assert ids.index("capture") < ids.index("probe-dns-1-api.vendor.example")
+    ready = next(c for c in plan.commands if c.id == "sink-ready")
+    assert ids.index("sink-https-https") < ids.index("sink-ready") < ids.index("nft-table")
+    addrs = [ready.argv[i + 1] for i, item in enumerate(ready.argv) if item == "--addr"]
+    assert addrs == [
+        "192.168.0.250:80",
+        "192.168.0.251:80",
+        "192.168.0.252:80",
+        "192.168.0.250:443",
+        "192.168.0.251:443",
+        "192.168.0.252:443",
+    ]
     dnsmasq = next(c for c in plan.commands if c.id == "dnsmasq")
     assert dnsmasq.kind == "background"
     assert "--address=/#/192.168.0.252" in dnsmasq.argv

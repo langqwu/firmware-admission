@@ -152,7 +152,6 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
                 "port": flow.dport,
                 "scheme": "https" if flow.dport == 443 else "http",
                 "proto": flow.proto,
-                "proto": flow.proto,
                 "source": _source_of(flow),
             },
         )
@@ -162,7 +161,6 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
             profile["signals"].add("dns")
         elif flow.proto == "udp":
             profile["scheme"] = "udp" if flow.dport != 443 else profile["scheme"]
-            profile["scheme"] = "udp" if flow.dport != 443 else profile["scheme"]
             # 非 DNS 的 UDP 出向（NTP/SSDP 等）：域名靠 DNS 关联，端口是真实目的端口
             profile["signals"].add("udp")
             profile["l7_port"] = profile.get("l7_port") or flow.dport
@@ -170,7 +168,6 @@ def _host_profiles(flows: Sequence[Flow]) -> dict[str, dict[str, Any]]:
             profile["signals"].add("tcp")
             if flow.dport in (80, 443):
                 profile["l7_port"] = flow.dport
-                profile["scheme"] = "https" if flow.dport == 443 else "http"
                 profile["scheme"] = "https" if flow.dport == 443 else "http"
             if flow.response_seen and flow.bytes > 0:
                 # 对端有数据回包（TLS 握手也算），但不代表应用层成功

@@ -13,6 +13,10 @@
       "bytes": 205
     },
     "allow-allowed": {
+      "packets": 32,
+      "bytes": 2673
+    },
+    "allow-ntp": {
       "packets": 1,
       "bytes": 76
     },

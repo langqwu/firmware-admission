@@ -1,4 +1,5 @@
 {
+  "schema": "shadownet.run/2",
   "run_id": "cmp-campus",
   "mode": "netns",
   "executed": true,
@@ -6,7 +7,7 @@
   "profile": "campus_guest",
   "evidence_eligible": false,
   "decision_basis": "stub-self-test",
-  "plan_commands": 38,
+  "plan_commands": 39,
   "scenario_facts": {
     "egress_default": "allow",
     "ingress_default": "deny",
@@ -22,6 +23,7 @@
   },
   "policy_table": "admission_5df00333",
   "ok": true,
+  "degraded": false,
   "error": null,
   "replay": {
     "allowed_total": 2,
@@ -63,6 +65,10 @@
       "bytes": 138
     },
     "allow-allowed": {
+      "packets": 32,
+      "bytes": 2667
+    },
+    "allow-ntp": {
       "packets": 1,
       "bytes": 76
     },
@@ -125,6 +131,9 @@
     ]
   },
   "policy_rules": 1,
+  "policy_rule_texts": [
+    "permit tcp any host api.vendor.example eq 80"
+  ],
   "endpoints": 1,
   "firmware": null
 }

@@ -38,6 +38,7 @@ __all__ = [
     "serve_http",
     "serve_ntp",
     "probe_dns",
+    "wait_listen",
     "probe_ntp",
 ]
 
@@ -155,7 +156,6 @@ def ntp_reply(request: bytes, *, receive_time: float | None = None) -> bytes:
 
 
 def serve_ntp(bind: str, port: int, log_path: str | Path | None = None) -> socket.socket:
-    log = JsonlLog(log_path)
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     sock.bind((bind, port))
@@ -268,6 +268,32 @@ def probe_ntp(server: str, *, port: int = 123, timeout: float = 3.0) -> bool:
     return data[24:32] == bytes(request[40:48])
 
 
+def _port_open(addr: str, port: int, *, timeout: float = 0.5) -> bool:
+    try:
+        with socket.create_connection((addr, port), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def wait_listen(
+    targets: list[tuple[str, int]], *, timeout: float = 15.0, interval: float = 0.2
+) -> list[tuple[str, int]]:
+    """轮询直到所有 TCP 端口可连；返回仍不可连的目标（空列表即全部就绪）。
+
+    假服务是后台进程，冷启动（尤其 /mnt/e 上的 Python 导入）可能慢于紧随其后的探针，
+    不等就发探针会把“还没起完”误判成“策略拦截”。
+    """
+    deadline = time.monotonic() + timeout
+    pending = list(targets)
+    while pending:
+        pending = [item for item in pending if not _port_open(*item)]
+        if not pending or time.monotonic() >= deadline:
+            break
+        time.sleep(interval)
+    return pending
+
+
 def _json_print(payload: dict) -> None:
     print(json.dumps(payload, ensure_ascii=False))
 
@@ -316,6 +342,10 @@ def main(argv: list[str] | None = None) -> int:
     ntp_probe.add_argument("--server", required=True)
     ntp_probe.add_argument("--port", type=int, default=123)
     ntp_probe.add_argument("--timeout", type=float, default=3.0)
+
+    wait = sub.add_parser("wait-listen")
+    wait.add_argument("--addr", action="append", required=True, help="ip:port，可重复")
+    wait.add_argument("--timeout", type=float, default=15.0)
 
     args = parser.parse_args(argv)
 
@@ -371,6 +401,24 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         _json_print({"event": "ntp-probe", "ok": ok})
         return 0 if ok else 1
+
+    if args.command == "wait-listen":
+        targets: list[tuple[str, int]] = []
+        for item in args.addr:
+            host, _, port = item.rpartition(":")
+            if not host or not port.isdigit():
+                _json_print({"event": "wait-listen", "ok": False, "error": f"非法地址: {item}"})
+                return 2
+            targets.append((host, int(port)))
+        pending = wait_listen(targets, timeout=args.timeout)
+        _json_print(
+            {
+                "event": "wait-listen",
+                "ok": not pending,
+                "pending": [f"{host}:{port}" for host, port in pending],
+            }
+        )
+        return 0 if not pending else 1
 
     return 2
 

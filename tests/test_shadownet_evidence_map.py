@@ -215,21 +215,3 @@ def test_udp_flow_yields_udp_endpoint_and_rule():
     assert endpoints[0].scheme == "udp"
     policy = build_policy("A2", endpoints, rollback_ref="nft delete table inet x")
     assert "permit udp any host ntp1.vendor.example eq 123" in policy.rules
-
-
-def test_udp_flow_yields_udp_endpoint_and_rule():
-    flows = [
-        _dns_flow(1, "ntp1.vendor.example"),
-        _flow(2, proto="udp", dport=123, domain="ntp1.vendor.example", bytes=48),
-    ]
-    evidence, _stats = _evidence(flows)
-    assert len(evidence) == 1
-    assert evidence[0].level.value == "E2"
-    assert "udp://ntp1.vendor.example:123" in evidence[0].detail
-
-    from src.policy import build_policy, endpoints_from_evidence
-
-    endpoints = endpoints_from_evidence(evidence)
-    assert endpoints[0].scheme == "udp"
-    policy = build_policy("A2", endpoints, rollback_ref="nft delete table inet x")
-    assert "permit udp any host ntp1.vendor.example eq 123" in policy.rules

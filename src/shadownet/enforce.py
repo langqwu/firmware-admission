@@ -22,6 +22,7 @@ from src.shadownet.planner import LogicalPlan
 __all__ = [
     "COMMENT_ALLOW_DNS",
     "COMMENT_ALLOW_ENDPOINTS",
+    "COMMENT_ALLOW_NTP",
     "COMMENT_DENY_DENIED",
     "COMMENT_DENY_UNKNOWN",
     "ReplayObservation",
@@ -33,6 +34,7 @@ __all__ = [
 
 COMMENT_ALLOW_DNS = "allow-dns"
 COMMENT_ALLOW_ENDPOINTS = "allow-allowed"
+COMMENT_ALLOW_NTP = "allow-ntp"
 COMMENT_DENY_DENIED = "deny-denied"
 COMMENT_DENY_UNKNOWN = "deny-unknown"
 
@@ -88,7 +90,7 @@ def build_policy_commands(logical: LogicalPlan) -> list[PlannedCommand]:
             table=table,
             match=["ip", "daddr", f"{logical.sink_ip}/32", "udp", "dport", "123"],
             action="accept",
-            comment=COMMENT_ALLOW_ENDPOINTS,
+            comment=COMMENT_ALLOW_NTP,
         ),
         _rule(
             "nft-deny-denied",

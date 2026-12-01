@@ -21,14 +21,6 @@ release_tap() {
   ip link del tap2_0 2>/dev/null || true
 }
 
-release_tap() {
-  # FirmAE 的 tap 会一直占着 192.168.0.2，stub 再绑同一地址会让 dnsmasq 绑错网卡
-  pkill -f 'scratch/2/run.sh' 2>/dev/null || true
-  pkill -f 'qemu-system' 2>/dev/null || true
-  sleep 2
-  ip link del tap2_0 2>/dev/null || true
-}
-
 cleanup_stale() {
   pkill -f 'src.shadownet.services (http|https|ntp)' 2>/dev/null || true
   pkill -f 'dnsmasq .*--listen-address=192.168.0.2' 2>/dev/null || true

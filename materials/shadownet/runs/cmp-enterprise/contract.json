@@ -3,6 +3,7 @@
   "run_id": "cmp-enterprise",
   "scenario": "enterprise",
   "evidence_eligible": false,
+  "degraded": false,
   "artifacts": {
     "flows": "materials/shadownet/runs/cmp-enterprise/flows.jsonl",
     "flows_summary": "materials/shadownet/runs/cmp-enterprise/flows_summary.json",

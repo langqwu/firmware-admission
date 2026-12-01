@@ -1,0 +1,5 @@
+target-version = "py310"
+
+[lint]
+# F = pyflakes（未使用导入/变量、重复定义、未定义名）；E9 = 语法类错误
+select = ["F", "E9"]

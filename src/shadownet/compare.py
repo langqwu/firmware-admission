@@ -34,14 +34,9 @@ def load_summary(run_dir: str | Path) -> dict[str, Any]:
 
 
 def _policy_text(summary: dict[str, Any]) -> str:
-    rules = summary.get("policy_rule_texts")
-    if not rules:
-        return "（无放行规则）"
-    return "；".join(rules)
-
-
-def _policy_text(summary: dict[str, Any]) -> str:
-    rules = summary.get("policy_rule_texts")
+    if "policy_rule_texts" not in summary:
+        return "（归档缺少该字段）"
+    rules = summary["policy_rule_texts"]
     if not rules:
         return "（无放行规则）"
     return "；".join(rules)
@@ -111,9 +106,14 @@ def compare_summaries(
             _text(right_facts.get("required_checks")),
         ),
     ]
+    left_decision = left.get("decision")
+    right_decision = right.get("decision")
     for key, label in (("verdict", "判定"), ("confidence", "置信度"), ("exposure", "敞口")):
-        left_value = (left.get("decision") or {}).get(key)
-        right_value = (right.get("decision") or {}).get(key)
+        if not isinstance(left_decision, dict) or not isinstance(right_decision, dict):
+            rows.append(ComparisonRow(label, "（归档缺少该字段）", "（归档缺少该字段）"))
+            continue
+        left_value = left_decision.get(key)
+        right_value = right_decision.get(key)
         if isinstance(left_value, float):
             left_value = round(left_value, 3)
         if isinstance(right_value, float):
@@ -144,28 +144,21 @@ def compare_summaries(
     )
     rows.append(
         ComparisonRow(
-            "判定依据",
-            _text(left.get("decision_basis")),
-            _text(right.get("decision_basis")),
-            "stub 自测流量不作设备结论",
-        )
-    )
-    rows.append(
-        ComparisonRow(
-            "放行规则",
-            _policy_text(left),
-            _policy_text(right),
-            "同一固件，两场景可放行的端点不同",
-        )
-    )
-    rows.append(
-        ComparisonRow(
             "策略规则条数",
             _text(left.get("policy_rules")),
             _text(right.get("policy_rules")),
             "条数随场景放行清单变化",
         )
     )
+    if "scenario_facts" not in left or "scenario_facts" not in right:
+        rows.append(
+            ComparisonRow(
+                "归档字段",
+                "完整" if "scenario_facts" in left else "缺少 scenario_facts",
+                "完整" if "scenario_facts" in right else "缺少 scenario_facts",
+                "旧版 run.json 缺字段时按空值对比",
+            )
+        )
     return rows
 
 

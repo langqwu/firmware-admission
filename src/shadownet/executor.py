@@ -41,6 +41,9 @@ class ProcessHandle:
     dry_run: bool = False
     log_handle: TextIO | None = None
 
+    def alive(self) -> bool:
+        return self.process is not None and self.process.poll() is None
+
     def stop(self, grace_s: float = 3.0) -> CommandResult:
         """主动停止后台进程。
 

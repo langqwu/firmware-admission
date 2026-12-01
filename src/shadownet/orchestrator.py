@@ -29,7 +29,7 @@ from src.shadownet.enforce import (
     replay_observations,
 )
 from src.shadownet.evidence_map import evidence_from_flows, load_mapping
-from src.shadownet.executor import Runner, SubprocessRunner, TeardownStack
+from src.shadownet.executor import ProcessHandle, Runner, SubprocessRunner, TeardownStack
 from src.shadownet.model import CommandPlan, ExecutionResult, PlannedCommand
 from src.shadownet.planner import build_command_plan, build_logical_plan
 from src.shadownet.scenario import load_scenario
@@ -117,32 +117,6 @@ def _stub_address_conflict(logical: Any) -> str | None:
     return None
 
 
-def _stub_address_conflict(logical: Any) -> str | None:
-    """stub 模式下 host_ip 若已被别的网卡占用（典型是 FirmAE 遗留的 tap），
-    dnsmasq 会绑到那张网卡上，设备查询永远收不到应答。"""
-    import shutil
-    import subprocess
-
-    if logical.namespace is None or shutil.which("ip") is None:
-        return None
-    try:
-        text = subprocess.run(
-            ["ip", "-o", "-4", "addr", "show"], capture_output=True, text=True, timeout=10
-        ).stdout
-    except (OSError, subprocess.SubprocessError):
-        return None
-    for line in text.splitlines():
-        parts = line.split()
-        if len(parts) < 4 or "inet" not in parts:
-            continue
-        if not parts[parts.index("inet") + 1].startswith(f"{logical.host_ip}/"):
-            continue
-        iface = parts[1].rstrip(":")
-        if iface != logical.host_iface:
-            return f"{logical.host_ip} 已被 {iface} 占用（FirmAE tap 未停？）"
-    return None
-
-
 def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
     scenario = load_scenario(options.scenario_path)
     pcap = Path(options.pcap_root) / options.run_id / "capture.pcap"
@@ -163,17 +137,28 @@ def _execute(
     """按顺序执行；后台进程登记到清理栈，无论成败都回滚。"""
     stack = TeardownStack(plan.teardown)
     results: list[Any] = []
+    handles: list[Any] = []
     ok, error = True, None
-    failures: list[str] = []
     failures: list[str] = []
     try:
         for command in plan.commands:
             if command.kind == "background":
                 handle = runner.spawn(command)
                 stack.register_handle(handle)
+                handles.append(handle)
                 continue
             result = runner.run(command)
             results.append(result)
+            if command.id == "sink-ready":
+                # 端口被旧进程占着时，新起的服务会秒退，而门禁仍可能连上旧进程；
+                # 只有看句柄才知道“应答我的其实不是本次起的服务”。
+                for handle in handles:
+                    if not isinstance(handle, ProcessHandle) or handle.dry_run:
+                        continue
+                    if handle.alive():
+                        continue
+                    code = handle.process.returncode if handle.process is not None else None
+                    failures.append(f"{handle.id}(后台进程已退出, rc={code})")
             if result.returncode != 0:
                 # 继续跑完：单条 probe 失败不该让整次运行没有任何产物
                 detail = (result.stderr or result.stdout or "").strip().splitlines()
@@ -181,8 +166,6 @@ def _execute(
                 failures.append(
                     f"{command.id}(rc={result.returncode}{', ' + tail if tail else ''})"
                 )
-        if failures:
-            ok, error = False, "执行失败: " + "；".join(failures[:3])
         if failures:
             ok, error = False, "执行失败: " + "；".join(failures[:3])
         if ok:
@@ -300,7 +283,6 @@ def _collect(
         "decision": _decision_payload(decision),
         "policy_rules": len(policy.rules),
         "policy_rule_texts": list(policy.rules),
-        "policy_rule_texts": list(policy.rules),
         "endpoints": len(endpoints),
         "firmware": firmware.id if firmware else None,
     }
@@ -359,6 +341,7 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
     # 不能当“设备行为”的证据。只有接真 tap（firmae）才够格计入判定。
     device_tap = logical.mode == "firmae"
     summary: dict[str, Any] = {
+        "schema": "shadownet.run/2",
         "run_id": options.run_id,
         "mode": options.mode,
         "executed": options.mode == "netns",
@@ -371,18 +354,6 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
             else ("device-tap" if device_tap else "stub-self-test")
         ),
         "plan_commands": len(plan.commands),
-        "scenario_facts": {
-            "egress_default": scenario.egress_default,
-            "ingress_default": scenario.ingress_default,
-            "ingress_rules": len(scenario.ingress_rules),
-            "egress_allow": len(scenario.egress_allow),
-            "egress_deny": len(scenario.egress_deny),
-            "assurance_min": scenario.compliance.assurance_min,
-            "required_checks": list(scenario.compliance.required_checks),
-            "unknown_sink_action": (
-                "accept" if scenario.egress_default == "allow" else "drop"
-            ),
-        },
         "scenario_facts": {
             "egress_default": scenario.egress_default,
             "ingress_default": scenario.ingress_default,
@@ -408,8 +379,8 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
         summary.update(
             {
                 "ok": result.ok,
+                "degraded": not result.ok,
                 "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
-                "decision_basis": "none",
                 "decision_basis": "none",
                 "observations": observations,
             }
@@ -423,16 +394,17 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
     )
     if observations:
         replay = evaluate_replay(observations).to_dict()
+    elif not result.ok:
+        replay = {"skipped": True, "reason": "前置步骤失败，未回放"}
     elif logical.namespace is None:
         replay = {"skipped": True, "reason": "firmae 模式无 netns，回放测不到设备行为"}
     else:
-        replay = {"skipped": True, "reason": "回放未执行（前置步骤失败）"} if observations else {
-        "skipped": True,
-        "reason": "firmae 模式无 netns，回放测不到设备行为",
-    }
+        replay = {"skipped": True, "reason": "回放未产生观测"}
     summary.update(
         {
             "ok": result.ok,
+            "degraded": not result.ok,
+            "evidence_eligible": device_tap and result.ok,
             "error": result.error,
             "replay": replay,
             "observations": observations,
@@ -453,6 +425,7 @@ def _contract(summary: dict[str, Any], out_dir: Path) -> dict[str, Any]:
         "run_id": summary["run_id"],
         "scenario": summary["scenario"],
         "evidence_eligible": summary["evidence_eligible"],
+        "degraded": summary.get("degraded", False),
         "artifacts": summary.get("artifacts", {}),
         "verdict": summary.get("decision", {}).get("verdict"),
         "out_dir": str(out_dir),
@@ -462,7 +435,8 @@ def _contract(summary: dict[str, Any], out_dir: Path) -> dict[str, Any]:
 def summarize_run(summary: dict[str, Any]) -> Sequence[str]:
     lines = [
         f"run_id={summary['run_id']} mode={summary['mode']} scenario={summary['scenario']}",
-        f"ok={summary.get('ok')} evidence_eligible={summary['evidence_eligible']}",
+        f"ok={summary.get('ok')} degraded={summary.get('degraded')} "
+        f"evidence_eligible={summary['evidence_eligible']}",
     ]
     if "decision" in summary:
         lines.append(
@@ -478,5 +452,5 @@ def summarize_run(summary: dict[str, Any]) -> Sequence[str]:
             )
         )
     elif replay.get("skipped"):
-        lines.append("replay=skipped（firmae 无 netns，回放测不到设备行为）")
+        lines.append(f"replay=skipped（{replay.get('reason', '未说明原因')}）")
     return lines

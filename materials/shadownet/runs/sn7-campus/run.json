@@ -404,6 +404,32 @@
         "dry_run": true
       },
       {
+        "id": "sink-ready",
+        "argv": [
+          "python3",
+          "-m",
+          "src.shadownet.services",
+          "wait-listen",
+          "--addr",
+          "192.168.0.250:80",
+          "--addr",
+          "192.168.0.251:80",
+          "--addr",
+          "192.168.0.252:80",
+          "--addr",
+          "192.168.0.250:443",
+          "--addr",
+          "192.168.0.251:443",
+          "--addr",
+          "192.168.0.252:443"
+        ],
+        "returncode": 0,
+        "stdout": "DRY_RUN python3 -m src.shadownet.services wait-listen --addr 192.168.0.250:80 --addr 192.168.0.251:80 --addr 192.168.0.252:80 --addr 192.168.0.250:443 --addr 192.168.0.251:443 --addr 192.168.0.252:443",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": true
+      },
+      {
         "id": "nft-table",
         "argv": [
           "nft",
@@ -515,10 +541,10 @@
           "counter",
           "accept",
           "comment",
-          "\"allow-allowed\""
+          "\"allow-ntp\""
         ],
         "returncode": 0,
-        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '\"allow-allowed\"'",
+        "stdout": "DRY_RUN nft add rule inet admission_0ca59977 input iifname admh0ca59977 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '\"allow-ntp\"'",
         "stderr": "",
         "timed_out": false,
         "dry_run": true
