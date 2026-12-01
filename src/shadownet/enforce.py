@@ -142,6 +142,77 @@ def _find(rule: dict[str, Any], key: str) -> Any:
     return None
 
 
+def replay_commands(logical: LogicalPlan, *, rounds: int = 3) -> list[PlannedCommand]:
+    """回放：allowed 端点应通、denied 端点应断。返回的命令由 orchestrator 执行。"""
+    assert logical.namespace is not None, "回放只用于 stub 模式"
+    commands: list[PlannedCommand] = []
+    targets = [
+        ("allow", rule.host, logical.sink_ip)
+        for rule in logical.scenario.egress_allow
+        if _is_name(rule.host)
+    ] + [
+        ("deny", rule.host, logical.deny_sink_ip)
+        for rule in logical.scenario.egress_deny
+        if _is_name(rule.host)
+    ]
+    for round_index in range(1, rounds + 1):
+        for prefix, host, ip in targets:
+            commands.append(
+                PlannedCommand(
+                    id=f"replay-{prefix}-{_slug(host)}-r{round_index}",
+                    argv=(
+                        "ip",
+                        "netns",
+                        "exec",
+                        logical.namespace,
+                        "curl",
+                        "-sS",
+                        "-o",
+                        "/dev/null",
+                        "-w",
+                        "%{http_code}",
+                        "--max-time",
+                        "2",
+                        "--resolve",
+                        f"{host}:80:{ip}",
+                        f"http://{host}:80/",
+                    ),
+                    timeout_s=10,
+                )
+            )
+    return commands
+
+
+def _is_name(host: str) -> bool:
+    return not host.replace(".", "").isdigit()
+
+
+def _slug(text: str, limit: int = 20) -> str:
+    cleaned = "".join(ch if ch.isalnum() or ch in "._-" else "-" for ch in text)
+    return cleaned.strip("-._")[:limit] or "host"
+
+
+def replay_observations(
+    commands: Sequence[PlannedCommand], results: Sequence[Any]
+) -> list[dict[str, Any]]:
+    """把回放命令的 stdout（HTTP 状态码）翻成 expect/blocked 观测。"""
+    observations: list[dict[str, Any]] = []
+    for command, result in zip(commands, results):
+        if not command.id.startswith("replay-"):
+            continue
+        expect = "allow" if command.id.startswith("replay-allow-") else "deny"
+        code = (getattr(result, "stdout", "") or "").strip()[-3:]
+        observations.append(
+            {
+                "host": command.argv[command.argv.index("--resolve") + 1].rsplit(":", 2)[0],
+                "expect": expect,
+                "code": code,
+                "blocked": code != "200",
+            }
+        )
+    return observations
+
+
 @dataclass(frozen=True)
 class ReplayObservation:
     """一次回放结果：应放行的是否真的通、应阻断的是否真的断。"""

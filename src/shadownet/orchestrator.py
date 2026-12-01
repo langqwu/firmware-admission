@@ -1,0 +1,324 @@
+"""一条命令跑完整条影子网络流水线（SN-8）。
+
+流程：场景 → 计划（含策略）→ 建网/起服务/抓包 → 回放 → 解析 flows → 证据 →
+判定 → 策略 → 报告 → 产物落盘。
+
+dry-run 只落计划，不产证据（`evidence_eligible=false`）：没有真实抓包就没有 E1/E2，
+这一点必须显式写在 run.json 里，避免把“计划跑通”当成“体检通过”。
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import dataclass, replace
+from pathlib import Path
+from typing import Any, Sequence
+
+from src.config import ANCHORS_PATH, load_yaml
+from src.exposure import assess_exposure, load_checks
+from src.policy import build_policy, endpoints_from_evidence
+from src.report import build_report, decision_from_exposure, render_markdown
+from src.schema import Firmware
+from src.shadownet.capture import flows_from_pcap, summarize, write_flows
+from src.shadownet.enforce import (
+    evaluate_replay,
+    parse_nft_counters,
+    plan_with_policy,
+    replay_commands,
+    replay_observations,
+)
+from src.shadownet.evidence_map import evidence_from_flows, load_mapping
+from src.shadownet.executor import Runner, SubprocessRunner, TeardownStack
+from src.shadownet.model import CommandPlan, ExecutionResult, PlannedCommand
+from src.shadownet.planner import build_command_plan, build_logical_plan
+from src.shadownet.scenario import load_scenario
+
+__all__ = [
+    "DEFAULT_OUT_ROOT",
+    "DEFAULT_PCAP_ROOT",
+    "RunOptions",
+    "firmware_from_anchors",
+    "run",
+]
+
+DEFAULT_OUT_ROOT = Path("materials/shadownet/runs")
+DEFAULT_PCAP_ROOT = Path("data/shadownet")
+
+
+@dataclass(frozen=True)
+class RunOptions:
+    scenario_path: Path
+    run_id: str
+    mode: str = "dry-run"
+    firmware_id: str | None = None
+    capture_s: int = 8
+    replay_rounds: int = 3
+    out_root: Path = DEFAULT_OUT_ROOT
+    pcap_root: Path = DEFAULT_PCAP_ROOT
+
+    def __post_init__(self) -> None:
+        if self.mode not in {"dry-run", "netns"}:
+            raise ValueError(f"mode 只接受 dry-run/netns，收到 {self.mode!r}")
+
+
+def firmware_from_anchors(anchor_id: str, path: str | Path = ANCHORS_PATH) -> Firmware | None:
+    """从锚点库取固件元数据；sha256 留空表示本机未采集，不编造。"""
+    for item in load_yaml(Path(path)).get("anchors", []):
+        if str(item.get("id")) != anchor_id:
+            continue
+        return Firmware(
+            id=anchor_id,
+            vendor=str(item.get("vendor", "")),
+            model=str(item.get("model", "")),
+            version=str(item.get("firmware", "")),
+            sha256="",
+            source_url=str(item.get("download", "")),
+            family=item.get("family"),
+        )
+    return None
+
+
+def _write(path: Path, text: str) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    return path
+
+
+def _dump(path: Path, payload: Any) -> Path:
+    return _write(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
+    scenario = load_scenario(options.scenario_path)
+    pcap = Path(options.pcap_root) / options.run_id / "capture.pcap"
+    out_dir = Path(options.out_root) / options.run_id
+    logical = build_logical_plan(scenario, options.run_id, pcap_path=pcap)
+    plan = build_command_plan(scenario, options.run_id, pcap_path=pcap)
+    if logical.mode == "stub":
+        plan = plan_with_policy(plan, logical)
+    return scenario, logical, plan, out_dir
+
+
+def _execute(
+    plan: CommandPlan, runner: Runner, options: RunOptions, logical: Any
+) -> tuple[ExecutionResult, list[dict[str, Any]], dict[str, dict[str, int]]]:
+    """按顺序执行；后台进程登记到清理栈，无论成败都回滚。"""
+    stack = TeardownStack(plan.teardown)
+    results: list[Any] = []
+    ok, error = True, None
+    try:
+        for command in plan.commands:
+            if command.kind == "background":
+                handle = runner.spawn(command)
+                stack.register_handle(handle)
+                continue
+            result = runner.run(command)
+            results.append(result)
+            if result.returncode != 0:
+                ok, error = False, f"{command.id} 失败，returncode={result.returncode}"
+                break
+        if ok:
+            time.sleep(options.capture_s)
+            ok, error, observations, counters = _replay(plan, runner, options, logical)
+        else:
+            observations, counters = [], {}
+    finally:
+        for item in stack.run_all(runner):
+            if getattr(item, "returncode", 0) != 0:
+                ok = False
+                error = f"{error}；清理失败: {item.id}" if error else f"清理失败: {item.id}"
+    return (
+        ExecutionResult(run_id=plan.run_id, ok=ok, results=tuple(results), error=error),
+        observations,
+        counters,
+    )
+
+
+def _replay(
+    plan: CommandPlan, runner: Runner, options: RunOptions, logical: Any
+) -> tuple[bool, str | None, list[dict[str, Any]], dict[str, dict[str, int]]]:
+    commands = replay_commands(logical, rounds=options.replay_rounds)
+    replayed = [runner.run(command) for command in commands]
+    observations = replay_observations(commands, replayed)
+    counters: dict[str, dict[str, int]] = {}
+    probe = runner.run(
+        PlannedCommand(
+            id="nft-counters",
+            argv=("nft", "-j", "list", "table", "inet", logical.nft_table),
+            timeout_s=15,
+        )
+    )
+    if probe.returncode == 0:
+        try:
+            counters = parse_nft_counters(probe.stdout)
+        except (ValueError, KeyError):
+            counters = {}
+    return True, None, observations, counters
+
+
+def _collect(
+    options: RunOptions, logical: Any, out_dir: Path, pcap: Path
+) -> dict[str, Any]:
+    firmware = (
+        firmware_from_anchors(options.firmware_id) if options.firmware_id else None
+    )
+    firmware_id = options.firmware_id or "runtime"
+    artifacts: dict[str, str] = {}
+
+    flows, flow_stats = flows_from_pcap(pcap) if pcap.exists() else ([], {"flows": 0})
+    artifacts["flows"] = str(write_flows(flows, out_dir / "flows.jsonl"))
+    artifacts["flows_summary"] = str(_dump(out_dir / "flows_summary.json", summarize(flows)))
+
+    evidence, evidence_stats = evidence_from_flows(
+        flows,
+        load_mapping(),
+        logical.scenario,
+        firmware_id=firmware_id,
+        run_id=options.run_id,
+    )
+    artifacts["evidence"] = str(
+        _dump(out_dir / "evidence.json", [item.__dict__ for item in evidence])
+    )
+
+    exposure = assess_exposure(
+        evidence,
+        load_checks(),
+        assurance_min=logical.scenario.compliance.assurance_min,
+    )
+    decision = decision_from_exposure(firmware_id, evidence, exposure)
+    artifacts["decision"] = str(_dump(out_dir / "decision.json", _decision_payload(decision)))
+
+    endpoints = endpoints_from_evidence(evidence)
+    policy = build_policy(
+        firmware_id,
+        endpoints,
+        rollback_ref=f"nft delete table inet {logical.nft_table}",
+    )
+    artifacts["policy"] = str(_dump(out_dir / "policy.json", _policy_payload(policy)))
+
+    if firmware is not None:
+        report = build_report(firmware, decision, evidence, policy, exposure)
+        artifacts["report"] = str(_write(out_dir / "report.md", render_markdown(report)))
+
+    return {
+        "artifacts": artifacts,
+        "flows": len(flows),
+        "flow_stats": flow_stats,
+        "evidence": len(evidence),
+        "evidence_stats": evidence_stats,
+        "decision": _decision_payload(decision),
+        "policy_rules": len(policy.rules),
+        "endpoints": len(endpoints),
+        "firmware": firmware.id if firmware else None,
+    }
+
+
+def _decision_payload(decision: Any) -> dict[str, Any]:
+    return {
+        "firmware_id": decision.firmware_id,
+        "verdict": decision.verdict.value,
+        "confidence": decision.confidence,
+        "exposure": decision.exposure,
+        "reasons": list(decision.reasons),
+        "evidence_ids": list(decision.evidence_ids),
+    }
+
+
+def _policy_payload(policy: Any) -> dict[str, Any]:
+    return {
+        "firmware_id": policy.firmware_id,
+        "granularity": policy.granularity.value,
+        "rule_format": policy.rule_format.value,
+        "rules": list(policy.rules),
+        "asn_fallback": policy.asn_fallback,
+        "rollback_ref": policy.rollback_ref,
+    }
+
+
+def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
+    """执行一次体检；返回 run 摘要（同时写入 run.json / contract.json）。"""
+    scenario, logical, plan, out_dir = _prepare(options)
+    pcap = Path(options.pcap_root) / options.run_id / "capture.pcap"
+    _dump(out_dir / "plan.json", plan.to_dict())
+    _write(out_dir / "commands.txt", plan.render())
+
+    summary: dict[str, Any] = {
+        "run_id": options.run_id,
+        "mode": options.mode,
+        "scenario": scenario.meta.id,
+        "profile": scenario.meta.profile,
+        "evidence_eligible": options.mode == "netns",
+        "plan_commands": len(plan.commands),
+        "policy_table": logical.nft_table,
+    }
+
+    if options.mode == "dry-run":
+        from src.shadownet.executor import DryRunRunner
+
+        # dry-run 不抓包，没必要等采集窗口
+        result, observations, counters = _execute(
+            plan, DryRunRunner(), replace(options, capture_s=0), logical
+        )
+        summary.update(
+            {
+                "ok": result.ok,
+                "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
+                "observations": observations,
+            }
+        )
+        _dump(out_dir / "run.json", summary)
+        _dump(out_dir / "contract.json", _contract(summary, out_dir))
+        return summary
+
+    result, observations, counters = _execute(
+        plan, runner or SubprocessRunner(), options, logical
+    )
+    replay = evaluate_replay(observations).to_dict()
+    summary.update(
+        {
+            "ok": result.ok,
+            "error": result.error,
+            "replay": replay,
+            "observations": observations,
+            "nft_counters": counters,
+        }
+    )
+    summary.update(_collect(options, logical, out_dir, pcap))
+    _dump(out_dir / "verify.json", {"replay": replay, "counters": counters})
+    _dump(out_dir / "run.json", summary)
+    _dump(out_dir / "contract.json", _contract(summary, out_dir))
+    return summary
+
+
+def _contract(summary: dict[str, Any], out_dir: Path) -> dict[str, Any]:
+    """给云端编排用的最小契约：赛后接 AgentArts 只需读这一份。"""
+    return {
+        "schema": "shadownet.contract/1",
+        "run_id": summary["run_id"],
+        "scenario": summary["scenario"],
+        "evidence_eligible": summary["evidence_eligible"],
+        "artifacts": summary.get("artifacts", {}),
+        "verdict": summary.get("decision", {}).get("verdict"),
+        "out_dir": str(out_dir),
+    }
+
+
+def summarize_run(summary: dict[str, Any]) -> Sequence[str]:
+    lines = [
+        f"run_id={summary['run_id']} mode={summary['mode']} scenario={summary['scenario']}",
+        f"ok={summary.get('ok')} evidence_eligible={summary['evidence_eligible']}",
+    ]
+    if "decision" in summary:
+        lines.append(
+            "verdict={} exposure={}".format(
+                summary["decision"]["verdict"], summary["decision"]["exposure"]
+            )
+        )
+    if "replay" in summary:
+        lines.append(
+            "false_block_rate={} miss_rate={}".format(
+                summary["replay"]["false_block_rate"], summary["replay"]["miss_rate"]
+            )
+        )
+    return lines

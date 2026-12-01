@@ -78,7 +78,7 @@ export NS HIF SINK DENY UNK HOST VHOST TABLE OBS RUNDIR
       [ "$scheme" = "https" ] && extra="-k"
       code=$(ip netns exec "$NS" curl -sS $extra -o /dev/null -w "%{http_code}" --max-time 2 \
              --resolve "$host:$port:$ip" "$scheme://$host:$port/" 2>/dev/null || echo 000)
-      [ -z "$code" ] && code=000
+      code=${code: -3}
       if [ "$code" = "200" ]; then blocked=0; else blocked=1; fi
       echo "expect=$expect host=$host scheme=$scheme code=$code blocked=$blocked" >> "$OBS"
       echo "  [$expect] $scheme://$host -> code=$code blocked=$blocked"
@@ -92,10 +92,13 @@ export NS HIF SINK DENY UNK HOST VHOST TABLE OBS RUNDIR
     done
     echo "--- nft 计数"
     nft -j list table inet "$TABLE" > "$RUNDIR/nft.json" 2>&1 || true
-    python3 "$RUNDIR/nft.json" <<PY
+    python3 - "$RUNDIR/nft.json" <<PY
 import json, sys
 from src.shadownet.enforce import parse_nft_counters
-print(json.dumps(parse_nft_counters(open(sys.argv[1], encoding="utf-8").read()), ensure_ascii=False))
+counters = parse_nft_counters(open(sys.argv[1], encoding="utf-8").read())
+print(json.dumps(counters, ensure_ascii=False))
+for key in ("allow-dns", "allow-allowed", "deny-denied", "deny-unknown"):
+    print(f"  counter[{key}] = {counters.get(key)}")
 PY
   ' bash "$SELF_DIR/replay_plan.sh" "$PLAN" 6
   RC=$?

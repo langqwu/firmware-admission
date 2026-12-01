@@ -1,0 +1,105 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from src.shadownet.cli import main
+from src.shadownet.executor import DryRunRunner
+from src.shadownet.orchestrator import (
+    RunOptions,
+    firmware_from_anchors,
+    run,
+    summarize_run,
+)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+SCENARIO = PROJECT_ROOT / "configs" / "scenarios" / "campus.yaml"
+
+
+def _options(tmp_path: Path, **overrides) -> RunOptions:
+    base = dict(
+        scenario_path=SCENARIO,
+        run_id="t1",
+        mode="dry-run",
+        capture_s=0,
+        out_root=tmp_path / "runs",
+        pcap_root=tmp_path / "pcap",
+    )
+    base.update(overrides)
+    return RunOptions(**base)
+
+
+def test_dry_run_writes_plan_and_marks_ineligible(tmp_path):
+    summary = run(_options(tmp_path))
+    assert summary["ok"] is True
+    assert summary["evidence_eligible"] is False
+    assert summary.get("artifacts", {}) == {}
+    out = tmp_path / "runs" / "t1"
+    assert (out / "commands.txt").exists()
+    assert json.loads((out / "run.json").read_text(encoding="utf-8"))["evidence_eligible"] is False
+    assert "nft-input-chain" in (out / "commands.txt").read_text(encoding="utf-8")
+    assert b"\r" not in (out / "commands.txt").read_bytes()
+
+
+def test_netns_mode_writes_full_artifact_set(tmp_path):
+    summary = run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
+    assert summary["ok"] is True
+    assert summary["evidence_eligible"] is True
+    out = tmp_path / "runs" / "t1"
+    for name in ("plan.json", "commands.txt", "run.json", "flows.jsonl", "evidence.json",
+                 "decision.json", "policy.json", "verify.json", "contract.json"):
+        assert (out / name).exists(), name
+    assert summary["flows"] == 0
+    assert summary["decision"]["verdict"] in {"pass", "conditional", "reject"}
+    contract = json.loads((out / "contract.json").read_text(encoding="utf-8"))
+    assert contract["schema"] == "shadownet.contract/1"
+    assert contract["evidence_eligible"] is True
+
+
+def test_netns_mode_with_firmware_writes_report(tmp_path):
+    summary = run(
+        _options(tmp_path, mode="netns", firmware_id="A2"), runner=DryRunRunner()
+    )
+    assert summary["firmware"] == "A2"
+    assert (tmp_path / "runs" / "t1" / "report.md").exists()
+
+
+def test_invalid_mode_rejected(tmp_path):
+    with pytest.raises(ValueError):
+        _options(tmp_path, mode="cloud")
+
+
+def test_firmware_from_anchors_does_not_invent_sha():
+    firmware = firmware_from_anchors("A2")
+    assert firmware is not None
+    assert firmware.vendor == "D-Link"
+    assert firmware.sha256 == ""
+    assert firmware_from_anchors("NOPE") is None
+
+
+def test_summarize_run_contains_verdict(tmp_path):
+    summary = run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
+    text = "\n".join(summarize_run(summary))
+    assert "evidence_eligible=True" in text
+    assert "verdict=" in text
+
+
+def test_cli_dry_run_exit_zero(tmp_path, capsys):
+    code = main(
+        [
+            "run",
+            "--scenario", str(SCENARIO),
+            "--run-id", "cli-1",
+            "--mode", "dry-run",
+            "--out-root", str(tmp_path / "runs"),
+            "--pcap-root", str(tmp_path / "pcap"),
+        ]
+    )
+    assert code == 0
+    assert "evidence_eligible=False" in capsys.readouterr().out
+
+
+def test_cli_missing_scenario_exit_two(tmp_path):
+    assert main(["run", "--scenario", str(tmp_path / "nope.yaml"), "--run-id", "x"]) == 2

@@ -1,0 +1,70 @@
+"""影子网络命令行入口（SN-8）。
+
+    python -m src.shadownet run --scenario configs/scenarios/campus.yaml \\
+        --run-id demo-1 --mode dry-run
+    sudo python3 -m src.shadownet run --scenario configs/scenarios/campus.yaml \\
+        --run-id demo-2 --mode netns --firmware A2
+
+退出码：0 成功 / 2 参数或配置错误 / 3 执行或清理失败。
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from src.shadownet.orchestrator import RunOptions, run, summarize_run
+
+__all__ = ["build_parser", "main"]
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="src.shadownet", description="固件入网体检 · 影子网络")
+    sub = parser.add_subparsers(dest="command", required=True)
+    item = sub.add_parser("run", help="跑一次场景体检")
+    item.add_argument("--scenario", required=True, help="场景 YAML 路径")
+    item.add_argument("--run-id", required=True)
+    item.add_argument("--mode", default="dry-run", choices=["dry-run", "netns"])
+    item.add_argument("--firmware", default=None, help="锚点 ID（如 A2），用于生成报告")
+    item.add_argument("--capture-s", type=int, default=8)
+    item.add_argument("--rounds", type=int, default=3, help="回放轮数")
+    item.add_argument("--out-root", default="materials/shadownet/runs")
+    item.add_argument("--pcap-root", default="data/shadownet")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.command != "run":
+        return 2
+    scenario_path = Path(args.scenario)
+    if not scenario_path.is_file():
+        print(f"场景文件不存在: {scenario_path}", file=sys.stderr)
+        return 2
+    try:
+        options = RunOptions(
+            scenario_path=scenario_path,
+            run_id=args.run_id,
+            mode=args.mode,
+            firmware_id=args.firmware,
+            capture_s=args.capture_s,
+            replay_rounds=args.rounds,
+            out_root=Path(args.out_root),
+            pcap_root=Path(args.pcap_root),
+        )
+        summary = run(options)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"配置错误: {exc}", file=sys.stderr)
+        return 2
+    for line in summarize_run(summary):
+        print(line)
+    if not summary.get("ok", False):
+        print(f"执行失败: {summary.get('error')}", file=sys.stderr)
+        return 3
+    print(f"artifacts: {summary.get('artifacts', {})}")
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())
