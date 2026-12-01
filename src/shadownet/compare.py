@@ -33,6 +33,20 @@ def load_summary(run_dir: str | Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _policy_text(summary: dict[str, Any]) -> str:
+    rules = summary.get("policy_rule_texts")
+    if not rules:
+        return "（无放行规则）"
+    return "；".join(rules)
+
+
+def _policy_text(summary: dict[str, Any]) -> str:
+    rules = summary.get("policy_rule_texts")
+    if not rules:
+        return "（无放行规则）"
+    return "；".join(rules)
+
+
 def _facts(summary: dict[str, Any]) -> dict[str, Any]:
     return summary.get("scenario_facts", {})
 
@@ -110,6 +124,38 @@ def compare_summaries(
             "运行时证据条数",
             _text(left.get("evidence")),
             _text(right.get("evidence")),
+        )
+    )
+    rows.append(
+        ComparisonRow(
+            "判定依据",
+            _text(left.get("decision_basis")),
+            _text(right.get("decision_basis")),
+            "stub 自测流量不作设备结论",
+        )
+    )
+    rows.append(
+        ComparisonRow(
+            "放行规则",
+            _policy_text(left),
+            _policy_text(right),
+            "同一固件，两场景可放行的端点不同",
+        )
+    )
+    rows.append(
+        ComparisonRow(
+            "判定依据",
+            _text(left.get("decision_basis")),
+            _text(right.get("decision_basis")),
+            "stub 自测流量不作设备结论",
+        )
+    )
+    rows.append(
+        ComparisonRow(
+            "放行规则",
+            _policy_text(left),
+            _policy_text(right),
+            "同一固件，两场景可放行的端点不同",
         )
     )
     rows.append(

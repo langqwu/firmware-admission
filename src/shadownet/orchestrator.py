@@ -299,6 +299,8 @@ def _collect(
         "evidence_stats": evidence_stats,
         "decision": _decision_payload(decision),
         "policy_rules": len(policy.rules),
+        "policy_rule_texts": list(policy.rules),
+        "policy_rule_texts": list(policy.rules),
         "endpoints": len(endpoints),
         "firmware": firmware.id if firmware else None,
     }
