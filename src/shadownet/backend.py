@@ -22,7 +22,11 @@ class DryRunBackend:
         (out / "plan.json").write_text(
             json.dumps(plan.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        (out / "commands.txt").write_text(plan.render(), encoding="utf-8")
+        # 命令脚本会被 Linux/WSL 直接执行，必须固定 LF：Windows 文本模式默认写 CRLF，
+        # 会让 bash 把行尾的 \r 当成命令名的一部分（`$'\r': command not found`）。
+        (out / "commands.txt").write_text(
+            plan.render(), encoding="utf-8", newline="\n"
+        )
         result = execute_plan(plan, DryRunRunner())
         payload = {
             "mode": "dry-run",

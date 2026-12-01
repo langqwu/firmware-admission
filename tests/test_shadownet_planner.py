@@ -218,6 +218,15 @@ def test_dry_run_backend_persists_metadata(tmp_path):
     assert payload["metadata"]["scenario"]["egress_default"] == "deny"
 
 
+def test_dry_run_commands_txt_uses_lf(tmp_path):
+    """commands.txt 会被 WSL 直接执行；CRLF 会让 bash 报 `$'\\r': command not found`。"""
+    plan = build_command_plan(_enterprise(), "dry-2")
+    DryRunBackend(tmp_path).run(plan)
+    raw = (tmp_path / "commands.txt").read_bytes()
+    assert b"\r" not in raw
+    assert b"host-sink-addr" in raw
+
+
 def test_dry_run_plan_reproducible():
     first = build_command_plan(_campus(), "run-1").render()
     second = build_command_plan(_campus(), "run-1").render()

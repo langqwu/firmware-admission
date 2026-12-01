@@ -34,6 +34,7 @@ trap 'echo "[trap] 中断，开始清理"; stop_bg' INT TERM
 
 phase=run
 while IFS= read -r line || [[ -n "$line" ]]; do
+  line="${line%$'\r'}"
   [[ -z "${line// /}" ]] && continue
   [[ "$line" == "#"* && "$line" != "# teardown (LIFO)"* ]] && continue
 
@@ -41,7 +42,7 @@ while IFS= read -r line || [[ -n "$line" ]]; do
     echo "[phase] 采集 ${WAIT_S}s 后执行 teardown"
     sleep "$WAIT_S"
     if [[ -n "${PRE_TEARDOWN_CMD:-}" ]]; then
-      echo "[hook] $PRE_TEARDOWN_CMD"
+      echo "[hook] 执行收尾前检查"
       bash -c "$PRE_TEARDOWN_CMD"
       echo "[hook] rc=$?"
     fi
