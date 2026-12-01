@@ -108,10 +108,24 @@ def parse_pcap(path: str | Path) -> tuple[list[Packet], list[str]]:
         ts = sec + frac / (1_000_000_000 if nanosecond else 1_000_000)
         packet = _decode_frame(data, frame, ts)
         if packet is None:
-            warnings.append(f"frame {frame} 无法解析，跳过")
+            if _is_ipv4(data):
+                warnings.append(f"frame {frame} 无法解析，跳过")
             continue
         packets.append(packet)
     return packets, warnings
+
+
+def _ethertype(data: bytes) -> int | None:
+    if len(data) < 14:
+        return None
+    ethertype = _u16(data, 12)
+    if ethertype == 0x8100 and len(data) >= 18:
+        ethertype = _u16(data, 16)
+    return ethertype
+
+
+def _is_ipv4(data: bytes) -> bool:
+    return _ethertype(data) == 0x0800
 
 
 def _decode_frame(data: bytes, frame: int, ts: float) -> Packet | None:

@@ -17,14 +17,25 @@ export PLAN
 pids=()
 rc_bad=0
 skip_run=0
+cur_artifact=""
+
+# 后台命令是 `bash -c` 的子进程，直接 kill 父 pid 会留下孤儿服务；必须连子进程一起收。
+kill_tree() {
+  local pid="$1" sig="$2" child
+  for child in $(pgrep -P "$pid" 2>/dev/null || true); do
+    kill_tree "$child" "$sig"
+  done
+  kill -"$sig" "$pid" 2>/dev/null || true
+}
 
 stop_bg() {
-  for ((i = ${#pids[@]} - 1; i >= 0; i--)); do
-    kill -INT "${pids[$i]}" 2>/dev/null || true
+  local pid
+  for pid in "${pids[@]}"; do
+    kill_tree "$pid" INT
   done
   sleep 1
   for pid in "${pids[@]}"; do
-    kill -9 "$pid" 2>/dev/null || true
+    kill_tree "$pid" KILL
     wait "$pid" 2>/dev/null || true
   done
   pids=()
@@ -36,6 +47,10 @@ phase=run
 while IFS= read -r line || [[ -n "$line" ]]; do
   line="${line%$'\r'}"
   [[ -z "${line// /}" ]] && continue
+  if [[ "$line" == "# id="* ]]; then
+    cur_artifact=""
+    [[ "$line" == *" artifact="* ]] && cur_artifact="${line##* artifact=}"
+  fi
   [[ "$line" == "#"* && "$line" != "# teardown (LIFO)"* ]] && continue
 
   if [[ "$line" == "# teardown (LIFO)"* ]]; then
@@ -54,9 +69,15 @@ while IFS= read -r line || [[ -n "$line" ]]; do
   if [[ "$phase" == run ]]; then
     [[ "$skip_run" == 1 ]] && continue
     if [[ "$line" == *" &" ]]; then
-      eval "${line% &}" &
+      cmd="${line% &}"
+      if [[ -n "$cur_artifact" ]]; then
+        mkdir -p "$(dirname "$cur_artifact")" 2>/dev/null || true
+        eval "$cmd" >>"$cur_artifact" 2>&1 &
+      else
+        eval "$cmd" &
+      fi
       pids+=("$!")
-      echo "[bg ] $line"
+      echo "[bg ] $line${cur_artifact:+  -> $cur_artifact}"
       continue
     fi
   fi

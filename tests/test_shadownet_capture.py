@@ -156,12 +156,22 @@ def test_truncated_record_keeps_previous_packets(tmp_path):
 
 
 def test_non_ip_frame_is_skipped(tmp_path):
+    """ARP 是抓包过滤器的正常产物，不算坏包，不该刷警告。"""
     other = b"\xaa" * 6 + b"\xbb" * 6 + struct.pack("!H", 0x0806) + b"\x00" * 28
     pcap = tmp_path / "arp.pcap"
     pcap.write_bytes(_pcap(other))
     flows, stats = flows_from_pcap(pcap)
     assert flows == []
-    assert len(stats["warnings"]) == 1
+    assert stats["warnings"] == []
+
+
+def test_malformed_ipv4_frame_warns(tmp_path):
+    broken = b"\xaa" * 6 + b"\xbb" * 6 + struct.pack("!H", 0x0800) + b"\x45" + b"\x00" * 5
+    pcap = tmp_path / "broken.pcap"
+    pcap.write_bytes(_pcap(broken))
+    flows, stats = flows_from_pcap(pcap)
+    assert flows == []
+    assert any("无法解析" in warning for warning in stats["warnings"])
 
 
 def test_summarize_counts_by_port_and_domain(tmp_path):

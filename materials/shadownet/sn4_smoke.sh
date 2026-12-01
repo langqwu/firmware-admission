@@ -33,6 +33,13 @@ residue() {
   echo "  netns: $(ip netns list | grep -c 'admission-')  veth: $(ip -o link show | grep -c 'admg\|admh')  nft: $(nft list tables 2>/dev/null | grep -c 'admission_')"
 }
 
+# 上一轮如果异常退出（或旧版脚本没收干净子进程），端口会被占住，先清掉自己的残留
+cleanup_stale() {
+  pkill -f 'src.shadownet.services (http|https|ntp)' 2>/dev/null || true
+  pkill -f 'dnsmasq .*--listen-address=192.168.0.2' 2>/dev/null || true
+  pkill -f 'tcpdump -i adm' 2>/dev/null || true
+}
+
 {
   echo "# SN-4 stub smoke $(date -Is)"
   echo "ns=$NS hif=$HIF host=$HOST sink=$SINK vhost=$VHOST"
@@ -50,6 +57,7 @@ residue() {
   python3 -c "import yaml; print('yaml', yaml.__version__)" 2>&1
   echo
   echo "## 0.1 前置残留"
+  cleanup_stale
   residue
 
   echo
