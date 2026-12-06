@@ -1,0 +1,17 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative', flexDirection: 'row', alignItems: 'center' }}>
+  <Text style={{ fontSize: 200, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial', lineHeight: 1 }}>01</Text>
+  <Box style={{ marginLeft: 60, flex: 1 }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>问题</Text>
+    <Text style={{ fontSize: 48, fontWeight: 'bold', color: '#16212C', marginTop: 18, lineHeight: 1.25 }}>
+      现有方案都在设备上线之后才开始工作
+    </Text>
+    <Box style={{ width: 96, height: 3, background: '#B4562F', marginTop: 28 }} />
+    <Text style={{ fontSize: 20, color: '#5E6B77', marginTop: 28, lineHeight: 1.6 }}>
+      上线之前不给结论，网管只能全放行或全拒绝
+    </Text>
+  </Box>
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>问题</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>03</Text>
+  </Box>
+</Slide>

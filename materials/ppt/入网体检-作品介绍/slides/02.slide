@@ -1,0 +1,28 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>目录</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 24 }}>三件事：为什么现在做、凭什么信、做到什么程度</Text>
+
+  <Box style={{ marginTop: 40 }}>
+    {[
+      { no: '01', name: '问题', desc: '现有准入方案都要等设备先上线，上线之前没人给结论', page: '03' },
+      { no: '02', name: '证据', desc: '把固件跑成影子设备，在假网络里取到能回放的实测证据', page: '09' },
+      { no: '03', name: '效果', desc: '真设备判定、可量化指标、与现有方案的差别、云上落地', page: '12' },
+    ].map((item) => (
+      <Box key={item.no} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 22, paddingBottom: 22, borderBottom: '1px solid #D9D3C7' }}>
+        <Text style={{ width: 90, fontSize: 32, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial' }}>{item.no}</Text>
+        <Text style={{ width: 150, fontSize: 26, fontWeight: 'bold', color: '#16212C' }}>{item.name}</Text>
+        <Text style={{ flex: 1, fontSize: 18, color: '#5E6B77' }}>{item.desc}</Text>
+        <Text style={{ fontSize: 14, color: '#8C8577', fontFamily: 'Arial' }}>P{item.page}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>目录</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>02</Text>
+  </Box>
+</Slide>

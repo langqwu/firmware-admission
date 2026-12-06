@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>03 差异 · 与现有方案</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>差在判断的时机</Text>
+
+  <Box style={{ marginTop: 26 }}>
+    <Table
+      style={{ width: '100%', height: 400 }}
+      defaultTextStyle={{ fontSize: 15, textAlign: 'left', color: '#16212C' }}
+      defaultCellStyle={{
+        border: { bottom: { width: 1, color: '#D9D3C7' } },
+        padding: 12,
+      }}
+      cells={[
+        [
+          { text: '方案', textStyle: { fontSize: 14, color: '#8C8577', fontWeight: 'bold' } },
+          { text: '什么时机给结论', textStyle: { fontSize: 14, color: '#8C8577', fontWeight: 'bold' } },
+          { text: '交付物', textStyle: { fontSize: 14, color: '#8C8577', fontWeight: 'bold' } },
+          { text: '上线前可判', textStyle: { fontSize: 14, color: '#8C8577', fontWeight: 'bold' } },
+        ],
+        ['固件扫描', '拿到固件之后', '一张漏洞清单', '是，但只有静态线索'],
+        ['NAC / 802.1X', '设备接入时', '放行或拒绝', '否，设备得先连上来'],
+        ['微隔离', '上线并产生流量后', '东西向收敛策略', '否，先有流量才有策略'],
+        ['通用沙箱', '拿到样本之后', '是否恶意', '部分，不做准入与策略'],
+        ['厂商 MUD', '厂商主动提供后', '自述白名单', '是，但无法验证真假'],
+        [
+          { text: '本作品', textStyle: { fontWeight: 'bold', color: '#B4562F' } },
+          { text: '设备上电之前', textStyle: { fontWeight: 'bold' } },
+          { text: '三态判定 + 可回滚策略', textStyle: { fontWeight: 'bold' } },
+          { text: '是，且带 E1 / E2 实测证据', textStyle: { fontWeight: 'bold', color: '#2F6F5E' } },
+        ],
+      ]}
+    />
+  </Box>
+
+  <Text style={{ fontSize: 15, color: '#5E6B77', marginTop: 14 }}>
+    别人给的是“这个固件里有什么漏洞”，我们给的是“能不能进网、进来只放哪几个地址、证据多硬、怎么撤回”
+  </Text>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>行业对比</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>15</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>03 效果 · 策略闭环</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>该通的通，该拦的拦</Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 34 }}>
+    <Box style={{ width: 400, paddingRight: 40 }}>
+      <Text style={{ fontSize: 15, color: '#8C8577' }}>误杀 · 3 轮 × 3 个应放行端点</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 10 }}>
+        <Text style={{ fontSize: 120, fontWeight: 'bold', color: '#2F6F5E', fontFamily: 'Arial', lineHeight: 1 }}>0</Text>
+        <Text style={{ fontSize: 18, color: '#5E6B77', marginLeft: 12, marginBottom: 14 }}>／ 9 次</Text>
+      </Box>
+      <Text style={{ fontSize: 16, color: '#3D4A57', marginTop: 12, lineHeight: 1.7 }}>
+        应放行的全部放行，误杀率 0.0
+      </Text>
+    </Box>
+
+    <Box style={{ flex: 1, borderLeft: '1px solid #D9D3C7', paddingLeft: 36 }}>
+      {[
+        { k: '漏放 · 应拦 3 次', v: '0', note: '漏放率 0.0，denied 端点全部超时' },
+        { k: '放行规则 · 真设备', v: '2 条', note: 'tcp 443 + udp 123，只放实测到的' },
+        { k: '回滚后残留', v: '0', note: '网卡、命名空间、策略表全部清空' },
+        { k: '端到端耗时', v: '14s / 188s', note: '模拟设备 / 真设备（含 120 秒观察窗）' },
+      ].map((row) => (
+        <Box key={row.k} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingTop: 10, paddingBottom: 10, borderBottom: '1px solid #E4DED3' }}>
+          <Text style={{ width: 210, fontSize: 16, color: '#5E6B77' }}>{row.k}</Text>
+          <Text style={{ width: 130, fontSize: 26, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial' }}>{row.v}</Text>
+          <Text style={{ flex: 1, fontSize: 14, color: '#8C8577' }}>{row.note}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 26, background: '#17334D', paddingLeft: 22, paddingRight: 22, paddingTop: 14, paddingBottom: 14 }}>
+    <Text style={{ fontSize: 19, color: '#F6F4EF' }}>
+      策略不是一张白名单截图，<span style={{ color: '#E9C3A6' }}>是能下发、能回放、能一键撤回的可执行产物</span>
+    </Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>策略指标</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>14</Text>
+  </Box>
+</Slide>
