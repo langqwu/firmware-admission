@@ -11,3 +11,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .DS_Store
+
+# 文档生成流水线中间产物
+output/
