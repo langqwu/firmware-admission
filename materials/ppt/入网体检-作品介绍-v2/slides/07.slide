@@ -6,33 +6,45 @@
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
   <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>三件别人做不到的事</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    固件扫描、NAC、微隔离都能做其中一段，但拼不出“上线前 + 有证据 + 可撤回”
+    固件扫描、NAC、微隔离各管一段，拼不出“上线前 + 有证据 + 可撤回”
   </Text>
 
-  <Box style={{ marginTop: 30 }}>
+  <Box style={{ marginTop: 24 }}>
     {[
-      { t: '证据分三级，仿真失败必须降级', d: '实测记 E1、只看到解析记 E2、只翻到线索记 E3；起不来就按静态记，不许把推断冒充实测', n: '3', u: '级', c: '#17334D' },
-      { t: '同一固件，两套场景两套结论', d: '校园访客网默认宽松、企业内网默认收敛；未登记域名一个放行一个阻断，策略随之不同', n: '12', u: '/ 17 维不同', c: '#B4562F' },
-      { t: '设备不带域名，也能认回来', d: '实测 DCS 的 TLS 报文里没有 SNI 扩展；用“刚解析过这个 IP”的 DNS 应答补上域名归属', n: '35', u: '条归因', c: '#2F6F5E' },
+      {
+        t: '证据分三级，仿真失败必须降级',
+        d: '实测记 E1、只看到解析记 E2、只翻到线索记 E3；没有运行证据就如实说明证据强度',
+        c: '别家：规则命中即出结论，静态线索和实测混在一起',
+        n: '3', u: '级', color: '#17334D',
+      },
+      {
+        t: '同一固件，两套场景两套结论',
+        d: '校园访客网默认宽松、企业内网默认收敛；未登记域名一个放行一个阻断，策略随之不同',
+        c: '别家：一套统一标准判所有接入环境，场景差异靠人工解释',
+        n: '12', u: '/ 17 维不同', color: '#B4562F',
+      },
+      {
+        t: '设备不带域名，也能认回来',
+        d: '实测 DCS 的 TLS 报文没有 SNI 扩展；用“刚解析过这个 IP”的 DNS 应答补上域名归属',
+        c: '别家：SNI 缺失就放弃归属，只留一条没有域名的连接记录',
+        n: '35', u: '条归因', color: '#2F6F5E',
+      },
     ].map((row) => (
-      <Box key={row.t} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 20, paddingBottom: 20, borderBottom: '1px solid #E4DED3' }}>
-        <Box style={{ flex: 1, paddingRight: 30 }}>
-          <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#16212C' }}>{row.t}</Text>
-          <Text style={{ fontSize: 15, color: '#5E6B77', marginTop: 6, lineHeight: 1.65 }}>{row.d}</Text>
+      <Box key={row.t} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 16, paddingBottom: 16, borderBottom: '1px solid #E4DED3' }}>
+        <Box style={{ flex: 1, paddingRight: 26 }}>
+          <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#16212C' }}>{row.t}</Text>
+          <Text style={{ fontSize: 14, color: '#5E6B77', marginTop: 5, lineHeight: 1.6 }}>{row.d}</Text>
+          <Text style={{ fontSize: 13, color: '#8C8577', marginTop: 5 }}>{row.c}</Text>
         </Box>
-        <Box style={{ width: 210, alignItems: 'flex-end' }}>
+        <Box style={{ width: 196, alignItems: 'flex-end' }}>
           <Box style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
-            <Text style={{ fontSize: 44, fontWeight: 'bold', color: row.c, fontFamily: 'Arial', lineHeight: 1 }}>{row.n}</Text>
-            <Text style={{ fontSize: 14, color: '#5E6B77', marginLeft: 6, marginBottom: 4 }}>{row.u}</Text>
+            <Text style={{ fontSize: 42, fontWeight: 'bold', color: row.color, fontFamily: 'Arial', lineHeight: 1 }}>{row.n}</Text>
+            <Text style={{ fontSize: 13, color: '#5E6B77', marginLeft: 6, marginBottom: 4 }}>{row.u}</Text>
           </Box>
         </Box>
       </Box>
     ))}
   </Box>
-
-  <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 22 }}>
-    三条都不是“更聪明”，而是把别人默认省略的环节做实：降级规则、场景差异、域名归因
-  </Text>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>创新性</Text>

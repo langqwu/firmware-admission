@@ -9,27 +9,40 @@
     全程一条命令，跑完自动清理，不留网卡、不留进程、不留策略表
   </Text>
 
-  <Box style={{ flexDirection: 'row', marginTop: 40 }}>
+  <Box style={{ flexDirection: 'row', marginTop: 30 }}>
     {[
-      { no: '01', name: '还原', lead: '让固件真的跑起来', items: ['解包定位文件系统', 'QEMU 起机，能开机能联网', '起不来就按静态记，不硬凑'] },
-      { no: '02', name: '观察', lead: '让它在一个假网络里活动', items: ['独立网段，三处去向：允许 / 拒绝 / 没登记', '假 DNS、HTTPS、NTP 全部接住', '抓包存证，一条会话也不丢'] },
-      { no: '03', name: '定级', lead: '把行为折成证据与结论', items: ['实测 / 单点 / 静态三级', '三态判定：通过 / 有条件 / 拒绝', '按实测端点生成放行规则'] },
+      {
+        no: '01', name: '还原', lead: '让固件真的跑起来',
+        items: ['解包定位文件系统，识别 TRX / LZMA / squashfs', 'QEMU 全系统仿真，起成能开机能联网的设备', '起不来就按静态记，不硬凑运行期证据'],
+        out: '产出：一台可联网的影子设备',
+      },
+      {
+        no: '02', name: '观察', lead: '让它在假网络里活动',
+        items: ['独立网段，三处去向：允许 / 拒绝 / 没登记', '假 DNS、HTTPS、NTP 接住全部请求', '抓包存证，会话级记录域名、端口、是否明文'],
+        out: '产出：抓包文件 + 会话清单',
+      },
+      {
+        no: '03', name: '定级', lead: '把行为折成结论',
+        items: ['实测 / 单点 / 静态三级归类', '加权敞口 + 保障度 → 三态判定', '按实测端点生成放行规则，带撤回引用'],
+        out: '产出：判定 + 策略 + 报告',
+      },
     ].map((step, idx) => (
-      <Box key={step.no} style={{ flex: 1, paddingRight: idx === 2 ? 0 : 30 }}>
-        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#B4562F', fontFamily: 'Arial', lineHeight: 1 }}>{step.no}</Text>
-        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#16212C', marginTop: 10 }}>{step.name}</Text>
-        <Text style={{ fontSize: 15, color: '#17334D', marginTop: 6 }}>{step.lead}</Text>
-        <Box style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #E4DED3' }}>
+      <Box key={step.no} style={{ flex: 1, paddingRight: idx === 2 ? 0 : 26 }}>
+        <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#B4562F', fontFamily: 'Arial', lineHeight: 1 }}>{step.no}</Text>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#16212C', marginTop: 8 }}>{step.name}</Text>
+        <Text style={{ fontSize: 14, color: '#17334D', marginTop: 4 }}>{step.lead}</Text>
+        <Box style={{ marginTop: 10, paddingTop: 8, borderTop: '1px solid #E4DED3' }}>
           {step.items.map((line) => (
-            <Text key={line} style={{ fontSize: 14, color: '#5E6B77', lineHeight: 1.9 }}>· {line}</Text>
+            <Text key={line} style={{ fontSize: 14, color: '#5E6B77', lineHeight: 1.75 }}>· {line}</Text>
           ))}
         </Box>
+        <Text style={{ fontSize: 14, color: '#B4562F', marginTop: 8 }}>{step.out}</Text>
       </Box>
     ))}
   </Box>
 
-  <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 26 }}>
-    版本可复现：所有命令、参数、产物都落盘在 run 目录，换个环境能重跑出同样结果
+  <Text style={{ fontSize: 14, color: '#8C8577', marginTop: 18 }}>
+    版本可复现：命令、参数、产物全部落盘在 run 目录，换个环境能重跑出同样结果
   </Text>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>

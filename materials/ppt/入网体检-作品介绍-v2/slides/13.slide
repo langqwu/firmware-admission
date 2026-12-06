@@ -9,29 +9,37 @@
     判定与策略是确定性代码，换环境只换执行器与存储，不改算法
   </Text>
 
-  <Box style={{ marginTop: 20 }}>
+  <Box style={{ marginTop: 16 }}>
     {[
-      { layer: '入口', svc: 'AgentArts 智能体 + Skills', desc: '对话发起体检、看调用链', state: '通过后接入' },
+      { layer: '入口', svc: 'AgentArts 智能体 + Skills', desc: '对话发起体检、看调用链与留痕', state: '通过后接入' },
       { layer: '应用', svc: 'ECS + FastAPI', desc: '任务状态机：排队、重试、审批、留痕', state: '通过后迁移' },
       { layer: '数据', svc: 'RDS for MySQL 8.0 · DCS Redis · OBS', desc: '固件与证据、队列与状态、抓包与报告', state: '通过后迁移' },
       { layer: '算力', svc: '隔离 Worker（QEMU / netns / nftables）', desc: '影子设备、影子网络、抓包与策略回放', state: '已实现' },
       { layer: '模型', svc: 'ModelArts Studio（MaaS）', desc: '证据语义复核与报告解释', state: '通过后接入' },
       { layer: '研发', svc: 'CodeArts 码道 + Repo', desc: '需求、编码、构建、门禁、提交留痕', state: '已使用' },
     ].map((row) => (
-      <Box key={row.layer} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 11, paddingBottom: 11, borderBottom: '1px solid #E4DED3' }}>
-        <Text style={{ width: 62, fontSize: 16, fontWeight: 'bold', color: '#17334D' }}>{row.layer}</Text>
-        <Text style={{ width: 320, fontSize: 15, color: '#16212C' }}>{row.svc}</Text>
+      <Box key={row.layer} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 10, paddingBottom: 10, borderBottom: '1px solid #E4DED3' }}>
+        <Text style={{ width: 60, fontSize: 15, fontWeight: 'bold', color: '#17334D' }}>{row.layer}</Text>
+        <Text style={{ width: 316, fontSize: 15, color: '#16212C' }}>{row.svc}</Text>
         <Text style={{ flex: 1, fontSize: 14, color: '#5E6B77' }}>{row.desc}</Text>
         <Text style={{ fontSize: 13, color: row.state.startsWith('已') ? '#2F6F5E' : '#8C8577' }}>{row.state}</Text>
       </Box>
     ))}
   </Box>
 
-  <Box style={{ flexDirection: 'row', marginTop: 18 }}>
-    <Text style={{ width: 62, fontSize: 15, fontWeight: 'bold', color: '#B4562F' }}>复制</Text>
-    <Text style={{ flex: 1, fontSize: 15, color: '#3D4A57', lineHeight: 1.6 }}>
-      换厂商只需补一条锚点：12 个固件已按同一流程跑通，同一套配置可批量套用到同族型号
-    </Text>
+  <Box style={{ marginTop: 14 }}>
+    <Box style={{ flexDirection: 'row', marginBottom: 6 }}>
+      <Text style={{ width: 60, fontSize: 14, fontWeight: 'bold', color: '#B4562F' }}>复制</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#3D4A57' }}>
+        换厂商只补一条锚点；首批场景：校园访客网、企业研发网
+      </Text>
+    </Box>
+    <Box style={{ flexDirection: 'row' }}>
+      <Text style={{ width: 60, fontSize: 14, fontWeight: 'bold', color: '#B4562F' }}>契约</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#3D4A57' }}>
+        contract.json 固定了产物字段，云端按契约读，不用改解析逻辑
+      </Text>
+    </Box>
   </Box>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>

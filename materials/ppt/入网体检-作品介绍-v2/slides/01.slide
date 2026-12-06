@@ -1,16 +1,31 @@
 <Slide style={{ width: 1280, height: 720, padding: 60, background: '#101C2C', fontFamily: '微软雅黑', flexDirection: 'column', justifyContent: 'space-between' }}>
-  <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'center' }}>
-    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>第十一届华为 ICT 大赛 · 赛题一 · 初赛</Text>
-    <Text style={{ fontSize: 60, fontWeight: 'bold', color: '#F6F4EF', lineHeight: 1.24, marginTop: 24 }}>
-      设备还没上电，<br />先给出准入结论
-    </Text>
-    <Box style={{ width: 110, height: 3, background: '#B4562F', marginTop: 28 }} />
-    <Text style={{ fontSize: 22, color: '#C9BFAE', marginTop: 26 }}>
-      入网体检：上传固件，看它访问谁，给判定与最小权限策略
-    </Text>
-  </Box>
   <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-    <Text style={{ fontSize: 14, color: '#8C8577' }}>作品介绍 · 14 页</Text>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>第十一届华为 ICT 大赛 · 赛题一 · 初赛</Text>
+    <Text style={{ fontSize: 14, color: '#8C8577' }}>作品介绍</Text>
+  </Box>
+
+  <Box style={{ flexDirection: 'column' }}>
+    <Text style={{ fontSize: 68, fontWeight: 'bold', color: '#F6F4EF', lineHeight: 1.1 }}>入网体检</Text>
+    <Text style={{ fontSize: 24, color: '#C9BFAE', marginTop: 16, lineHeight: 1.4 }}>
+      面向 IoT 终端的场景化影子网络准入判定与策略闭环
+    </Text>
+    <Box style={{ width: 110, height: 3, background: '#B4562F', marginTop: 26 }} />
+    <Box style={{ flexDirection: 'row', marginTop: 26 }}>
+      {[
+        { k: '上线前判定', v: '设备上电之前就给结论' },
+        { k: '证据可回放', v: '每条结论点到具体报文' },
+        { k: '策略可撤回', v: '下发、验证、一键回滚' },
+      ].map((item, idx) => (
+        <Box key={item.k} style={{ paddingRight: 34, marginRight: 34, borderRight: idx === 2 ? 'none' : '1px solid #2A3A4A' }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#E9C3A6' }}>{item.k}</Text>
+          <Text style={{ fontSize: 14, color: '#8FA3B4', marginTop: 6 }}>{item.v}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8C8577' }}>上传固件 → 影子设备实测 → 判定 + 最小权限策略</Text>
     <Text style={{ fontSize: 14, color: '#8C8577' }}>2026 年 12 月</Text>
   </Box>
 </Slide>

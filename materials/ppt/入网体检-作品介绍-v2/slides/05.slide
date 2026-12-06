@@ -6,24 +6,25 @@
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
   <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>把固件跑成设备，在假网络里看它访问谁</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    整条链路跑在一台隔离主机上，不碰真机、不接真实互联网
+    整条链路跑在一台隔离主机上：不进真机、不接真实互联网、不装任何探针
   </Text>
 
-  <Box style={{ flexDirection: 'row', marginTop: 22 }}>
-    <Box style={{ width: 380, paddingRight: 26 }}>
+  <Box style={{ flexDirection: 'row', marginTop: 20 }}>
+    <Box style={{ width: 396, paddingRight: 24 }}>
       {[
-        { k: '可观测', v: 'DNS / HTTPS / NTP 全部接到自家假服务，去向一个不漏' },
-        { k: '可判定', v: '证据分三级，仿真起不来就降级，不拿推断冒充实测' },
-        { k: '可回放', v: '每条结论指向具体会话；策略可下发、可验证、可撤回' },
+        { k: '可观测', v: 'DNS / HTTPS / NTP 全部接到自家假服务，设备的每一个去向都能被接住，不漏一条' },
+        { k: '可判定', v: '证据分 E1 实测 / E2 单点 / E3 静态；仿真起不来就强制降级，不拿推断冒充实测' },
+        { k: '可回放', v: '每条结论指向具体会话编号；策略下发后回放验证，撤回后环境归零' },
+        { k: '可复现', v: '命令、参数、产物全部落盘，同一固件重跑结论一致' },
       ].map((item) => (
-        <Box key={item.k} style={{ marginBottom: 18 }}>
-          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#17334D' }}>{item.k}</Text>
-          <Text style={{ fontSize: 15, color: '#5E6B77', marginTop: 5, lineHeight: 1.65 }}>{item.v}</Text>
+        <Box key={item.k} style={{ marginBottom: 15 }}>
+          <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#17334D' }}>{item.k}</Text>
+          <Text style={{ fontSize: 14, color: '#5E6B77', marginTop: 4, lineHeight: 1.6 }}>{item.v}</Text>
         </Box>
       ))}
     </Box>
     <Box style={{ flex: 1, justifyContent: 'center' }}>
-      <Image src="assets/architecture.png" style={{ width: '100%', height: 448, objectFit: 'contain' }} />
+      <Image src="assets/architecture.png" style={{ width: '100%', height: 430, objectFit: 'contain' }} />
     </Box>
   </Box>
 
