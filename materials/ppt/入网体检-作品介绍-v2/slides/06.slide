@@ -1,0 +1,39 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>02 方案</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>三步：还原、观察、定级</Text>
+  <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
+    全程一条命令，跑完自动清理，不留网卡、不留进程、不留策略表
+  </Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 40 }}>
+    {[
+      { no: '01', name: '还原', lead: '让固件真的跑起来', items: ['解包定位文件系统', 'QEMU 起机，能开机能联网', '起不来就按静态记，不硬凑'] },
+      { no: '02', name: '观察', lead: '让它在一个假网络里活动', items: ['独立网段，三处去向：允许 / 拒绝 / 没登记', '假 DNS、HTTPS、NTP 全部接住', '抓包存证，一条会话也不丢'] },
+      { no: '03', name: '定级', lead: '把行为折成证据与结论', items: ['实测 / 单点 / 静态三级', '三态判定：通过 / 有条件 / 拒绝', '按实测端点生成放行规则'] },
+    ].map((step, idx) => (
+      <Box key={step.no} style={{ flex: 1, paddingRight: idx === 2 ? 0 : 30 }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#B4562F', fontFamily: 'Arial', lineHeight: 1 }}>{step.no}</Text>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#16212C', marginTop: 10 }}>{step.name}</Text>
+        <Text style={{ fontSize: 15, color: '#17334D', marginTop: 6 }}>{step.lead}</Text>
+        <Box style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #E4DED3' }}>
+          {step.items.map((line) => (
+            <Text key={line} style={{ fontSize: 14, color: '#5E6B77', lineHeight: 1.9 }}>· {line}</Text>
+          ))}
+        </Box>
+      </Box>
+    ))}
+  </Box>
+
+  <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 26 }}>
+    版本可复现：所有命令、参数、产物都落盘在 run 目录，换个环境能重跑出同样结果
+  </Text>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>工作方式</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>06</Text>
+  </Box>
+</Slide>

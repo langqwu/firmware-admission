@@ -1,0 +1,13 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#101C2C', fontFamily: '微软雅黑', position: 'relative', flexDirection: 'column', justifyContent: 'center' }}>
+  <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>入网体检</Text>
+  <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#F6F4EF', marginTop: 22, lineHeight: 1.28 }}>
+    入网前就该有答案，<br />而且答案能回放到每一条报文
+  </Text>
+  <Box style={{ width: 110, height: 3, background: '#B4562F', marginTop: 28 }} />
+  <Text style={{ fontSize: 17, color: '#C9BFAE', marginTop: 26 }}>
+    初赛：单机隔离环境完整可复现 · 一条命令 14 秒出全套产物
+  </Text>
+  <Text style={{ fontSize: 15, color: '#8FA3B4', marginTop: 12 }}>
+    github.com/langqwu/firmware-admission
+  </Text>
+</Slide>

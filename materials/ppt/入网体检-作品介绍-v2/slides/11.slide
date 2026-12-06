@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>04 效果</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>该通的通，该拦的拦，撤回不留痕</Text>
+  <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
+    策略不是白名单截图：下发后回放验证，撤回后环境归零
+  </Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 30 }}>
+    <Box style={{ width: 380, paddingRight: 34 }}>
+      <Text style={{ fontSize: 14, color: '#8C8577' }}>误杀 · 3 轮 × 3 个应放行端点</Text>
+      <Box style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 8 }}>
+        <Text style={{ fontSize: 108, fontWeight: 'bold', color: '#2F6F5E', fontFamily: 'Arial', lineHeight: 1 }}>0</Text>
+        <Text style={{ fontSize: 17, color: '#5E6B77', marginLeft: 10, marginBottom: 12 }}>／ 9 次</Text>
+      </Box>
+      <Text style={{ fontSize: 16, color: '#3D4A57', marginTop: 10, lineHeight: 1.65 }}>
+        应放行的全部放行，没有为了“安全”牺牲可用性
+      </Text>
+    </Box>
+
+    <Box style={{ flex: 1, borderLeft: '1px solid #D9D3C7', paddingLeft: 34 }}>
+      {[
+        { k: '漏放 · 应拦 3 次', v: '0', note: 'denied 端点全部超时，一次都没漏' },
+        { k: '放行规则 · 真设备', v: '2 条', note: 'tcp 443 + udp 123，只放实测到的' },
+        { k: '撤回后残留', v: '0', note: '网卡、命名空间、策略表全部清空' },
+        { k: '端到端耗时', v: '14s', note: '模拟设备；真设备 188 秒（含 120 秒观察窗）' },
+      ].map((row) => (
+        <Box key={row.k} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingTop: 9, paddingBottom: 9, borderBottom: '1px solid #E4DED3' }}>
+          <Text style={{ width: 200, fontSize: 15, color: '#5E6B77' }}>{row.k}</Text>
+          <Text style={{ width: 90, fontSize: 24, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial' }}>{row.v}</Text>
+          <Text style={{ flex: 1, fontSize: 14, color: '#8C8577' }}>{row.note}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 24 }}>
+    232 项自动化测试通过；每一次回放与撤回都有日志与 nft 计数作证
+  </Text>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>策略闭环</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>11</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,48 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>01 问题</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>现有准入方案，都要等设备先上线</Text>
+  <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
+    新设备到手那一刻，恰恰是最需要结论、又最拿不到结论的时候
+  </Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 28 }}>
+    <Box style={{ width: 320, paddingRight: 32 }}>
+      <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#B4562F' }}>上线之前</Text>
+      <Text style={{ fontSize: 40, fontWeight: 'bold', color: '#16212C', marginTop: 10, lineHeight: 1.2 }}>没有结论</Text>
+      <Text style={{ fontSize: 16, color: '#5E6B77', marginTop: 14, lineHeight: 1.7 }}>
+        网管只能二选一：<br />全放行冒一次险，<br />或全拒绝让业务停摆。
+      </Text>
+    </Box>
+
+    <Box style={{ flex: 1, borderLeft: '1px solid #C9BFAE', paddingLeft: 32 }}>
+      {[
+        { name: '固件扫描', flow: '下载 → 解包 → 出一张漏洞清单', gap: '停在静态，不回答能不能进网' },
+        { name: 'NAC / 802.1X', flow: '设备接入 → 认证 → 放行', gap: '设备得先连上来，才有认证' },
+        { name: '微隔离', flow: '上线 → 学流量 → 收窄策略', gap: '先有流量，才能学出策略' },
+      ].map((row) => (
+        <Box key={row.name} style={{ paddingTop: 14, paddingBottom: 14, borderBottom: '1px solid #E4DED3' }}>
+          <Box style={{ flexDirection: 'row', alignItems: 'baseline' }}>
+            <Text style={{ width: 150, fontSize: 20, fontWeight: 'bold', color: '#16212C' }}>{row.name}</Text>
+            <Text style={{ flex: 1, fontSize: 16, color: '#3D4A57' }}>{row.flow}</Text>
+          </Box>
+          <Text style={{ fontSize: 14, color: '#B4562F', marginTop: 6 }}>{row.gap}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 22, background: '#17334D', paddingLeft: 22, paddingRight: 22, paddingTop: 13, paddingBottom: 13 }}>
+    <Text style={{ fontSize: 18, color: '#F6F4EF' }}>
+      于是判断点只能前移：<span style={{ color: '#E9C3A6' }}>在设备上电之前，就把它跑起来看一遍</span>
+    </Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>背景与价值</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>04</Text>
+  </Box>
+</Slide>

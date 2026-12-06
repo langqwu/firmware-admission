@@ -1,0 +1,16 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#101C2C', fontFamily: '微软雅黑', flexDirection: 'column', justifyContent: 'space-between' }}>
+  <Box style={{ flex: 1, flexDirection: 'column', justifyContent: 'center' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>第十一届华为 ICT 大赛 · 赛题一 · 初赛</Text>
+    <Text style={{ fontSize: 60, fontWeight: 'bold', color: '#F6F4EF', lineHeight: 1.24, marginTop: 24 }}>
+      设备还没上电，<br />先给出准入结论
+    </Text>
+    <Box style={{ width: 110, height: 3, background: '#B4562F', marginTop: 28 }} />
+    <Text style={{ fontSize: 22, color: '#C9BFAE', marginTop: 26 }}>
+      入网体检：上传固件，看它访问谁，给判定与最小权限策略
+    </Text>
+  </Box>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8C8577' }}>作品介绍 · 14 页</Text>
+    <Text style={{ fontSize: 14, color: '#8C8577' }}>2026 年 12 月</Text>
+  </Box>
+</Slide>

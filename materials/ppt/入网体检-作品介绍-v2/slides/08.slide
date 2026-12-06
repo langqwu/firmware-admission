@@ -1,0 +1,54 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#101C2C', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>02 创新 · AI</Text>
+    <Text style={{ fontSize: 14, color: '#8C8577' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#2A3A4A', marginTop: 12 }} />
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#F6F4EF', marginTop: 22 }}>AI 让证据说得清，判定留给规则</Text>
+  <Text style={{ fontSize: 16, color: '#B7C2CC', marginTop: 8 }}>
+    规则负责“找出候选”，模型负责“判断真假、解释清楚”，判定不交给模型
+  </Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 30 }}>
+    <Box style={{ flex: 1, paddingRight: 42 }}>
+      <Text style={{ fontSize: 14, color: '#E9C3A6', letterSpacing: 2 }}>AI 做三件事</Text>
+      {[
+        { t: '语义复核', d: '删掉文档链接、帮助页、测试标记这类误报，减少人工翻固件' },
+        { t: '引用约束解释', d: '每条结论必须能回到原文，找不到依据就不进报告' },
+        { t: '编排与留痕', d: '听懂“给这台设备做体检”，选技能、排队、留调用链' },
+      ].map((item) => (
+        <Box key={item.t} style={{ marginTop: 16 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#F6F4EF' }}>{item.t}</Text>
+          <Text style={{ fontSize: 15, color: '#B7C2CC', marginTop: 4, lineHeight: 1.65 }}>{item.d}</Text>
+        </Box>
+      ))}
+    </Box>
+
+    <Box style={{ width: 1, background: '#2A3A4A' }} />
+
+    <Box style={{ flex: 1, paddingLeft: 42 }}>
+      <Text style={{ fontSize: 14, color: '#8FA3B4', letterSpacing: 2 }}>AI 不碰三件事</Text>
+      {[
+        { t: '不判定', d: '通过 / 有条件 / 拒绝由确定性规则算，模型没有投票权' },
+        { t: '不改结论', d: '同一份固件、同一个场景，结论必须可复现' },
+        { t: '不编依据', d: '没有原文支撑的风险描述直接拒绝生成' },
+      ].map((item) => (
+        <Box key={item.t} style={{ marginTop: 16 }}>
+          <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#C9BFAE' }}>{item.t}</Text>
+          <Text style={{ fontSize: 15, color: '#8FA3B4', marginTop: 4, lineHeight: 1.65 }}>{item.d}</Text>
+        </Box>
+      ))}
+    </Box>
+  </Box>
+
+  <Box style={{ marginTop: 26, paddingTop: 12, borderTop: '1px solid #2A3A4A' }}>
+    <Text style={{ fontSize: 15, color: '#8FA3B4' }}>
+      评测口径（Phase 1 补实测）：198 条候选证据，误报召回 ≥ 0.8、真实证据保留 ≥ 0.95、引用可验证 100%
+    </Text>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#8C8577' }}>AI 的边界</Text>
+    <Text style={{ fontSize: 14, color: '#8C8577', fontFamily: 'Arial' }}>08</Text>
+  </Box>
+</Slide>

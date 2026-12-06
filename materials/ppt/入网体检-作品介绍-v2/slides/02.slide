@@ -1,0 +1,34 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>目录</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>四个问题，一页看清</Text>
+
+  <Box style={{ marginTop: 34 }}>
+    {[
+      { no: '01', name: '问题', desc: '现有准入方案为什么给不出上线前的结论', page: '04', score: '背景与价值' },
+      { no: '02', name: '方案与创新', desc: '影子设备怎么取证据，三件别人做不到的事', page: '05', score: '创新性 60%' },
+      { no: '03', name: '证据', desc: '数据集、关键代码、真设备实测', page: '09', score: '数据集 / 代码 / 指标' },
+      { no: '04', name: '效果与落地', desc: '策略闭环、行业对比、华为云落地', page: '11', score: '应用价值 40%' },
+    ].map((item) => (
+      <Box key={item.no} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 18, paddingBottom: 18, borderBottom: '1px solid #D9D3C7' }}>
+        <Text style={{ width: 76, fontSize: 28, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial' }}>{item.no}</Text>
+        <Text style={{ width: 180, fontSize: 22, fontWeight: 'bold', color: '#16212C' }}>{item.name}</Text>
+        <Text style={{ flex: 1, fontSize: 16, color: '#5E6B77' }}>{item.desc}</Text>
+        <Text style={{ width: 150, fontSize: 14, color: '#B4562F' }}>{item.score}</Text>
+        <Text style={{ width: 44, fontSize: 14, color: '#8C8577', textAlign: 'right', fontFamily: 'Arial' }}>P{item.page}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 26 }}>
+    红色标注为评分项对应的页，评委可直接跳到该页核对
+  </Text>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>目录</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>02</Text>
+  </Box>
+</Slide>

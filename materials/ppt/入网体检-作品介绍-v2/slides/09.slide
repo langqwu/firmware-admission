@@ -1,0 +1,58 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>03 证据</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>12 个固件、3 个锚点、一条能复查的代码</Text>
+  <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
+    固件全部厂商官网直链，型号与版本能对上公开 CVE 公告
+  </Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 24 }}>
+    <Box style={{ width: 520, paddingRight: 34 }}>
+      {[
+        { n: '12', u: '个固件', d: '摄像头 6 / 路由器 6，合计 102,458,570 字节' },
+        { n: '3', u: '个锚点', d: '型号 + 版本精确对齐公开 CVE，判定正确率的标尺' },
+        { n: '0.36', u: '覆盖率', d: '108 格已核 39 格，AI 预标 + 人工核验，不报 κ' },
+      ].map((item) => (
+        <Box key={item.u} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 14, paddingBottom: 14, borderBottom: '1px solid #E4DED3' }}>
+          <Text style={{ width: 110, fontSize: 38, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial', lineHeight: 1 }}>{item.n}</Text>
+          <Box style={{ flex: 1 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#16212C' }}>{item.u}</Text>
+            <Text style={{ fontSize: 14, color: '#5E6B77', marginTop: 4, lineHeight: 1.55 }}>{item.d}</Text>
+          </Box>
+        </Box>
+      ))}
+      <Text style={{ fontSize: 15, color: '#3D4A57', marginTop: 16 }}>
+        处理：下载算哈希 → 解包（AC15 1.488 秒 / 841 个文件）→ 静态取证 → 影子设备 → 判定与策略
+      </Text>
+    </Box>
+
+    <Box style={{ flex: 1 }}>
+      <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#B4562F' }}>关键代码：设备不带域名也能认回来</Text>
+      <Box style={{ marginTop: 10, background: '#101C2C', padding: 16 }}>
+        <Text style={{ fontFamily: 'Consolas', fontSize: 12.5, color: '#C9D3DC', lineHeight: 1.6 }}>
+          {'answers = sorted('}<br />
+          {'    (f.ts, f.dns_answer, f.domain) for f in flows'}<br />
+          {'    if f.dns_answer and 53 in (f.sport, f.dport))'}<br />
+          {'for f in flows:'}<br />
+          {'    if _name_of(f):        # 已有 SNI / Host'}<br />
+          {'        continue'}<br />
+          {'    for ts, ip, name in answers:'}<br />
+          {'        if ip == f.dst and 0 <= f.ts - ts <= 3.0:'}<br />
+          {'            best = name     # 取最近一次解析'}<br />
+          {'    f.domain_source = "dns-correlation"'}
+        </Text>
+      </Box>
+      <Text style={{ fontSize: 14, color: '#5E6B77', marginTop: 10, lineHeight: 1.6 }}>
+        实测 DCS 的 ClientHello 没有 SNI 扩展；靠这条规则在 175 条会话里认出 35 个域名。
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>数据集与代码</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>09</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,34 @@
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>02 方案</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>把固件跑成设备，在假网络里看它访问谁</Text>
+  <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
+    整条链路跑在一台隔离主机上，不碰真机、不接真实互联网
+  </Text>
+
+  <Box style={{ flexDirection: 'row', marginTop: 22 }}>
+    <Box style={{ width: 380, paddingRight: 26 }}>
+      {[
+        { k: '可观测', v: 'DNS / HTTPS / NTP 全部接到自家假服务，去向一个不漏' },
+        { k: '可判定', v: '证据分三级，仿真起不来就降级，不拿推断冒充实测' },
+        { k: '可回放', v: '每条结论指向具体会话；策略可下发、可验证、可撤回' },
+      ].map((item) => (
+        <Box key={item.k} style={{ marginBottom: 18 }}>
+          <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#17334D' }}>{item.k}</Text>
+          <Text style={{ fontSize: 15, color: '#5E6B77', marginTop: 5, lineHeight: 1.65 }}>{item.v}</Text>
+        </Box>
+      ))}
+    </Box>
+    <Box style={{ flex: 1, justifyContent: 'center' }}>
+      <Image src="assets/architecture.png" style={{ width: '100%', height: 448, objectFit: 'contain' }} />
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>总体架构</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>05</Text>
+  </Box>
+</Slide>
