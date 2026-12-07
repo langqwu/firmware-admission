@@ -821,22 +821,30 @@
   {
    "spki_sha256": "7aca7745fde365337f36c8702c08bf62fefa64bb462581c1c8f08fa420dcd8a8",
    "method": "spki",
-   "path": "etc/cer/2048_newroot.cer"
+   "path": "etc/cer/2048_newroot.cer",
+   "subject": "CN = tp-link-CA",
+   "issuer": "CN = tp-link-CA"
   },
   {
    "spki_sha256": "7aca7745fde365337f36c8702c08bf62fefa64bb462581c1c8f08fa420dcd8a8",
    "method": "spki",
-   "path": "etc/cloud_service/ipc_service.cer"
+   "path": "etc/cloud_service/ipc_service.cer",
+   "subject": "CN = tp-link-CA",
+   "issuer": "CN = tp-link-CA"
   },
   {
    "spki_sha256": "7aca7745fde365337f36c8702c08bf62fefa64bb462581c1c8f08fa420dcd8a8",
    "method": "spki",
-   "path": "etc/root.cer"
+   "path": "etc/root.cer",
+   "subject": "CN = tp-link-CA",
+   "issuer": "CN = tp-link-CA"
   },
   {
    "spki_sha256": "fd9c7de74b9eef838f20aaac9a77458fb8e76437ab6ca77259eb27fdbcaeafb6",
    "method": "spki",
-   "path": "etc/tp_manage/server-cert.pem"
+   "path": "etc/tp_manage/server-cert.pem",
+   "subject": "C = CN, ST = Guangdong, L = Shenzhen, O = TP-LINK, OU = SOHO, CN = SLP",
+   "issuer": "C = CN, ST = Guangdong, L = Shenzhen, O = TP-LINK, OU = SOHO, CN = SLP"
   }
  ],
  "endpoints": [

@@ -17,6 +17,11 @@ def test_cert_is_likely() -> None:
     assert rules.level_for_object("cert") == "likely"
 
 
+def test_cert_identity_is_likely() -> None:
+    # 同一 subject+issuer（同厂商自签证书/CA）但公钥已换 → 很可能
+    assert rules.level_for_object("cert_id") == "likely"
+
+
 def test_cred_template_is_likely() -> None:
     assert rules.level_for_object("cred") == "likely"
 

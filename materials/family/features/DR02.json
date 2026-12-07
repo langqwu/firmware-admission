@@ -1,7 +1,7 @@
 {
  "firmware_id": "DR02",
  "vendor": "D-Link",
- "family": "D-Link",
+ "family": "D-Link_DIR",
  "model": "DIR-816L",
  "version": "DIR-816L_REVB_FIRMWARE_2.03B03",
  "sha256": "2e36b9270661e3360c4da27f99003a4df1c98849b6593c6af79ec48954fe9cf8",
@@ -4686,7 +4686,9 @@
   {
    "spki_sha256": "084606f7664d4d20ac4fafe73bd252bbcdeffe0ff4173589045eab6381740b6e",
    "method": "spki",
-   "path": "etc/stunnel_cert.pem"
+   "path": "etc/stunnel_cert.pem",
+   "subject": "C = TW, ST = Taiwan, L = HsinChu, O = None, OU = None, CN = General Router, emailAddress = webmaster@localhost",
+   "issuer": "C = TW, ST = Taiwan, O = None, OU = None, CN = General Root CA, emailAddress = webmaster@localhost"
   }
  ],
  "endpoints": [

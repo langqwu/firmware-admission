@@ -1,7 +1,7 @@
 {
  "firmware_id": "TW01",
  "vendor": "TRENDnet",
- "family": "TRENDnet",
+ "family": "TRENDnet_TEW",
  "model": "TEW-733GR",
  "version": "TEW-733GRv1_(FW1.03B01)",
  "sha256": "b6df8dcf37d2a11a33ac02fa85747c4aebad9236879326494be329e2dad4b634",

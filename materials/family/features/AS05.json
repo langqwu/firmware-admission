@@ -1556,17 +1556,23 @@
   {
    "spki_sha256": "c852d139393c2930fd73168a8b382d8a48d5baf6f92c346af2bdc00c89166fb1",
    "method": "cert_der",
-   "path": "rom/dh2048.pem"
+   "path": "rom/dh2048.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "563b3caf8cfef34c2335caf560a7a95906e8488462eb75ac59784830df9e5b2b",
    "method": "spki",
-   "path": "rom/etc/ssl/certs/letsencrypt.pem"
+   "path": "rom/etc/ssl/certs/letsencrypt.pem",
+   "subject": "O = Digital Signature Trust Co., CN = DST Root CA X3",
+   "issuer": "O = Digital Signature Trust Co., CN = DST Root CA X3"
   },
   {
    "spki_sha256": "c28e9f32788af3a87522881cc41e17480f284ee9d2e9770c007c63873cb6954a",
    "method": "cert_der",
-   "path": "usr/bwdpi/shn.pem"
+   "path": "usr/bwdpi/shn.pem",
+   "subject": "",
+   "issuer": ""
   }
  ],
  "endpoints": [

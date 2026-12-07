@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
 from src.family import rules
-from src.family.index import cred_hash
+from src.family.index import cert_identity, cred_hash
 from src.family.query import impact_from_objects
 
 __all__ = [
@@ -48,8 +48,13 @@ def objects_full(feature: dict[str, Any]) -> list[dict[str, Any]]:
     """把一台固件的全部静态特征当作锚点证据集合（留一验证用）。"""
     out = [{"kind": "file", "value": item["sha256"], "path": item["path"],
             "evidence_refs": []} for item in feature.get("files", [])]
-    out += [{"kind": "cert", "value": c["spki_sha256"], "path": c.get("path"),
-             "evidence_refs": []} for c in feature.get("certs", [])]
+    for c in feature.get("certs", []):
+        out.append({"kind": "cert", "value": c["spki_sha256"], "path": c.get("path"),
+                    "evidence_refs": []})
+        if c.get("subject"):
+            out.append({"kind": "cert_id",
+                        "value": cert_identity(c["subject"], c.get("issuer", "")),
+                        "path": c.get("path"), "evidence_refs": []})
     out.append({"kind": "endpoint", "value": list(feature.get("endpoints", [])),
                 "path": None, "evidence_refs": []})
     out.append({"kind": "cred", "value": cred_hash(feature.get("cred_templates", [])),
@@ -226,6 +231,7 @@ def build_report(result: dict[str, Any], index: dict[str, Any]) -> str:
         "| 文件 SHA-256（≥2 个共享，同厂商） | 精确相等 | 确认 |",
         "| 单个共享文件 | 精确相等 | 可能（仅线索） |",
         "| 证书 SPKI | 精确相等 | 很可能 |",
+        "| 证书身份（subject+issuer，同厂商、排除公共根 CA） | 精确相等 | 很可能 |",
         "| 端点集合 | 共同域名≥2 且 Jaccard≥0.6 | 很可能 |",
         "| 口令模板 | 模板哈希相等 | 很可能 |",
         "| SDK/组件版本 | 只作排查提示，不出结论 | — |",
@@ -248,6 +254,7 @@ def build_report(result: dict[str, Any], index: dict[str, Any]) -> str:
         "",
         f"- 总体召回率：{_pct(full['recall'])}",
         f"- 出处覆盖率：{_pct(full['provenance_coverage'])}",
+        f"- 说明：很可能档命中 {full['confusion']['likely']['tp']} 例，样本量小，按比例解读时需注明 n",
         f"- 跨族误报率：{_pct(full['cross_family_fp_rate'])}",
         "",
         "## 4 基线对比",

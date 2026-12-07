@@ -2631,7 +2631,9 @@
   {
    "spki_sha256": "88c1fa8a3ad3270cb6f9e4fbf896f76df5f3585c21d4198388bcf5bf3bf0ff51",
    "method": "spki",
-   "path": "webroot_ro/pem/certSrv.crt"
+   "path": "webroot_ro/pem/certSrv.crt",
+   "subject": "C = CN, ST = \\C3\\A5\\C2\\B9\\C2\\BF\\C3\\A4\\C2\\B8\\C2\\9C\\C3\\A7\\C2\\9C\\C2\\81, L = \\C3\\A6\\C2\\B7\\C2\\B1\\C3\\A5\\C2\\9C\\C2\\B3\\C3\\A5\\C2\\B8\\C2\\82, O = \\C3\\A5\\C2\\85\\C2\\AC\\C3\\A5\\C2\\8F\\C2\\B8",
+   "issuer": "C = CN, ST = \\C3\\A5\\C2\\B9\\C2\\BF\\C3\\A4\\C2\\B8\\C2\\9C\\C3\\A7\\C2\\9C\\C2\\81, L = \\C3\\A6\\C2\\B7\\C2\\B1\\C3\\A5\\C2\\9C\\C2\\B3\\C3\\A5\\C2\\B8\\C2\\82, O = \\C3\\A5\\C2\\85\\C2\\AC\\C3\\A5\\C2\\8F\\C2\\B8"
   }
  ],
  "endpoints": [

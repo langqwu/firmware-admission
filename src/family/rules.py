@@ -38,6 +38,8 @@ _LEVEL_BY_OBJECT = {
     "file": "possible",
     "file2": "confirmed",
     "cert": "likely",
+    # 同一 subject+issuer 的自签证书/厂商 CA：二进制可能已换，但信任锚与部署方式同源
+    "cert_id": "likely",
     "endpoint": "likely",
     "cred": "likely",
     "sdk": "possible",

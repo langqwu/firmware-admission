@@ -1,7 +1,7 @@
 {
  "firmware_id": "DR03",
  "vendor": "D-Link",
- "family": "D-Link",
+ "family": "D-Link_DIR",
  "model": "DIR-825E",
  "version": "2021.07.21-16.18_DIR_825E_RT8197F_3.0.3_",
  "sha256": "6dcec8ef3f552c7c1c95b71463e2c80f3f586003124030df349c15f4a64487bd",
@@ -4831,27 +4831,37 @@
   {
    "spki_sha256": "d5f925d8df7c6296576bdb859a7f7518883651cab410e58048e45c7f237a0626",
    "method": "spki",
-   "path": "etc/intercept_server.pem"
+   "path": "etc/intercept_server.pem",
+   "subject": "C = RU, ST = Some-State, O = D-Link Ltd, emailAddress = support@dlink.ru",
+   "issuer": "C = RU, ST = Some-State, O = D-Link Ltd, emailAddress = support@dlink.ru"
   },
   {
    "spki_sha256": "eec6cbba9e45daadb639086fc6e0ac669ca06a0fc7a638f0cfdfd2257566c328",
    "method": "spki",
-   "path": "etc/server.pem"
+   "path": "etc/server.pem",
+   "subject": "C = RU, ST = Some-State, O = D-Link Ltd, emailAddress = support@dlink.ru",
+   "issuer": "C = RU, ST = Some-State, O = D-Link Ltd, emailAddress = support@dlink.ru"
   },
   {
    "spki_sha256": "2927604bf9322a9470a580892d28af83d98a5f2a140d417c17bbd9e82a6e444e",
    "method": "spki",
-   "path": "etc/tr069_ca.pem"
+   "path": "etc/tr069_ca.pem",
+   "subject": "C = RU, ST = Shilovo, L = RZN, O = D-LINK, OU = RD, CN = Vasya",
+   "issuer": "C = RU, ST = Shilovo, L = RZN, O = D-LINK, OU = RD, CN = Vasya"
   },
   {
    "spki_sha256": "dd32f658ce9299aaf8fe5009bee162b4dd30635a3ef784b6b99b9ee393246ed3",
    "method": "spki",
-   "path": "etc/tr069_cert.pem"
+   "path": "etc/tr069_cert.pem",
+   "subject": "C = RU, ST = Russia, O = Dlink, OU = RD, CN = my.dlink.ru",
+   "issuer": "O = Dlink, OU = RD, emailAddress = admin@dlink.ru, L = Moscow, ST = Russia, C = RU, CN = my.dlink.ru"
   },
   {
    "spki_sha256": "9ea2ede012829685bb9d24788081112164cbe7a23d06a4c95a61eb0bd1e5ee65",
    "method": "cert_der",
-   "path": "etc/tr069_key.pem"
+   "path": "etc/tr069_key.pem",
+   "subject": "",
+   "issuer": ""
   }
  ],
  "endpoints": [

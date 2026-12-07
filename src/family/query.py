@@ -6,9 +6,9 @@ import re
 from typing import Any, Iterable, Sequence
 
 from src.family import rules
-from src.family.index import cred_hash
+from src.family.index import cert_identity, cred_hash
 
-__all__ = ["anchor_objects", "impact", "path_from_raw_ref"]
+__all__ = ["impact", "impact_from_objects", "path_from_raw_ref"]
 
 _MAX_CANDIDATES = 20
 _RAW_REF_SPLIT = re.compile(r"[:@]")
@@ -17,38 +17,6 @@ _RAW_REF_SPLIT = re.compile(r"[:@]")
 def path_from_raw_ref(raw_ref: str) -> str:
     """把 raw_ref（如 ``etc/httpd.ini:2`` 或 ``usr/sbin/eventd@0x22690``）切成路径。"""
     return _RAW_REF_SPLIT.split(raw_ref.strip(), 1)[0].lstrip("/")
-
-
-def anchor_objects(feature: dict[str, Any],
-                   evidence: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
-    """把锚点证据映射成共享物查询条件（§4.3 第 1 步）。
-
-    文件类证据按 raw_ref 指到的路径取该文件的 SHA-256；端点/口令类证据取整台固件的
-    端点集合与口令模板哈希。锚点自身证书作为“很可能”线索一并查询（evidence_refs 为空，
-    在输出里标注来源为证书）。
-    """
-    by_path = {item["path"]: item["sha256"] for item in feature.get("files", [])}
-    out: list[dict[str, Any]] = []
-    for ev in evidence:
-        kind = rules.object_for_check(ev["check_code"])
-        ref = ev.get("id")
-        if kind == "file":
-            path = path_from_raw_ref(ev.get("raw_ref", ""))
-            sha = by_path.get(path)
-            if sha:
-                out.append({"kind": "file", "value": sha, "path": path,
-                            "evidence_refs": [ref]})
-        elif kind == "endpoint":
-            out.append({"kind": "endpoint", "value": list(feature.get("endpoints", [])),
-                        "path": None, "evidence_refs": [ref]})
-        elif kind == "cred":
-            out.append({"kind": "cred",
-                        "value": cred_hash(feature.get("cred_templates", [])),
-                        "path": "etc/passwd", "evidence_refs": [ref]})
-    for cert in feature.get("certs", []):
-        out.append({"kind": "cert", "value": cert["spki_sha256"],
-                    "path": cert.get("path"), "evidence_refs": []})
-    return out
 
 
 def _hits(index: dict[str, Any], anchor_id: str, obj: dict[str, Any],
@@ -68,6 +36,13 @@ def _hits(index: dict[str, Any], anchor_id: str, obj: dict[str, Any],
             if fid != anchor_id:
                 yield fid, {"type": "cert", "value": value, "path": path,
                             "method": method}
+    elif kind == "cert_id":
+        for fid, path, subject in index["cert_ids"].get(value, []):
+            if fid == anchor_id:
+                continue
+            if vendor_of and anchor_vendor and vendor_of.get(fid) != anchor_vendor:
+                continue
+            yield fid, {"type": "cert_id", "value": subject, "path": path}
     elif kind == "cred":
         for fid in index["creds"].get(value, []):
             if fid != anchor_id:
@@ -99,8 +74,13 @@ def impact(feature: dict[str, Any], evidence: Sequence[dict[str, Any]],
     for item in feature.get("files", []):
         objects.append({"kind": "file", "value": item["sha256"], "path": item["path"],
                         "evidence_refs": refs_by_path.get(item["path"], [])})
-    objects += [{"kind": "cert", "value": c["spki_sha256"], "path": c.get("path"),
-                 "evidence_refs": []} for c in feature.get("certs", [])]
+    for c in feature.get("certs", []):
+        objects.append({"kind": "cert", "value": c["spki_sha256"], "path": c.get("path"),
+                        "evidence_refs": []})
+        if c.get("subject"):
+            objects.append({"kind": "cert_id",
+                            "value": cert_identity(c["subject"], c.get("issuer", "")),
+                            "path": c.get("path"), "evidence_refs": []})
     objects.append({"kind": "endpoint", "value": list(feature.get("endpoints", [])),
                     "path": None, "evidence_refs": []})
     objects.append({"kind": "cred",

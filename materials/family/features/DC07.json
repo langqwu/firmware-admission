@@ -1,7 +1,7 @@
 {
  "firmware_id": "DC07",
  "vendor": "D-Link",
- "family": "D-Link",
+ "family": "D-Link_DCS",
  "model": "DCS-960L",
  "version": "DCS-960L_REVA_FIRMWARE_1.06.01",
  "sha256": "342db2cb210510a40d6f3ab25a9e3f4df3ede6adfcf806a970e14b7e66e2765a",
@@ -4091,7 +4091,9 @@
   {
    "spki_sha256": "2bcee858158cf5465fc9d76f0dfa312fef25a4dca8501da9b46b67d1fbfa1b64",
    "method": "spki",
-   "path": "mydlink/pub.crt"
+   "path": "mydlink/pub.crt",
+   "subject": "C = BE, O = GlobalSign nv-sa, OU = Root CA, CN = GlobalSign Root CA",
+   "issuer": "C = BE, O = GlobalSign nv-sa, OU = Root CA, CN = GlobalSign Root CA"
   }
  ],
  "endpoints": [

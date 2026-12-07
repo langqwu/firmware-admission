@@ -103,6 +103,31 @@ def test_raw_ref_only_affects_provenance() -> None:
     assert best["evidence_refs"] == []
 
 
+def test_cert_identity_matches_without_shared_files() -> None:
+    """证书主体相同、公钥与文件都不同 → 很可能（这一档的实际用途）。"""
+    fws = [
+        _fw("Q1", "DIR", certs=[("etc/ca.pem", "spki-a")], creds=["u1:empty"]),
+        _fw("Q2", "DIR", certs=[("etc/ca.pem", "spki-b")], creds=["u2:empty"]),
+    ]
+    for fw in fws:
+        fw["certs"][0].update(subject="CN = dlink-router", issuer="CN = dlink-router")
+    idx = idx_mod.build_index(fws)
+    out = q.impact(fws[0], [], idx)
+    assert out["results"][0]["level"] == "likely"
+    assert out["results"][0]["shared"][0]["type"] == "cert_id"
+
+
+def test_public_ca_identity_not_indexed() -> None:
+    fws = [
+        _fw("R1", "DIR", certs=[("etc/root.pem", "s1")], creds=["u1:empty"]),
+        _fw("R2", "DIR", certs=[("etc/root.pem", "s2")], creds=["u2:empty"]),
+    ]
+    for fw in fws:
+        fw["certs"][0].update(subject="CN = GlobalSign Root CA", issuer="CN = GlobalSign Root CA")
+    idx = idx_mod.build_index(fws)
+    assert idx["cert_ids"] == {}
+
+
 def test_index_stats_and_cred_hash_stability() -> None:
     assert INDEX["stats"]["firmware_count"] == 5
     assert INDEX["stats"]["file_hash_shared"] == 2

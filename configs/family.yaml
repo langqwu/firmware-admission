@@ -1,0 +1,35 @@
+# 同族影响面配置（规则的可调项集中在这里，代码不写死）
+
+# 证书身份（subject+issuer）作为“很可能”证据时，公共根 CA 必须排除：
+# 它们出现在大量厂商固件里，与同族无关。
+public_ca_tokens:
+  - GlobalSign
+  - GeoTrust
+  - DigiCert
+  - VeriSign
+  - CyberTrust
+  - Entrust
+  - Thawte
+  - COMODO
+  - "Let's Encrypt"
+  - AddTrust
+  - Baltimore
+  - Starfield
+  - Sectigo
+  - USERTrust
+  - ACCV
+  - "DST Root"
+  - Equifax
+  - "Go Daddy"
+  - SecureTrust
+  - QuoVadis
+  - IdenTrust
+  - XRamp
+  - Certum
+  - SwissSign
+  - Camerfirma
+
+# 文件哈希的区分度过滤：出现固件数 ≥ max(min_df, ratio × 语料规模) 时视为公共组件
+file_df_filter:
+  min_df: 4
+  ratio: 0.20

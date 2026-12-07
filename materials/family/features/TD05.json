@@ -1706,162 +1706,226 @@
   {
    "spki_sha256": "2fdf9998edc2bb7ba9f1063309488951a7bac088def422e1a8003714112b552d",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/192_EC.pem"
+   "path": "webroot_ro/pem/EC/192_EC.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample Cert (Elliptic curve prime192v1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation., OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime192v1)"
   },
   {
    "spki_sha256": "663881dec9ed9031d173ca2f1a7e69c0875df21e6a0c34da4008869f3e0891b8",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/192_EC_CA.pem"
+   "path": "webroot_ro/pem/EC/192_EC_CA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation., OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime192v1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation., OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime192v1)"
   },
   {
    "spki_sha256": "c358a0c4cd2d786d361f0e65cd63d7c2536cf97b39c9e4bdfe62b43445d8d777",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/192_EC_CA_KEY.pem"
+   "path": "webroot_ro/pem/EC/192_EC_CA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "2a899ba7fae5c0e232fb3d53b4d3b985576d61d11ca866d839f174f8b86f63c7",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/192_EC_KEY.pem"
+   "path": "webroot_ro/pem/EC/192_EC_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "13f06b71f015e4e5d7a1a23b091d99cda83ed2ab1b3cf478646896c19223c4f4",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/224_EC.pem"
+   "path": "webroot_ro/pem/EC/224_EC.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample Cert (Elliptic curve secp224r1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp224r1)"
   },
   {
    "spki_sha256": "a2faeba2aa171772cca7767cb88644634b6dd82b5609d4465f0dccada0a4496f",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/224_EC_CA.pem"
+   "path": "webroot_ro/pem/EC/224_EC_CA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp224r1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp224r1)"
   },
   {
    "spki_sha256": "1f26a1db37d762c73c51baae1e74b87b4e03943ff21ed1c517f4238e9288e572",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/224_EC_CA_KEY.pem"
+   "path": "webroot_ro/pem/EC/224_EC_CA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "016fbe7d5c1868d4e7c0c122655885d4e25000ef6ddf4b3b9e3f89e744eb3374",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/224_EC_KEY.pem"
+   "path": "webroot_ro/pem/EC/224_EC_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "81c5e5702acedabfbe34dd59e4a4f9b9f49041468d20c8532f08ee91eedc7863",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/256_EC.pem"
+   "path": "webroot_ro/pem/EC/256_EC.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample Cert (Elliptic curve prime256v1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime256v1)"
   },
   {
    "spki_sha256": "67bbc1f6fbd83592cef273ce1a624324c95de90181ca5e3802dd046e0fe5e4df",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/256_EC_CA.pem"
+   "path": "webroot_ro/pem/EC/256_EC_CA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime256v1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime256v1)"
   },
   {
    "spki_sha256": "f387156ff23ee969dc19c42d423a9e5bfbe5db86ec2877881d2232718ae9e433",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/256_EC_CA_KEY.pem"
+   "path": "webroot_ro/pem/EC/256_EC_CA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "43d247aeb3e159e8a284091991b72fc92cbdcfa544c69d902eaaa99ab34b7391",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/256_EC_KEY.pem"
+   "path": "webroot_ro/pem/EC/256_EC_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "f9b1cf4ff14ad7e7ddd1acb48c589529a1caee634023e4377f0077cafe54a233",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/384_EC.pem"
+   "path": "webroot_ro/pem/EC/384_EC.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample Cert (Elliptic curve secp384r1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp384r1)"
   },
   {
    "spki_sha256": "9ab0411e5a943ec01b893cb5392f7cda7514118f290ba64866487d585268445e",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/384_EC_CA.pem"
+   "path": "webroot_ro/pem/EC/384_EC_CA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp384r1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp384r1)"
   },
   {
    "spki_sha256": "a42d6d6d26c10e2654e0a83746a734690f0f7c7a520e3fe7f50f38c84e3ff60d",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/384_EC_CA_KEY.pem"
+   "path": "webroot_ro/pem/EC/384_EC_CA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "b6404a8f039841037fd68f902b8ed827a95648cf4fdefbc5fb6784195c0b4f05",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/384_EC_KEY.pem"
+   "path": "webroot_ro/pem/EC/384_EC_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "247d8407244b1eeb74ece63aa8ee2f74de42cd4ba0fd505c24e53510772ef7ba",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/521_EC.pem"
+   "path": "webroot_ro/pem/EC/521_EC.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample Cert (Elliptic curve secp521r1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp521r1)"
   },
   {
    "spki_sha256": "6bebebe9ea78b97461ed06fc4994fc66a7d1594cf20c6660e60a8057bc0b8f7c",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/521_EC_CA.pem"
+   "path": "webroot_ro/pem/EC/521_EC_CA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp521r1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample CA (Elliptic curve secp521r1)"
   },
   {
    "spki_sha256": "804a6cf02669c4cd9076d043a43a966e31d4ccfd8180ebc7263c487614dfa6d4",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/521_EC_CA_KEY.pem"
+   "path": "webroot_ro/pem/EC/521_EC_CA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "847ffd895e1def1daf7c9e1aac188b10018f26c6e74a57fe24d9d6b7550dd726",
    "method": "cert_der",
-   "path": "webroot_ro/pem/EC/521_EC_KEY.pem"
+   "path": "webroot_ro/pem/EC/521_EC_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "663881dec9ed9031d173ca2f1a7e69c0875df21e6a0c34da4008869f3e0891b8",
    "method": "spki",
-   "path": "webroot_ro/pem/EC/ALL_EC_CAS.pem"
+   "path": "webroot_ro/pem/EC/ALL_EC_CAS.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation., OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime192v1)",
+   "issuer": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation., OU = Test, CN = MatrixSSL Sample CA (Elliptic curve prime192v1)"
   },
   {
    "spki_sha256": "d32ee1adfdbe4ecc9f35810f56d4373ba05e2f71ec4941ffc7fa49ec2559ce4c",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/1024_ECDH-RSA_CA.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/1024_ECDH-RSA_CA.pem",
+   "subject": "CN = Sample Matrix RSA-1024 Certificate Authority for ECDH_RSA Suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test",
+   "issuer": "CN = Sample Matrix RSA-1024 Certificate Authority for ECDH_RSA Suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test"
   },
   {
    "spki_sha256": "715cf94e77d1909909299f806ae0d96945ae0b452a4c6e103b5a25f72f2b30ad",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/2048_ECDH-RSA_CA.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/2048_ECDH-RSA_CA.pem",
+   "subject": "CN = Sample Matrix RSA-2048 Certificate Authority for ECDH_RSA suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test",
+   "issuer": "CN = Sample Matrix RSA-2048 Certificate Authority for ECDH_RSA suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test"
   },
   {
    "spki_sha256": "2dbdaf55372ccab2982b679a61f8aafc20dc0d0b0e1aca6ed6452f3b222cb14c",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/256_ECDH-RSA.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/256_ECDH-RSA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample ECDH_RSA Cert (Elliptic curve prime256v1)",
+   "issuer": "CN = Sample Matrix RSA-1024 Certificate Authority for ECDH_RSA Suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test"
   },
   {
    "spki_sha256": "8733a3c8fd92827f0596f8c41a4a0097a471b93887eeb30c02449d4fb0e179e1",
    "method": "cert_der",
-   "path": "webroot_ro/pem/ECDH_RSA/256_ECDH-RSA_KEY.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/256_ECDH-RSA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "cf74fb6ff3c0272b93a000c4e72cc7b992f7b57a620cf91ad2d80e1289d53691",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/521_ECDH-RSA.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/521_ECDH-RSA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test, CN = MatrixSSL Sample ECDH_RSA Cert (Elliptic curve secp521r1)",
+   "issuer": "CN = Sample Matrix RSA-2048 Certificate Authority for ECDH_RSA suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test"
   },
   {
    "spki_sha256": "3ce736938e811a3720d61959e27722c59f50d6a4ec18175175b3436fbe001012",
    "method": "cert_der",
-   "path": "webroot_ro/pem/ECDH_RSA/521_ECDH-RSA_KEY.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/521_ECDH-RSA_KEY.pem",
+   "subject": "",
+   "issuer": ""
   },
   {
    "spki_sha256": "d32ee1adfdbe4ecc9f35810f56d4373ba05e2f71ec4941ffc7fa49ec2559ce4c",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/ALL_ECDH-RSA_CAS.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/ALL_ECDH-RSA_CAS.pem",
+   "subject": "CN = Sample Matrix RSA-1024 Certificate Authority for ECDH_RSA Suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test",
+   "issuer": "CN = Sample Matrix RSA-1024 Certificate Authority for ECDH_RSA Suites, C = US, ST = WA, L = Seattle, O = Inside Secure Corporation, OU = Test"
   },
   {
    "spki_sha256": "163b03b01ffe899da7f544d44493ace6dee72820fc62e791a16c474d7ee94b93",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/CAcertRSA.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/CAcertRSA.pem",
+   "subject": "C = US, ST = WA, L = Seattle, O = PeerSec, OU = Test, CN = RSA CA for ECDH_RSA test",
+   "issuer": "C = US, ST = WA, L = Seattle, O = PeerSec, OU = Test, CN = RSA CA for ECDH_RSA test"
   },
   {
    "spki_sha256": "61dcc411dcf9555f2d0d479a115e534f7011c898d1815289b3c786388da7e26e",
    "method": "spki",
-   "path": "webroot_ro/pem/ECDH_RSA/ecdsaCert.pem"
+   "path": "webroot_ro/pem/ECDH_RSA/ecdsaCert.pem",
+   "subject": "C = US, ST = WA, O = PeerSec, OU = Test, CN = ECDH_RSA Server Certificate",
+   "issuer": "C = US, ST = WA, L = Seattle, O = PeerSec, OU = Test, CN = RSA CA for ECDH_RSA test"
   },
   {
    "spki_sha256": "e0e0744d3ec921d5ce5d48322b797dea4754e63b0f744a5fc37d225ed053bead",
    "method": "spki",
-   "path": "webroot_ro/pem/RSA/1024_RSA.pem"
+   "path": "webroot_ro/pem/RSA/1024_RSA.pem",
+   "subject": "CN = Sample Matrix RSA-1024 Certificate, C = US, ST = WA, L = Seattle, O = INSIDE Secure Corporation, OU = Test",
+   "issuer": "CN = Sample Matrix RSA-1024 Certificate Authority, C = US, ST = WA, L = Seattle, O = INSIDE Secure Corporation, OU = Test"
   },
   {
    "spki_sha256": "b683f55c332b5ec49b25194030fae2aafb2f69977dbddcfe1ba07e0d394ac911",
    "method": "spki",
-   "path": "webroot_ro/pem/RSA/1024_RSA_CA.pem"
+   "path": "webroot_ro/pem/RSA/1024_RSA_CA.pem",
+   "subject": "CN = Sample Matrix RSA-1024 Certificate Authority, C = US, ST = WA, L = Seattle, O = INSIDE Secure Corporation, OU = Test",
+   "issuer": "CN = Sample Matrix RSA-1024 Certificate Authority, C = US, ST = WA, L = Seattle, O = INSIDE Secure Corporation, OU = Test"
   }
  ],
  "endpoints": [

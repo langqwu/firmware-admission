@@ -1,7 +1,7 @@
 {
  "firmware_id": "DC08",
  "vendor": "D-Link",
- "family": "D-Link",
+ "family": "D-Link_DCS",
  "model": "DCS-960L",
  "version": "DCS-960L_REVA_FIRMWARE_1.07.102",
  "sha256": "3d987e96cf9187f4e7b68db95eea45a10262f534ca511b53e93e948c1c5056f3",
@@ -4091,7 +4091,9 @@
   {
    "spki_sha256": "87af34d66fb3f2fdf36e09111e9aba2f6f44b207f3863f3d0b54b25023909aa5",
    "method": "spki",
-   "path": "mydlink/pub.crt"
+   "path": "mydlink/pub.crt",
+   "subject": "C = US, O = GeoTrust Inc., CN = GeoTrust Global CA",
+   "issuer": "C = US, O = GeoTrust Inc., CN = GeoTrust Global CA"
   }
  ],
  "endpoints": [

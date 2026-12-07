@@ -1,7 +1,7 @@
 {
  "firmware_id": "TW05",
  "vendor": "TRENDnet",
- "family": "TRENDnet",
+ "family": "TRENDnet_TEW",
  "model": "TEW-824DRU",
  "version": "FW_TEW-824DRU_v1(1.04b01)",
  "sha256": "338c82d8dc6e462594947303306b4a9b25dad5c3e4a6e7904891acde45899329",
@@ -7511,17 +7511,23 @@
   {
    "spki_sha256": "c38235d08a2ddd633938546347f507b9a7f3a577c68e1cc98b8b7c011437fd7d",
    "method": "spki",
-   "path": "etc/ssl/certs/CA.cert.pem"
+   "path": "etc/ssl/certs/CA.cert.pem",
+   "subject": "C = US, ST = Texas, L = Austin, O = Qualcomm, OU = Streamboost, CN = CA Authority",
+   "issuer": "C = US, ST = Texas, L = Austin, O = Qualcomm, OU = Streamboost, CN = CA Authority"
   },
   {
    "spki_sha256": "39ca8f3d91a80f35619eb02ede45bf93f64cc73a408a61dff0199fa4d556be92",
    "method": "spki",
-   "path": "etc/ssl/certs/client_cert.pem"
+   "path": "etc/ssl/certs/client_cert.pem",
+   "subject": "CN = Qualcomm_AP135_Lithium, OU = Streamboost, O = Qualcomm, C = US, L = Austin, ST = Texas",
+   "issuer": "C = US, ST = Texas, L = Austin, O = Qualcomm, OU = Streamboost, CN = CA Authority"
   },
   {
    "spki_sha256": "3d0957aba6462113866af38fe9cf46142e49a8c86918f694fd2b7e63f7dbc14f",
    "method": "cert_der",
-   "path": "etc/ssl/private/client_key.pem"
+   "path": "etc/ssl/private/client_key.pem",
+   "subject": "",
+   "issuer": ""
   }
  ],
  "endpoints": [

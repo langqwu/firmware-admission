@@ -1,14 +1,14 @@
 {
  "firmware_id": "DR05",
  "vendor": "D-Link",
- "family": "D-Link",
+ "family": "D-Link_DIR",
  "model": "DIR-868L",
- "version": "DIR-868L_REVA_FIRMWARE_1.20B01_HOTFIX",
- "sha256": "a45eebc43b9f8634d25d4db9a6577b8ec3cebcf7117b9dbf1be8afbd4ad9574d",
+ "version": "DIR-868L_REVA_FIRMWARE_1.00",
+ "sha256": "335ec2032f70a02b0acc12d9231c6da08760f342873cff4e3e0e5794cfa1e9cb",
  "files": [
   {
    "path": "bin/busybox",
-   "sha256": "7086cb389f06343b481d601048042a5836f4d6bd4b7af7cb86b4d30f07eef0a4",
+   "sha256": "b8bf05f51a794cfabc9617b7a65473831f9e7ed58cc88bff5b3682a1a101896f",
    "size": 501904
   },
   {
@@ -18,7 +18,7 @@
   },
   {
    "path": "bin/sqlite3",
-   "sha256": "ecab0140a117417abf42148b4451f30df03762767aaa8cba2a2642c2f9984370",
+   "sha256": "eb035385de39ad137027b4522f084e1efe338fdb4f96cff2fb4109d49ad0f6bf",
    "size": 57744
   },
   {
@@ -33,8 +33,8 @@
   },
   {
    "path": "etc/defnodes/S14setchlist.php",
-   "sha256": "7dea246c5840656fc805501fb6fb2f3f66da2249d99da04f292accc02bb58452",
-   "size": 4480
+   "sha256": "9eef7899e61cdce42dcab9496ee0a1eb17fb61435c1000335e71403dcca510bd",
+   "size": 4095
   },
   {
    "path": "etc/defnodes/S20device.xml",
@@ -43,8 +43,8 @@
   },
   {
    "path": "etc/defnodes/S22timezone.php",
-   "sha256": "4404845e8d730460c7c9c6baea3a4688e5fd910a4388eee6e0648d57ef1fab67",
-   "size": 7371
+   "sha256": "6d14852bdc059adc44dfeec5540e9f4cdf6a23083a5d5f4d86097987cd2a7bb5",
+   "size": 7370
   },
   {
    "path": "etc/defnodes/S90sessions.php",
@@ -53,8 +53,8 @@
   },
   {
    "path": "etc/defnodes/S90upnpigd.php",
-   "sha256": "1c3658493d0a044245cee544563b8abba35199706a8af1482dae32aa1a685796",
-   "size": 6977
+   "sha256": "4d247a4c04d680596e658cca1a218d299abb0adc37ebcd33e9a7f05670ce042e",
+   "size": 6341
   },
   {
    "path": "etc/defnodes/S90upnpwfa.php",
@@ -63,23 +63,23 @@
   },
   {
    "path": "etc/defnodes/S91upnpigd2.php",
-   "sha256": "b2d08d3aabf05fa2e34c27d4f5db5286ed45e6c54c1693b75d18f9058fe29098",
-   "size": 7072
+   "sha256": "21f6111ad084c12370ba0f6b4e20a432f4066a66179b423b4c599598572d89ce",
+   "size": 6295
   },
   {
    "path": "etc/defnodes/defaultvalue.php",
-   "sha256": "c3dadfed42e7b44925a45d74ca925241757d3e34d0863869259e9fd81d7692e3",
-   "size": 6147
+   "sha256": "09c8e1ed248926531d6427ca00a611b371d1a67e607d52d15f8219f58d05aad3",
+   "size": 2441
   },
   {
    "path": "etc/defnodes/defaultvalue.xml",
-   "sha256": "f300caad7709e75c172413b124d4e9a5c235b7e48dac0417c8bcc9168f086f07",
-   "size": 32036
+   "sha256": "bf3d4abf17554a0e1945ca2dfc9b2aa38bb7c9c7a2d5c3ebda8460758f212bba",
+   "size": 31860
   },
   {
    "path": "etc/defnodes/mfc_config.xml",
-   "sha256": "83e8aab28825efd6308cbb5ecf618d45cef711330d2ae2124a7cf02958521c8d",
-   "size": 31845
+   "sha256": "efcf207dbe82c59ab14999b01aa856a75bbbd4d84f0eb28efb24f191ae77f469",
+   "size": 31799
   },
   {
    "path": "etc/events/AUTOCONFIG.php",
@@ -98,8 +98,8 @@
   },
   {
    "path": "etc/events/FWUPDATER.sh",
-   "sha256": "01f5d77d35079a2f336255113da0a1e033ecce27053f6cb74142c8e092824eb9",
-   "size": 1478
+   "sha256": "505184622f3174ca25b2d471b0fc51eda7075529f4cec0bafaf289ea144c1478",
+   "size": 1334
   },
   {
    "path": "etc/events/INF-RESTART.php",
@@ -123,8 +123,8 @@
   },
   {
    "path": "etc/events/UPDATERESOLV.php",
-   "sha256": "e6c6958aac4354ce1eb0b5632b85214d10ccd3f3953f99f14ca5576cad06dd1d",
-   "size": 7201
+   "sha256": "7adfe2f0a20e065eb86b22f6bacce4af0060656bc6696dd0588072dccd75a0ab",
+   "size": 6519
   },
   {
    "path": "etc/events/WAN-1_dhcp_cb.sh",
@@ -143,8 +143,8 @@
   },
   {
    "path": "etc/events/WANV6_6RD_DETECT.php",
-   "sha256": "eccaca830f3caed5fdf8e1a7aa7fcb6896c287b11125517ca996a6a9d448a523",
-   "size": 5266
+   "sha256": "51d6f4da8cfdeefddff042121205bc921f696e59d0d2fff664edbca233941b39",
+   "size": 5220
   },
   {
    "path": "etc/events/WANV6_AUTOCONF_DETECT.php",
@@ -158,8 +158,8 @@
   },
   {
    "path": "etc/events/WANV6_PPP_AUTOCONF_DETECT.php",
-   "sha256": "acd8e5e50297697c52014bdf4301514133ad50e325dee3ccd8663e93828d445b",
-   "size": 11420
+   "sha256": "c55669984df93865827b475d04bdb7578f849f97febebeae8b48bd98fac55866",
+   "size": 10915
   },
   {
    "path": "etc/events/WANV6_ppp_dis.php",
@@ -183,8 +183,8 @@
   },
   {
    "path": "etc/events/checkfw.sh",
-   "sha256": "386459b80ddca44c088089965541055a943b3d0b675809b1c479c4a08a9e5496",
-   "size": 2685
+   "sha256": "aafdf00156ad6ca85c116281c672d5e0a3989938b7d22fa1088faccf4b71194b",
+   "size": 1964
   },
   {
    "path": "etc/events/dhcp_pri_chk.php",
@@ -193,8 +193,8 @@
   },
   {
    "path": "etc/events/freset.sh",
-   "sha256": "5bc71982e620ed0ea501b4982317c3d18e51692acaef94eaf6b9c9ec08d31185",
-   "size": 871
+   "sha256": "ad2822b1fc253cbe2e9be7a07207985c5c445a5eb59c0aa980d9565aee60b526",
+   "size": 762
   },
   {
    "path": "etc/events/option.discover.php",
@@ -208,8 +208,8 @@
   },
   {
    "path": "etc/events/update_smart404.php",
-   "sha256": "b94c55ac03ef040a1c9ead0ad679895c0d313494f51365837d8df88a418c1bee",
-   "size": 4342
+   "sha256": "4f335daeeef6137cbdeeacbdf36720615739145a0c1fc53fad0de8076506d6cc",
+   "size": 4272
   },
   {
    "path": "etc/events/wan_detect_chk.php",
@@ -222,19 +222,14 @@
    "size": 539
   },
   {
-   "path": "etc/init.d/S22mydlink.sh",
-   "sha256": "ea63ae4076e4940568990d1437305d6ca6f165f11375d25a823177065e9d74f3",
-   "size": 610
-  },
-  {
    "path": "etc/init0.d/S40event.sh",
-   "sha256": "311440aa92e4c8db3cb6c88fcd743bd1a32310bcc6a16bdfa15fa84334c3271d",
-   "size": 2585
+   "sha256": "7eafa30b0880fa32ae16eef100b92b2bd9a901e8b2fbc1fd79bcc19583c96de2",
+   "size": 2496
   },
   {
    "path": "etc/init0.d/S40gpioevent.sh",
-   "sha256": "7e835000c89461357f7a97eb31fb17a4dbb525809f1f01c28818c8ff3de64241",
-   "size": 2386
+   "sha256": "197419b56f307fea87a074a34968bf31370b4df9488d7e4f61e3aac4fde245bc",
+   "size": 2278
   },
   {
    "path": "etc/init0.d/S43mydlinkevent.sh",
@@ -243,8 +238,8 @@
   },
   {
    "path": "etc/init0.d/S52wlan.sh",
-   "sha256": "bdedcf65b94bb48ef0c85cad3cdd6d5b4630585af824f76765cff0e556ecc2c6",
-   "size": 11019
+   "sha256": "76cefc827fbe8fc5fd469d68e74e256ea6843ca2d4d81ecf9be5c3da21c60da4",
+   "size": 10196
   },
   {
    "path": "etc/init0.d/S91proclink.sh",
@@ -868,8 +863,8 @@
   },
   {
    "path": "etc/openssl.cnf",
-   "sha256": "f403833113eaa405a91534a6019c0ff65572a509750349da0b02ad5e00069260",
-   "size": 10835
+   "sha256": "c73e80ee614dc37ec5f9dd50c63c4bf743cf601073781f6e92fa8e7a26d5980c",
+   "size": 9364
   },
   {
    "path": "etc/scripts/CABLE-RA-WAIT.php",
@@ -883,8 +878,8 @@
   },
   {
    "path": "etc/scripts/IP-WAIT.php",
-   "sha256": "50843af42c63ccd01c9d18c8fb3317c70fc6999360e08f758630d28ba05a1ac0",
-   "size": 6959
+   "sha256": "3671ca665a02b5d1ed5337fdb6b9237180e1253b282d1a4269ba47ac0eef2319",
+   "size": 6440
   },
   {
    "path": "etc/scripts/IPV4.DSLITE.php",
@@ -893,8 +888,8 @@
   },
   {
    "path": "etc/scripts/IPV4.INET.php",
-   "sha256": "003f8214e7b99d218f9f8caaad07949ebdceb80e6287fcc42cb2064802b50f06",
-   "size": 8971
+   "sha256": "0bef80041bc0d00a5a3c050cc86c22cb0363e1b7b1fa1125aaeaa9cbe613f854",
+   "size": 6678
   },
   {
    "path": "etc/scripts/IPV6.CHILD.php",
@@ -903,13 +898,13 @@
   },
   {
    "path": "etc/scripts/IPV6.INET.php",
-   "sha256": "a3a0e8bcaf119c38645face195e828d874f20eaa89e2a9f889445af0f5a896e0",
-   "size": 12041
+   "sha256": "89417c1df766a5a04800f0f027f3285d0f905f103611eebfd8ee5b1456942855",
+   "size": 11632
   },
   {
    "path": "etc/scripts/RA-WAIT.php",
-   "sha256": "7289d6027e4312c0616428bf7b1cac89d0debb0139191cb267b96f4238aa6e34",
-   "size": 12660
+   "sha256": "6daa222948bc3638fbe8189486411b8a2e02da992924c036e302a53da4ebb7cc",
+   "size": 12528
   },
   {
    "path": "etc/scripts/SETVPNSRRT.php",
@@ -933,13 +928,13 @@
   },
   {
    "path": "etc/scripts/cpuload.sh",
-   "sha256": "2b69617b79732661928f0308106161b124b9cf4473a04372e5c45542a86578a0",
-   "size": 859
+   "sha256": "85667d06b6b8d684ece9309f69a5e46307c78d6ddfb373f287577e3bda892971",
+   "size": 776
   },
   {
    "path": "etc/scripts/dbload.sh",
-   "sha256": "c58ea009d7e0aaa52e892f35b1dc2b308bf2c25a1b97f04999b1e2f69d2e0c10",
-   "size": 1815
+   "sha256": "1df9e562323158db32f841e21607e914ba91ac633edb15ac1bbb55afee24b485",
+   "size": 1662
   },
   {
    "path": "etc/scripts/dhcp6s_helper.php",
@@ -953,18 +948,13 @@
   },
   {
    "path": "etc/scripts/dlcfg_hlper.sh",
-   "sha256": "e14dfb6ad548bd8a176558a47083eb75256025547df966877de89190ea0cbe7e",
-   "size": 562
+   "sha256": "dec7582c94a56e61f9f6df6a3dfc99f36f0365dbae959bd297ec2d76af99814d",
+   "size": 515
   },
   {
    "path": "etc/scripts/iptables_insmod.sh",
    "sha256": "3f9098aa52e69e1f29b34428338297bc79bf3f17bbb45fd02ab235e179cbc1cb",
    "size": 1491
-  },
-  {
-   "path": "etc/scripts/ipv6-WANPORT-UP.php",
-   "sha256": "fd85b03bcf5d9d4f4d2bafa174b5f9022472cba75338dde16bc33745533e59cb",
-   "size": 889
   },
   {
    "path": "etc/scripts/libs/dns-helper.php",
@@ -993,13 +983,13 @@
   },
   {
    "path": "etc/scripts/mydlink/fw_mail_check.sh",
-   "sha256": "8b72285ed18a6422e7233ce1fba7f1756a49f7b14565827c5d0d59f363ec0011",
-   "size": 2255
+   "sha256": "38b6ff6bc35a8164d9873ab5828e37d08be898f3dbc2bafc8fe6d5a1096f49ec",
+   "size": 1890
   },
   {
    "path": "etc/scripts/mydlink/mdb.php",
-   "sha256": "30b16a2d8fc349b1cdacedb116c0b9bca0d709b9e23fbdc52766ce689e6118f1",
-   "size": 18047
+   "sha256": "a34de3e0af1c82757d91b873ce77a225e28b259776457bbf7b97f757f5668bc6",
+   "size": 17183
   },
   {
    "path": "etc/scripts/mydlink/mdb_selftest.sh",
@@ -1020,16 +1010,6 @@
    "path": "etc/scripts/stopchild.php",
    "sha256": "9d08f3617e3f6219f17bb87c330bc623043170c40c73e7842b045062003059c2",
    "size": 670
-  },
-  {
-   "path": "etc/scripts/update_wanled.php",
-   "sha256": "cb0d1f55929e106eebf4f7080e37309a83253463cc2770c8c294a5f0e05af607",
-   "size": 2612
-  },
-  {
-   "path": "etc/scripts/updatessl.sh",
-   "sha256": "1b9c0aa15bf95b675ef82aa46284f5770db93d95faed721635749f5444dd95cb",
-   "size": 1639
   },
   {
    "path": "etc/scripts/upnp/M-SEARCH.php",
@@ -1072,19 +1052,9 @@
    "size": 2039
   },
   {
-   "path": "etc/scripts/vpn-helper.php",
-   "sha256": "fa50eaa01c51bed1c74ef0d5708e8891b5e904752f29fbbee28e616a80ddb3c6",
-   "size": 855
-  },
-  {
    "path": "etc/scripts/webaccess_map.php",
-   "sha256": "7bca8b70bf917cacda67d2bbaee8fd23110e502fb0bf9c5d2d94ce99b61c7c29",
-   "size": 3386
-  },
-  {
-   "path": "etc/scripts/wfa_igd_handle.php",
-   "sha256": "9e4b4537f0e8edb00884e640cf53eeab5c4dc97d883d1c1542b7875d21cfc785",
-   "size": 8348
+   "sha256": "57dd3bc85f66f8b8e87e337748d0e83fc573a9e29ed9710d054c1f15c540ec95",
+   "size": 3267
   },
   {
    "path": "etc/scripts/wifi/sitesurvey.php",
@@ -1107,11 +1077,6 @@
    "size": 648
   },
   {
-   "path": "etc/scripts/wifiwatchdog.sh",
-   "sha256": "c3becb5088ba084f9202278fccf6d3e5b495ad4e906fb9995d52814c2077afce",
-   "size": 1564
-  },
-  {
    "path": "etc/scripts/wps/wps.php",
    "sha256": "b84eafae290bae02b6847ebd86207e00dbcf21dfc9cbfaf1c7c2b28192cfb2da",
    "size": 7180
@@ -1122,129 +1087,124 @@
    "size": 1150
   },
   {
-   "path": "etc/sealpac/en.slp",
-   "sha256": "e514d92e2ac0092d387b90ec38c8408ef0d0cc2c3367bf9bc543455e0af78704",
-   "size": 59225
-  },
-  {
    "path": "etc/sealpac/wizard/wiz_cs.slp",
-   "sha256": "ed15353720b44a2b5a6506bd906dbdc2b09e6ad89a459b2499157b59d4b09471",
-   "size": 12701
+   "sha256": "1c39a7ed8ca00247fe41237055f5abe1a7b639ebb51ca3caa7bdd32f39eff260",
+   "size": 16045
   },
   {
    "path": "etc/sealpac/wizard/wiz_da.slp",
-   "sha256": "9245ee0a2f87cf9f46900caa4a1cc393dc8d79e01071ac200bd45402ae38a63a",
-   "size": 11950
+   "sha256": "7a376ab0068d1542fe0b94f29da68b36a834a999fdd725ee0c2a776c1448abf4",
+   "size": 15207
   },
   {
    "path": "etc/sealpac/wizard/wiz_de.slp",
-   "sha256": "3332b429170782c4e8da3d9e792932fb98278574c68b6147698be6fd18440bf3",
-   "size": 13733
+   "sha256": "a7f753e61d12d158a57c52c4b4501a854b09dc7c0731b1fa29c39ccaef59581a",
+   "size": 16733
   },
   {
    "path": "etc/sealpac/wizard/wiz_el.slp",
-   "sha256": "2827c2dc985aba089da3da01d28161ccd2f3e454a14d5450d79ab5686207f5c9",
-   "size": 21027
+   "sha256": "6e383fcddc84e2b8644a2ab578444edbdeeafe5e1caf12878953dfd29757d2ac",
+   "size": 26367
   },
   {
    "path": "etc/sealpac/wizard/wiz_en.slp",
-   "sha256": "ee4d366399ffb8c2b249626435b30a0a63ff7f5addcc6c37186eeb937bac4e6e",
-   "size": 3681
+   "sha256": "3b776993aa1a65326ecd27c80045d0e07772e11377dbd060d70f76508798e679",
+   "size": 4657
   },
   {
    "path": "etc/sealpac/wizard/wiz_es.slp",
-   "sha256": "dd8298876f7e4fda85415945593f99eedf691c6871044b988fffcd576e985788",
-   "size": 13373
+   "sha256": "44c5124476b579c04b7e417eee20b9443516b28cb4467982727a82551d3413fe",
+   "size": 16786
   },
   {
    "path": "etc/sealpac/wizard/wiz_fi.slp",
-   "sha256": "45016683ac2c33b4e46d742af7ba610ea2d010dda239716bb3264ca62edaccf2",
-   "size": 12138
+   "sha256": "b9be4e9317e29cb28a86301405f0545cce24a7ad2d28e45cae198575234a77ae",
+   "size": 15218
   },
   {
    "path": "etc/sealpac/wizard/wiz_fr.slp",
-   "sha256": "530cbc321d79d7369785197fa7522aa4398f63e82fae1d879adb966f95479d85",
-   "size": 13564
+   "sha256": "064420080428d55e626b5c50009608b06d4cbead61b7434aac5ed6f2fd574a96",
+   "size": 17274
   },
   {
    "path": "etc/sealpac/wizard/wiz_hr.slp",
-   "sha256": "f638a21aeb2e5f3a40d6c8ace69e95b65f4b52235e18566cd20103565148c525",
-   "size": 12285
+   "sha256": "0f2353731796263883db8cef771ffe05fc814aba2b8870cf08855dcaf025e01f",
+   "size": 15516
   },
   {
    "path": "etc/sealpac/wizard/wiz_hu.slp",
-   "sha256": "e5c0b38310cbf1f14d56a0bbdd20648897483d0b1c53f737182321cfff4275d0",
-   "size": 13174
+   "sha256": "985793bedd3c271bcc24b1fd072bc33901a0a5b9b76ea79872a4c59b0a1474db",
+   "size": 16748
   },
   {
    "path": "etc/sealpac/wizard/wiz_it.slp",
-   "sha256": "9589ec419dc8b7f9c7ca76bdda6c504a183eda9a817081f1551ee8aba58e15b3",
-   "size": 12775
+   "sha256": "6df5f44fc7a1a962cce2ed279f0f705c923649dc73558d6484a87b5ec1d33b9e",
+   "size": 16512
   },
   {
    "path": "etc/sealpac/wizard/wiz_jp.slp",
-   "sha256": "3724f012eb782914caf97d42b59f20adb4d604899541ce4dd25535c8530068dd",
-   "size": 15298
+   "sha256": "59ce19e74d655dc09ce5dab75e58ddc12677809644142ef4417b3ae965548a17",
+   "size": 19529
   },
   {
    "path": "etc/sealpac/wizard/wiz_ko.slp",
-   "sha256": "4cd9134724464556af21e63789ae37dd9e57499ca314dbbe58abd9ee273039cd",
-   "size": 13465
+   "sha256": "0eadda742fc122ccaf75649fa270547979bd55fd3723702619e2c836c9e75649",
+   "size": 16744
   },
   {
    "path": "etc/sealpac/wizard/wiz_nl.slp",
-   "sha256": "c0137c82741d208a396a04082bb095c8d47e853c6fe153fd8c5070ff91dfed6d",
-   "size": 12426
+   "sha256": "1dfd84410245ecdf088ce8f7234546ac08f38d49d82b243deafa5b9e68d51be9",
+   "size": 15615
   },
   {
    "path": "etc/sealpac/wizard/wiz_no.slp",
-   "sha256": "a683cd454cee1bd2228e10abd4a1cbb31ab0942ea169df1d98d691f01b44979e",
-   "size": 11828
+   "sha256": "c585545bd593ea44db5412c009d8c63c7bc7c0bbebfec8acd2a956545c475e22",
+   "size": 15045
   },
   {
    "path": "etc/sealpac/wizard/wiz_pl.slp",
-   "sha256": "818920e20fe8ea9b58f0f58b148e589acde6a43875b8d245a731fae25c3e095a",
-   "size": 13017
+   "sha256": "1411bbadbe944de599f3a8885054a3acc7a1a47eef820cb9f43168c4156624ed",
+   "size": 16243
   },
   {
    "path": "etc/sealpac/wizard/wiz_pt.slp",
-   "sha256": "0432c4f803bf33efe5b38fad85639ed5d432c2ba0e5696f5872276044fa3386b",
-   "size": 12696
+   "sha256": "f65aa327593dd4a2e8031c6dc05e2ecaf56ffa2d95e96a626ee6b51bb0cbf729",
+   "size": 16460
   },
   {
    "path": "etc/sealpac/wizard/wiz_ro.slp",
-   "sha256": "6a62c49b09f42b241f8f48e9682cf782e85169eded75706bfc0920ec4781ffe1",
-   "size": 13004
+   "sha256": "683bebdf46245a74c36df21ca8a4a544af51172adce606a3f0eec7f38038cb99",
+   "size": 16463
   },
   {
    "path": "etc/sealpac/wizard/wiz_ru.slp",
-   "sha256": "68fe3f2f0d902aa8c4eaae5978d93afc6aec12abd0a9e2b98fcd7519ebdf9959",
-   "size": 19295
+   "sha256": "58ca793a9121ca6382b246084c6e9541058bed09f4d1c79e920b2ca7be68da10",
+   "size": 24026
   },
   {
    "path": "etc/sealpac/wizard/wiz_sl.slp",
-   "sha256": "84a57e084538935a3b11b5cdb82082581d1e8b9dbb253f1cc5d44b5a18820f88",
-   "size": 12130
+   "sha256": "2de35bfd13aa58c0c03e24e7d3867ec2f4e6487d20dd65c1f07b4b255a8de748",
+   "size": 15316
   },
   {
    "path": "etc/sealpac/wizard/wiz_sv.slp",
-   "sha256": "f324eff1f3b5740207b10616371bf330fe1d7c74c9937267818d7c6f4c112944",
-   "size": 12241
+   "sha256": "209e8c1077c25cf89622bfabf1e32b6fc132f2fadbc70a0f68823d40d3788516",
+   "size": 15589
   },
   {
    "path": "etc/sealpac/wizard/wiz_zhcn.slp",
-   "sha256": "61deb627a9a2364c80f6d0ed827e5f840fec9eab3fc12af5a52eefc43ccf61fb",
-   "size": 10549
+   "sha256": "c71f3f95b0fded69f1fade783ea86d1c445f3efb644ac084437efef204549ca2",
+   "size": 13026
   },
   {
    "path": "etc/sealpac/wizard/wiz_zhtw.slp",
-   "sha256": "237c22de17b199570522faa62cd6025615032c9b582c9be369be6f5c19703388",
-   "size": 10511
+   "sha256": "aa08eca97dd42b2a1dcf4437ac0b75729c08c0f0faa831ab0dcaeab4d50dba89",
+   "size": 12842
   },
   {
    "path": "etc/services/ACCESSCTRL.php",
-   "sha256": "cf7c1402a966990858b0f052f5674d88ebec1dd9ec607c590a0e2f04600046a9",
-   "size": 5908
+   "sha256": "87aef9ff1fdf4c65fec49d339a3f613c66772ad32f7f6eb1d8691de325ec0db5",
+   "size": 4991
   },
   {
    "path": "etc/services/BRIDGE.php",
@@ -1258,8 +1218,8 @@
   },
   {
    "path": "etc/services/DDNS/ddnsserver.php",
-   "sha256": "62beeed728451d76606056827870d18768ddf5ccca819d718a6f5a07f3269eaf",
-   "size": 7590
+   "sha256": "358fe90522aef2423bc604eb76cc9024912534bdb79c922722a5ec305bed4b41",
+   "size": 7043
   },
   {
    "path": "etc/services/DEVICE.ACCOUNT.php",
@@ -1293,23 +1253,23 @@
   },
   {
    "path": "etc/services/DHCPS/dhcps6.php",
-   "sha256": "bb5f3df7ff0d76b0e11885b4428f7f306ed0a50c8dccc4f37334b651f6227ec0",
-   "size": 22818
+   "sha256": "3816f3400e4acaa18124e6d45a696262e5d4f831d429596e647595ce4e2fa312",
+   "size": 21743
   },
   {
    "path": "etc/services/DHCPS/dhcpserver.php",
-   "sha256": "dbd00eb4e0f8b5c388b72b2b202d30b83c55708f6c2e74f3477ed08ae5024be9",
-   "size": 11452
+   "sha256": "7ec55669c19e8374a24506d9857f909374f7133baacd0c0977c46355128a1927",
+   "size": 9096
   },
   {
    "path": "etc/services/DMZ.NAT-1.php",
-   "sha256": "1c09b9a1658c62319b40ea2502289df965fbe4f98cd8d6978f7b81c151cdbcee",
-   "size": 5057
+   "sha256": "b773bd8c21611e41f714560ed8e2a21da84ea7ff1f062d908d169cb7701b308f",
+   "size": 543
   },
   {
    "path": "etc/services/DNS.php",
-   "sha256": "d1bc4283cf35660bee53e1060e015249085e5533c095a7931a49b79289882092",
-   "size": 4330
+   "sha256": "a6fe4a394f9a5f7b4dccaa812bf44c13e1cbac0b2b1d2f8159f8cede0dd639f8",
+   "size": 4159
   },
   {
    "path": "etc/services/DNS/dnscfg.php",
@@ -1323,8 +1283,8 @@
   },
   {
    "path": "etc/services/ENLAN.php",
-   "sha256": "f0f5eb9d0fbeda5a61b8fb34d2f2714f97c456375fa774f9e6f1a348ca56dd82",
-   "size": 1757
+   "sha256": "0343a9fdf7defe49e6f6540c7a37eb673c985a0b2c1f2d254768b913d9cfd8f9",
+   "size": 691
   },
   {
    "path": "etc/services/FDISK.php",
@@ -1348,13 +1308,13 @@
   },
   {
    "path": "etc/services/HTTP/httpcfg.php",
-   "sha256": "586f9c641a9e34cd6e81e7a3a247b954f37c43dbbe3546d2da8d8be2326acfe9",
-   "size": 19241
+   "sha256": "30f89ec3802a84c6eb588540001307a88108dbaaca3ba52571df3355beaae48d",
+   "size": 16597
   },
   {
    "path": "etc/services/HTTP/httpsvcs.php",
-   "sha256": "6f73ecba1595c5a23f2ffceb55f4f85ea5d6246ead0db3c3426045a67253fa52",
-   "size": 10255
+   "sha256": "aacab264da2b03c9b582d6a85040c093f39262dea2629ceb888a0535675ba183",
+   "size": 9945
   },
   {
    "path": "etc/services/INET.COMBO.WAN-1.php",
@@ -1363,13 +1323,13 @@
   },
   {
    "path": "etc/services/INET/inet4_dhcpc_helper.php",
-   "sha256": "6f6bb0995754d21c2e72a5afcd0e11a0e2601fff47b4b004c558793fa2c278e2",
-   "size": 11516
+   "sha256": "72c2e69c770317dbb42a375d5b0168b2a880f7546bda0f79d808bdcd415459e9",
+   "size": 10029
   },
   {
    "path": "etc/services/INET/inet6_dhcpc_helper.php",
-   "sha256": "3ff989afb9d45cb351bc0afbcdca1264cea6d3f713c137cdd3f39dd6e6f82218",
-   "size": 18391
+   "sha256": "fa176dafc3305410b8f0c969e37b22ca95f94cf63a1e06aa470f90b33756cac9",
+   "size": 18380
   },
   {
    "path": "etc/services/INET/inet6_rdisc6_helper.php",
@@ -1383,18 +1343,18 @@
   },
   {
    "path": "etc/services/INET/inet_ipv4.php",
-   "sha256": "58c51fc5b0d9ef1443a54451e533c6a4d34c9b1455a7f85f72d13f363219880a",
-   "size": 11609
+   "sha256": "6db00426d0e072aa58c65504fbae09f3bbcd8a3170afa1b834983b62a90c6ee1",
+   "size": 11014
   },
   {
    "path": "etc/services/INET/inet_ipv6.php",
-   "sha256": "f06332a79e5edd43f8d48737154208128e48685bda6572b33d4c8998c1f46e7d",
-   "size": 35491
+   "sha256": "e867ac35b3bdd4b4fe5ea7dd41a6bd7fd194e1d5bb2e9aac5057dade728e55bb",
+   "size": 35508
   },
   {
    "path": "etc/services/INET/inet_ppp4.php",
-   "sha256": "b3e1535c6bc4c43d950b33a78d8daffd4c447de15871a1ccfa048eac88188238",
-   "size": 13614
+   "sha256": "9d04eac2f42a3b641fef989f145c26d888ce4cd7785c58b1f1276ba6635a220f",
+   "size": 13387
   },
   {
    "path": "etc/services/INET/inet_ppp4_combo.php",
@@ -1423,13 +1383,13 @@
   },
   {
    "path": "etc/services/INET/ppp4_ipup.php",
-   "sha256": "84f9cb39d9c0793a3363f379f05fe9138770b0e36edb9bc503d66ad36285e8d0",
-   "size": 7692
+   "sha256": "eea8b10cf2e0bbcd40442ec406dca145cabecffc45e1623eadb487e505a7a2fe",
+   "size": 3933
   },
   {
    "path": "etc/services/INET/ppp4_status.php",
-   "sha256": "71ba39249be9ab8aeb757ce6abff1eed66ab7b817e73edac4815b8fbd140ed45",
-   "size": 2114
+   "sha256": "53e1d10d15eb6a756b464e10f9d828b865c3f769ee5462e93affe8162ecef463",
+   "size": 1943
   },
   {
    "path": "etc/services/INET/ppp6_ipdown.php",
@@ -1448,8 +1408,8 @@
   },
   {
    "path": "etc/services/INFSVCS/infservices.php",
-   "sha256": "725b6b1eba329a83313faa7bffe53590fffde21a0b6891bad0784b0c623768bd",
-   "size": 15252
+   "sha256": "0a918253b58ea012b5dd64f268f23ada49925fa8528bb2632ef1dc261f87fd61",
+   "size": 14573
   },
   {
    "path": "etc/services/IP6TABLES.php",
@@ -1468,18 +1428,18 @@
   },
   {
    "path": "etc/services/IP6TABLES/ip6twan.php",
-   "sha256": "0efd49d5d931252fe0a9a18ae6a26761087f2ff929faa22d7e854bf9b1dbf47c",
-   "size": 1023
+   "sha256": "359da68dcf6965491f7425c51bd1652cafcc103034dfcda9b80f8043336b2e51",
+   "size": 885
   },
   {
    "path": "etc/services/IP6TDEFCHAIN.php",
-   "sha256": "28b864bdf2064fec4d8dd235500c144e3b1beb949d0aa6d32a24553ca27a80e0",
-   "size": 7731
+   "sha256": "227905ce8cd867c66369c0dfac43b7a5ecc99e2b07bf4778392fb0ab93ba655a",
+   "size": 6898
   },
   {
    "path": "etc/services/IP6TFIREWALL.php",
-   "sha256": "8feb1225fa5145a3836a8b8cfdf97bf8c23665f5aca4ead5f35e8466cd74139e",
-   "size": 6245
+   "sha256": "6c35e14339d11ed766d619d3ebfdf617ba7d9e721c053d59215561be37a11278",
+   "size": 6172
   },
   {
    "path": "etc/services/IP6TOBF.php",
@@ -1488,13 +1448,13 @@
   },
   {
    "path": "etc/services/IP6TSMPSECURITY.php",
-   "sha256": "715627477d0f62436778326dce8591b675585d15a5cd8683d516b3169473d02e",
-   "size": 17991
+   "sha256": "ad5008d0d56dc058b99d651499dafd3b5cad95e0fde0a9a1445bab4180538088",
+   "size": 16631
   },
   {
    "path": "etc/services/IPTABLES.php",
-   "sha256": "47c1b4a0041b0de9b8720d26d58924fa169bdaf2b39891641c8cdb10a68c92fc",
-   "size": 8852
+   "sha256": "ac0eda055282e9ed11afb948151b9785b845a340923ae4a1c9c1515637906bc2",
+   "size": 8764
   },
   {
    "path": "etc/services/IPTABLES/iptlan.php",
@@ -1508,18 +1468,18 @@
   },
   {
    "path": "etc/services/IPTABLES/iptwan.php",
-   "sha256": "8d7102a343cb5d702db8c50a2dc41b6637d2cc973afdea06bba58c5b8052b043",
-   "size": 7723
+   "sha256": "9cce8d06da71b2ed6aac4777bcd2904a5dd651f3cb129ed53c2bd5134ca697bc",
+   "size": 7042
   },
   {
    "path": "etc/services/IPTDEFCHAIN.php",
-   "sha256": "98d60dd2f50f7b0146e2e487bfabfbe8415ec2171d0a7ba044a0baee0ca68ed7",
-   "size": 14160
+   "sha256": "6347250458d90e99a41bf2ba69ae1fa449b60f4fb6df9f4440dfea1d0f356103",
+   "size": 12220
   },
   {
    "path": "etc/services/IPTDMZ.php",
-   "sha256": "35c1ba4852c80a4cc9c83f491c274520c4a774717b7494afbfea62f7a4813162",
-   "size": 1545
+   "sha256": "e0cb1a9818ed92d128bb4d70f5c2a06b14a85b6c24ced676501891c600c519c5",
+   "size": 1311
   },
   {
    "path": "etc/services/IPTFIREWALL.php",
@@ -1543,8 +1503,8 @@
   },
   {
    "path": "etc/services/IPTPFWD.php",
-   "sha256": "4c19401b8639f7898ad2088ae44f92f5c0b2a913b90b5d01d72829f489918f32",
-   "size": 6045
+   "sha256": "c00cdc1443d068b7cd584e339c7ac96822ca023cd546cc506ba115953d9b28a6",
+   "size": 5994
   },
   {
    "path": "etc/services/IPTPORTT.php",
@@ -1558,8 +1518,8 @@
   },
   {
    "path": "etc/services/ITUNES.php",
-   "sha256": "c77c4c7f9a2dcff2a74d6a9794c276a0d1535b0327cdab07ff3788d58b780c38",
-   "size": 4170
+   "sha256": "5735774499c7ac68df2f4d7531650046f37b81c33c3e7fedaf6efa543368f460",
+   "size": 4110
   },
   {
    "path": "etc/services/LAN.php",
@@ -1568,8 +1528,8 @@
   },
   {
    "path": "etc/services/LAYOUT.php",
-   "sha256": "666d28f1cedff5e301d3b0135dbc0e3016dac5800e2b18eafe39815f632bfae5",
-   "size": 12153
+   "sha256": "56071ba5599dbfec9e30339a24b36429c770a92d306e3968cf25a16114959a57",
+   "size": 11162
   },
   {
    "path": "etc/services/LLD2.php",
@@ -1598,8 +1558,8 @@
   },
   {
    "path": "etc/services/MDNSRESPONDER.php",
-   "sha256": "9f6fc2a9e032d396db37791d970e1e5ba369c93b83c9c4881ae045d33403355a",
-   "size": 4022
+   "sha256": "d57b09dc2805f1d69972628bd40fdf7b4bb1c6be16ad88377a0aaa112f68623c",
+   "size": 2994
   },
   {
    "path": "etc/services/MINIDLNA.php",
@@ -1608,8 +1568,8 @@
   },
   {
    "path": "etc/services/MULTICAST.php",
-   "sha256": "d42c06bd2d84549a04afb3ea1127be0546856e12598a01059049fbe05678c2a9",
-   "size": 6176
+   "sha256": "95dc838a744a44fd0c38a43008387acb2b294e54f76336bbc075b2b0b849d956",
+   "size": 5436
   },
   {
    "path": "etc/services/MYDLINK.LOG.php",
@@ -1618,8 +1578,8 @@
   },
   {
    "path": "etc/services/NAMERESOLV/nameresolv.php",
-   "sha256": "187bb87d7d0a5734c279898468ebf70f8fe15113775894207af54f1fc5d715c6",
-   "size": 5545
+   "sha256": "c315b66e8029f368bd416668c2469f8a4de75c460e464eafd71de4a8da8ffc11",
+   "size": 5418
   },
   {
    "path": "etc/services/NAT.php",
@@ -1643,8 +1603,8 @@
   },
   {
    "path": "etc/services/PHYINF/phywifi.php",
-   "sha256": "149e99e625da2344ab2c4b4cc1d1dc0b5b8decc1ba89912a5ff443b326b077b8",
-   "size": 10315
+   "sha256": "c04e277458cffd2f4a9190f167dc279a17f9c3b3ec2e3bc7107aeb7566d5851d",
+   "size": 10032
   },
   {
    "path": "etc/services/PORTT.NAT-1.php",
@@ -1688,13 +1648,13 @@
   },
   {
    "path": "etc/services/SAMBA.php",
-   "sha256": "50e97e3acc43b53b9d3f7691463829d6d4f80e293beee1528027f6eeeb4821f9",
-   "size": 3568
+   "sha256": "202dbc267a067616b66aa12e9d474ccc1394c5530d01915cfc7ad25b84e0f094",
+   "size": 3043
   },
   {
    "path": "etc/services/SHAREPORT.php",
-   "sha256": "33f08160ec70df33231ee46d467272d89daeb8e2b41fb7d80c273e6fee6c45ca",
-   "size": 5062
+   "sha256": "25a44893bbd5a553caf88d706f5311ec0ad1af209d279bec15ccb55ca29d056a",
+   "size": 4822
   },
   {
    "path": "etc/services/STORAGE.php",
@@ -1703,8 +1663,8 @@
   },
   {
    "path": "etc/services/STUNNEL.php",
-   "sha256": "7b0ee8f8ae73849525e90c891c0973ec1a6176b59bf214129ee77165a21e2fa2",
-   "size": 3913
+   "sha256": "e02bc309c37c1837d457d5dcb75d8d5723248e34cae76d900283db6ce88052bc",
+   "size": 3393
   },
   {
    "path": "etc/services/SWITCHMACFILTER.php",
@@ -1713,8 +1673,8 @@
   },
   {
    "path": "etc/services/UPNPAV.php",
-   "sha256": "bf3ecdc2ab028d86cf8b4936fe8a9a35cc2e0bdd1b78897fc704636682258970",
-   "size": 6110
+   "sha256": "a0c9fc920dba099d11b00f69327a9421619dc423a8710277064535ccc6ec3303",
+   "size": 5922
   },
   {
    "path": "etc/services/URLCTRL.php",
@@ -1733,18 +1693,18 @@
   },
   {
    "path": "etc/services/WAN.php",
-   "sha256": "0fa905e5a500f3f38e883734e457a343798cb92cc4b697f39daf962818dd0ae7",
-   "size": 1974
+   "sha256": "2709201e9eb231ad5c97fbcbad6e5d99c54780a98015bbc452797f63eecaac33",
+   "size": 1395
   },
   {
    "path": "etc/services/WEBACCESS.php",
-   "sha256": "eed1dba4143f733bc9d128e29bdf2c5b982a005e334ddacb13767d11ee676d24",
-   "size": 10810
+   "sha256": "c02d940bae5c53534c6004f05ba3be3d90f42767d7afe7f1f1f87bbcf17de6cf",
+   "size": 8561
   },
   {
    "path": "etc/services/WIFI/hostapdcfg.php",
-   "sha256": "6c82b030dc36147887d5c81342571474496374dd81aee2e7cc00f84be1cb5f2c",
-   "size": 10409
+   "sha256": "ecd0b8d964a6735f740d61cbb7d6ead9a694ed322f34b330a49dc73b75a65bc7",
+   "size": 10201
   },
   {
    "path": "etc/services/WIFI/init_wifi_mod.php",
@@ -1758,18 +1718,13 @@
   },
   {
    "path": "etc/services/WIFI/rtcfg.php",
-   "sha256": "9109dcc5e954861b3e272c3384c46e7edb65fc5109a6f164a980e7e88a88fdb3",
-   "size": 30576
+   "sha256": "5f1162cce2c0d972a8465864db8344b5f43feda88c2746818f6dfe0ce4d0ae0c",
+   "size": 29696
   },
   {
    "path": "etc/services/WIFI/updatewifistats.php",
    "sha256": "b7c79df55b90877649df5a05b97c9ea20935251f696060f298a206bbe94907b3",
    "size": 2757
-  },
-  {
-   "path": "etc/services/WIFI/wifilogo_arg_hostapd_ready.php",
-   "sha256": "f5cdd2aef0aad3d84cd40a2699440999f51fa355a034b7935b7181c2d25abc28",
-   "size": 697
   },
   {
    "path": "etc/services/WIFI/wpsset.php",
@@ -1785,6 +1740,16 @@
    "path": "etc/services/svchlper",
    "sha256": "7b2072bf9be183565696d96b5470a3b4fae4a8d15c4b7a66f54e4f663e7238de",
    "size": 644
+  },
+  {
+   "path": "etc/stunnel.key",
+   "sha256": "17faa568286eb491bba4a79784651a3a2a123a40122af3ca6b91c54ae114f4d6",
+   "size": 1679
+  },
+  {
+   "path": "etc/stunnel_cert.pem",
+   "sha256": "d1e725b7058ee9a9bd61347be2ed8527dbc7eae165a0a6f5859644411a8bc71b",
+   "size": 4641
   },
   {
    "path": "etc/templates/hnap/AddPortMapping.php",
@@ -1815,11 +1780,6 @@
    "path": "etc/templates/hnap/GetConnectedDevices.php",
    "sha256": "2682c7ad7d6bfe5f90cf0289c9886969818ae9cf2ccc0c5021410b07d3faced4",
    "size": 4195
-  },
-  {
-   "path": "etc/templates/hnap/GetCurrentInternetStatus.php",
-   "sha256": "445b44723de0b2d7f2217bac0ba8b52b36060757210be385661e4d1de19dda01",
-   "size": 2563
   },
   {
    "path": "etc/templates/hnap/GetDLNA.php",
@@ -1877,9 +1837,9 @@
    "size": 779
   },
   {
-   "path": "etc/templates/hnap/GetMyDLinkSettings.php",
-   "sha256": "625ce6d10de28d247ae0c65831133194ad48699154f56b9f61353db488106650",
-   "size": 1015
+   "path": "etc/templates/hnap/GetMyDlinkSettings.php",
+   "sha256": "4ee2c9c683683a602ce377a486350bdd65c4adc8722da9dfec17cd9d7679dd0e",
+   "size": 1183
   },
   {
    "path": "etc/templates/hnap/GetNetworkStats.php",
@@ -1890,11 +1850,6 @@
    "path": "etc/templates/hnap/GetOpenDNS.php",
    "sha256": "498689f368e2ac7c932f779afdf883916ac644cb237fce5aaf7e5bcdef63958e",
    "size": 1235
-  },
-  {
-   "path": "etc/templates/hnap/GetOperationMode.php",
-   "sha256": "7c98cb7d28ab1c83c01b5fcd9ba82432663bdafe676f6a8e7cab4b8f0bf73ed7",
-   "size": 2443
   },
   {
    "path": "etc/templates/hnap/GetPortMappings.php",
@@ -1928,13 +1883,13 @@
   },
   {
    "path": "etc/templates/hnap/GetWLanRadioSettings.php",
-   "sha256": "676a07f04b23a39ea7ca2442dad113053682de34744aca47da19c85e2b6ebf52",
-   "size": 4544
+   "sha256": "a17afaaa5e2dba3bff6178c7f78e90b5483f5f40f03fdc4e8279fc6982e76a74",
+   "size": 4418
   },
   {
    "path": "etc/templates/hnap/GetWLanRadios.php",
-   "sha256": "0bf7f163c7d3e473cdf733bf6e661363fa2c07c7884ec1b09545ebdd4eef8837",
-   "size": 6707
+   "sha256": "e558aa092089243fa77bca8985bfdc38f89eec39ab6edf037a483603da322060",
+   "size": 6555
   },
   {
    "path": "etc/templates/hnap/GetWLanSecurity.php",
@@ -2053,18 +2008,13 @@
   },
   {
    "path": "etc/templates/hnap/SetMultipleActions_WLanRadioSettings.php",
-   "sha256": "64acba0967e4d7921bc39ba3db5735c27c41709275ab8ab9c17acb4ff0bf9d18",
-   "size": 3859
+   "sha256": "6caff80599096495b7afde428f36bcea2d8562cb53fb8072e6fe4637fa172747",
+   "size": 3724
   },
   {
    "path": "etc/templates/hnap/SetMyDLinkSettings.php",
-   "sha256": "1ac4735fc7d08f3b6006098fc6572acab6936afb49ee09ef55694adc733133d0",
-   "size": 10642
-  },
-  {
-   "path": "etc/templates/hnap/SetOperationMode.php",
-   "sha256": "b4dc0697540bb1701c62aa022795d4d40337c6720e1eb94d7f126363045a9833",
-   "size": 2438
+   "sha256": "04bc0789239b04bd341d4e5effc7dd508212f42305b749d20e699e5c6b1da9d0",
+   "size": 7933
   },
   {
    "path": "etc/templates/hnap/SetRouterLanSettings.php",
@@ -2138,13 +2088,13 @@
   },
   {
    "path": "htdocs/cgibin",
-   "sha256": "7d027e6646263ee03e006122fdafee885ef69765846b8148febf261c5556f908",
-   "size": 174508
+   "sha256": "8ffd0195913252be494a663ced364d43df896f22e7502c476ba2571b38081001",
+   "size": 145492
   },
   {
    "path": "htdocs/fileaccess.cgi",
-   "sha256": "be9dd25daa0cbf1b920af64a48a8a10999beb1a065a35a01e18cc74256e70b27",
-   "size": 209128
+   "sha256": "e7fb1e7ae3d64e091a02173e40735c74c4451948b918bf2b9e0071d67918f7d5",
+   "size": 200284
   },
   {
    "path": "htdocs/mydlink/form_admin",
@@ -2158,8 +2108,8 @@
   },
   {
    "path": "htdocs/mydlink/form_macfilter",
-   "sha256": "4734050f47799148ab95bec8454dcded8b9478a24440459128d6057bc98dc4a6",
-   "size": 2753
+   "sha256": "655a0a2b1e22b71f5434ca75d71e343919bccf21c6a9cf7956ae11bea788b8d4",
+   "size": 2549
   },
   {
    "path": "htdocs/mydlink/form_mydlink_log_opt",
@@ -2188,8 +2138,8 @@
   },
   {
    "path": "htdocs/mydlink/form_wlan_acl",
-   "sha256": "e5c3b8002ad888ebb4d2228167795af755ea4fde8d04cfb781deded71683df06",
-   "size": 3057
+   "sha256": "99e338224cb70dcd98736de8543686e34d21a11456a9875eaf2b83f31a6aae07",
+   "size": 2243
   },
   {
    "path": "htdocs/mydlink/get_Dhcpclient.asp",
@@ -2203,13 +2153,13 @@
   },
   {
    "path": "htdocs/mydlink/get_Internet.asp",
-   "sha256": "8473a8819330626764f278478bfade2f741e78cbad6adfb8a2ab4964b5dde7e2",
-   "size": 1554
+   "sha256": "4cbd7e62e382d940982adf3d5dbc6d4a4b2af02175180b5902383bff3c429b48",
+   "size": 1482
   },
   {
    "path": "htdocs/mydlink/get_LogDnsQuery.asp",
-   "sha256": "301141ec42eb94a4e89b94472b0e380d32b1b03ea1f431e2a8d9a91ab4101d7c",
-   "size": 692
+   "sha256": "aeb35c572395ab5dbea27b2406d18ecc4a0a7b6003541a8985063503f4819152",
+   "size": 696
   },
   {
    "path": "htdocs/mydlink/get_Logopt.asp",
@@ -2228,8 +2178,8 @@
   },
   {
    "path": "htdocs/mydlink/get_TriggedEventHistory.asp",
-   "sha256": "fd2dcc94003a902a48793a14d3f10dc41395d22c06519f2fb952a2b6ca7aeb75",
-   "size": 539
+   "sha256": "cbe11cc6806fce66f9637850cc45c16948c9c3baa3e46652135d415b957e1f2a",
+   "size": 543
   },
   {
    "path": "htdocs/mydlink/get_Virtual.asp",
@@ -2243,13 +2193,23 @@
   },
   {
    "path": "htdocs/mydlink/get_Wireless.php",
-   "sha256": "b526c3769e3eac8d323e8cea42e0bcd267243cabd01c55af5eee1e362fe181f6",
-   "size": 3362
+   "sha256": "276fdb018bb8062baf20214f9cdf4ab342d53be2c70b77f7f68aa4a0923e53a8",
+   "size": 3359
   },
   {
    "path": "htdocs/mydlink/get_WlanAcl.asp",
    "sha256": "9854760f15cd4d9af77d0019832c9d0d760cb167cdfdeba779b9e329dd643123",
    "size": 586
+  },
+  {
+   "path": "htdocs/parentalcontrols/bind.php",
+   "sha256": "7b58496b029ad70bb38e64ace1f318c09ee7b0374fd56dd7f3e7e7b266213d7a",
+   "size": 3611
+  },
+  {
+   "path": "htdocs/parentalcontrols/register.php",
+   "sha256": "e405de0cb2586641ffc527f11e2c74940390bbd26f8e23a23b2aa5490fa63eac",
+   "size": 6687
   },
   {
    "path": "htdocs/phplib/dumplog.php",
@@ -2283,8 +2243,8 @@
   },
   {
    "path": "htdocs/phplib/fatlady/DDNS4.INF.php",
-   "sha256": "85263e2ef61f219149a65e9ea0458112156f366b3d6970febb8d5d2e05602f7a",
-   "size": 5075
+   "sha256": "6a48e26642e53c0e78bfec0ade9f1a6b35b0214fee5f98e6c298740ddcc811e2",
+   "size": 2610
   },
   {
    "path": "htdocs/phplib/fatlady/DDNS6.WAN-1.php",
@@ -2358,8 +2318,8 @@
   },
   {
    "path": "htdocs/phplib/fatlady/DMZ.NAT-1.php",
-   "sha256": "e151e9cc40c0fdcb3e6b383c7a912237376a6b409f332f3ee4eba5bb3cd86b12",
-   "size": 2272
+   "sha256": "8093d5a231bc27583166375844c66a542d34a11b59c843340e30cfdad6cf61e7",
+   "size": 1739
   },
   {
    "path": "htdocs/phplib/fatlady/DNS/dns4.php",
@@ -2408,8 +2368,8 @@
   },
   {
    "path": "htdocs/phplib/fatlady/INET/inet_ppp4.php",
-   "sha256": "42f50fe7217021c775e050e66241e6464a0c3edf59cc60e3fb3048d3616283da",
-   "size": 6795
+   "sha256": "9cee8903f373a294a17dfdde5a6c7ba115e0e97cf6a406fe3f314f09654ec8a7",
+   "size": 6781
   },
   {
    "path": "htdocs/phplib/fatlady/INET/inet_ppp6.php",
@@ -2438,8 +2398,13 @@
   },
   {
    "path": "htdocs/phplib/fatlady/OBFILTER/obfilter.php",
-   "sha256": "c8e6d1d4415b7cc67ff0bcc9d245c621745b3478b7ea43f1410095314375f29b",
-   "size": 6447
+   "sha256": "5ecfed8131f87c8542d00f45fc202dbd59ee1fd6255090280e6ed7c2df7ec01d",
+   "size": 6165
+  },
+  {
+   "path": "htdocs/phplib/fatlady/OPENDNS4.php",
+   "sha256": "31992263f88056673978f099cae1d4c282a12cf321ba59246e178e0fba54d6d5",
+   "size": 1034
   },
   {
    "path": "htdocs/phplib/fatlady/PFWD/pfwd.php",
@@ -2523,8 +2488,8 @@
   },
   {
    "path": "htdocs/phplib/fatlady/WEBACCESS.php",
-   "sha256": "f61f702375a14a1f14a4c7448b739047896e195a085d944fe505724bcc87d63a",
-   "size": 1722
+   "sha256": "d487fa5abc84ee7d8fce44462f2c8e2214407921d85349341a3003a18901be52",
+   "size": 1286
   },
   {
    "path": "htdocs/phplib/fatlady/WIFI.PHYINF.php",
@@ -2533,8 +2498,8 @@
   },
   {
    "path": "htdocs/phplib/fatlady/WIFI/wifi.php",
-   "sha256": "c6364cd07f91736312306ad0ad14f9e7b8ccb5fc38c9479fa736c643c767d473",
-   "size": 19703
+   "sha256": "8f339a5145cabd9869c03a74218284eabec5f81fb1ab2c732ae3f3a2cfe94f1e",
+   "size": 19646
   },
   {
    "path": "htdocs/phplib/inet.php",
@@ -2652,6 +2617,16 @@
    "size": 539
   },
   {
+   "path": "htdocs/phplib/setcfg/OPENDNS4.MAP.php",
+   "sha256": "05738dc1a3b2ef358396cf43548ff620e2537ea1719347fe6cd519173ccd86ec",
+   "size": 703
+  },
+  {
+   "path": "htdocs/phplib/setcfg/OPENDNS4.php",
+   "sha256": "0eafb62e83ed104d79478dfa94fe778c69454bc0eb404e72e01c2d41b649ad97",
+   "size": 534
+  },
+  {
    "path": "htdocs/phplib/setcfg/QOS.php",
    "sha256": "90c2b65466f00b7da6e8746753997df9bff743fdb2784906f36b7792d33d1715",
    "size": 844
@@ -2708,8 +2683,8 @@
   },
   {
    "path": "htdocs/phplib/setcfg/libs/dmz.php",
-   "sha256": "9dc9db00463bac0a1f7a97d1fc627b285bc1c97faeaee1ad314258dfa7ef0318",
-   "size": 819
+   "sha256": "1ba8a5a9049b1c1b9e06ae7bfadd8490a31ac5e475ece8d75b43ed8b5e76f875",
+   "size": 535
   },
   {
    "path": "htdocs/phplib/setcfg/libs/dns.php",
@@ -2863,8 +2838,8 @@
   },
   {
    "path": "htdocs/upnpinc/ACTION.DO.AddPortMapping.php",
-   "sha256": "61a91f576e50b17faaa943ee7fef7f8d32ef4356bc95067a36c3207579c3010b",
-   "size": 3043
+   "sha256": "f275c46a90d59374286882542d4ded4e5317d95f027e91893b455c9ff17e8965",
+   "size": 2821
   },
   {
    "path": "htdocs/upnpinc/ACTION.DO.DeletePortMapping.php",
@@ -2903,8 +2878,8 @@
   },
   {
    "path": "htdocs/upnpinc/gena.php",
-   "sha256": "70a51456a115ccaff4116cba69cba22568f4d558c182a5909b94b12fc842ba7c",
-   "size": 4646
+   "sha256": "2934eb2052ea14a0360efaa76567f966f89ff7c45178743d555b300e7b70a5cb",
+   "size": 4487
   },
   {
    "path": "htdocs/upnpinc/igd/WANCommonIFC1/ACTION.X_GetICSStatistics.php",
@@ -2913,8 +2888,8 @@
   },
   {
    "path": "htdocs/upnpinc/igd/WANIPConn1/ACTION.DO.AddPortMapping.php",
-   "sha256": "61a91f576e50b17faaa943ee7fef7f8d32ef4356bc95067a36c3207579c3010b",
-   "size": 3043
+   "sha256": "f275c46a90d59374286882542d4ded4e5317d95f027e91893b455c9ff17e8965",
+   "size": 2821
   },
   {
    "path": "htdocs/upnpinc/igd/WANIPConn1/ACTION.DO.DeletePortMapping.php",
@@ -2968,8 +2943,8 @@
   },
   {
    "path": "htdocs/web/css/general.css",
-   "sha256": "04a0bcb113d1ae36159e32994a8bb7f6d85fb2be0b61d3aa5eabb3d9104fd0a3",
-   "size": 11291
+   "sha256": "32636b6e557fd3a42aab960dfab82c4f291677c695fc5373b680529250689479",
+   "size": 11205
   },
   {
    "path": "htdocs/web/css/support.css",
@@ -2983,8 +2958,8 @@
   },
   {
    "path": "htdocs/web/diagnostic.php",
-   "sha256": "f415c33b0147702f847c3d68a9c311bce5e4a0d217af548af11fc081a7576ada",
-   "size": 859
+   "sha256": "4d26901e28d0740d4cbcb48fb7b5f182dd97d588329e277fce767368df4df192",
+   "size": 706
   },
   {
    "path": "htdocs/web/dlnastate.php",
@@ -3013,13 +2988,8 @@
   },
   {
    "path": "htdocs/web/getcfg.php",
-   "sha256": "d9743c11f238097464de42934a529f940fbc92609b8dc392d7bd00abea62dc36",
-   "size": 4245
-  },
-  {
-   "path": "htdocs/web/js/AES.js",
-   "sha256": "a0fdca180a700039149d2689c41b0c0d2776e1571b7b2748e768990fcc8a2ed8",
-   "size": 9295
+   "sha256": "468622e02972541cb18b97415247dc08131f88cc4d8f4dc8d6a6ffc54943add3",
+   "size": 1231
   },
   {
    "path": "htdocs/web/js/comm.js",
@@ -3033,8 +3003,8 @@
   },
   {
    "path": "htdocs/web/js/libajax.js",
-   "sha256": "cf644914d320cbb30377305fa632b6df8019f39fed1bac0cb7d8504924d84dfa",
-   "size": 10459
+   "sha256": "3d33b3b8bc26028b4ecebc626103843458ba4209f1ffd85b4524295509442dfa",
+   "size": 9278
   },
   {
    "path": "htdocs/web/js/position.js",
@@ -3052,14 +3022,9 @@
    "size": 1677
   },
   {
-   "path": "htdocs/web/pic/button_f.jpg",
-   "sha256": "a496e59d7a4ce0fd5b1bdb87e3c16dee51240b4a5209df177defbf5b105a5494",
-   "size": 4249
-  },
-  {
-   "path": "htdocs/web/pic/button_n.jpg",
-   "sha256": "2ef83329603ef9eb1330c406248e7608045519aab43680e4a35486c2a8e7eee0",
-   "size": 2854
+   "path": "htdocs/web/open_dns.php",
+   "sha256": "1a304384f734f6869614fd3527cfefcf7b72f7f437db3e50d36cdf49da4dfbd0",
+   "size": 1365
   },
   {
    "path": "htdocs/web/pic/cable_connection.jpg",
@@ -3067,19 +3032,9 @@
    "size": 76707
   },
   {
-   "path": "htdocs/web/pic/computer.jpg",
-   "sha256": "aedb57b44bc113e8459926410b2bdcef5adffb77b1744a6d1b8fb9974ee66585",
-   "size": 7470
-  },
-  {
-   "path": "htdocs/web/pic/earth.jpg",
-   "sha256": "b39e05a28cda0dbcdc00e96955f61be672bf0a9532625b353f2c999eb92032ef",
-   "size": 11259
-  },
-  {
-   "path": "htdocs/web/pic/earth_no.jpg",
-   "sha256": "7226969c089a643d2f37578f60abac6efef7598f87293129955c34e3aa17c83e",
-   "size": 6298
+   "path": "htdocs/web/pic/dlink_utility.jpg",
+   "sha256": "0245a34076aec120a33b70833bef27afd44d3b88dfc829422130acf3e66217bf",
+   "size": 4267
   },
   {
    "path": "htdocs/web/pic/head_01.gif",
@@ -3090,31 +3045,6 @@
    "path": "htdocs/web/pic/head_03.gif",
    "sha256": "565ca07ffec1d3a479e446781fb7d7ff4a6dbcd2bb8037b6ea33055bf83c2037",
    "size": 6746
-  },
-  {
-   "path": "htdocs/web/pic/line1.jpg",
-   "sha256": "88d23df80295a09ad9c451f52e31dbd1e1fe1abbe791bdcdcd2d7d86ba8a7b5d",
-   "size": 2592
-  },
-  {
-   "path": "htdocs/web/pic/line2.jpg",
-   "sha256": "8171ad01406e3857182ea295c89e0ab3033fcaf460b9b94f69320f6f12132a3c",
-   "size": 3286
-  },
-  {
-   "path": "htdocs/web/pic/line4.jpg",
-   "sha256": "fb6c44233fe2ca4c68b54ba0d9a3de613771b20e7f3ca9e494eb380e00582f14",
-   "size": 3242
-  },
-  {
-   "path": "htdocs/web/pic/logo.jpg",
-   "sha256": "62021136a13e0f8464833d6bca77a404f9925548462512682395a82e41115c15",
-   "size": 4361
-  },
-  {
-   "path": "htdocs/web/pic/router.jpg",
-   "sha256": "0997fb3818ce507a563e06de958c58ab40fe56b4a6d6d446412ddb7a6e04bce4",
-   "size": 2517
   },
   {
    "path": "htdocs/web/pic/smart_head.jpg",
@@ -3135,16 +3065,6 @@
    "path": "htdocs/web/pic/tail.gif",
    "sha256": "c6811085aaf8e074c740ead2f3c80bbd4f2ce064218594058f81d00a991affac",
    "size": 573
-  },
-  {
-   "path": "htdocs/web/pic/title.jpg",
-   "sha256": "51cdfa56dd80d63a1f69344e926518597f03f62c1795874b61a776ac725481d4",
-   "size": 3460
-  },
-  {
-   "path": "htdocs/web/pic/top_line.jpg",
-   "sha256": "72d3057e2a6cbce3341fa8d6f87db2bd68eb4e6b1cbda258533f253318f96ae9",
-   "size": 1197
   },
   {
    "path": "htdocs/web/pic/topmenumodel.gif",
@@ -3183,8 +3103,8 @@
   },
   {
    "path": "htdocs/web/portal/comm/overlay.php",
-   "sha256": "327366fae40267620230b7b9c7b8f4acba4bf9fafd3b43ad964894596d15956d",
-   "size": 3995
+   "sha256": "7dc72576c83207bdcbdf91a7ff8cb314f3b68456e7f66dea818591dcd21b2b84",
+   "size": 3994
   },
   {
    "path": "htdocs/web/portal/comm/scoot.php",
@@ -3242,9 +3162,14 @@
    "size": 2467
   },
   {
+   "path": "htdocs/web/post_login.xml",
+   "sha256": "28249d90c775ad355c9085f6f68b54a7bc25125b13c2a899e3417094d796b4df",
+   "size": 548
+  },
+  {
    "path": "htdocs/web/register_send.php",
-   "sha256": "8d367291b7177cfa2fd21a89ad5b3aae359e86a31a892075ad71ba1bea5e037d",
-   "size": 7772
+   "sha256": "f61c263be46ba0585102d8278adeed113ec85516ba813c4d918c4fdc5e33f59b",
+   "size": 7030
   },
   {
    "path": "htdocs/web/routing_stat.php",
@@ -3253,13 +3178,13 @@
   },
   {
    "path": "htdocs/web/shareport.php",
-   "sha256": "ca049aaa3c7cadbcc550e38b3167db26a14674c9ec35ffe74a85a8b39f4302b9",
-   "size": 899
+   "sha256": "e0872cd6b83c8e6daa376ebd88e7d6b6ac0aa2d9f88981b05097ef88ccfbbee2",
+   "size": 855
   },
   {
    "path": "htdocs/web/sitesurvey.php",
-   "sha256": "33d0061f0a873d1c87128529f94d70002efc49dea8f6ae9f643091afc8bfc7ac",
-   "size": 692
+   "sha256": "505fc1fff078dee9d2148e4bb29488cd170fbdea98124a8f2d948e78a13cbfcb",
+   "size": 635
   },
   {
    "path": "htdocs/web/spt_adv.php",
@@ -3288,8 +3213,8 @@
   },
   {
    "path": "htdocs/web/webaccess/doc.php",
-   "sha256": "0ca563bab283f9378dfa966e157de2f4cc4c481aad0337d0804807c6c5dc4ea0",
-   "size": 7644
+   "sha256": "65a5ab5623a153b5b34913c6ce45cd98ab6753666494d5407419e01530f85789",
+   "size": 7471
   },
   {
    "path": "htdocs/web/webaccess/fancybox/fancybox.png",
@@ -3323,13 +3248,13 @@
   },
   {
    "path": "htdocs/web/webaccess/folder_view.php",
-   "sha256": "5d7c06e606a886b7e38acd691f4b2b7fea6a4f0925531e8dc1e1619ece8f1abd",
-   "size": 24684
+   "sha256": "06453366ffa988a0cdfc2fed9c7132df0d1a315e8bd11755749c9fa6349e922c",
+   "size": 23164
   },
   {
    "path": "htdocs/web/webaccess/index.php",
-   "sha256": "eeb07126a2b0480c14b261ff8636e0608b6ab9d0ec046a09c39058d242252130",
-   "size": 7542
+   "sha256": "86b4c0c3cbef5692723581b6195742e06a8ec66e4f206bf76a59923f6829c3c5",
+   "size": 7547
   },
   {
    "path": "htdocs/web/webaccess/js/md5.js",
@@ -3353,18 +3278,18 @@
   },
   {
    "path": "htdocs/web/webaccess/movie.php",
-   "sha256": "8c8b6846bac4a6656289100875dca4034a655586162f0e818fba903a034c23e8",
-   "size": 8109
+   "sha256": "d8959f5db7469e3cbfb09c5b92c8625ce6796ef41b5c256ce52112b2f11b1fe3",
+   "size": 7922
   },
   {
    "path": "htdocs/web/webaccess/music.php",
-   "sha256": "391054f14eb593b2c060b6c6b69c3edbae9c658df4ff6cb3f05906937e5f309d",
-   "size": 8262
+   "sha256": "d955907e007072ae395c7f6bf32dc59783957b058d23182209e91ef12e64fffc",
+   "size": 8075
   },
   {
    "path": "htdocs/web/webaccess/photo.php",
-   "sha256": "53c995392614ed89854c132bf30ba6ef64178d86133c1ecadc296c6d590f10a4",
-   "size": 8022
+   "sha256": "e7e794e80efceee6210abf8b45d97c2f9c25d0820ffb3c989c71af4d1c783bed",
+   "size": 7808
   },
   {
    "path": "htdocs/web/webaccess/webfile_css/layout.css",
@@ -3613,8 +3538,8 @@
   },
   {
    "path": "htdocs/webinc/body/adv_access_ctrl.php",
-   "sha256": "55ba5a4ee2746054da18f87fb57fb0195216e208dba3efdff19456f9ac59e012",
-   "size": 12202
+   "sha256": "6a5bdb78c689f369b8bb6a09d9195e1706cd3523d46040dbd2542749b0360b3b",
+   "size": 11992
   },
   {
    "path": "htdocs/webinc/body/adv_afp.php",
@@ -3638,13 +3563,8 @@
   },
   {
    "path": "htdocs/webinc/body/adv_firewall.php",
-   "sha256": "791314dc8beafa0ec4d2b394e394255458a5a87a9404b951ec8ff84ef62e775a",
-   "size": 5440
-  },
-  {
-   "path": "htdocs/webinc/body/adv_firewall2.php",
-   "sha256": "791314dc8beafa0ec4d2b394e394255458a5a87a9404b951ec8ff84ef62e775a",
-   "size": 5440
+   "sha256": "b6eb0acce7db40bfda40f644225220aa5f2e1ca4a7a6eced67a133d2d67d3076",
+   "size": 5376
   },
   {
    "path": "htdocs/webinc/body/adv_firewall_list.php",
@@ -3653,8 +3573,8 @@
   },
   {
    "path": "htdocs/webinc/body/adv_firewallv6.php",
-   "sha256": "5f9109a7ee1b89bde72d9579deb57628c40dd9fd28df62791142af29feac2e05",
-   "size": 2278
+   "sha256": "4263aa71565ec92a316c6657f5bd04b56189d3e85fd6cdb2ae503bf013e8d9cc",
+   "size": 2019
   },
   {
    "path": "htdocs/webinc/body/adv_firewallv6_list.php",
@@ -3692,6 +3612,16 @@
    "size": 4233
   },
   {
+   "path": "htdocs/webinc/body/adv_parent_ctrl.php",
+   "sha256": "07dbb9e97d63450f8b8fcc9890b3143327bb6f668619e57bea4641bd0efb40ca",
+   "size": 3064
+  },
+  {
+   "path": "htdocs/webinc/body/adv_parent_ctrl_map.php",
+   "sha256": "3d79d77c0ad0edce96320d495a347ad49bc5d6f21b831ceb50619f16bf75bd44",
+   "size": 642
+  },
+  {
    "path": "htdocs/webinc/body/adv_pfwd.php",
    "sha256": "79413e18f45d0ae1ef00094fe9793e8e9297a82724ed4a7615ccee1579271c43",
    "size": 1620
@@ -3703,8 +3633,8 @@
   },
   {
    "path": "htdocs/webinc/body/adv_qos.php",
-   "sha256": "cb99fde3e9af10714b89dc84f1f5f28c4dd129790878371133889bfbf25fd924",
-   "size": 5652
+   "sha256": "2aeaee5f7943966c6333cdee8a84637b7a5468a97be678724072633399f7cf17",
+   "size": 5770
   },
   {
    "path": "htdocs/webinc/body/adv_qos_list.php",
@@ -3772,14 +3702,9 @@
    "size": 12572
   },
   {
-   "path": "htdocs/webinc/body/bsc_easysetup.php",
-   "sha256": "a2cc7439083b3859944afe62f74df0eab337b2ff0d6ee1664cb2873a1084d619",
-   "size": 21093
-  },
-  {
    "path": "htdocs/webinc/body/bsc_internet.php",
-   "sha256": "e2423665ca1f9af1810765411e0988204fbe9ff5e465e82856bec3a62f10c896",
-   "size": 1662
+   "sha256": "7c58799ea8cc1d8567c6efb8caa6266e69706b69b92de23370203bc495af1b87",
+   "size": 1604
   },
   {
    "path": "htdocs/webinc/body/bsc_internetv6.php",
@@ -3817,9 +3742,24 @@
    "size": 3146
   },
   {
+   "path": "htdocs/webinc/body/bsc_sms.php",
+   "sha256": "ac0b277dfb5cc320176fa2658456a339a88034e7637e1021a6b3948a5f96b0be",
+   "size": 2282
+  },
+  {
+   "path": "htdocs/webinc/body/bsc_sms_inbox.php",
+   "sha256": "f89703880b3842ba32c7e6277bce1d0a5a0c56eca68dc30411637976ca0fd300",
+   "size": 1568
+  },
+  {
+   "path": "htdocs/webinc/body/bsc_sms_send.php",
+   "sha256": "98e17657352144c39804e7c3cafead8fbf8d1a0225733205075eed9dc5feb8da",
+   "size": 2573
+  },
+  {
    "path": "htdocs/webinc/body/bsc_wan.php",
-   "sha256": "9c490ad1bc45ed7453a94100cd69cb207e91e3bb92bfc7a4dd93ef20d01218f1",
-   "size": 27098
+   "sha256": "ba37fd8ca3a6555a2144be5dfc4a7c0f0f47920bc51f7a2633ea731cd8c776f9",
+   "size": 26398
   },
   {
    "path": "htdocs/webinc/body/bsc_web_access.php",
@@ -3828,8 +3768,8 @@
   },
   {
    "path": "htdocs/webinc/body/bsc_wlan.php",
-   "sha256": "57ae8f31360081d93e0e44f0f3cb9385b2d386b65472b0322a03b238ad770a6d",
-   "size": 36347
+   "sha256": "c824fd3195ec1b50ef1fed62f91ab224b0fe710d65658fd7c3f8c033188b984c",
+   "size": 35808
   },
   {
    "path": "htdocs/webinc/body/bsc_wlan_br.php",
@@ -3863,8 +3803,8 @@
   },
   {
    "path": "htdocs/webinc/body/spt_adv.php",
-   "sha256": "bb8d270141162956ff957d39b2df389b07f232acb121fcdfa8807ce8d502c3a2",
-   "size": 53834
+   "sha256": "1dbf3872fc835ef872ce76705dd155982bb5830584057758adf83151c9711d3f",
+   "size": 53753
   },
   {
    "path": "htdocs/webinc/body/spt_menu.php",
@@ -3903,8 +3843,8 @@
   },
   {
    "path": "htdocs/webinc/body/st_routing.php",
-   "sha256": "b3891e86c7e268a3289043d5286a399f8d0be4a9eec7371ac733c6f8ed6d71b8",
-   "size": 1076
+   "sha256": "ac2e734f7051483fd418839e0deadd2cdbb1f0954c0b6473aae9ffaa1002b160",
+   "size": 944
   },
   {
    "path": "htdocs/webinc/body/st_routingv6.php",
@@ -3918,8 +3858,8 @@
   },
   {
    "path": "htdocs/webinc/body/st_stats.php",
-   "sha256": "5c9595783554f4ccf49dfebd996cb16f2062df794ad20d89b609e0df071aed42",
-   "size": 12029
+   "sha256": "b9a465e9d5cf24c8c59fbec709e652c7e7d99308846195ea08b2d365d1e5736c",
+   "size": 12031
   },
   {
    "path": "htdocs/webinc/body/st_wlan.php",
@@ -3938,8 +3878,8 @@
   },
   {
    "path": "htdocs/webinc/body/tools_ddns.php",
-   "sha256": "67311b7494c8c231e93b342e750228870202ce24913f0945e9408f64789a5cce",
-   "size": 7248
+   "sha256": "bd443a66239064b0e1fa2b5eea0e0a3ec2ddb71e352a8fbd674b658006c0ec98",
+   "size": 4906
   },
   {
    "path": "htdocs/webinc/body/tools_email.php",
@@ -3948,8 +3888,8 @@
   },
   {
    "path": "htdocs/webinc/body/tools_firmware.php",
-   "sha256": "5154a0a81dbce5a75f4b39441ef6ea9f63629c7e64457861b181e1944cbc4c33",
-   "size": 5641
+   "sha256": "e19c6503d625ff8a2322ebc50cc454d278bc32ef9b65675b4ba4d17f4a541fb8",
+   "size": 5346
   },
   {
    "path": "htdocs/webinc/body/tools_sch.php",
@@ -3978,8 +3918,8 @@
   },
   {
    "path": "htdocs/webinc/body/version.php",
-   "sha256": "865d3d710c7edaf183a1d8dc0f81349f51f1c76c6b333ae1d770ef294f626f05",
-   "size": 5779
+   "sha256": "5866302c9aba9387abdeb2a14a09114a3484980c67afb0e84cf33726cfcbf314",
+   "size": 3591
   },
   {
    "path": "htdocs/webinc/body/wiz_freset.php",
@@ -3998,8 +3938,8 @@
   },
   {
    "path": "htdocs/webinc/body/wiz_wan.php",
-   "sha256": "744a6f6565f0f820c6b201815c21ba010a4738dde12ce69dafb43964b2e6a10a",
-   "size": 24390
+   "sha256": "09751d6636f93ed51891f0e24c6e9b72f54705bfe9c2ae87e5282f96047f08a8",
+   "size": 26165
   },
   {
    "path": "htdocs/webinc/body/wiz_wan_freset.php",
@@ -4028,13 +3968,13 @@
   },
   {
    "path": "htdocs/webinc/fatlady.php",
-   "sha256": "addcbf0a10d655e1f2d2e7f53099671d43592d2a45550f0f9fcebb91290bcbaa",
-   "size": 3496
+   "sha256": "073b7f3bed630821cbd2992d2a4789f3925a9b73a8f9104cf2ce0a85102db478",
+   "size": 1258
   },
   {
    "path": "htdocs/webinc/feature.php",
-   "sha256": "b373ebcb596659d910bd0bd18c525006f1be2e95f970108fb229801d1f2d0da5",
-   "size": 2042
+   "sha256": "b3e78d362fc6b1ca343d14648388cb2cac02f2975f257a0ba4aa58407f24d03e",
+   "size": 1699
   },
   {
    "path": "htdocs/webinc/getcfg/BWC.xml.php",
@@ -4058,8 +3998,8 @@
   },
   {
    "path": "htdocs/webinc/getcfg/PFWD.NAT-1.xml.php",
-   "sha256": "e546fcea27209199a61408ce494f98fee72b6525f4e36f1c65e5aa1709b64924",
-   "size": 900
+   "sha256": "2845d989f7446c2ed340e2b89a69e9238fbd29fa01fb3b1ea3b6a75b1769a1e4",
+   "size": 635
   },
   {
    "path": "htdocs/webinc/getcfg/QOS.xml.php",
@@ -4135,6 +4075,11 @@
    "path": "htdocs/webinc/help/adv_network.php",
    "sha256": "90c5daf1b81cd7e6c3589d8744e7a1fd3001d89c4bf1ba31322adff70a0baedc",
    "size": 1325
+  },
+  {
+   "path": "htdocs/webinc/help/adv_parent_ctrl.php",
+   "sha256": "0ee9dc16f8ca69d8fa50ab9c7b4f52b45e0f1c568761ccbba6c4036657055b9b",
+   "size": 704
   },
   {
    "path": "htdocs/webinc/help/adv_pfwd.php",
@@ -4272,14 +4217,9 @@
    "size": 18125
   },
   {
-   "path": "htdocs/webinc/js/adv_firewall2.php",
-   "sha256": "390dd06386883d27c01fc5287fd6a971f3790709862f5e3863fe97d9ba5d1bdd",
-   "size": 18125
-  },
-  {
    "path": "htdocs/webinc/js/adv_firewallv6.php",
-   "sha256": "1877b3dac1665028fef9b7e4bcb9e7b8c738a3ee396ab92fd7ffd3bbfcd6542f",
-   "size": 11856
+   "sha256": "eb19b54b61cd40f2933c70bb2600ac7f1ae6805345a73759b7fa602c73b69c3b",
+   "size": 11430
   },
   {
    "path": "htdocs/webinc/js/adv_gzone.php",
@@ -4305,6 +4245,16 @@
    "path": "htdocs/webinc/js/adv_network.php",
    "sha256": "4d7f37514e5906857dddbbc6dec408a2f4bbcdfa5a09d784c4964f773225b173",
    "size": 4806
+  },
+  {
+   "path": "htdocs/webinc/js/adv_parent_ctrl.php",
+   "sha256": "5f82676094c96b427eaab66ec5d999ff3cc11d53a5761f0a466bd44ad5a2ca20",
+   "size": 2962
+  },
+  {
+   "path": "htdocs/webinc/js/adv_parent_ctrl_map.php",
+   "sha256": "d4badd33b6d2ce5b52664c4a26247c6bdc9fdc1eba0fe1d125faa0f858251b6a",
+   "size": 3734
   },
   {
    "path": "htdocs/webinc/js/adv_pfwd.php",
@@ -4357,14 +4307,9 @@
    "size": 19383
   },
   {
-   "path": "htdocs/webinc/js/bsc_easysetup.php",
-   "sha256": "b60a080bc1712f2830767badb2611c4f92da04eb8eecb96db99447c4174f8d0f",
-   "size": 37959
-  },
-  {
    "path": "htdocs/webinc/js/bsc_ipv6.php",
-   "sha256": "bd9b2b9898572d36c29d3aa6aa2fcd444ca109c3003f2b3fa5f4179437ea79e2",
-   "size": 95344
+   "sha256": "1ec8811c31026dee796513bed05c5dc9fe3ad98964a52fa9e4fcf3d50cb63b31",
+   "size": 94742
   },
   {
    "path": "htdocs/webinc/js/bsc_ipv6_ula.php",
@@ -4387,24 +4332,44 @@
    "size": 3024
   },
   {
+   "path": "htdocs/webinc/js/bsc_sms.php",
+   "sha256": "1ff0129520f4e97b3ad02c143cc5b72e2bb6c1ebce5a3b6290c5c30d3b21953d",
+   "size": 624
+  },
+  {
+   "path": "htdocs/webinc/js/bsc_sms_inbox.php",
+   "sha256": "15c30653c43cd0399f39006df909f3e9f78b1f8d9867b95ae954ffecbd441df7",
+   "size": 7813
+  },
+  {
+   "path": "htdocs/webinc/js/bsc_sms_inbox_rlt.php",
+   "sha256": "e32facae59cd2a3a312b810ee63b10381b7fa45c6a8f0fffc8efe0b9bc36f655",
+   "size": 868
+  },
+  {
+   "path": "htdocs/webinc/js/bsc_sms_send.php",
+   "sha256": "3c80f4bc68c83807bd5e1061c5e92efc07aebcca45f3a5b09d872e589543be9d",
+   "size": 3714
+  },
+  {
    "path": "htdocs/webinc/js/bsc_wan.php",
-   "sha256": "a6bbe3fc47c19232e7b0f1f098673b2c0ca1979d7bd4ee3fb5b2d847c1a64fc0",
-   "size": 59663
+   "sha256": "25f29b7b008491cad65f57c389522c970793e9d17ef16295ad690b0a4472f1f5",
+   "size": 51942
   },
   {
    "path": "htdocs/webinc/js/bsc_web_access.php",
-   "sha256": "d039b033e9fde8ae4080f1350715c07c0ca16bdc094e2191175818f17069c121",
-   "size": 30140
+   "sha256": "7d7f971212368da81c2c3b4a4b7fbef6a44a67cc29e2beae8636eda03f1e9170",
+   "size": 29708
   },
   {
    "path": "htdocs/webinc/js/bsc_wlan.php",
-   "sha256": "ee2288733566b8bd76931a662fd4cc895b30a84d30b0189a159e764c37edc44c",
-   "size": 31669
+   "sha256": "2df5732c3e4a20ddd24dc486c3e172e482f0498aae5f9c417402c338b318de3a",
+   "size": 28433
   },
   {
    "path": "htdocs/webinc/js/bsc_wlan_br.php",
-   "sha256": "1bd4d25062afe976de6d4f493c54a899456846fa79fb76d677dad54c2d9a703f",
-   "size": 13089
+   "sha256": "29a0f3ea8a2f184c81e46fd6f69cbacc0cbe6dfd0c33ef0dd5c8662781958a10",
+   "size": 13079
   },
   {
    "path": "htdocs/webinc/js/bsc_wlan_sitesurvey.php",
@@ -4422,14 +4387,19 @@
    "size": 2773
   },
   {
+   "path": "htdocs/webinc/js/info.php",
+   "sha256": "affe96e440b514e107668e2acfa9c335791d99f0f97a18695a038f2d7514dfae",
+   "size": 1574
+  },
+  {
    "path": "htdocs/webinc/js/st_device.php",
-   "sha256": "dca6fbd8c4d040cdf98bf2a11e1632aa85086c0ca87b8707d5c233a0dfb3e29c",
-   "size": 32398
+   "sha256": "61a1693078136cfd8c2da2b8d44b32c7e9b17c2379e5c595be6335e29ddfd664",
+   "size": 31849
   },
   {
    "path": "htdocs/webinc/js/st_ipv6.php",
-   "sha256": "fa19155666a39a1360344b09f5ff5af287d4a69b69f98c8f41eb9b7bf179f80f",
-   "size": 21074
+   "sha256": "3ab831cb97cdf11caf223c4523b3b109c266b1ec4e849cdab22babb9a6b6bef9",
+   "size": 20346
   },
   {
    "path": "htdocs/webinc/js/st_log.php",
@@ -4463,18 +4433,18 @@
   },
   {
    "path": "htdocs/webinc/js/tools_admin.php",
-   "sha256": "06405216c484c971e5375abe36d7df739afb9b4f74aa695393d9b0f0b5097730",
-   "size": 11895
+   "sha256": "5b224a66be387454682aaf4dd843fbf23960f3b2dfeee652c5709f0370b7f667",
+   "size": 11421
   },
   {
    "path": "htdocs/webinc/js/tools_check.php",
-   "sha256": "b8cd5ef10f3d11d2b3576479e7a7b81ffbba4bdd790e50bc7bf7ad0733ba6149",
-   "size": 3602
+   "sha256": "a052a92cae67de2016f139a82591c5b6f81b39e0a78e8590e2b32077c4e15f23",
+   "size": 3588
   },
   {
    "path": "htdocs/webinc/js/tools_ddns.php",
-   "sha256": "d5b9865782995fe11ada4e6fe0efd2ebe9c954e018c7d7ae04257d49370152df",
-   "size": 21948
+   "sha256": "40a45709a507c8a2749dfbd6e06ba21c7080ebf9fb6afe54c47fefbc6a304d2d",
+   "size": 15429
   },
   {
    "path": "htdocs/webinc/js/tools_email.php",
@@ -4483,8 +4453,8 @@
   },
   {
    "path": "htdocs/webinc/js/tools_firmware.php",
-   "sha256": "3e45c444fba208f4ff09791f385d605fa8156f78d8cf8692b064e44dfca3cf63",
-   "size": 6491
+   "sha256": "0e33a4e04e7ba3888eb8dc38479b7243059d6e2eff44fb4361390b24fadb8b18",
+   "size": 5581
   },
   {
    "path": "htdocs/webinc/js/tools_fw_rlt.php",
@@ -4518,23 +4488,23 @@
   },
   {
    "path": "htdocs/webinc/js/version.php",
-   "sha256": "36d93836bb9e92795e06c2f579d21fbf0b7a0d2b659563174347bdaf900735ef",
-   "size": 3327
+   "sha256": "3f2a7302f099510c08f9e786366c0756f1a35e20dbfa5106488418fd142a8b27",
+   "size": 2893
   },
   {
    "path": "htdocs/webinc/js/wiz_freset.php",
-   "sha256": "42bb79164997fda305b901c8e8bae61600ccc6eaa9c263676c61088f9e10e725",
-   "size": 43817
+   "sha256": "720a74b31456842af396cd51d49ba2e08c0a18592be03389cf06a9fa6f70259e",
+   "size": 43468
   },
   {
    "path": "htdocs/webinc/js/wiz_mydlink.php",
-   "sha256": "8d248ce4de1435c112bdb42be24c9c130c38f5cd36df8ba3587592c577284ab1",
-   "size": 10016
+   "sha256": "b26a1b999eb3888a258f9ed3c53d3e8224cd3578505bd0f16e8fcd8fb08770db",
+   "size": 9687
   },
   {
    "path": "htdocs/webinc/js/wiz_wan.php",
-   "sha256": "17773f5c59680db6ffcc3510129c5d2c4fe2736dafefba88f7330823eacd08cf",
-   "size": 28870
+   "sha256": "19b9019d3e8d63996fd403510c8277a20ee92bad53b266dee65fab6cfb89d4da",
+   "size": 28864
   },
   {
    "path": "htdocs/webinc/js/wiz_wan_freset.php",
@@ -4548,8 +4518,8 @@
   },
   {
    "path": "htdocs/webinc/js/wiz_wlan.php",
-   "sha256": "0fbb9011c9588a5d15232e8fa779d764b17a804d7d50dec2723a0110d3e19df2",
-   "size": 8160
+   "sha256": "f3daaf253e399233a856dd0d1ea3080833ccb4bfc40e9e3b6ba6fe5a58862dc5",
+   "size": 8086
   },
   {
    "path": "htdocs/webinc/js/wiz_wlan_freset.php",
@@ -4563,18 +4533,58 @@
   },
   {
    "path": "htdocs/webinc/menu.php",
-   "sha256": "b946d0d0031dc97854067d123315cc6822f46d900d3f06eab16382f5e1ae8dab",
-   "size": 5137
+   "sha256": "724f8251f9d72b2b34aac693df1f9c7e0e9ab46233b5549492ee0e35ffdd6ba7",
+   "size": 4647
   },
   {
    "path": "htdocs/webinc/templates.php",
-   "sha256": "38d3c7384c5e306f23c48eb1737240798a57e4410df60dbcf499d51b1f3c6b88",
-   "size": 31334
+   "sha256": "11dc07968e3e7e4aba3ba9f1f0a269b6b2b4076abf0253cc735d208707099d66",
+   "size": 27227
   },
   {
    "path": "htdocs/webinc/wand.php",
    "sha256": "34ba340b0352925fa3d6869ad5d10670e3a28e44208cb60f85a042d65b075176",
    "size": 2527
+  },
+  {
+   "path": "htdocs/widget/dhcp_server.xml",
+   "sha256": "0e349e84b2e0092adcb998c595ea273c3d9d632cf96bf64b9765e0585041e614",
+   "size": 1302
+  },
+  {
+   "path": "htdocs/widget/lan_stats.xml",
+   "sha256": "4093307ae04e6e7eeb43d4b0955b9de58c1bb11d0f2d868b76beb9ff13f60194",
+   "size": 1835
+  },
+  {
+   "path": "htdocs/widget/misc_config.xml",
+   "sha256": "f710cd171a70c51f72ddd1ac223579447fb4da83208236b43518ccb1194ef139",
+   "size": 2022
+  },
+  {
+   "path": "htdocs/widget/qos.xml",
+   "sha256": "5047339a8f7a1626dd1143e5bab08f269ebe867fd9891cde4dfed1140dde377f",
+   "size": 900
+  },
+  {
+   "path": "htdocs/widget/system_info.xml",
+   "sha256": "0b7c88586556e2a094640226dcf990d02b128f58e489c6cf32faee6b3339908c",
+   "size": 5407
+  },
+  {
+   "path": "htdocs/widget/wan_stats.xml",
+   "sha256": "15b872d5126cbd37a5dd682a2b7f8e54f002a2d1ec3628c8b131a33b9bb11474",
+   "size": 14162
+  },
+  {
+   "path": "htdocs/widget/wlan_stats_entry.xml",
+   "sha256": "11579759ade48f10df8c1b1721bd835abbdaa83b9e25793004adfb6381fdadc4",
+   "size": 10003
+  },
+  {
+   "path": "htdocs/widget/wps.xml",
+   "sha256": "57b376d09a5a4eebca1f7a16090f51bce1e3bb083a7bbc904f039b2a8980c4eb",
+   "size": 610
   },
   {
    "path": "include/id3tag.h",
@@ -4588,27 +4598,22 @@
   },
   {
    "path": "lib/libFLAC.so.8.2.0",
-   "sha256": "7b0258d08b6e96da33cd9e24ec5ccdcc811bbf9704e12a9589aa269d2d15ffe1",
+   "sha256": "4cb58b86e07b63fd20081c72cf2f275de91c78e9a5af0fcee975b8879c957ddf",
    "size": 295440
   },
   {
-   "path": "lib/libaes.so",
-   "sha256": "0e4f1ab3764fd58a5bdcd404866fcf16d598f4bd7e9c8bdfe59d19235c7e7ab6",
-   "size": 10936
-  },
-  {
    "path": "lib/libavcodec.so.53",
-   "sha256": "2eb6d62952367f4977d7a3284e038b4cdec1fab9e6b175222f82b1d5e1f655f9",
+   "sha256": "3c77e7dc0053a01451b2a31b45d9b9092b9943eeb6865dd9ccf68fbd6da38d7a",
    "size": 413428
   },
   {
    "path": "lib/libavformat.so.53",
-   "sha256": "957c7855e8ea9046110df4ff3c76946cb39b73d4fabde35cf538e7e28e7bebeb",
+   "sha256": "031ef23523846f8762b8a5851a9eeb0c938eab92e88b3a5b58007c66caf10430",
    "size": 622952
   },
   {
    "path": "lib/libavutil.so.51",
-   "sha256": "9cfcccde198dba796418b6bad1b925bed454a29303ac4b0b891855abc2a3ab06",
+   "sha256": "f93889e549eed8520a907fe9cc23d8840c24df1594d4faad1892c415820489b0",
    "size": 86840
   },
   {
@@ -4618,8 +4623,8 @@
   },
   {
    "path": "lib/libbcmcrypto.so",
-   "sha256": "64374533109cd688b4079bdfb55168ea40f54e9fda04b100214c82c1d3890b05",
-   "size": 167520
+   "sha256": "985b15b17bc6f2fdb44957ca13f98b91f7ea615d9dd0a7f6570e31e34d47d58e",
+   "size": 167544
   },
   {
    "path": "lib/libcrypt-0.9.32.1.so",
@@ -4627,9 +4632,9 @@
    "size": 13195
   },
   {
-   "path": "lib/libcrypto.so.1.0.0",
-   "sha256": "67d65b9319a4bd00e5f06bea033fa42cc4034d7b338531375adbc6bb0f88f5f7",
-   "size": 1491012
+   "path": "lib/libcrypto.so.0.9.8",
+   "sha256": "a6e5f892b95635f1ea27b07969033283c0e7804e4b23e2b850b5705c95f30424",
+   "size": 1210768
   },
   {
    "path": "lib/libdl-0.9.32.1.so",
@@ -4648,23 +4653,23 @@
   },
   {
    "path": "lib/libgdbm.so.3",
-   "sha256": "60575848f916fff7d75a930e085d54a36f5337275ba3f6061a7c46ada19bed9b",
-   "size": 77239
+   "sha256": "7861f259931ed709480b7808c394948af314cbf4dbb672bf0d24e9fe3f2d06b1",
+   "size": 77487
   },
   {
    "path": "lib/libiconv.so.2.2.0",
-   "sha256": "28f11b31ea7b02773857271f27e006424ba4a0201c640227d3169dc5a621cfc3",
-   "size": 1121707
+   "sha256": "4b3b97b38c2f391600553e7afb876263b3c1304c1232adadfa21a06c1a17b181",
+   "size": 1121775
   },
   {
    "path": "lib/libid3tag.la",
-   "sha256": "c304a3a82dfe4ad84bcb00eb5aeb71ffc6029978a950be6381fe2d240d704b8a",
-   "size": 786
+   "sha256": "3f005e2db9aba1fe8eaae7c6c2a2f21574cfaf6c42049b1ad877077ac0cda10a",
+   "size": 806
   },
   {
    "path": "lib/libid3tag.so.0.2.0",
-   "sha256": "4b86de4fa696bea2693aeb8357ada71e41db92ca40704cd5f784d0014f969bc0",
-   "size": 115168
+   "sha256": "e7eeb27e6bd20ac768308eb72cb3ea59955d7ff3d0eb6a94c42faf852818c03c",
+   "size": 115056
   },
   {
    "path": "lib/libip4tc.so.0.0.0",
@@ -4678,13 +4683,13 @@
   },
   {
    "path": "lib/libiptc.so.0.0.0",
-   "sha256": "0b5ad694f6174f66f603eaa6baa17283c085509ee212a5e9c245346a3df23788",
-   "size": 4192
+   "sha256": "db2df4dbd5472d87eea9c0e34a87e09c9c3a4f738d668945c052e4279f2351d3",
+   "size": 4204
   },
   {
    "path": "lib/libjpeg.so.8.3.0",
-   "sha256": "f0ef62ac28efe9ec854926337c18054da84b5129e4d1f76755f322dbe2b58539",
-   "size": 933097
+   "sha256": "da372b0d25abe636d390c4ff647781462d1bcd2009840c77cbcc9d4c8928d2fd",
+   "size": 933477
   },
   {
    "path": "lib/libm-0.9.32.1.so",
@@ -4723,7 +4728,7 @@
   },
   {
    "path": "lib/libshared.so",
-   "sha256": "061dd6cf042a9445a7552682ed8d724af9c10b3179de53cac9cbc6ae30b4de8b",
+   "sha256": "28785a413b5d351d6e6f192ad95e80eefd119e2763746efa36065358afbc2b1b",
    "size": 53432
   },
   {
@@ -4732,9 +4737,9 @@
    "size": 773724
   },
   {
-   "path": "lib/libssl.so.1.0.0",
-   "sha256": "6f3792f82fbe0e73e65f8891d12c245277b097e452a615f9578556916eea6756",
-   "size": 327976
+   "path": "lib/libssl.so.0.9.8",
+   "sha256": "d3332f846716a8580da296529c521acc13dcf03780f320d30a2d5ef04102365a",
+   "size": 229920
   },
   {
    "path": "lib/libuClibc-0.9.32.1.so",
@@ -4753,7 +4758,7 @@
   },
   {
    "path": "lib/libvorbis.so.0.4.5",
-   "sha256": "69a1323d35c64c4183cf3b79c2ccbecfe19b0e67b85fb9000411f5475bc5ca14",
+   "sha256": "eb706325a95ea89265e7ae8e098a923cae9f4df50744db76e2659d84e1bac615",
    "size": 178264
   },
   {
@@ -4768,8 +4773,8 @@
   },
   {
    "path": "lib/libxtables.la",
-   "sha256": "d940f8af14608f570d238ebe5ae0b9cc04fb322b116b63881d4db1fb814287d0",
-   "size": 991
+   "sha256": "d083eb51d75b48927248a5847702f77e97ca528958754df92d5b349f02af317a",
+   "size": 1001
   },
   {
    "path": "lib/libxtables.so.4.0.0",
@@ -4783,113 +4788,93 @@
   },
   {
    "path": "lib/modules/ctf.ko",
-   "sha256": "8165441ace093f59b5e6430fda6f1cf77c3e54f5cfe015db7eb5e763b7c2a796",
-   "size": 22788
+   "sha256": "b5a3579f70348786d9d2da090d8142968c1f27b13a4b170dbce594496d16411d",
+   "size": 20968
   },
   {
    "path": "lib/modules/emf.ko",
-   "sha256": "e4b8a3dda3e1de2dab06563f2c897f62487475438dbf784a5643739aa3712af2",
+   "sha256": "c11f70d79dd79eb31b0d80d488671302da13b387aaec8f3f9758c3d97432ef07",
    "size": 25768
   },
   {
    "path": "lib/modules/et.ko",
-   "sha256": "ad04e5a6cf092c2edbcf65c244c9b551e638ab3c8a76997905bd1d5f70c5bdb4",
-   "size": 69416
+   "sha256": "57b15f5e0013ab7848f4917a8a04395802674609f2e1295157e205b4c668fed4",
+   "size": 68408
   },
   {
    "path": "lib/modules/igs.ko",
-   "sha256": "6115f7e9eed3059c027c99529545eca7e1e5c2a33c47677e3611e913d60c7961",
+   "sha256": "e9e7a0c9d9ac204f2f53b7ac821950fcb641215596834d5d216d79f8fe099546",
    "size": 21440
   },
   {
-   "path": "lib/modules/ip6t_CTFILTER.ko",
-   "sha256": "fc3f4f02b7151c4c22d7520a485a4a5b47d4be52c0234f31bdd9cb29ac32889e",
-   "size": 4944
-  },
-  {
    "path": "lib/modules/nf_conntrack_ipsec_pass.ko",
-   "sha256": "a11c2d48fb83a68d0be1d287ddd9d7c9b3d9e6b022c07a3f19571b7df079dc05",
+   "sha256": "a521a945600ce55a340e309bee0948089378d9107690b03797c692fc97bab876",
    "size": 11488
   },
   {
    "path": "lib/modules/nf_conntrack_pptp.ko",
-   "sha256": "bcea9c59bf9b359dd382ae90be38664584a997f8357aeb82fe33e5b6632c21dc",
+   "sha256": "bbbd37f49111df3ffe3609f8f527499eb61c48b5cf78584930e27644b6582679",
    "size": 9812
   },
   {
    "path": "lib/modules/nf_conntrack_rtsp.ko",
-   "sha256": "c80d5da80ccd164d7d24b40ab0e50f4a270b7dc90175b1b952119801d0f2dbe8",
+   "sha256": "f8c0c6a9110776f30c9f95499a463e7b8bee1fa1a88b23b53a257766bd1f6af3",
    "size": 9916
   },
   {
    "path": "lib/modules/nf_conntrack_sip.ko",
-   "sha256": "fb8cf3d85555dd193cdafe8aad42a7b19f453db7c546cfcf54aa13a59a6bb17f",
+   "sha256": "86717df204e14748430b7000eaf9dd515617efbc80e924a41dfc1c668509e5b3",
    "size": 23380
   },
   {
    "path": "lib/modules/nf_nat_pptp.ko",
-   "sha256": "a246eea46d97645ddf4fda17b55749718f8e978a7cb70620a894d97312f143f4",
+   "sha256": "341a9a2d2c9310e00493f9fcc8497809b8cd04148863bb2fe3b00c256a584a6c",
    "size": 6104
   },
   {
    "path": "lib/modules/nf_nat_rtsp.ko",
-   "sha256": "939ec2d5d40e971fa56eaae273152b04c36fc6859305b3f27872fd7d90a3540f",
+   "sha256": "ff860275bf3216a69954ae8911857dbe18f0cc0ae6a5bf6d8912309d1575aabd",
    "size": 8716
   },
   {
    "path": "lib/modules/nf_nat_sip.ko",
-   "sha256": "13ee0f20a6a3c66d1479b6c1617574c11f7da4be8e93a34a35162a11c557ebce",
+   "sha256": "45632f97130a9152d10cc191d852ed69d0e54a704301221ef3c7f57b49ada374",
    "size": 11088
   },
   {
    "path": "lib/modules/silex/jcp.ko",
-   "sha256": "e70d0479aca606e198608686fd4973a6e4d3acde59ab52ec2481fa99d7e06a29",
+   "sha256": "a3e61e86a2b13a4b10bd2c2d1483c095861c41f426d22e2e950d1ba6171359d7",
    "size": 11628
   },
   {
    "path": "lib/modules/silex/jcp_cmd.ko",
-   "sha256": "0ad748a2ba3e77234b39a319585ad94f08c34b75b9defe92b9ddb3b7335b432a",
+   "sha256": "40bf777a044ca35b4b59dc96f83db560284b4efb138627be8b0fe8ba33bb1459",
    "size": 11548
   },
   {
    "path": "lib/modules/silex/sxuptp.ko",
-   "sha256": "c6c74cf0f1f9003234ec4c37e703b77c2a627aed39a5828ac9125075b20a84bc",
+   "sha256": "5c71bf266beb558e96e8a200f8ff42a5d69d3501b0658290e95c17eadf65d093",
    "size": 47936
   },
   {
    "path": "lib/modules/silex/sxuptp_devfilter.ko",
-   "sha256": "6c724b224bceb8bcd9f5c161b9d506a758d866bdee55d164810c25782962c0d4",
+   "sha256": "6d4238afd330a142dfdfa4437895d00bb256e4fd902cb428ee13a44b773c2b9b",
    "size": 8672
   },
   {
    "path": "lib/modules/silex/sxuptp_driver.ko",
-   "sha256": "dbb6c01711d777a809268ec82099280c9c30c059429447cab25fd71b402547cb",
+   "sha256": "c51d2eccefc383b1616779fa4b8da7c0fff79a92556d3321f4d44d9fb371c3bf",
    "size": 7980
   },
   {
-   "path": "lib/modules/ufsd.ko",
-   "sha256": "d648eb1e0b0eb5e6a029f3fa1162bce4a9093af114b6899b01ebc44ba2518e5c",
-   "size": 494720
-  },
-  {
-   "path": "lib/modules/usb-storage.ko",
-   "sha256": "7b800b9b18f7497dbb97eed40a5d06b269021cbf8d74e5aab234ff9132f963a5",
-   "size": 70832
-  },
-  {
    "path": "lib/modules/wl_ap.ko",
-   "sha256": "715b9f693caedd06f2c17a94369287e810ed588fd18133f93de4a4c23e8aa00a",
-   "size": 3850424
+   "sha256": "97fdd00614364806c763e08fad88be1cead6da3473f206ff5f3bfd41a2e8b02e",
+   "size": 3841696
   },
   {
    "path": "lib/modules/xhci-hcd.ko",
-   "sha256": "838311c54605f2667574b8fd229eb4d7382a11768a1fffdc9a6c38eb4aa84f77",
-   "size": 67440
-  },
-  {
-   "path": "lib/xtables/libip6t_CTFILTER.so",
-   "sha256": "5ae6aaaabe517e354c84ba6dd747980d3d5ffcaa2e2c6d947ba781eca4ae2117",
-   "size": 6872
+   "sha256": "09df16fc31139bf9609794af01aaed66cbdf2d5aab9a106e468514b9dfae0dc3",
+   "size": 66884
   },
   {
    "path": "lib/xtables/libip6t_LOG.so",
@@ -4898,8 +4883,8 @@
   },
   {
    "path": "lib/xtables/libip6t_REJECT.so",
-   "sha256": "ab0fb832d6d6fe4352a4e70fccdb4834652ea88261d143ec622e0db26e97e5ff",
-   "size": 8288
+   "sha256": "a611412cf152edcdf52ef5a7dc1258883afc6dc70adc09bc3d2ca0eaeac7b8e4",
+   "size": 8272
   },
   {
    "path": "lib/xtables/libip6t_ah.so",
@@ -5072,53 +5057,38 @@
    "size": 9079
   },
   {
-   "path": "mydlink/mydlink-watch-dog.sh",
-   "sha256": "444da08881a21bc1fb039f60a796e8b64846c2f64bbc9ef909dfb098acda8bdc",
-   "size": 906
-  },
-  {
    "path": "mydlink/opt.local",
-   "sha256": "0c43429434a4a3ca11747ea3ecc97c471c00586da921be9790835815124f5e92",
-   "size": 1022
-  },
-  {
-   "path": "mydlink/pub.crt",
-   "sha256": "bb982cdf1d0cde95e1bc9826274a61148879fae67d5b127218520841c1594fc2",
-   "size": 3460
+   "sha256": "b40ae228447c8c11464954a0df345a151e527871e35afa700252070e24d33b89",
+   "size": 935
   },
   {
    "path": "mydlink/signalc",
-   "sha256": "817d77ed2df42eccc1b194ec150e2fcf37a0b4cefd9438b453a72e1bca7e9d63",
-   "size": 216532
+   "sha256": "0c9eb43bf979a9d4ac97ca88f019d871baca61be25945619a1b295c08f8465af",
+   "size": 186284
   },
   {
    "path": "mydlink/tsa",
-   "sha256": "730d675eb98317f97bded63fd857fcd86d0eed339ca91583a9c609e0ad475bb7",
-   "size": 76892
-  },
-  {
-   "path": "sbin/consolepwd",
-   "sha256": "bf47a21b5f6d7501e39884f78b47209d037864c49a14c9d3ef00162f8cf1640f",
-   "size": 11700
+   "sha256": "97d6abca960b4ba0071b2c90c4e2e5a4610df50e538903d1daf7b62604bec2ed",
+   "size": 76864
   },
   {
    "path": "sbin/httpd",
-   "sha256": "85e174470f7ccbe3bb277b60bd782731be3f1054bd1c66a526a121a5a9014e71",
-   "size": 107076
+   "sha256": "9ab3ccec9555bf57e13dfd9bcb5cbafc3ae2e76549084d38725a95bfb5bf9f96",
+   "size": 106828
   },
   {
    "path": "sbin/mt-daapd",
-   "sha256": "d1fb55825f300c00275080d7880ad778c6d5327e3c4c904f1abfb643eb08de67",
+   "sha256": "fa98f9f4b49d8e4d4dc5bfffc3a45526c77ce6d8469626d67600f066db5e6233",
    "size": 995128
   },
   {
    "path": "sbin/ntfs-3g",
-   "sha256": "fd08fa3205b93c874127a8ddda8695372d8f1343338cec6aff4cf772ea932ed6",
+   "sha256": "135621a2e3e55ec9d785b153bd0c34be8fc0e9849c79eb29d4bf5f0180b8d1f0",
    "size": 348932
   },
   {
    "path": "sbin/smbd",
-   "sha256": "b24d67755ada5c52339d017f04e8f401cac53bef56aeafcd5e2223d289a3ab9d",
+   "sha256": "7e838ae8d337551acaf61c2e6ee95c1e3a9770b1c1ca266fedbaf753929d670e",
    "size": 2787768
   },
   {
@@ -5128,8 +5098,8 @@
   },
   {
    "path": "sbin/udevtrigger",
-   "sha256": "48337effc71dc6d2ed47c86421ca3fe6d307addb12904f9d78ed492ca3ceaa06",
-   "size": 61743
+   "sha256": "f16e2a9a25ce4584a79a10f43ef2b79d8938736390cd4b1b0aee59d3f82d3da0",
+   "size": 61891
   },
   {
    "path": "usr/bin/disktype",
@@ -5138,8 +5108,8 @@
   },
   {
    "path": "usr/bin/minidlna",
-   "sha256": "f28470dded9dbe98d4d8f41f894152b8068b058e04d43a33524b1e238df52996",
-   "size": 257872
+   "sha256": "d2ad3f1dc12057a15c736a75581f25013ddfaacdb120bf94c4f256a5d031255e",
+   "size": 257868
   },
   {
    "path": "usr/bin/mtools",
@@ -5148,18 +5118,18 @@
   },
   {
    "path": "usr/bin/udevinfo",
-   "sha256": "af6d7ee27e2b77da2cc7f97cc5576432f04af811ac3b13383b5fb4977ad42918",
-   "size": 142172
+   "sha256": "260fb759672aaedeea04798e8fed0fb7a379df76d50d7d53068464d8c0ce08f2",
+   "size": 142480
   },
   {
    "path": "usr/bin/udevstart",
-   "sha256": "4cb5e874982974fc2d60424c796cba63d0eaef5cbecb4e1d5b1f5a7ff15a2cd5",
-   "size": 144059
+   "sha256": "e40a1912f2d52b61f4fb3a627ecf027caa3aba7accd0dceed45cca9946be4813",
+   "size": 144371
   },
   {
    "path": "usr/sbin/acsd",
-   "sha256": "61cfb73ad5658045887a467bca8d79183f50445e386c3508c926dc45cc36ebce",
-   "size": 73120
+   "sha256": "2c0086d83d8d78d37435f0ff803506ab98300583636e16a3602c6aed5518332a",
+   "size": 72704
   },
   {
    "path": "usr/sbin/alpha_sxmount",
@@ -5168,43 +5138,33 @@
   },
   {
    "path": "usr/sbin/arpmonitor",
-   "sha256": "dcec4865ad5ae34ab983d5133b8f24f1c4924328553b85500ee273fe9b0ea90b",
-   "size": 38652
+   "sha256": "b196f9716c9aa1d7dc92634097b8786e2fad11c91f0be3a39e5ebb152862754c",
+   "size": 38648
   },
   {
    "path": "usr/sbin/bcmesw",
-   "sha256": "e06b625c8619f4f02cbedf310c9b997ecf348561869fea6200641d79fdbf2ae7",
-   "size": 8196
-  },
-  {
-   "path": "usr/sbin/consolepwd",
-   "sha256": "bf47a21b5f6d7501e39884f78b47209d037864c49a14c9d3ef00162f8cf1640f",
-   "size": 11700
+   "sha256": "48c429f7a4bea4dacced28f6ebe182f1d9227f82beeaa5a756904d7f41a26093",
+   "size": 8188
   },
   {
    "path": "usr/sbin/ddnsd",
-   "sha256": "5bf04bcbaeda0cdf3f07c4d0cbcb2c1886cbbc20876993538548654f64bddd71",
-   "size": 57232
+   "sha256": "9ce0b40241d4a1ed21eae23cbe89844a6a9486f305236029fc700e65dc0b10f6",
+   "size": 54332
   },
   {
    "path": "usr/sbin/dhcp6c",
-   "sha256": "97eb3c2c1d2cea7a1c4fe036ec3070958380ff8fce2671efb5e1e4e6e9304271",
+   "sha256": "06ace85411a8510a7db30ff2171643aa61f6a077007499f38ad0b50944f923de",
    "size": 153768
   },
   {
    "path": "usr/sbin/dhcp6s",
-   "sha256": "ea9b1536780ae13962e9e642a07d565730675c79a74c2255b05cc99bd21433b7",
+   "sha256": "8f7843f5099c548eca6c1645a24079a55ab5a6c0ff141f718e92a40a44fbe052",
    "size": 137088
   },
   {
    "path": "usr/sbin/dnsmasq",
-   "sha256": "b6ad258e20d8e2aa434a2fad8bba767b5d677b9a6af46c6c8d94e3158fdcf096",
-   "size": 380416
-  },
-  {
-   "path": "usr/sbin/dyndns",
-   "sha256": "a3ab522c9b1af8b74108c0f6160c8b72606c7940c94fe6891923c3c721504f09",
-   "size": 29060
+   "sha256": "1a3069395c4ceca06d8bc8875e18eaa779c05b142af646b722ce3a8338bedcb7",
+   "size": 184516
   },
   {
    "path": "usr/sbin/eapd",
@@ -5213,13 +5173,8 @@
   },
   {
    "path": "usr/sbin/email",
-   "sha256": "76d2f7405c0da69fc40aea73ff008b234b7acb38d2e06aef1bf7c2737331b1fd",
-   "size": 76967
-  },
-  {
-   "path": "usr/sbin/encimg",
-   "sha256": "0be51e0cf45a7a40ae5bcf151a81ac175c2f8645093c4e880efa3a212bd8b614",
-   "size": 11444
+   "sha256": "abf07ae1d7de80e8145f898b6b0d9d52bd8cf8f7de6fb3bd33a8ae0b61ad1bca",
+   "size": 254884
   },
   {
    "path": "usr/sbin/et",
@@ -5228,8 +5183,8 @@
   },
   {
    "path": "usr/sbin/fileaccessd",
-   "sha256": "34fb7e642d51c550867bb974d1dbbd50f25856da7407fbe4515d5d77d673802b",
-   "size": 56148
+   "sha256": "47e61fd87e8ea69f86f43b31663bcadec9333d295f080efd50aa0321a67377b7",
+   "size": 45416
   },
   {
    "path": "usr/sbin/fonts/Bookman_Old_Style.dat",
@@ -5258,12 +5213,12 @@
   },
   {
    "path": "usr/sbin/gpiod",
-   "sha256": "38d2155dce5300b2bd33ae51603cc395ce7dbaf321ee063764d8b1dec41f39a7",
+   "sha256": "b7630a02ed0f435f8ac585dd2c06fad20c65d14f158437639ce7de0943e11ce1",
    "size": 34620
   },
   {
    "path": "usr/sbin/hostapd",
-   "sha256": "be24f9161be06231529595a56dd8fd3c64ec300119b91ebcb53a8cb97256c13a",
+   "sha256": "86fd949cbfcc860339ef094907c4cbd755a38590454c6b01721da76554b8728d",
    "size": 289512
   },
   {
@@ -5273,8 +5228,8 @@
   },
   {
    "path": "usr/sbin/hotplugd",
-   "sha256": "0afe225fd49ae3e07fe2e1c3e04fafedf52cee2c2ce8c93abf2d8bb7501e3f36",
-   "size": 42836
+   "sha256": "a11666885e7b4e95dbfdc13a4afac1fed598209c5c7c7340ca9630971f355245",
+   "size": 42028
   },
   {
    "path": "usr/sbin/ip",
@@ -5283,13 +5238,13 @@
   },
   {
    "path": "usr/sbin/ip6tables-multi",
-   "sha256": "22f877694ffc41112cee4dbc79c193a8464461f1f3e9643626d551d27a781790",
-   "size": 52064
+   "sha256": "60922cbf830df9e739600c2138b3a613082535556775e4350d59b8b5b603c2e9",
+   "size": 52072
   },
   {
    "path": "usr/sbin/iptables-multi",
-   "sha256": "6bd7452fdeeea6f1bbd0ca7eb5316fcc7a4d2aae7ec5ccc65b2bb7a10d26d737",
-   "size": 65044
+   "sha256": "b17ce3d623f5ba485fc56daf0830ffebc72277c36b730a2a7b7fe27ab4b8b22e",
+   "size": 65056
   },
   {
    "path": "usr/sbin/iwconfig",
@@ -5298,8 +5253,8 @@
   },
   {
    "path": "usr/sbin/jcpd",
-   "sha256": "55987ad373541a6721392c7249de2c0d365ee6d80fd6091017cea0f1edb76eb6",
-   "size": 23704
+   "sha256": "32651da275896ec9caae60cf60ff29220d6432ffdc0b30cc08ebb3cf4f507e93",
+   "size": 31032
   },
   {
    "path": "usr/sbin/klogd",
@@ -5313,7 +5268,7 @@
   },
   {
    "path": "usr/sbin/logd",
-   "sha256": "252379bb3c2cfc3c8e65c8112be37cc695912af27df08f4ee82bdbb2f68bc2bc",
+   "sha256": "e77c81b041619c8876c3f42c149a833fd54d03b1ad4608076a3f6fe10918adbf",
    "size": 34848
   },
   {
@@ -5323,17 +5278,17 @@
   },
   {
    "path": "usr/sbin/mdb",
-   "sha256": "53020fc6ae3a4d5aa7fab9864a23b212f99212e54e111a6e91d53dbdd0ddc756",
-   "size": 2298
+   "sha256": "22c8cd7984b956b935394321a922021c92a3be2e33d1bb0dd489a24a9afda2d3",
+   "size": 2963
   },
   {
    "path": "usr/sbin/mfc",
-   "sha256": "ac5368fc429b43a72b8c9c954a989cc151c567a2d304c2f32c6ef14dda18f7c3",
-   "size": 5510
+   "sha256": "4584ba2730a15812fbf61c5273d0697a25bc54ad91a19ee85d75c320447e0edb",
+   "size": 5073
   },
   {
    "path": "usr/sbin/mrd",
-   "sha256": "65a2d9e150781d1302bd2dd4e21d3fcf9581ec4c9e2c70b04ed10e4739296eda",
+   "sha256": "eb0852f467256092ad4fd1e586cb047220fe6877e78d4d75ba777e8789a4ec76",
    "size": 112996
   },
   {
@@ -5343,12 +5298,12 @@
   },
   {
    "path": "usr/sbin/nameresolv",
-   "sha256": "dbca95509ec9406bdb8dfb52bc9e3483339d1f6d81b5a4b4db6515ea0bda3d4a",
-   "size": 36304
+   "sha256": "d30c7cd73d8eb9be01aa4397899ea633af409029aa7009fde245841631fa079b",
+   "size": 36152
   },
   {
    "path": "usr/sbin/nas",
-   "sha256": "af55bfe8501d117e481098b90712d6c2843f16dd0e3dafc9a661dd512a6bac56",
+   "sha256": "de0a74311fff9f52630a8b18c8c0ce1cf8736e57f034d07ed25cfa2fe86bb29e",
    "size": 86056
   },
   {
@@ -5363,18 +5318,13 @@
   },
   {
    "path": "usr/sbin/openssl",
-   "sha256": "ebb0a6511d41c0fd2dd009160e02bd0cc98e4770071ca59fe365e220a3345c5d",
-   "size": 507792
+   "sha256": "5edfd4c68cd59b2feb7b4e3bbb5e1478b4431dd21208518ee30fb60f979e5e2f",
+   "size": 397868
   },
   {
    "path": "usr/sbin/parse2db",
    "sha256": "885bbf560e9b703c557794bd023d13f7a546d185619f4d24a5fbfe5784ca90be",
    "size": 8700
-  },
-  {
-   "path": "usr/sbin/peanut",
-   "sha256": "1ca6a3d57c765ed185adb0998ef0ad8c550b9fb4d2108b258d62bb3565bb7af8",
-   "size": 51280
   },
   {
    "path": "usr/sbin/portt",
@@ -5383,7 +5333,7 @@
   },
   {
    "path": "usr/sbin/pppd",
-   "sha256": "7242f4da6ae6bd41fbd36e59ee34d312082fd85608542137eec895b876d814a5",
+   "sha256": "0661725a20d7f95de20c5d7bc920c0bbb3e4ff51d58443714dc806fcd1847cc0",
    "size": 264108
   },
   {
@@ -5393,7 +5343,7 @@
   },
   {
    "path": "usr/sbin/radvd",
-   "sha256": "07df3e389da83ef0fa39bbc7aa8bdf068d7ff2e388eed7fb0661becc676b194e",
+   "sha256": "a77eab10fca04350b4f0a444a54e6a6b116e09eded3e6f8866123b7f7f23d580",
    "size": 96968
   },
   {
@@ -5403,13 +5353,13 @@
   },
   {
    "path": "usr/sbin/rdisc6",
-   "sha256": "35bef108fd9f1a4f846c9311da9c4acd546606664f1daff288022a17bb336158",
+   "sha256": "dff883dfa0d9a9dbfea925b57907b4915f8261d23cc008812eded5c121d61208",
    "size": 22196
   },
   {
    "path": "usr/sbin/rgbin",
-   "sha256": "6777ca64cc0ffed7f363a5ebe181f97d5c6e27d1d3e60c3c78ff79e3483b2d7a",
-   "size": 113036
+   "sha256": "52abe018e8cbf920f15572c5d0ae811e97cae90731803aea54c1d99d8a666d4d",
+   "size": 108864
   },
   {
    "path": "usr/sbin/rndimage",
@@ -5418,13 +5368,13 @@
   },
   {
    "path": "usr/sbin/servd",
-   "sha256": "eeec8f9963b0e9344e471a2eda294edb74a8a56c7a9942633eee264a2e8e2f52",
+   "sha256": "0fd0ec24a07407d27e3b3f9c5a4080da361754f67c0958b9a96865bc97b760ec",
    "size": 55160
   },
   {
    "path": "usr/sbin/stunnel",
-   "sha256": "bb5c1537e9ccf7d6eda300d3aa6609a38455baaca5d3d1c8b900c0753c519c5b",
-   "size": 15864
+   "sha256": "b286e8d729312f66817e0344d86ee4eb5ab26a655f451cb67f41b4220b918685",
+   "size": 15844
   },
   {
    "path": "usr/sbin/sxstoragemanager",
@@ -5437,19 +5387,24 @@
    "size": 256444
   },
   {
+   "path": "usr/sbin/telnetd",
+   "sha256": "da849419c82df37d1ec26f1ddae4823266b523e7f39d14106290c534c0319673",
+   "size": 10964
+  },
+  {
    "path": "usr/sbin/trigger",
    "sha256": "e1acd214b59b5579058f743bca88f5a1c82b17fdd9c349df6e8a1fad3602fcf6",
    "size": 7376
   },
   {
    "path": "usr/sbin/udevmonitor",
-   "sha256": "232db19c6ccb4e1c822e9db631b9ec7aff62e0391d6297a7cccd7f8441b76431",
-   "size": 17218
+   "sha256": "b0130a3f12f3677b32fabd6b72fc3ab9fc9f4f5b991cf8294c0316fc4c88fdb5",
+   "size": 17270
   },
   {
    "path": "usr/sbin/udhcpd",
-   "sha256": "d5a6bffaa914a2844687648797ab447bffa48350ffa6f6cb584532a5702aea76",
-   "size": 37064
+   "sha256": "2c99708e07ab1c401cff2c62d138a0009d1bb6883830383c8d49f14fd4a5a270",
+   "size": 36888
   },
   {
    "path": "usr/sbin/updateleases",
@@ -5458,18 +5413,18 @@
   },
   {
    "path": "usr/sbin/updatewifistats",
-   "sha256": "126c50cdafbcee6f28783c7c1ecd6ef5358aee36d5f380d1f95fbecd0178773d",
-   "size": 18136
-  },
-  {
-   "path": "usr/sbin/upnpc",
-   "sha256": "290b45b2f6c462361f55728a9cdf173e7f75a975cf77c95215a43c7b2148252e",
-   "size": 56648
+   "sha256": "02ffa89c054b14b34432148f102c4f4343e187019a4545a597c648d4ced40440",
+   "size": 18116
   },
   {
    "path": "usr/sbin/usbmount",
    "sha256": "379ab35abd59d490125eb5901cb4067f5681f98594a3be8b57163bc2fc694ab1",
    "size": 14296
+  },
+  {
+   "path": "usr/sbin/widget",
+   "sha256": "1200f7dd0a6abb2ef405142ee4f1c5c0534f24e14e290871471cd4d363b1a476",
+   "size": 12196
   },
   {
    "path": "usr/sbin/wl",
@@ -5488,20 +5443,22 @@
   },
   {
    "path": "usr/sbin/wps_monitor",
-   "sha256": "0701c796129715030daecdf4022719b464dfd71ea45e3bacfb1fe61be046c39e",
+   "sha256": "53fee413afeec277987050cca12f276b45a243915c7935747748f8d586dd6efe",
    "size": 227872
   },
   {
    "path": "usr/sbin/xmldb",
-   "sha256": "40d902e5749cbd0c375f37f7c766955de173022450182bc0752fd2ae38af6f80",
-   "size": 183692
+   "sha256": "57c390532cf36f0b3b1b21bd9c89ccaaad3ea151d94c7ed7248339bb7e6db894",
+   "size": 175160
   }
  ],
  "certs": [
   {
-   "spki_sha256": "2bcee858158cf5465fc9d76f0dfa312fef25a4dca8501da9b46b67d1fbfa1b64",
+   "spki_sha256": "084606f7664d4d20ac4fafe73bd252bbcdeffe0ff4173589045eab6381740b6e",
    "method": "spki",
-   "path": "mydlink/pub.crt"
+   "path": "etc/stunnel_cert.pem",
+   "subject": "C = TW, ST = Taiwan, L = HsinChu, O = None, OU = None, CN = General Router, emailAddress = webmaster@localhost",
+   "issuer": "C = TW, ST = Taiwan, O = None, OU = None, CN = General Root CA, emailAddress = webmaster@localhost"
   }
  ],
  "endpoints": [
@@ -5520,7 +5477,6 @@
   "aresgalaxy.sf.net",
   "arnet.com",
   "art.gnome.org",
-  "ask.oray.cn",
   "av7.net",
   "b.top",
   "b.top-h.top",
@@ -5538,10 +5494,8 @@
   "cn.alphanetworks.com",
   "cn.mydlink.com",
   "contentfeatures.dlna.org",
-  "corede.net",
   "creativecommons.org",
   "cymphonix.com",
-  "d-link.com",
   "d.top",
   "d.top-e.top",
   "developer.apple.com",
@@ -5555,21 +5509,14 @@
   "dlink.com.cn",
   "dlinkddns.com",
   "dlinkddns.com.cn",
-  "dlinkrouter.local",
   "dns4.lan",
   "docs.freebsd.org",
   "docs.google.com",
   "download.macromedia.com",
-  "dp-21.net",
-  "dup.hn.org",
-  "dynamic.zoneedit.com",
-  "dyndns.com",
   "dyndns.org",
-  "dynupdate.no-ip.com",
   "e.style.top",
   "e.top",
   "earthlink.net",
-  "easydns.com",
   "editwin.style.top",
   "edonkey2000.com",
   "en.wikipedia.org",
@@ -5591,13 +5538,10 @@
   "gnumonks.org",
   "google.com",
   "goteamspeak.com",
-  "hn.org",
   "hotmail.com",
-  "hphwebservice.oray.net",
   "http://192.168.0.1",
   "http://192.168.0.1.",
   "http://192.168.0.1/index.php",
-  "http://192.168.0.1/tools_system.php",
   "http://192.168.0.50/bsc_wan.php",
   "http://192.168.0.50/index.php",
   "http://a.mimgs.com/bar/api",
@@ -5606,7 +5550,6 @@
   "http://api.miiicasa.com/service/device/updatestatusto",
   "http://aresgalaxy.sf.net",
   "http://art.gnome.org/2äy",
-  "http://ask.oray.cn/help",
   "http://blizzard.com",
   "http://checkip.dyndns.org",
   "http://chikka.com",
@@ -5638,7 +5581,6 @@
   "http://gkrellm.net",
   "http://goteamspeak.com",
   "http://gridley.res.carleton.edu/~straitm/final",
-  "http://icanhazip.com",
   "http://imesh.com",
   "http://jabber.org",
   "http://javascript.crockford.com/jsmin.html",
@@ -5648,16 +5590,14 @@
   "http://lists.sourceforge.net/lists/listinfo/l7-filter-developers",
   "http://live365.com",
   "http://manufacturer.url.here",
-  "http://miniupnp.free.fr",
-  "http://miniupnp.tuxfamily.org",
   "http://model.url.here",
   "http://msdn.microsoft.com/library/default.asp?url=/library/en-us/randz/protocol/ssdp.asp",
   "http://msnpiki.msnfanatic.com",
   "http://msnpiki.msnfanatic.com/index.php/msnc:msnslp",
   "http://mute-net.sourceforge.net",
   "http://my.domain.com:1080/.",
+  "http://mydlink.com",
   "http://mydlink.com/entrance",
-  "http://myexternalip.com/raw",
   "http://netfilter.org",
   "http://ns.adobe.com/camera-raw-settings/1.0",
   "http://ns.adobe.com/exif/1.0",
@@ -5676,7 +5616,6 @@
   "http://osflash.org/flv",
   "http://pajhome.org.uk/crypt/md5",
   "http://poco.cn",
-  "http://point-at-infinity.org/jsaes",
   "http://pp365.com",
   "http://pplive.com",
   "http://pressplay.com",
@@ -5691,7 +5630,6 @@
   "http://purenetworks.com/hnap1",
   "http://purenetworks.com/hnap1/addportmapping",
   "http://purenetworks.com/hnap1/deleteportmapping",
-  "http://purenetworks.com/hnap1/getcaptchasetting",
   "http://purenetworks.com/hnap1/getclientstats",
   "http://purenetworks.com/hnap1/getconnecteddevices",
   "http://purenetworks.com/hnap1/getdevicesettings",
@@ -5704,7 +5642,26 @@
   "http://purenetworks.com/hnap1/getmacfilters2",
   "http://purenetworks.com/hnap1/getnetworkstats",
   "http://purenetworks.com/hnap1/getopendns",
-  "http://purenetworks.com/hnap1/getportmappings"
+  "http://purenetworks.com/hnap1/getportmappings",
+  "http://purenetworks.com/hnap1/getrouterlansettings",
+  "http://purenetworks.com/hnap1/getroutersettings",
+  "http://purenetworks.com/hnap1/getwansettings",
+  "http://purenetworks.com/hnap1/getwanstatus",
+  "http://purenetworks.com/hnap1/getwebfiltersettings",
+  "http://purenetworks.com/hnap1/getwlanradios",
+  "http://purenetworks.com/hnap1/getwlanradiosecurity",
+  "http://purenetworks.com/hnap1/getwlanradiosettings",
+  "http://purenetworks.com/hnap1/getwlansecurity",
+  "http://purenetworks.com/hnap1/getwlansettings24",
+  "http://purenetworks.com/hnap1/isdeviceready",
+  "http://purenetworks.com/hnap1/reboot",
+  "http://purenetworks.com/hnap1/renewwanconnection",
+  "http://purenetworks.com/hnap1/setaccesspointmode",
+  "http://purenetworks.com/hnap1/setdevicesettings",
+  "http://purenetworks.com/hnap1/setdevicesettings2",
+  "http://purenetworks.com/hnap1/setdlna",
+  "http://purenetworks.com/hnap1/setforwardedports",
+  "http://purenetworks.com/hnap1/setipv6settings"
  ],
  "cred_templates": [],
  "sdk_tokens": [
@@ -5714,6 +5671,6 @@
  ],
  "unpack": {
   "ok": true,
-  "files": 1098
+  "files": 1089
  }
 }

@@ -74,8 +74,8 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def _cert_spki(path: Path) -> tuple[str, str] | None:
-    """返回 (spki_sha256, method)；openssl 不可用时退回整证书 DER 的哈希。"""
+def _cert_spki(path: Path) -> tuple[str, str, str, str] | None:
+    """返回 (spki_sha256, method, subject, issuer)；openssl 不可用时退回整证书 DER 的哈希。"""
     for inform in ("PEM", "DER"):
         try:
             pub = subprocess.run(
@@ -90,13 +90,35 @@ def _cert_spki(path: Path) -> tuple[str, str] | None:
                 input=pub.stdout, capture_output=True, timeout=15,
             )
             if der.returncode == 0 and der.stdout:
-                return _sha256_bytes(der.stdout), "spki"
+                return _sha256_bytes(der.stdout), "spki", *_cert_identity(path)
         except (OSError, subprocess.SubprocessError):
             break
     try:
-        return _sha256_bytes(path.read_bytes()[:1 << 20]), "cert_der"
+        return _sha256_bytes(path.read_bytes()[:1 << 20]), "cert_der", *_cert_identity(path)
     except OSError:
         return None
+
+
+def _cert_identity(path: Path) -> tuple[str, str]:
+    """证书 subject / issuer 文本，用于"同一张自签证书/同一厂商 CA"的判断。"""
+    for inform in ("PEM", "DER"):
+        try:
+            p = subprocess.run(["openssl", "x509", "-inform", inform, "-in", str(path),
+                                "-noout", "-subject", "-issuer"],
+                               capture_output=True, timeout=10)
+            if p.returncode == 0 and p.stdout:
+                text = p.stdout.decode("utf-8", "ignore")
+                subject = issuer = ""
+                for line in text.splitlines():
+                    line = " ".join(line.split())
+                    if line.startswith("subject="):
+                        subject = line[len("subject="):].strip()
+                    elif line.startswith("issuer="):
+                        issuer = line[len("issuer="):].strip()
+                return subject, issuer
+        except (OSError, subprocess.SubprocessError):
+            break
+    return "", ""
 
 
 def _read_head(path: Path, limit: int = _SCAN_BYTES) -> bytes:
@@ -151,7 +173,8 @@ def extract_features(rootfs: str | Path, meta: dict[str, Any],
                 and size <= 64 * 1024:
             got = _cert_spki(path)
             if got:
-                certs.append({"spki_sha256": got[0], "method": got[1], "path": rel})
+                certs.append({"spki_sha256": got[0], "method": got[1], "path": rel,
+                              "subject": got[2], "issuer": got[3]})
         head = _read_head(path)
         if not head:
             continue

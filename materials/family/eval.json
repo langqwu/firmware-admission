@@ -1,20 +1,21 @@
 {
  "corpus": {
-  "firmware": 39,
-  "families": 7
+  "firmware": 40,
+  "families": 6
  },
  "labels": {
   "AS01": "ASUS",
   "AS02": "ASUS",
   "AS05": "ASUS",
   "AS07": "ASUS",
-  "DC07": "D-Link_DCS",
-  "DC08": "D-Link_DCS",
-  "DR02": "D-Link_DIR",
-  "DR03": "D-Link_DIR",
-  "DR05": "D-Link_DIR",
-  "DR06": "D-Link_DIR",
-  "DR07": "D-Link_DIR",
+  "DC07": "D-Link",
+  "DC08": "D-Link",
+  "DR02": "D-Link",
+  "DR03": "D-Link",
+  "DR05": "D-Link",
+  "DR06": "D-Link",
+  "DR07": "D-Link",
+  "DR08": "D-Link",
   "NEG01": "OpenWrt",
   "NEG02": "OpenWrt",
   "NEG03": "OpenWrt",
@@ -38,23 +39,23 @@
   "TP03": "Tapo",
   "TP04": "Tapo",
   "TP05": "Tapo",
-  "TW01": "TRENDnet_TEW",
-  "TW02": "TRENDnet_TEW",
-  "TW03": "TRENDnet_TEW",
-  "TW04": "TRENDnet_TEW",
-  "TW05": "TRENDnet_TEW"
+  "TW01": "TRENDnet",
+  "TW02": "TRENDnet",
+  "TW03": "TRENDnet",
+  "TW04": "TRENDnet",
+  "TW05": "TRENDnet"
  },
  "full": {
-  "pairs_positive": 94,
-  "pairs_negative": 1232,
+  "pairs_positive": 128,
+  "pairs_negative": 1276,
   "confusion": {
    "confirmed": {
-    "tp": 84,
-    "fp": 4
+    "tp": 96,
+    "fp": 0
    },
    "likely": {
-    "tp": 0,
-    "fp": 6
+    "tp": 6,
+    "fp": 0
    },
    "possible": {
     "tp": 0,
@@ -62,27 +63,27 @@
    }
   },
   "precision": {
-   "confirmed": 0.9545454545454546,
-   "likely": 0.0,
+   "confirmed": 1.0,
+   "likely": 1.0,
    "possible": null,
-   "any": 0.8936170212765957
+   "any": 1.0
   },
-  "recall": 0.8936170212765957,
-  "predictions": 94,
+  "recall": 0.796875,
+  "predictions": 102,
   "provenance_coverage": 1.0,
-  "cross_family_fp_rate": 0.008116883116883116
+  "cross_family_fp_rate": 0.0
  },
  "baselines": {
   "model_prefix": {
-   "pairs_positive": 94,
-   "pairs_negative": 1232,
+   "pairs_positive": 128,
+   "pairs_negative": 1276,
    "confusion": {
     "confirmed": {
      "tp": 0,
      "fp": 0
     },
     "likely": {
-     "tp": 54,
+     "tp": 64,
      "fp": 0
     },
     "possible": {
@@ -96,50 +97,50 @@
     "possible": null,
     "any": 1.0
    },
-   "recall": 0.574468085106383,
-   "predictions": 54,
+   "recall": 0.5,
+   "predictions": 64,
    "provenance_coverage": 0.0,
    "cross_family_fp_rate": 0.0
   },
   "file_hash_only": {
-   "pairs_positive": 94,
-   "pairs_negative": 1232,
+   "pairs_positive": 128,
+   "pairs_negative": 1276,
    "confusion": {
     "confirmed": {
-     "tp": 84,
-     "fp": 4
+     "tp": 96,
+     "fp": 0
     },
     "likely": {
      "tp": 0,
      "fp": 0
     },
     "possible": {
-     "tp": 0,
-     "fp": 6
+     "tp": 6,
+     "fp": 0
     }
    },
    "precision": {
-    "confirmed": 0.9545454545454546,
+    "confirmed": 1.0,
     "likely": null,
-    "possible": 0.0,
-    "any": 0.8936170212765957
+    "possible": 1.0,
+    "any": 1.0
    },
-   "recall": 0.8936170212765957,
-   "predictions": 94,
+   "recall": 0.796875,
+   "predictions": 102,
    "provenance_coverage": 1.0,
-   "cross_family_fp_rate": 0.008116883116883116
+   "cross_family_fp_rate": 0.0
   },
   "cert_only": {
-   "pairs_positive": 94,
-   "pairs_negative": 1232,
+   "pairs_positive": 128,
+   "pairs_negative": 1276,
    "confusion": {
     "confirmed": {
      "tp": 0,
      "fp": 0
     },
     "likely": {
-     "tp": 50,
-     "fp": 6
+     "tp": 58,
+     "fp": 0
     },
     "possible": {
      "tp": 0,
@@ -148,14 +149,14 @@
    },
    "precision": {
     "confirmed": null,
-    "likely": 0.8928571428571429,
+    "likely": 1.0,
     "possible": null,
-    "any": 0.8928571428571429
+    "any": 1.0
    },
-   "recall": 0.5319148936170213,
-   "predictions": 56,
+   "recall": 0.453125,
+   "predictions": 58,
    "provenance_coverage": 1.0,
-   "cross_family_fp_rate": 0.00487012987012987
+   "cross_family_fp_rate": 0.0
   }
  },
  "per_family": {
@@ -164,15 +165,10 @@
    "anchor_member_pairs": 12,
    "hit_pairs": 12
   },
-  "D-Link_DCS": {
-   "anchors": 2,
-   "anchor_member_pairs": 2,
-   "hit_pairs": 2
-  },
-  "D-Link_DIR": {
-   "anchors": 5,
-   "anchor_member_pairs": 20,
-   "hit_pairs": 12
+  "D-Link": {
+   "anchors": 8,
+   "anchor_member_pairs": 56,
+   "hit_pairs": 32
   },
   "Tenda": {
    "anchors": 5,
@@ -184,7 +180,7 @@
    "anchor_member_pairs": 20,
    "hit_pairs": 20
   },
-  "TRENDnet_TEW": {
+  "TRENDnet": {
    "anchors": 5,
    "anchor_member_pairs": 20,
    "hit_pairs": 18

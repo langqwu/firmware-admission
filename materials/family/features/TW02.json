@@ -1,7 +1,7 @@
 {
  "firmware_id": "TW02",
  "vendor": "TRENDnet",
- "family": "TRENDnet",
+ "family": "TRENDnet_TEW",
  "model": "TEW-751DR",
  "version": "TEW-751DRv1_(FW1.03B01)",
  "sha256": "44c43ddcbfd859b5931bf9a2bbddf37fdd8dd97bab699e4959f717a490fd475a",

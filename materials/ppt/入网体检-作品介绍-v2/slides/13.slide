@@ -29,14 +29,14 @@
 
     <Box style={{ flex: 1, background: '#17334D', padding: 24 }}>
       <Text style={{ fontSize: 14, color: '#E9C3A6', letterSpacing: 2 }}>已实现 · 留一验证</Text>
-      <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#F6F4EF', marginTop: 8 }}>39 台可解包语料</Text>
+      <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#F6F4EF', marginTop: 8 }}>40 台可解包语料</Text>
       <Box style={{ width: 56, height: 3, background: '#B4562F', marginTop: 16 }} />
       <Text style={{ fontSize: 15, color: '#B7C2CC', marginTop: 18, lineHeight: 1.8 }}>
-        确认档精确率 95.5%{'\n'}
-        总体召回率 89.4%{'\n'}
-        出处覆盖率 100%{'\n'}
-        跨族误报率 0.8%{'\n'}
-        6 个族 + 13 台负样本
+        确认档精确率 100%（96/96）{'\n'}
+        很可能档 6/6（证书身份）{'\n'}
+        总体召回率 79.7%{'\n'}
+        出处覆盖率 100% · 跨族误报 0%{'\n'}
+        5 个厂商族 + 13 台负样本
       </Text>
     </Box>
   </Box>

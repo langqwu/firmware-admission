@@ -1,11 +1,11 @@
 {
  "anchor": "DC08",
- "anchor_family": "D-Link",
+ "anchor_family": "D-Link_DCS",
  "rule_version": 1,
  "results": [
   {
    "firmware_id": "DC07",
-   "family": "D-Link",
+   "family": "D-Link_DCS",
    "model": "DCS-960L",
    "level": "confirmed",
    "shared": [
@@ -55,7 +55,7 @@
   },
   {
    "firmware_id": "DR02",
-   "family": "D-Link",
+   "family": "D-Link_DIR",
    "model": "DIR-816L",
    "level": "confirmed",
    "shared": [

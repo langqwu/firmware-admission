@@ -1,7 +1,7 @@
 {
  "firmware_id": "TW04",
  "vendor": "TRENDnet",
- "family": "TRENDnet",
+ "family": "TRENDnet_TEW",
  "model": "TEW-816DRM",
  "version": "TEW-816DRMv1_(FW1.0.0.1)",
  "sha256": "cad026e1dc4ca02c4ac50370e198e2d330146f135e8c1e20cf36516cc3b23d5d",

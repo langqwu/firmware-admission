@@ -1,7 +1,7 @@
 {
  "firmware_id": "TW03",
  "vendor": "TRENDnet",
- "family": "TRENDnet",
+ "family": "TRENDnet_TEW",
  "model": "TEW-812DRU",
  "version": "TEW-812DRUv1.0R_(FW1.0.13.0)",
  "sha256": "6d956da251df3d94d84aef03766a78704acee9ad840e70349052d12d095b68d2",

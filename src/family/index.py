@@ -7,12 +7,34 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable
 
+from src.config import load_yaml
+
 __all__ = ["INDEX_VERSION", "build_index", "cred_hash", "load_index", "save_index"]
 
-INDEX_VERSION = 1
+INDEX_VERSION = 2
+FAMILY_CONFIG = Path("configs/family.yaml")
+
+
+@lru_cache(maxsize=1)
+def _public_ca_tokens() -> tuple[str, ...]:
+    data = load_yaml(FAMILY_CONFIG)
+    return tuple(str(t) for t in data.get("public_ca_tokens", []))
+
+
+def _is_public_ca(subject: str, issuer: str) -> bool:
+    text = f"{subject} {issuer}"
+    return any(tok.lower() in text.lower() for tok in _public_ca_tokens())
+
+
+def cert_identity(subject: str, issuer: str) -> str:
+    """证书身份哈希：subject+issuer 规范化后的 SHA-256（不含公钥）。"""
+    norm = re.sub(r"\s+", "", f"{subject}|{issuer}")
+    return hashlib.sha256(norm.encode("utf-8")).hexdigest()
 
 
 def cred_hash(templates: Iterable[str]) -> str:
@@ -25,6 +47,7 @@ def build_index(features: Iterable[dict[str, Any]]) -> dict[str, Any]:
     firmwares: list[dict[str, Any]] = []
     files: dict[str, list[list[str]]] = {}
     certs: dict[str, list[list[str]]] = {}
+    cert_ids: dict[str, list[list[str]]] = {}
     endpoints: dict[str, list[str]] = {}
     creds: dict[str, list[str]] = {}
     sdk: dict[str, list[str]] = {}
@@ -42,6 +65,10 @@ def build_index(features: Iterable[dict[str, Any]]) -> dict[str, Any]:
         for cert in fw.get("certs", []):
             certs.setdefault(cert["spki_sha256"], []).append(
                 [fid, cert.get("path", ""), cert.get("method", "")])
+            subject, issuer = cert.get("subject", ""), cert.get("issuer", "")
+            if subject and not _is_public_ca(subject, issuer):
+                cert_ids.setdefault(cert_identity(subject, issuer), []).append(
+                    [fid, cert.get("path", ""), subject[:80]])
         endpoints[fid] = list(fw.get("endpoints", []))
         # 只有“存在空密码账号”的模板才入索引：/etc/passwd 里的 root:set 在全语料
         # 普遍存在，无区分度，入索引会把所有固件连成一张网。
@@ -63,6 +90,7 @@ def build_index(features: Iterable[dict[str, Any]]) -> dict[str, Any]:
         "firmwares": sorted(firmwares, key=lambda x: x["id"]),
         "files": files,
         "certs": certs,
+        "cert_ids": cert_ids,
         "endpoints": endpoints,
         "creds": creds,
         "sdk": sdk,
@@ -72,6 +100,7 @@ def build_index(features: Iterable[dict[str, Any]]) -> dict[str, Any]:
             "file_hash_shared": shared_files,
             "file_hash_ubiquitous_dropped": len(ubiquitous),
             "cert_count": len(certs),
+            "cert_identity_count": len(cert_ids),
             "family_count": len({f["family"] for f in firmwares}),
         },
     }
