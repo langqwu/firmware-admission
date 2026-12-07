@@ -1,13 +1,49 @@
-<Slide style={{ width: 1280, height: 720, padding: 60, background: '#101C2C', fontFamily: '微软雅黑', position: 'relative', flexDirection: 'column', justifyContent: 'center' }}>
-  <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>入网体检</Text>
-  <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#F6F4EF', marginTop: 22, lineHeight: 1.28 }}>
-    入网前就该有答案，<br />而且答案能回放到每一条报文
+<Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
+  <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>04 落地</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
+  </Box>
+  <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>初赛单机可复现，通过后整套上云</Text>
+  <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
+    判定与策略是确定性代码，换环境只换执行器与存储，不改算法
   </Text>
-  <Box style={{ width: 110, height: 3, background: '#B4562F', marginTop: 28 }} />
-  <Text style={{ fontSize: 17, color: '#C9BFAE', marginTop: 26 }}>
-    初赛：单机隔离环境完整可复现 · 一条命令 14 秒出全套产物
-  </Text>
-  <Text style={{ fontSize: 15, color: '#8FA3B4', marginTop: 12 }}>
-    github.com/langqwu/firmware-admission
-  </Text>
+
+  <Box style={{ marginTop: 16 }}>
+    {[
+      { layer: '入口', svc: 'AgentArts 智能体 + Skills', desc: '对话发起体检、看调用链与留痕', state: '通过后接入' },
+      { layer: '应用', svc: 'ECS + FastAPI', desc: '任务状态机：排队、重试、审批、留痕', state: '通过后迁移' },
+      { layer: '数据', svc: 'RDS for MySQL 8.0 · DCS Redis · OBS', desc: '固件与证据、队列与状态、抓包与报告', state: '通过后迁移' },
+      { layer: '算力', svc: '隔离 Worker（QEMU / netns / nftables）', desc: '影子设备、影子网络、抓包与策略回放', state: '已实现' },
+      { layer: '模型', svc: 'ModelArts Studio（MaaS）', desc: '证据语义复核与报告解释', state: '通过后接入' },
+      { layer: '研发', svc: 'CodeArts 码道 + Repo', desc: '需求、编码、构建、门禁、提交留痕', state: '已使用' },
+    ].map((row) => (
+      <Box key={row.layer} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 10, paddingBottom: 10, borderBottom: '1px solid #E4DED3' }}>
+        <Text style={{ width: 60, fontSize: 15, fontWeight: 'bold', color: '#17334D' }}>{row.layer}</Text>
+        <Text style={{ width: 316, fontSize: 15, color: '#16212C' }}>{row.svc}</Text>
+        <Text style={{ flex: 1, fontSize: 14, color: '#5E6B77' }}>{row.desc}</Text>
+        <Text style={{ fontSize: 13, color: row.state.startsWith('已') ? '#2F6F5E' : '#8C8577' }}>{row.state}</Text>
+      </Box>
+    ))}
+  </Box>
+
+  <Box style={{ marginTop: 14 }}>
+    <Box style={{ flexDirection: 'row', marginBottom: 6 }}>
+      <Text style={{ width: 60, fontSize: 14, fontWeight: 'bold', color: '#B4562F' }}>复制</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#3D4A57' }}>
+        换厂商只补一条锚点；首批场景：校园访客网、企业研发网
+      </Text>
+    </Box>
+    <Box style={{ flexDirection: 'row' }}>
+      <Text style={{ width: 60, fontSize: 14, fontWeight: 'bold', color: '#B4562F' }}>契约</Text>
+      <Text style={{ flex: 1, fontSize: 14, color: '#3D4A57' }}>
+        contract.json 固定了产物字段，云端按契约读，不用改解析逻辑
+      </Text>
+    </Box>
+  </Box>
+
+  <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>云上与规模化</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>14</Text>
+  </Box>
 </Slide>
