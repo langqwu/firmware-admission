@@ -14,7 +14,7 @@
       {[
         { tag: '输入', main: '厂商公开固件', sub: '官网直链下载，记录 SHA-256，可复现' },
         { tag: '中间', main: '影子设备 + 影子网络', sub: 'QEMU 起机，独立网段，假 DNS / HTTPS / NTP，全程抓包' },
-        { tag: '输出', main: '判定 + 策略 + 同族影响面', sub: '通过 / 有条件 / 拒绝；最小权限规则；同族影响面为 Phase 3' },
+        { tag: '输出', main: '判定 + 策略 + 同族影响面', sub: '通过 / 有条件 / 拒绝；最小权限规则；同族影响面已首版实现' },
       ].map((row, idx) => (
         <Box key={row.tag} style={{ flexDirection: 'row', paddingTop: 16, paddingBottom: 16, borderTop: idx === 0 ? 'none' : '1px solid #E4DED3' }}>
           <Text style={{ width: 60, fontSize: 14, color: '#B4562F', letterSpacing: 2, paddingTop: 4 }}>{row.tag}</Text>
