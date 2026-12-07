@@ -51,13 +51,18 @@ def anchor_objects(feature: dict[str, Any],
     return out
 
 
-def _hits(index: dict[str, Any], anchor_id: str,
-          obj: dict[str, Any]) -> Iterable[tuple[str, dict[str, Any]]]:
+def _hits(index: dict[str, Any], anchor_id: str, obj: dict[str, Any],
+          vendor_of: dict[str, str] | None = None) -> Iterable[tuple[str, dict[str, Any]]]:
     kind, value = obj["kind"], obj["value"]
+    anchor_vendor = (vendor_of or {}).get(anchor_id)
     if kind == "file":
         for fid, path in index["files"].get(value, []):
-            if fid != anchor_id:
-                yield fid, {"type": "file", "value": value, "path": path}
+            if fid == anchor_id:
+                continue
+            # 文件哈希只在同厂商内作同族证据：跨厂商的同哈希文件是 SDK/工具链公共件
+            if vendor_of and anchor_vendor and vendor_of.get(fid) != anchor_vendor:
+                continue
+            yield fid, {"type": "file", "value": value, "path": path}
     elif kind == "cert":
         for fid, path, method in index["certs"].get(value, []):
             if fid != anchor_id:
@@ -76,31 +81,31 @@ def _hits(index: dict[str, Any], anchor_id: str,
                 yield fid, {"type": "endpoint", "value": None, "path": None,
                             "shared": sorted(set(mine) & set(theirs))[:5],
                             "jaccard": round(rules.jaccard(mine, theirs), 3)}
-    elif kind == "sdk":
-        mine = set(value)
-        for fid, theirs in index["sdk"].items():
-            if fid == anchor_id:
-                continue
-            common = sorted(mine & set(theirs))
-            if common:
-                yield fid, {"type": "sdk", "value": ",".join(common[:3]), "path": None}
+    # SDK/组件令牌只作排查提示，不单独产出候选（计划 §4.2：不单独触发处置）。
 
 
 def impact(feature: dict[str, Any], evidence: Sequence[dict[str, Any]],
            index: dict[str, Any], top: int = _MAX_CANDIDATES) -> dict[str, Any]:
-    """按 §4.3 输出同族影响面；没有共享物支撑的候选不出结论。
+    """按 §4.3 输出同族影响面：锚点整份指纹参与匹配，证据只用来标出处。
 
-    证据能指的共享物优先（带 evidence_refs）；证书、端点集合、口令模板、SDK 令牌
-    即使没有对应证据也参与查询——共享物本身就是证据链，等级规则已把 SDK 限制在“可能”。
+    早期实现只查证据点到的那个文件，实测会漏掉"同族不同版本二进制已换"的情况
+    （例如 A2 1.07.102 与 1.06.01 的 httpd 哈希不同，但整份指纹 90% 相同）。
     """
-    objects = anchor_objects(feature, evidence)
+    refs_by_path: dict[str, list[str]] = {}
+    for ev in evidence:
+        refs_by_path.setdefault(path_from_raw_ref(ev.get("raw_ref", "")), []).append(
+            ev.get("id"))
+    objects: list[dict[str, Any]] = []
+    for item in feature.get("files", []):
+        objects.append({"kind": "file", "value": item["sha256"], "path": item["path"],
+                        "evidence_refs": refs_by_path.get(item["path"], [])})
+    objects += [{"kind": "cert", "value": c["spki_sha256"], "path": c.get("path"),
+                 "evidence_refs": []} for c in feature.get("certs", [])]
     objects.append({"kind": "endpoint", "value": list(feature.get("endpoints", [])),
                     "path": None, "evidence_refs": []})
     objects.append({"kind": "cred",
                     "value": cred_hash(feature.get("cred_templates", [])),
                     "path": "etc/passwd", "evidence_refs": []})
-    objects.append({"kind": "sdk", "value": list(feature.get("sdk_tokens", [])),
-                    "path": None, "evidence_refs": []})
     return impact_from_objects(feature, objects, index, top=top)
 
 
@@ -110,10 +115,16 @@ def impact_from_objects(feature: dict[str, Any], objects: Sequence[dict[str, Any
     anchor_id = feature["firmware_id"]
     info = {f["id"]: f for f in index["firmwares"]}
     acc: dict[str, dict[str, Any]] = {}
+    vendor_of = {f["id"]: str(f.get("vendor") or "") for f in index["firmwares"]}
     for obj in objects:
-        for fid, shared in _hits(index, anchor_id, obj):
-            item = acc.setdefault(fid, {"kinds": set(), "shared": [], "refs": []})
+        for fid, shared in _hits(index, anchor_id, obj, vendor_of):
+            item = acc.setdefault(fid, {"kinds": set(), "shared": [], "refs": [],
+                                        "file_hashes": set()})
             item["kinds"].add(obj["kind"])
+            if obj["kind"] == "file":
+                item["file_hashes"].add(obj["value"])
+                if len(item["file_hashes"]) >= 2:
+                    item["kinds"].add("file2")
             if len(item["shared"]) < 8:
                 item["shared"].append(shared)
             item["refs"].extend(r for r in obj["evidence_refs"] if r not in item["refs"])

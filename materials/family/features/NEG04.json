@@ -1,0 +1,2259 @@
+{
+ "firmware_id": "NEG04",
+ "vendor": "OpenWrt",
+ "family": "OpenWrt",
+ "model": "ipq40xx_generic",
+ "version": "openwrt-23.05.5-ipq40xx-generic-8dev_hab",
+ "sha256": "ea2a0eb4b1cdadb482bff8d18b48b4730e97ef56fb7b373f685592b1ca1d3204",
+ "files": [
+  {
+   "path": "bin/busybox",
+   "sha256": "27715f316053b4916f6e3e9914400763820d7d767f40721bca76f9b17f844fc8",
+   "size": 421905
+  },
+  {
+   "path": "bin/config_generate",
+   "sha256": "8e24fac0b621227721ec7e0710d586a70fbb2e14119d319288c0052217a42d71",
+   "size": 11952
+  },
+  {
+   "path": "bin/ipcalc.sh",
+   "sha256": "2ce6b51305c6f12f8168cebe9184001f125748bbc3d9d15fe6c7989d70681ebe",
+   "size": 1898
+  },
+  {
+   "path": "bin/opkg",
+   "sha256": "b4372b1fb065a983a3d4c88ef1b84ad027da953e7724caaeca4c6d30b3c4fa00",
+   "size": 132863
+  },
+  {
+   "path": "bin/ubus",
+   "sha256": "526404a9bb337a1f267e9fad5b6ea36ca231742436b446f9b528180dc2fa5432",
+   "size": 12300
+  },
+  {
+   "path": "bin/uclient-fetch",
+   "sha256": "d4d2b0f4cd62f9b01754d7deae30b57f5a3d527563dd574159d4efc81896c992",
+   "size": 16400
+  },
+  {
+   "path": "etc/board.d/01_leds",
+   "sha256": "d7b104e8b754a44ada9c97694d4f1ab45e8423c66562984a9e0e3bb95c75985b",
+   "size": 4469
+  },
+  {
+   "path": "etc/board.d/02_network",
+   "sha256": "275bccbda0650625b86893ff9e0d82844a81ee793ec58f0b9e2c33c81560db1a",
+   "size": 5242
+  },
+  {
+   "path": "etc/board.d/03_gpio_switches",
+   "sha256": "a425a484732179cb6cf57448c11241b816bfb856702471c189c81b01680513e7",
+   "size": 1397
+  },
+  {
+   "path": "etc/config/dhcp",
+   "sha256": "a3ab720d8cd674dced9d6c22963a900e700480d9e666285c52c0cf0a418ba5bb",
+   "size": 1183
+  },
+  {
+   "path": "etc/config/firewall",
+   "sha256": "68e73e236b55846f84f668a53f1a1b1802d16adca3f325953051d977a05d383c",
+   "size": 4066
+  },
+  {
+   "path": "etc/config/luci",
+   "sha256": "60078f7c02ed91d23092c9b75cb9ea5c8ee39f7727def813c8201f8e48a296f4",
+   "size": 687
+  },
+  {
+   "path": "etc/config/ucitrack",
+   "sha256": "f51366117a6456038cfa0d753ff7fe8a9fb5636f561b7bef8718939c6f9a3566",
+   "size": 788
+  },
+  {
+   "path": "etc/config/uhttpd",
+   "sha256": "bcf5f1c5e714cdc46e7855da53ba4c427c37735267ea17eebf958f24efd7d247",
+   "size": 4497
+  },
+  {
+   "path": "etc/diag.sh",
+   "sha256": "6eb1bce44d815f2bacbb0d929421d53b883ee24650d684dc82a1a0462d6720ec",
+   "size": 948
+  },
+  {
+   "path": "etc/dnsmasq.conf",
+   "sha256": "1e6ab19c1ae5e70d609ac7b6246541d52042e4dee1892f825266507ef52d7dfd",
+   "size": 1368
+  },
+  {
+   "path": "etc/hotplug.d/firmware/11-ath10k-caldata",
+   "sha256": "debaaf6d8495edf0c06f288323ef05d6fb791c64c378b600d85b8addc094428a",
+   "size": 9621
+  },
+  {
+   "path": "etc/hotplug.json",
+   "sha256": "5bdcecd7029d08c50bcc10c5a5cf7e71067010591b1fa9f446f546ae508701a6",
+   "size": 1927
+  },
+  {
+   "path": "etc/init.d/boot",
+   "sha256": "1702ed7792c35e056286662c984d9a63aa7d186b307f9b29265be13c2c9a8b41",
+   "size": 1333
+  },
+  {
+   "path": "etc/init.d/cron",
+   "sha256": "efd3ba0b38246cecc2d38b9604b86ee6bc2bc96eb83bd1b48c54de5d166e9094",
+   "size": 846
+  },
+  {
+   "path": "etc/init.d/dnsmasq",
+   "sha256": "ea21398822c1420a637656cb382f8db945d3b714d060d6201dcd3a71235a0edc",
+   "size": 35048
+  },
+  {
+   "path": "etc/init.d/dropbear",
+   "sha256": "560f9df69052f34960a0e6ccdd3b35d76e573c72ed1aeb923ce04c9d359b89c5",
+   "size": 6199
+  },
+  {
+   "path": "etc/init.d/gpio_switch",
+   "sha256": "02f382d7cc0b538a38d314be346c5d752bcdc9434c4c8481026ce3a991dd7ea4",
+   "size": 1379
+  },
+  {
+   "path": "etc/init.d/led",
+   "sha256": "c96f2f50a897a10f68b546f65a3ac225e75dc8070f5aee30be6f24adda39731a",
+   "size": 3640
+  },
+  {
+   "path": "etc/init.d/log",
+   "sha256": "bab39767c94f7bb4499e2e13fe418950b217f72d48a23e72a4e27e13cbe7ccf7",
+   "size": 2665
+  },
+  {
+   "path": "etc/init.d/network",
+   "sha256": "8b0e065293d40210ae45c2e97fc3a92046475ed74aaafb30f9c9a0c1e50b97e0",
+   "size": 2706
+  },
+  {
+   "path": "etc/init.d/sysctl",
+   "sha256": "4cf88ade47f2fb71c8ad5db9f605e20a8d1cf64d28e1934da75c8b19a17d7584",
+   "size": 1212
+  },
+  {
+   "path": "etc/init.d/sysfixtime",
+   "sha256": "7c3b11838615f0b91d4972250a06615c63fa8f59c8d59a8bf84e07f1562795b3",
+   "size": 764
+  },
+  {
+   "path": "etc/init.d/sysntpd",
+   "sha256": "f4ae98536711bbaf5cd1e8de5154d1e654ebf88af6cc07d003119b0571745c0d",
+   "size": 3226
+  },
+  {
+   "path": "etc/init.d/system",
+   "sha256": "55a16f8e7940740d3370a2c4f80ccaeea905082fba5f358096c27401bf7ab82a",
+   "size": 1007
+  },
+  {
+   "path": "etc/init.d/ucitrack",
+   "sha256": "ec76b0cc739aa2149862fe522f64ccd2dffc83c5238a2fed2b9ab2d85c719253",
+   "size": 1339
+  },
+  {
+   "path": "etc/init.d/uhttpd",
+   "sha256": "17d3ead42f306ff6332b0affade966618187f6f82ecc6609223eddb92fb5a887",
+   "size": 6056
+  },
+  {
+   "path": "etc/init.d/wpad",
+   "sha256": "b6679419287fa73cfbf808a5330ee329a246af17efbb5d9ab31a1647743d3855",
+   "size": 1262
+  },
+  {
+   "path": "etc/nftables.d/10-custom-filter-chains.nft",
+   "sha256": "af5cbfeb3e3b61d32ce134ae33d15330ee27da838e6f4fb9c717f034923b8b16",
+   "size": 1139
+  },
+  {
+   "path": "etc/opkg/distfeeds.conf",
+   "sha256": "7f39814de469fbf47390fa2951940798e56a85de9c1298582f4c7acdb57c043c",
+   "size": 654
+  },
+  {
+   "path": "etc/preinit",
+   "sha256": "17688acff383c0c87649e1958c3f6f0bfc255caf3b9518e12c18f2069c074c4e",
+   "size": 609
+  },
+  {
+   "path": "etc/profile",
+   "sha256": "73a6177caf76a76d178111e57eb6ee95c3ba06ce2fc6864c7fb89cacf433c66d",
+   "size": 1046
+  },
+  {
+   "path": "etc/protocols",
+   "sha256": "7d551355d5540b07b9d86e623cbbc4abecbb94d2a662b3afcc917940eb0e3d52",
+   "size": 2541
+  },
+  {
+   "path": "etc/rc.button/rfkill",
+   "sha256": "8e4f75daad6ae7fdfb99450d2317c8a36a5448c0bc3248afbe736eb4ba1ef5fa",
+   "size": 526
+  },
+  {
+   "path": "etc/rc.button/wps",
+   "sha256": "ab78c4fe23014b378087ed636fb39b60395f889f5cb2c50c0f55c2b62350e657",
+   "size": 2101
+  },
+  {
+   "path": "etc/rc.common",
+   "sha256": "143c915143c351bd96c5e8007d56e191b78975fd75a32709acd42243d68d230d",
+   "size": 3552
+  },
+  {
+   "path": "etc/services",
+   "sha256": "754ccc71ca347bc79ac4c45139d416b7cf1e65a919dad1db15613a216cd6b9cc",
+   "size": 3073
+  },
+  {
+   "path": "etc/ssl/certs/ca-certificates.crt",
+   "sha256": "678d423fad6fb240a7d000f757d65fd96c757466ebd64e7031a78a64de26297a",
+   "size": 213777
+  },
+  {
+   "path": "etc/sysctl.d/10-default.conf",
+   "sha256": "520aa9487453356773faf1c25313f06fb1054351ed75887dc54ddaed44701180",
+   "size": 730
+  },
+  {
+   "path": "etc/uci-defaults/15_odhcpd",
+   "sha256": "2ce96d43ce9ecc24b0cb8f2e49391dedd055ecb09158af76d3d5533a69d40ac6",
+   "size": 1092
+  },
+  {
+   "path": "etc/uci-defaults/30_uboot-envtools",
+   "sha256": "e386f5b900d75be49a9fd36ebeffe0d1da836a740f89ff190de9a690c72e7058",
+   "size": 1869
+  },
+  {
+   "path": "lib/config/uci.sh",
+   "sha256": "08b91a09a010137cf2a5fea5b75cf6898bdc7358405769b6c7432a98aeb2c7a4",
+   "size": 4282
+  },
+  {
+   "path": "lib/firmware/ath10k/QCA4019/hw1.0/board-2.bin",
+   "sha256": "d69ce7da499ce55d019542cc546cbab33fed2043b3ff2f9519ed0066b1f1a86d",
+   "size": 1798148
+  },
+  {
+   "path": "lib/firmware/ath10k/QCA4019/hw1.0/firmware-5.bin",
+   "sha256": "503956d9bf09d603e4cf36ac080fa5b5a22032166204e3c15ae898647bc50df3",
+   "size": 546232
+  },
+  {
+   "path": "lib/firmware/regulatory.db",
+   "sha256": "6d11f8b24bb601b5666986519a80b06cfc8ac5ea377e7e8318af226492dc618e",
+   "size": 5424
+  },
+  {
+   "path": "lib/functions.sh",
+   "sha256": "fdeeccf71b79c664236ac70c2a189eddf16598d320301df3cf4bd639ff8d6fa7",
+   "size": 9596
+  },
+  {
+   "path": "lib/functions/caldata.sh",
+   "sha256": "e110d358d77b0189eaaf39481b7b63ae065fd1865c1955889e53ef290e1b44b6",
+   "size": 4217
+  },
+  {
+   "path": "lib/functions/leds.sh",
+   "sha256": "8afea8b5126e7dfdb00f6b56052061502973ba4bcb05e6dcc36b73948fcf3a7f",
+   "size": 2587
+  },
+  {
+   "path": "lib/functions/migrations.sh",
+   "sha256": "b6f53a8b934ef1a559eeac599ed9de29a019897a5bce206f7183f752966bf478",
+   "size": 1456
+  },
+  {
+   "path": "lib/functions/network.sh",
+   "sha256": "0efbef3e60e11f9a8dd07058159de241b2928d69a86448ec6e49cd9c40d1971e",
+   "size": 8503
+  },
+  {
+   "path": "lib/functions/preinit.sh",
+   "sha256": "1ccf53d231d142072efdb38935874b0785b2114cbf000c7b57e48a620857a225",
+   "size": 1812
+  },
+  {
+   "path": "lib/functions/procd.sh",
+   "sha256": "72936c40b98a27e4360a7c8777682cf2cf837e12d020ab3264b9e87a72aba583",
+   "size": 13975
+  },
+  {
+   "path": "lib/functions/service.sh",
+   "sha256": "afb750abd9c4b4eeb1e8dc5eb9f66c7d47774782494f2c168183390803db3b91",
+   "size": 2748
+  },
+  {
+   "path": "lib/functions/system.sh",
+   "sha256": "202216480144828150df0b04250638ea3ddafc4621ca909a306d8c6a477e5e9c",
+   "size": 6900
+  },
+  {
+   "path": "lib/functions/uci-defaults.sh",
+   "sha256": "411f3a3f80e26a8f86b769cbfe504af6bd7e9a44ba4ac34b13443032be27bbf8",
+   "size": 13333
+  },
+  {
+   "path": "lib/libblobmsg_json.so.20230523",
+   "sha256": "425d53d8dae2b17b6269721cf125d827620ae5878af841b90fa53014a76ed40a",
+   "size": 8194
+  },
+  {
+   "path": "lib/libc.so",
+   "sha256": "c88c297715e7c9006a0abd5e2db1b8dcf1be6315a3babfde986a67653782d636",
+   "size": 475837
+  },
+  {
+   "path": "lib/libfstools.so",
+   "sha256": "64794d50b1947fa63aa341ba6f5f3154e96b1800d5d44c35fbc54d25880115bf",
+   "size": 28858
+  },
+  {
+   "path": "lib/libgcc_s.so.1",
+   "sha256": "36a6863235d4f658d4f233771c5e9ed68bda632b5ef2f54b24fd955c26e1f620",
+   "size": 45058
+  },
+  {
+   "path": "lib/libjson_script.so.20230523",
+   "sha256": "fda2d393d5cdcf809318d94df139700da7519ca10d3c32c72202c5372d32aa7e",
+   "size": 12297
+  },
+  {
+   "path": "lib/libpreload-seccomp.so",
+   "sha256": "8d8b9652646f9253ce0dca38ff6c36790d7689ecace2714af5ec3cb7076dc9a0",
+   "size": 20482
+  },
+  {
+   "path": "lib/libpreload-trace.so",
+   "sha256": "7bba299e3d2ad452aa75b56832708d8d39f1de087428a488b39c911a62265cbc",
+   "size": 4098
+  },
+  {
+   "path": "lib/libsetlbf.so",
+   "sha256": "6500d57e6122a58a2fa7538b6ec24a07ecb739f7ea86e923993c45a36765abf4",
+   "size": 4098
+  },
+  {
+   "path": "lib/libubox.so.20230523",
+   "sha256": "f0c4d3414780ee2065f348d7428c04adf8fa845c77eb1576d78cbb7a9e663d32",
+   "size": 36917
+  },
+  {
+   "path": "lib/libubus.so.20230605",
+   "sha256": "631ee2ae5a4099623964633a0b85e0a22958017b81d3918732839efea5943428",
+   "size": 20566
+  },
+  {
+   "path": "lib/libuci.so",
+   "sha256": "ac708c64265e63aae132f8e38b8a9c4f273cb0fc2034e37875dd293df183237c",
+   "size": 32810
+  },
+  {
+   "path": "lib/libustream-ssl.so",
+   "sha256": "add11b44707c0591c6034803adb5a369bcb44edd113acbbfde3bd82e1b732ba6",
+   "size": 8194
+  },
+  {
+   "path": "lib/libvalidate.so",
+   "sha256": "d57508be8ea9441ff8ce96adc06bd921684b3a14037fc2227ec63ef768fc105c",
+   "size": 12858
+  },
+  {
+   "path": "lib/modules/5.15.167/ath.ko",
+   "sha256": "97e8e7c55b444a8fd4c658c3c5bd87d991fc911a92b0a6d7fcae18da1e03717e",
+   "size": 25532
+  },
+  {
+   "path": "lib/modules/5.15.167/ath10k_core.ko",
+   "sha256": "cae7d2183528a8a14aeba9c5c7648c0d9dbf59d5797c105f5063436d5a09af39",
+   "size": 537352
+  },
+  {
+   "path": "lib/modules/5.15.167/ath10k_pci.ko",
+   "sha256": "3b3e9d35519a8db1ec7e67635932e21558cc840a6fe5ccdea7973a2e469fe12c",
+   "size": 56984
+  },
+  {
+   "path": "lib/modules/5.15.167/cfg80211.ko",
+   "sha256": "f04a32d663cb2988f8fa9214b4824ec234bfb94ddac837792ee7fd049c70fa07",
+   "size": 339648
+  },
+  {
+   "path": "lib/modules/5.15.167/cmac.ko",
+   "sha256": "d3ad5ed54b3ffdbd6b5644136419ba5ff69add8d6a55e8ea0d9b28cd0af43a5e",
+   "size": 5336
+  },
+  {
+   "path": "lib/modules/5.15.167/compat.ko",
+   "sha256": "d956b88981e53614fb61cecd915dc3bc12d555568208688256dfbb9b314ff5aa",
+   "size": 3100
+  },
+  {
+   "path": "lib/modules/5.15.167/crc-ccitt.ko",
+   "sha256": "b5883da6e9bad44dba5bb4ef9c073d202c910ce37c5239e5c9d064e91c6fefd1",
+   "size": 3520
+  },
+  {
+   "path": "lib/modules/5.15.167/crc32c_generic.ko",
+   "sha256": "3472c0697ece7f71dcae8df74844dfd3c1ace9b4f2ad40f3a7697a9f908ddcfa",
+   "size": 3820
+  },
+  {
+   "path": "lib/modules/5.15.167/dwc3-qcom.ko",
+   "sha256": "a08d142b45135795bc32a7671790acaf821eeb1a5c313fcba02555a874c927ac",
+   "size": 13100
+  },
+  {
+   "path": "lib/modules/5.15.167/dwc3.ko",
+   "sha256": "3440f3813ce1f786488fb7e316eb3305cf77b69b9c8c9887f9be98762e3ea926",
+   "size": 42600
+  },
+  {
+   "path": "lib/modules/5.15.167/ghash-arm-ce.ko",
+   "sha256": "e6f1a6dcf2003da725dfca490276cd3402c39a07429638a332f2c5b8888e32c3",
+   "size": 9468
+  },
+  {
+   "path": "lib/modules/5.15.167/gpio-button-hotplug.ko",
+   "sha256": "e19ae9a66fd7eafacab01c5ea8bbc4608441922946c0108c4f60b94f3e80a227",
+   "size": 13280
+  },
+  {
+   "path": "lib/modules/5.15.167/hwmon.ko",
+   "sha256": "41514153a8d543a95ef2cd39a86c20dc3d963e1faf20506dc0614c5a52fcb6b0",
+   "size": 15596
+  },
+  {
+   "path": "lib/modules/5.15.167/leds-gpio.ko",
+   "sha256": "cc10890db0930303bec1b8d4a4f334058d0ed7e38aabed1f5dc59a45d08428d2",
+   "size": 6364
+  },
+  {
+   "path": "lib/modules/5.15.167/libcrc32c.ko",
+   "sha256": "07ce9ff6a441908877b78fd209bd5ad401b809c79f7828fdc9f1fde321491cb7",
+   "size": 3680
+  },
+  {
+   "path": "lib/modules/5.15.167/mac80211.ko",
+   "sha256": "72a41d30e1bd47f0a3d0dbd987a4ce27d226664dd4eddb87d5de4ce6d630546a",
+   "size": 705464
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_conntrack.ko",
+   "sha256": "8c6cc55d470783a2121596acd68d6e8a80bee252b68e68eb9e3b3e00b27aa8e2",
+   "size": 110240
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_defrag_ipv4.ko",
+   "sha256": "644d3f240c870eff9c6ef135d1f81fbfe955cfce4aa7ef5fc6ee489ef329dea0",
+   "size": 4516
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_defrag_ipv6.ko",
+   "sha256": "89b88197cac9674f8e78c3da005ce6171a17f6c2cefe2e110362030ad3ffdc31",
+   "size": 12292
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_flow_table.ko",
+   "sha256": "119b8b60fab448cf2e14cd9817c0b120da9e934b0f5ea1c315ae24e17974831e",
+   "size": 30600
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_flow_table_inet.ko",
+   "sha256": "8003ced84d716e4a9ad6019a13e1913a434759dd8de933148669bf47bba719a3",
+   "size": 3604
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_flow_table_ipv4.ko",
+   "sha256": "c0adf4aeb44f4956141c9741e2d45bf5ddd370ca091c769598e4a1f33809113b",
+   "size": 2816
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_flow_table_ipv6.ko",
+   "sha256": "98f69c25a59663ed0b98880994025b1f0976c99786d66a9196b0867e719c805c",
+   "size": 2816
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_log_syslog.ko",
+   "sha256": "2579ad1ca5dacfa204ce9350a8c86c6c7de24f1b1bd3d50cd80e49850b0ace11",
+   "size": 18912
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_nat.ko",
+   "sha256": "21d5ba6cb4b666d39868a3394d3451103996c7306bcb3b93088f59ebe7cfe334",
+   "size": 32164
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_reject_ipv4.ko",
+   "sha256": "c87c19e07967c058963bc2095333af951fb979c0ff21886cb289d476067e2f09",
+   "size": 6292
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_reject_ipv6.ko",
+   "sha256": "6c11c2b6c5b9c3e3ec8a64df30df653244d032bf82378892de6a26168ca4839a",
+   "size": 6980
+  },
+  {
+   "path": "lib/modules/5.15.167/nf_tables.ko",
+   "sha256": "902976ff019a17ce8b8d7d9543a54a04ee79b49836f03207ab0193d1bccc6be7",
+   "size": 210508
+  },
+  {
+   "path": "lib/modules/5.15.167/nfnetlink.ko",
+   "sha256": "dc512a1b56d1aa5a62df1aef8facb96c4a6ce0fe4e7487600fa6d6886c752742",
+   "size": 11364
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_chain_nat.ko",
+   "sha256": "b9c8b0d849ef65070912ea7ba90222ebfe39a82c67aa6e77568c318c7a34c213",
+   "size": 4040
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_counter.ko",
+   "sha256": "5e5e81ab12f2ea192ae321babf25f859ea64af126bc5c3202d18a04ea7d9515f",
+   "size": 6328
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_ct.ko",
+   "sha256": "c11a328ed716c830bac4fb76b012dd653f9fba8028c8b90af9c73ca3affbda4c",
+   "size": 14748
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_fib.ko",
+   "sha256": "bf8b7d876dfd5609a49a83bb7694d5485f95cca2f42b1f7c29b0a27092b661bd",
+   "size": 3748
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_fib_inet.ko",
+   "sha256": "7143e60bcfd826f81174ae739a6758150157a4b3c0dfe1a9389178c8e646364d",
+   "size": 3664
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_fib_ipv4.ko",
+   "sha256": "f64b357d7eeccb9618612c3b50fb2fc1fc11abce24540f512a43273120729b38",
+   "size": 5316
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_fib_ipv6.ko",
+   "sha256": "ceccbe7e4910c3a0febcae15b9befcf1a9c681ccb70f18d31ed2ad2e70042dab",
+   "size": 6212
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_flow_offload.ko",
+   "sha256": "f8d93556484203f662836823c2bce4662b0669521d18e5ddd3d900cc20b40c7e",
+   "size": 7556
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_hash.ko",
+   "sha256": "4c681f4678dfdb752dc7eb3c3e6eb22c1bf47345435f8a298a733c487c00dd41",
+   "size": 5628
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_limit.ko",
+   "sha256": "369209489c28b7f539eb9efb5ca6372bdffd9b5c5f579d1d02cd2d89a1c08bf8",
+   "size": 7772
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_log.ko",
+   "sha256": "ebca9a78c8f7d2836f2411f23409e4f7ddd018a64226bc2948f248a92e178512",
+   "size": 5024
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_masq.ko",
+   "sha256": "8670a736937c44f7361ae1a3a0e7b19795fc53d82e35b18398598a33f8a5e67b",
+   "size": 6012
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_nat.ko",
+   "sha256": "d8a0618d824f046174ce18c4d9ef0defa9e58ffdea4359b541a428c738487240",
+   "size": 5904
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_numgen.ko",
+   "sha256": "c15efe31188b0ab732a2ef9f92e936b3df63a2b2d4ed75a3007b2ac2e06cd9cf",
+   "size": 4748
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_objref.ko",
+   "sha256": "3862bb8d08eb8b4a8a4a8ca44edc1e10223f126616c9df7dcb8f39a60581b6c4",
+   "size": 5628
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_quota.ko",
+   "sha256": "7a71bc3f8a3a71e21ee1dbe78f0b4876685668397bb745d27c36f9b4fe744efa",
+   "size": 5928
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_redir.ko",
+   "sha256": "07c130e77ce09032b8095bf7da342a3c10b309f595db718a286a37a9d5f28afc",
+   "size": 5544
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_reject.ko",
+   "sha256": "6c5e2837b83beeaa8f3b882e360b2effcb030acbee76da9df2cd2fa5d4b34110",
+   "size": 3512
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_reject_inet.ko",
+   "sha256": "77aa57ff8c6f399d8974b821f32b4f22e57727752d4b797b109325bf67800304",
+   "size": 4012
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_reject_ipv4.ko",
+   "sha256": "b525d1210ed111374a6af3e97f68bef64b9479ba0b12140c1e97bc1d9c426e70",
+   "size": 3528
+  },
+  {
+   "path": "lib/modules/5.15.167/nft_reject_ipv6.ko",
+   "sha256": "b93af10f6153884b98a7d1fb676e665a0d8752cccbaca94ae38e2a57d4863c05",
+   "size": 3592
+  },
+  {
+   "path": "lib/modules/5.15.167/ppp_async.ko",
+   "sha256": "3a68535bdc5b65c2806ca9e69f3bc331bd261bd5bdca49cd1b67768ac0779a0c",
+   "size": 12852
+  },
+  {
+   "path": "lib/modules/5.15.167/ppp_generic.ko",
+   "sha256": "d397b669a9b322880eb99cd9322432055f3db785ff7453013aee13af071c06d1",
+   "size": 41896
+  },
+  {
+   "path": "lib/modules/5.15.167/pppoe.ko",
+   "sha256": "adece3a3232cccfda3ff863ff640c64571a618823b517c4da5c3cfbf78d31948",
+   "size": 17144
+  },
+  {
+   "path": "lib/modules/5.15.167/pppox.ko",
+   "sha256": "ebe687e2056c42750861033622c7eea3f9f6ddac78dd717f45e6634cb3aa1c3f",
+   "size": 4484
+  },
+  {
+   "path": "lib/modules/5.15.167/sha512-arm.ko",
+   "sha256": "f43ff1b15beb13fbc12fad6aa5962272140c81af2fa9fa774fdf27c9107f0eaf",
+   "size": 15432
+  },
+  {
+   "path": "lib/modules/5.15.167/slhc.ko",
+   "sha256": "b8f5e4325bb1098a13be07d7476e85e00821d88046a400432775b021e0bbd0bd",
+   "size": 6932
+  },
+  {
+   "path": "lib/modules/5.15.167/xhci-hcd.ko",
+   "sha256": "3eff6a06d8c1f37768ca63ad665280cf6ada548dd158bfaabe5a35ba3c7ebae8",
+   "size": 149340
+  },
+  {
+   "path": "lib/modules/5.15.167/xhci-pci.ko",
+   "sha256": "e4a169e73dd2e782b518d00c7b2e0cd3bef0a67a3fee8de52780972f1a14ba46",
+   "size": 8312
+  },
+  {
+   "path": "lib/modules/5.15.167/xhci-plat-hcd.ko",
+   "sha256": "7f9b9053c906619c62235d26d0bac5362216597f197f5a78ffadb938838b2cd6",
+   "size": 10980
+  },
+  {
+   "path": "lib/netifd/dhcp.script",
+   "sha256": "4e0402b1b2da6e9e35f7b43c63a2b197283ee7b75701660924b41901419f9870",
+   "size": 3145
+  },
+  {
+   "path": "lib/netifd/dhcpv6.script",
+   "sha256": "8b07e2b560b22200c6cee8ec8e998878cc3a17ad9b822eb5b3ec2aa8458d6a26",
+   "size": 7133
+  },
+  {
+   "path": "lib/netifd/hostapd.sh",
+   "sha256": "3d8ddd69e00a3dcb384acceb843b9c2bdfb2ab73d6a9fae8eb8fa53ffff925dd",
+   "size": 50035
+  },
+  {
+   "path": "lib/netifd/netifd-proto.sh",
+   "sha256": "4a24e3747ba13831a13464d539b652fbf852fc446484cebf2eaa029216aabd64",
+   "size": 9760
+  },
+  {
+   "path": "lib/netifd/netifd-wireless.sh",
+   "sha256": "d3c4c956f1581603ae41b59c99740cf1d9063e6b4fab47b8fa2ebbfe6ff45061",
+   "size": 7994
+  },
+  {
+   "path": "lib/netifd/ppp-up",
+   "sha256": "db55b4544043a84312c8b23c4ccb279601dca626422e6cd0eb92839cfb7222d1",
+   "size": 551
+  },
+  {
+   "path": "lib/netifd/ppp6-up",
+   "sha256": "a65e67725946ef4b5d6a11c90fdff05db7e6a48a97838ea48950d3fd8b599af9",
+   "size": 833
+  },
+  {
+   "path": "lib/netifd/proto/dhcp.sh",
+   "sha256": "81d44feab5d4304bd1e94370bb64c36c51bbf5537ec6be56d8cc2998d48ddc8b",
+   "size": 2875
+  },
+  {
+   "path": "lib/netifd/proto/dhcpv6.sh",
+   "sha256": "aeca198f8c44144656c309d4821f01dc6cb8f951c4829e4f025e0c3bdc9661f3",
+   "size": 5170
+  },
+  {
+   "path": "lib/netifd/proto/ppp.sh",
+   "sha256": "24e148cdf40bb7f840decd95e3a18c62f209b8015f03bdeba5e04f0d026802d2",
+   "size": 7625
+  },
+  {
+   "path": "lib/netifd/utils.sh",
+   "sha256": "994b0dcc610bb42f7b232f0001b4e28bb0598ce45beb3b0dc78f9335b7ca5cc5",
+   "size": 761
+  },
+  {
+   "path": "lib/netifd/wireless/mac80211.sh",
+   "sha256": "fe558393640d5b1061ba1be6c56b3e21847b7d4b5afadfb6a24956550ce061e8",
+   "size": 30358
+  },
+  {
+   "path": "lib/network/config.sh",
+   "sha256": "934f8b77f34b43ab43a890dee59e25a4465bd7ac89a07719652ec1f402667285",
+   "size": 1480
+  },
+  {
+   "path": "lib/preinit/05_set_iface_mac_ipq40xx.sh",
+   "sha256": "3d56a9f04a38e4b64bed8ad2e7822b2a898ce2fba22f5cb854a06441426fd86f",
+   "size": 1546
+  },
+  {
+   "path": "lib/preinit/10_indicate_preinit",
+   "sha256": "b6328beeffa57b525363ab050e58f610e88bdd5cc2587cf384cf17dc65aa6c20",
+   "size": 4153
+  },
+  {
+   "path": "lib/preinit/30_failsafe_wait",
+   "sha256": "85f5abdfa0a09203357c01826f22ca8fe268dfe7672747767bd70afed7b052b4",
+   "size": 2769
+  },
+  {
+   "path": "lib/preinit/80_mount_root",
+   "sha256": "f8c4b3ca45e5202b636d179099044e2983a262c814f5d57d451a5847d165c5fd",
+   "size": 923
+  },
+  {
+   "path": "lib/preinit/81_urandom_seed",
+   "sha256": "b399c9ba540286ead6024cf6223d37212efe0a6979f157737279f8be58278132",
+   "size": 691
+  },
+  {
+   "path": "lib/uboot-envtools.sh",
+   "sha256": "6346c474c67d21d859b2847f1300701bec693672381057b2b846b2219d77ba57",
+   "size": 1087
+  },
+  {
+   "path": "lib/upgrade/common.sh",
+   "sha256": "c33b304881f13b55684e41d852835f885798fe752a1c075c6b9588b6174af16d",
+   "size": 7275
+  },
+  {
+   "path": "lib/upgrade/dualboot_datachk.sh",
+   "sha256": "6f1932af5f6854e9a60995a9f557475a6f6797e144cc1923a5339e15b23dd4cf",
+   "size": 4251
+  },
+  {
+   "path": "lib/upgrade/emmc.sh",
+   "sha256": "de14e39899489bfdc10ce5d923465191a577f26c4c28834d1e47050697bd0860",
+   "size": 2594
+  },
+  {
+   "path": "lib/upgrade/fwtool.sh",
+   "sha256": "f23a709e142752887e7982a9783a9f6861fb763c642d3cf3121200f06ad1c974",
+   "size": 2706
+  },
+  {
+   "path": "lib/upgrade/linksys.sh",
+   "sha256": "afb06360c26ab45571b4e520600b46930970b4d21d0a7bad25558014a412d643",
+   "size": 2642
+  },
+  {
+   "path": "lib/upgrade/nand.sh",
+   "sha256": "150eb40ac1ae56ffe1d4fcb512a8e9c8a67e5d76c3bc56fb176832aeeda4e7c5",
+   "size": 13120
+  },
+  {
+   "path": "lib/upgrade/netgear.sh",
+   "sha256": "3446f34cf6bca2453e9b8f75f6e55553f914d8634166ca4b07672834ba517bf5",
+   "size": 1948
+  },
+  {
+   "path": "lib/upgrade/platform.sh",
+   "sha256": "bc6b5a709a47d9e9d551e5637589ab0b90f4f72dbaee99bb269ac48aa96071e5",
+   "size": 5038
+  },
+  {
+   "path": "lib/upgrade/sony.sh",
+   "sha256": "881010f3268ae96aab38a1edb695045396156f36f5ecfa8871828759f390cd39",
+   "size": 2765
+  },
+  {
+   "path": "lib/upgrade/stage2",
+   "sha256": "c494d3cc230b30da3f5b44f6d5d97f2e05d5a4abb87259111375df69fb2c668c",
+   "size": 4167
+  },
+  {
+   "path": "lib/wifi/mac80211.sh",
+   "sha256": "ba7e858f826de0270e931b4f892ea56603e0c804cffea378162e141637ab4001",
+   "size": 4145
+  },
+  {
+   "path": "sbin/askfirst",
+   "sha256": "05b4321edc92d8a71f8d62f48d51b0804e6905e65720a6414ebe6f647e089ed7",
+   "size": 4098
+  },
+  {
+   "path": "sbin/fw4",
+   "sha256": "607e0e3153d5205d7fa12382bcd1046300a7609783f1db0edc8a00c2c6efc028",
+   "size": 3050
+  },
+  {
+   "path": "sbin/ifup",
+   "sha256": "ba7de0b5df5aeafc74f13d6cb005b873e0400c0525850e1b661f1345c0b5bfd7",
+   "size": 674
+  },
+  {
+   "path": "sbin/init",
+   "sha256": "eec8835a3cd09f7fd4d98cd49d267d51d7eae11a4734fbca71a901be379ca54d",
+   "size": 12489
+  },
+  {
+   "path": "sbin/jffs2reset",
+   "sha256": "6e55748e586f71d4f00f04bbcc846898b4b090d710005f2cdc27ed06bae1003c",
+   "size": 4095
+  },
+  {
+   "path": "sbin/kmodloader",
+   "sha256": "2665f81ee03520b465e701d3bba134ce3b3bf0917aaf338aa3e078b809753504",
+   "size": 16423
+  },
+  {
+   "path": "sbin/logd",
+   "sha256": "ae796d512bf334a78111234fd4cfdc93b06559220700842f0b15786abb13cbe7",
+   "size": 12529
+  },
+  {
+   "path": "sbin/logread",
+   "sha256": "12dbb504bb4b4077900974b1a7fc656342f1a6a262e2227299c59f63d5983ca8",
+   "size": 12293
+  },
+  {
+   "path": "sbin/luci-reload",
+   "sha256": "4702c39922647a41047a5243fcece77fe5486b8f1098c5a073b02a96a691198e",
+   "size": 924
+  },
+  {
+   "path": "sbin/mount_root",
+   "sha256": "b9c0542dd73cb985004b59631a974b16587a4c9da359fc6539d962280e65be6e",
+   "size": 4095
+  },
+  {
+   "path": "sbin/mtd",
+   "sha256": "fceb1b62cb71f94c6f60003e84f9693f3b110cba65871e9a55623f6caea3790c",
+   "size": 20496
+  },
+  {
+   "path": "sbin/netifd",
+   "sha256": "215a37a029cf049bc26dcf01683645f5095d4add6a799033eb07819db8896c50",
+   "size": 165747
+  },
+  {
+   "path": "sbin/procd",
+   "sha256": "77847521001c89ba09e33c4ca71f544a85aa9331ced04ca0e7ed815bb026568a",
+   "size": 79757
+  },
+  {
+   "path": "sbin/rpcd",
+   "sha256": "3a93fded40981ceb432148beca119c851596cbdbd0df551900f3c7a0df2b70b1",
+   "size": 49454
+  },
+  {
+   "path": "sbin/service",
+   "sha256": "0af985e33112a7613bb6b9402413c445085cde4d76131da6088c18fc7c228716",
+   "size": 716
+  },
+  {
+   "path": "sbin/sysupgrade",
+   "sha256": "0aaff56c2130e12b24c8181e865f129c42bdee69571d5c7a307bdcfae73439e3",
+   "size": 10532
+  },
+  {
+   "path": "sbin/ubusd",
+   "sha256": "e8891a55c34880ff0aa03b46de71b37f92f91fa1ecf0288ac6e80396f030c3ea",
+   "size": 24674
+  },
+  {
+   "path": "sbin/uci",
+   "sha256": "4d570ba523b153b15f2adf34178785c69aff33476ddcaa085f0eaf104b3fb2f4",
+   "size": 12295
+  },
+  {
+   "path": "sbin/udevtrigger",
+   "sha256": "40b82e6ff74c5ab914fee38ac41bda99790eec7b57a952e8a924787a71b43d05",
+   "size": 8194
+  },
+  {
+   "path": "sbin/ujail",
+   "sha256": "14ffff9953b76eacf60e5256c496f7b08fb99cd5b6a67bd53c33a988d1da0e9d",
+   "size": 90821
+  },
+  {
+   "path": "sbin/upgraded",
+   "sha256": "5d3ebbf96b3e9abf1e2687a8867ae29b1bb447eb83383668791764efd94a107a",
+   "size": 8201
+  },
+  {
+   "path": "sbin/urngd",
+   "sha256": "608ce845a6c7e501f2746c1756894791918d0f8c66e1d1dc367b3c628af81405",
+   "size": 20479
+  },
+  {
+   "path": "sbin/utrace",
+   "sha256": "1b0d3536afef62e86ed1199f55a70bd8c661a88e1ff89a218df2a1183514812c",
+   "size": 20482
+  },
+  {
+   "path": "sbin/validate_data",
+   "sha256": "7e57f1e40d919107f8b5c0f94a22d48807092df21031bea01f86de35daf14afa",
+   "size": 8191
+  },
+  {
+   "path": "sbin/wifi",
+   "sha256": "3496b99d6e0267494e3e6932158a20a3b5ae403c2a4f5d7923d98d0d1b886f42",
+   "size": 5331
+  },
+  {
+   "path": "usr/bin/fwtool",
+   "sha256": "40d4a1f2ee72b33d2e33eebd9dd2940d174b67b1534f08eb8149a2c8143fca93",
+   "size": 8200
+  },
+  {
+   "path": "usr/bin/getrandom",
+   "sha256": "398a786c7c6ae87f531612241b927d19b54957c92bc82cb13776a1d9049e64eb",
+   "size": 4095
+  },
+  {
+   "path": "usr/bin/iwinfo",
+   "sha256": "6da81f1898776bb3f6ce05c85380259a8303b1a886b74b259abbd53e2fb97b6d",
+   "size": 16906
+  },
+  {
+   "path": "usr/bin/jshn",
+   "sha256": "9dc5b91e6e1879d25c09f654f051612ecc50f6297c6daecc54b2b980bb2498fe",
+   "size": 12295
+  },
+  {
+   "path": "usr/bin/jsonfilter",
+   "sha256": "a5013a6518c9806aea1e94d241c17fe7af51b29aa6079317d1fb7e6deeae719d",
+   "size": 20579
+  },
+  {
+   "path": "usr/bin/luci-bwc",
+   "sha256": "afd016342b49cd0b85b6f0bfd110213563f8830673abaf9299b8c169d0bbbb79",
+   "size": 12297
+  },
+  {
+   "path": "usr/bin/ucode",
+   "sha256": "538b4839cc6ba98820858ee029b6003b9345b0ce3a55c0316af229708cec5044",
+   "size": 16383
+  },
+  {
+   "path": "usr/bin/usign",
+   "sha256": "d7cc3418e2eb8773c23a1bac7786a3f9815db4e35b3a51bfc4e4af3f80e31afd",
+   "size": 20479
+  },
+  {
+   "path": "usr/lib/dnsmasq/dhcp-script.sh",
+   "sha256": "669fda716fa2330bb01c3d284e215e6696dbdb89bce34a51391471f8b82ab61a",
+   "size": 1003
+  },
+  {
+   "path": "usr/lib/libiwinfo.so.20230701",
+   "sha256": "0db5074496472ec0df9f46f143abf6968a3b179f57d70183f5b6bfdcbb266e6c",
+   "size": 53281
+  },
+  {
+   "path": "usr/lib/libjansson.so.4.14.0",
+   "sha256": "60291a73aaf8dbbbdcc5adca8c5b1b4b4751cdf6229e48b549d75e84160a924a",
+   "size": 40988
+  },
+  {
+   "path": "usr/lib/libjson-c.so.5.2.0",
+   "sha256": "234e673c38891c7cc3be97d50cf570f7144ef75fc1161162964ddf8bbda9bdd7",
+   "size": 49182
+  },
+  {
+   "path": "usr/lib/liblucihttp.so.0.1",
+   "sha256": "298eaa6223a131c6180c5101e49af33b98de82e8977b02739ae7929caf2134d8",
+   "size": 16386
+  },
+  {
+   "path": "usr/lib/libmbedcrypto.so.2.28.9",
+   "sha256": "de8dfa2bdbaf1cdc4abe504199a863285a2f8a8192f179aabfd51b46fdedb144",
+   "size": 278531
+  },
+  {
+   "path": "usr/lib/libmbedtls.so.2.28.9",
+   "sha256": "fc9dac747aa51644e93b5f87bd066c8a8644f713cefadd62f1ad1620f9c1fe7f",
+   "size": 86019
+  },
+  {
+   "path": "usr/lib/libmbedx509.so.2.28.9",
+   "sha256": "a9feeac9dd0445b9101d941e00809e3d24dcbd5c824604d361fd994790cbd7af",
+   "size": 49154
+  },
+  {
+   "path": "usr/lib/libmnl.so.0.2.0",
+   "sha256": "867fdf1371bb0cbbd8f241a42470280c0cb5f1a5df2f0a19f6d325992223d01f",
+   "size": 12290
+  },
+  {
+   "path": "usr/lib/libnftables.so.1.1.0",
+   "sha256": "7d63b4a92639932bd910709d127e271483ca9f78e2e3a47b5d65e60b275292d8",
+   "size": 653811
+  },
+  {
+   "path": "usr/lib/libnftnl.so.11.6.0",
+   "sha256": "8f244ab1dae607250ba979146db438953759f575e58e538eb6211bca1bb92f9c",
+   "size": 141242
+  },
+  {
+   "path": "usr/lib/libnl-tiny.so.1",
+   "sha256": "deb77af4913bb5b52c6a744dd22806e4b1ba5744b891937008c168bc6a26420e",
+   "size": 24938
+  },
+  {
+   "path": "usr/lib/libuclient.so",
+   "sha256": "ae933cbaecf4d951cec06d5951b091852753e8a100072e3b3a378b8ab4a49e39",
+   "size": 16393
+  },
+  {
+   "path": "usr/lib/libucode.so.20230711",
+   "sha256": "f90b85aefe77721eac617c34f48eba6532ff4b783a8d139ae842e68185d098ff",
+   "size": 135443
+  },
+  {
+   "path": "usr/lib/opkg/info/ath10k-firmware-qca4019-ct.control",
+   "sha256": "4fc0ee300cd56beb77e16aebe6053603447f4e245bfda6c43595a049cbddaba6",
+   "size": 548
+  },
+  {
+   "path": "usr/lib/opkg/info/base-files.list",
+   "sha256": "263532d4e3402146603b45953ca997fc95ba38e46631670d0269d640a6db4059",
+   "size": 2415
+  },
+  {
+   "path": "usr/lib/opkg/info/busybox.control",
+   "sha256": "860025455c5c7eefc6dae58a89a2406271b804df37d548b42285f8dcb11ca496",
+   "size": 519
+  },
+  {
+   "path": "usr/lib/opkg/info/busybox.list",
+   "sha256": "678f742e02f01f5165d4b28ffae0a6af881b51262ac0bf8a7d8815834ec693d1",
+   "size": 1678
+  },
+  {
+   "path": "usr/lib/opkg/info/firewall4.control",
+   "sha256": "529c14a66bb2953f6d48220427ccefa7b11ece71e6a655702abfa1b8fd8000fe",
+   "size": 589
+  },
+  {
+   "path": "usr/lib/opkg/info/firewall4.list",
+   "sha256": "fe3e1384da1efa7fefd273c3972c8b401d2a635e43ba1995d7aea5862e47ec64",
+   "size": 798
+  },
+  {
+   "path": "usr/lib/opkg/info/kmod-gpio-button-hotplug.control",
+   "sha256": "29ba66bd8be4910b3bb9a33b7059f6a13d8388d07bb6288f3857a23e379c9f5e",
+   "size": 664
+  },
+  {
+   "path": "usr/lib/opkg/info/kmod-mac80211.control",
+   "sha256": "5c0a88dd97518ec4c7dca08f554fe6fb02dc0874a56082c779d23330010ba7f5",
+   "size": 513
+  },
+  {
+   "path": "usr/lib/opkg/info/kmod-nft-core.list",
+   "sha256": "b9f0253b89ab1382cf2c1bcf7f936874beb5453c01891ed94ec84156ff3235ff",
+   "size": 531
+  },
+  {
+   "path": "usr/lib/opkg/info/kmod-usb-dwc3-qcom.control",
+   "sha256": "1b36df3c9f2b0e7f64b7db47ac325e17ef338ea5c298755ef9c377f8afb76a23",
+   "size": 523
+  },
+  {
+   "path": "usr/lib/opkg/info/libmbedtls12.control",
+   "sha256": "56d8f0c221cefc77c32bb7d4ec09b6053c91aa410205bd46d493a3420efb3439",
+   "size": 525
+  },
+  {
+   "path": "usr/lib/opkg/info/libmnl0.control",
+   "sha256": "cbd815dd2b61c5535f0e0bf35482c3e48f50ec49ce408cf83dc378eb1bced84c",
+   "size": 1392
+  },
+  {
+   "path": "usr/lib/opkg/info/libnftnl11.control",
+   "sha256": "aeca249af479f51bfa1387b0988ef276e0719fcba6d3f37f48c0532c3e9263a0",
+   "size": 522
+  },
+  {
+   "path": "usr/lib/opkg/info/luci-base.list",
+   "sha256": "f9e28f582ddb29a0de0a93c7d362d5df098fbe25f25868e80053169ea88998a7",
+   "size": 2867
+  },
+  {
+   "path": "usr/lib/opkg/info/luci-mod-status.list",
+   "sha256": "badc2c2b090471bed9770bb2ca3b11ea96d0ca49a25251eec2088be3ac82deeb",
+   "size": 1564
+  },
+  {
+   "path": "usr/lib/opkg/info/luci-mod-system.list",
+   "sha256": "7318fda00aa4c6106b0a50b4aa432820f218ddafa5a2f4851296fce1571493b5",
+   "size": 939
+  },
+  {
+   "path": "usr/lib/opkg/info/luci-theme-bootstrap.list",
+   "sha256": "b20973c74dce42411d4aff3806399f073e8c7b896f3b4b5f63fbd98e6f4f4c70",
+   "size": 603
+  },
+  {
+   "path": "usr/lib/opkg/info/odhcpd-ipv6only.control",
+   "sha256": "7a714df0e439b10995d89cc8c26efc5f0d3a63bea0ddafae3f177be3ac922ea1",
+   "size": 803
+  },
+  {
+   "path": "usr/lib/opkg/info/opkg.control",
+   "sha256": "61aac38bbe8cdc98579d42d97f03594b3cdac192638fb159f41fee79fddc5a29",
+   "size": 678
+  },
+  {
+   "path": "usr/lib/opkg/info/ubox.control",
+   "sha256": "46e7e013ed4d15138d0469537f8ec5618c57e45d95137679f7b94d2cddda7e03",
+   "size": 567
+  },
+  {
+   "path": "usr/lib/opkg/info/uhttpd.control",
+   "sha256": "bf82a601cb7cef6722adb49e065c0fb6483441882d5342137df3e7421eea9653",
+   "size": 518
+  },
+  {
+   "path": "usr/lib/opkg/info/urngd.control",
+   "sha256": "7261459d2df00b3e19d3bd5f0eb7c21ee826294ae6e47c5e6670d46a086171a8",
+   "size": 815
+  },
+  {
+   "path": "usr/lib/opkg/info/wpad-basic-mbedtls.control",
+   "sha256": "b193e8ecfc87bdea416fa8ab98fd6304b7151e1fd97c9df5adb535aeda1cb658",
+   "size": 1199
+  },
+  {
+   "path": "usr/lib/opkg/status",
+   "sha256": "bd61557474fd321638d4b58fd6343d691f1f12eb4036ad10208684ecd232d0d4",
+   "size": 35875
+  },
+  {
+   "path": "usr/lib/os-release",
+   "sha256": "d558886dc323b6f293a876af88791ed6589128d97f9e2a3c521f1bd971caeeff",
+   "size": 555
+  },
+  {
+   "path": "usr/lib/pppd/2.4.9/pppoe.so",
+   "sha256": "e906b07666b258cdef739ebc3d3cf1562fffd425613819d9f6d3d608c10875d2",
+   "size": 21138
+  },
+  {
+   "path": "usr/lib/rpcd/file.so",
+   "sha256": "b3ae471310f2e46cdf61d2c8a122af12a69ad5de79bc36b196df792fa38200c9",
+   "size": 16474
+  },
+  {
+   "path": "usr/lib/rpcd/iwinfo.so",
+   "sha256": "a79bafb3ebbfa6545b85c242832557c76e5e4b07c22c779a00935f75c021f3b4",
+   "size": 16486
+  },
+  {
+   "path": "usr/lib/rpcd/luci.so",
+   "sha256": "9e9e54f87d6a19b353c54186fa14f6e403cc2f5cc661708ed2d6e54328a1b58f",
+   "size": 28802
+  },
+  {
+   "path": "usr/lib/rpcd/rrdns.so",
+   "sha256": "69267c7c68ba2ed7281e5efbfc36c93b465bbf6f4daf5049f6adcad081f66031",
+   "size": 8282
+  },
+  {
+   "path": "usr/lib/rpcd/ucode.so",
+   "sha256": "49e45140f330dc992b4510335297a8bf4845adf12020c0e3ff97fab85cdcabc2",
+   "size": 16438
+  },
+  {
+   "path": "usr/lib/ucode/fs.so",
+   "sha256": "7c3a83fce59cab19ecb90e5fed75a0997815d537f8de60ba998c31c235a6b3fa",
+   "size": 20482
+  },
+  {
+   "path": "usr/lib/ucode/html.so",
+   "sha256": "dc4e46591a6d50312605e0a0a7d104b709fb11f5b3e84dde65692f96d4339daf",
+   "size": 73731
+  },
+  {
+   "path": "usr/lib/ucode/luci/core.so",
+   "sha256": "38145d08ab4194e85c5ffa98a21153ee918f81fe8575abcbb61702fb6919e1d7",
+   "size": 16386
+  },
+  {
+   "path": "usr/lib/ucode/lucihttp.so",
+   "sha256": "9618bcb2f793c16c6159e0c7c53087c83629f964308b7e876a4613f795ce2c95",
+   "size": 8194
+  },
+  {
+   "path": "usr/lib/ucode/math.so",
+   "sha256": "070c9e43db5d5663ff14c610d2c2aa592b8be67d89d7271b36a1ecb11d9e24bc",
+   "size": 8194
+  },
+  {
+   "path": "usr/lib/ucode/nl80211.so",
+   "sha256": "55718f687a054a3572c08d121b14d82fa73b03350af1bc197e2e1712b6c3b01f",
+   "size": 49154
+  },
+  {
+   "path": "usr/lib/ucode/rtnl.so",
+   "sha256": "4da4c91646954798371ca29d33960fae8e6822a145d1867f8fa465c6182ddb1e",
+   "size": 69635
+  },
+  {
+   "path": "usr/lib/ucode/ubus.so",
+   "sha256": "3873dabda5bf87e0210e6814ccede33e6bec87c30d4093fec5116ba8680f042c",
+   "size": 28674
+  },
+  {
+   "path": "usr/lib/ucode/uci.so",
+   "sha256": "5584d7272f2b21999c8e6bbeee572fc18d5eedd362d18ae26a3453b9145d2bc5",
+   "size": 16414
+  },
+  {
+   "path": "usr/lib/ucode/uloop.so",
+   "sha256": "b66a1128d41d0e5133ec690182535d42c7741d9fe301fc9bab62c795c30778a3",
+   "size": 16386
+  },
+  {
+   "path": "usr/lib/uhttpd_ubus.so",
+   "sha256": "68af9daa62462388d08e74b604dba752620acd66255924c7d51513a1f1472416",
+   "size": 16426
+  },
+  {
+   "path": "usr/libexec/cgi-io",
+   "sha256": "4f48f55a571cb66dd06054e7fa22f125e857ad69ed97d3a74b6b8acf35e8f964",
+   "size": 16431
+  },
+  {
+   "path": "usr/libexec/luci-peeraddr",
+   "sha256": "a1a26b4cb688e2111ac0d3e9e504e509436582858165f41cf72a974db6f726df",
+   "size": 1365
+  },
+  {
+   "path": "usr/libexec/network/packet-steering.sh",
+   "sha256": "aa4f09ca606a4cf5bd4aafa654d7d8034cecfe3fd54747cd65f59bf9f67a3a98",
+   "size": 1472
+  },
+  {
+   "path": "usr/libexec/opkg-call",
+   "sha256": "d2649f9909af620c10247558a0f22563811152107c1ef79e6c9cf9663e1600e5",
+   "size": 1240
+  },
+  {
+   "path": "usr/libexec/validate_firmware_image",
+   "sha256": "3aa49b4fd448efd7ff19cfc91cc419488d32efec59efee5bf3da39367fe40c91",
+   "size": 1565
+  },
+  {
+   "path": "usr/sbin/dnsmasq",
+   "sha256": "a865dff37d42571e86f56a1047f455498c54de98eef1caa1cf03f8112fc8620e",
+   "size": 245985
+  },
+  {
+   "path": "usr/sbin/dropbear",
+   "sha256": "3bc34e9f4edb616c740850d990be7ce831923ba0e55d46a876ed366807352167",
+   "size": 180747
+  },
+  {
+   "path": "usr/sbin/fw_printenv",
+   "sha256": "e2ba088f50796d3fc524fface67a7c0bb53f1dec6359fb92b5d5728ddfba0fe6",
+   "size": 24875
+  },
+  {
+   "path": "usr/sbin/iw",
+   "sha256": "f7485b7a7e5286cdceda1622fa1b0c70df8e825b891f9374855ccad236e3964c",
+   "size": 104279
+  },
+  {
+   "path": "usr/sbin/nft",
+   "sha256": "fa52660fb423648e08438b6dc1ec25cae63e41fd26789b6e9ccc6882cbd6af61",
+   "size": 12287
+  },
+  {
+   "path": "usr/sbin/odhcp6c",
+   "sha256": "28dbb228e79e6b8e4c90dcc7741a0088133af0fc57754f7477ed74bb3031e8f1",
+   "size": 42023
+  },
+  {
+   "path": "usr/sbin/odhcpd",
+   "sha256": "a6db57662281150d83be9b3c2c34ab4686799d10b3ee21581f60c7cca6195557",
+   "size": 74273
+  },
+  {
+   "path": "usr/sbin/opkg-key",
+   "sha256": "b61e53030d1f8a92d5ba05db47cf380a35c6e4de08ab15bebd94d3037581775f",
+   "size": 1079
+  },
+  {
+   "path": "usr/sbin/pppd",
+   "sha256": "1e9251d7b49652c4b92e61e3a659ee8a2716d15d6698f5f4b1900ee727066f8f",
+   "size": 252707
+  },
+  {
+   "path": "usr/sbin/px5g",
+   "sha256": "066a9ef2f222ac9fcebde3a2caad47820be6844a2043b5c4828bf6232ff7f796",
+   "size": 12287
+  },
+  {
+   "path": "usr/sbin/ubiattach",
+   "sha256": "c403117c6f542c39a92f78c73e1d8f7b8717565e4953719f47593db5642bef22",
+   "size": 16392
+  },
+  {
+   "path": "usr/sbin/ubiblock",
+   "sha256": "df77170b5d062d18393f5234079a875f4dd9c6234333d6a6b2182a3d52f348fe",
+   "size": 12287
+  },
+  {
+   "path": "usr/sbin/ubicrc32",
+   "sha256": "10847cd017207a767f96e5234d2e09e5bcada9b99fdbadfa734296e91ca4e4cc",
+   "size": 8191
+  },
+  {
+   "path": "usr/sbin/ubidetach",
+   "sha256": "cf0a4c330d6f7fff3dd10bb12e3c9b9f9289083695cb8bcfa09b88ec795c679b",
+   "size": 12296
+  },
+  {
+   "path": "usr/sbin/ubiformat",
+   "sha256": "e120c299d5912aa8a2a7936b0a458d9a35593a9faaa46da185eaebbc3b3d7483",
+   "size": 45081
+  },
+  {
+   "path": "usr/sbin/ubimkvol",
+   "sha256": "40805b448581ee19bf56cf5c9ddf6140d1c4e7e188ab49820e8d2f28b1b80b3b",
+   "size": 20501
+  },
+  {
+   "path": "usr/sbin/ubinfo",
+   "sha256": "8218307e78e45747bccaedafaf6f688860b74f793fe217be28bc659fd96d81ec",
+   "size": 20488
+  },
+  {
+   "path": "usr/sbin/ubinize",
+   "sha256": "71b91eab93d137ed3e7bcf9d14a7e1991d6efa2e939e87e80f00fa1662d54441",
+   "size": 24609
+  },
+  {
+   "path": "usr/sbin/ubirename",
+   "sha256": "262e406e12bd44eb95152da0636b8d9d9f1d0283fcd0dcc9521006167fbb8efc",
+   "size": 16383
+  },
+  {
+   "path": "usr/sbin/ubirmvol",
+   "sha256": "929dd350809a6519c0939a120adf4be60ed4949e5753c188f7968a01d4f7ddf9",
+   "size": 16388
+  },
+  {
+   "path": "usr/sbin/ubirsvol",
+   "sha256": "46902a83c9911e8911ab7d9743111ddc3a07b2d56766197352dbd5d8aed449ab",
+   "size": 16412
+  },
+  {
+   "path": "usr/sbin/ubiupdatevol",
+   "sha256": "96386ad4f42b595f6938372d582eb1d2182ded88d0399d6f3f3d382585c59cd0",
+   "size": 16383
+  },
+  {
+   "path": "usr/sbin/uhttpd",
+   "sha256": "881fe1c87bf97e4ed8d4d20adb254d5de30a39a0778738d02b77dddd67fed223",
+   "size": 45438
+  },
+  {
+   "path": "usr/sbin/wpad",
+   "sha256": "80f1713ab5c11dd7d7e54f3d32e599dcd1533701846544995c6f1c723cda286a",
+   "size": 876579
+  },
+  {
+   "path": "usr/share/firewall4/helpers",
+   "sha256": "99c1a87f977bb51c13ec3b981c8f02e57308ef5d5c4b3b0877d50da8f7d1d4fb",
+   "size": 2195
+  },
+  {
+   "path": "usr/share/firewall4/main.uc",
+   "sha256": "b1c8d293b16e6103ee279026fd06fcc5876b4629741080912420fb073b4f9848",
+   "size": 3016
+  },
+  {
+   "path": "usr/share/firewall4/templates/mangle-rule.uc",
+   "sha256": "1f5711f31399c1dee8d84c3faaa2a107ab4c3da50110af26db9cec381a9f9a6a",
+   "size": 4343
+  },
+  {
+   "path": "usr/share/firewall4/templates/redirect.uc",
+   "sha256": "717b87483a076d9ea2f24b3ea891ce32b5eabd87e875c07a5f8f6835057564d3",
+   "size": 4198
+  },
+  {
+   "path": "usr/share/firewall4/templates/rule.uc",
+   "sha256": "de196f335420b4d5bb318f59e63314d8990832f2fbab739d0df49eb93d6190a8",
+   "size": 4874
+  },
+  {
+   "path": "usr/share/firewall4/templates/ruleset.uc",
+   "sha256": "1d41c493ff1b1b3dbf6a08d08aae70b24e1b91774aae311700220524766003d5",
+   "size": 14445
+  },
+  {
+   "path": "usr/share/firewall4/templates/zone-masq.uc",
+   "sha256": "0260f037b1c2ec33389a3764ac63bcb63ddc32751bd3cb65f6a43546d1a9cb8d",
+   "size": 933
+  },
+  {
+   "path": "usr/share/firewall4/templates/zone-match.uc",
+   "sha256": "8bd891b14a94b6b32c5373d9caa467e54880d722683bdf7d84fb173c1fb0bacb",
+   "size": 856
+  },
+  {
+   "path": "usr/share/firewall4/templates/zone-notrack.uc",
+   "sha256": "7678213f9be65832e405de34ae116e6898df74d653c976a03e81ecc8b5751e54",
+   "size": 864
+  },
+  {
+   "path": "usr/share/firewall4/templates/zone-verdict.uc",
+   "sha256": "064d8626db5ce9143075bbc4544ef17f35d8ffe7a40a3798054fdec3210b5c62",
+   "size": 594
+  },
+  {
+   "path": "usr/share/hostap/common.uc",
+   "sha256": "c8832d5bc6f4bb11b1c3047a3a944adf8a33ef547560164df1fd3cadf018a298",
+   "size": 8246
+  },
+  {
+   "path": "usr/share/hostap/hostapd.uc",
+   "sha256": "2381f95725834a640e1bc8dc3d1dd833f76fdc87c7358fc7531566d1f193072f",
+   "size": 18192
+  },
+  {
+   "path": "usr/share/hostap/wdev.uc",
+   "sha256": "3753dffc1024384f8d65954ed410283e5f49fa88737d1eb26c910f21d5b78cb5",
+   "size": 4222
+  },
+  {
+   "path": "usr/share/hostap/wpa_supplicant.uc",
+   "sha256": "94a6735e85ebc1d49984587cf99901de21417b39fe54e7af88b78e3008b17543",
+   "size": 7091
+  },
+  {
+   "path": "usr/share/libiwinfo/devices.txt",
+   "sha256": "47967ab8a4d5616fcd3486bbe14de0344f404b8a631f8d0c87a01e35e157c436",
+   "size": 17016
+  },
+  {
+   "path": "usr/share/libubox/jshn.sh",
+   "sha256": "d392055502cf3bf74d4a733b454ca0beff9374e167732a0b831df96413beafb8",
+   "size": 6018
+  },
+  {
+   "path": "usr/share/luci/menu.d/luci-app-firewall.json",
+   "sha256": "6af5ecc3f9243900a55cca5b8625656e3f8d6318b512121652617ab8d61bdd38",
+   "size": 1241
+  },
+  {
+   "path": "usr/share/luci/menu.d/luci-base.json",
+   "sha256": "8490166253a477e5755c053d6eb76b025c3d6f89c0016b41b6d54de8e2237faa",
+   "size": 2557
+  },
+  {
+   "path": "usr/share/luci/menu.d/luci-mod-network.json",
+   "sha256": "d5370e0b0b9fb68955717392a92d34ebf793bc79945195098a6a9458ca1453f3",
+   "size": 1566
+  },
+  {
+   "path": "usr/share/luci/menu.d/luci-mod-status.json",
+   "sha256": "74a62cfb2698313dcef1389acfa701f14348e0c663787762af6054482f7597d8",
+   "size": 2922
+  },
+  {
+   "path": "usr/share/luci/menu.d/luci-mod-system.json",
+   "sha256": "2e54793de36cbfa33a8e390177294e2fd45b40ec0b30ddde5c661230bc16f5c3",
+   "size": 2605
+  },
+  {
+   "path": "usr/share/nftables.d/README",
+   "sha256": "8e1a0f17950d8ac4f3bdcc33e71a30990aa4c74a3428c18efd07dfbc7c5becf8",
+   "size": 991
+  },
+  {
+   "path": "usr/share/rpcd/acl.d/luci-app-opkg.json",
+   "sha256": "823329c1779b8c2e3d2a6b77ccdfc1e3e1951408ea3f1ddc1586c688824c30e4",
+   "size": 774
+  },
+  {
+   "path": "usr/share/rpcd/acl.d/luci-base.json",
+   "sha256": "45ccf7f76afde26960fd30349150e30635fe2e4e7491126dd90c49099812e6db",
+   "size": 946
+  },
+  {
+   "path": "usr/share/rpcd/acl.d/luci-mod-network.json",
+   "sha256": "ffb886d77757ca28d0b438e8eaf58d1c10c646b6fb40a1042ba5ac058ff96879",
+   "size": 1886
+  },
+  {
+   "path": "usr/share/rpcd/acl.d/luci-mod-status-index.json",
+   "sha256": "a12d7cd0e7b3fe47096ce093165b6ba7f71191d9b9986631cb4e88937ef66709",
+   "size": 1463
+  },
+  {
+   "path": "usr/share/rpcd/acl.d/luci-mod-status.json",
+   "sha256": "544cf39945c983d380db2ae42bccb74421a4fd583adbd23be9527b2a56e40ff9",
+   "size": 2072
+  },
+  {
+   "path": "usr/share/rpcd/acl.d/luci-mod-system.json",
+   "sha256": "65ff69d2164ac6d817ccd062066fa9c4611185574059f8b54a5d818351fb8cea",
+   "size": 4441
+  },
+  {
+   "path": "usr/share/rpcd/ucode/luci",
+   "sha256": "3e4ba37cf3c04336aab281ce7a26645323fd2862cfbc164a5d031fb0fd834591",
+   "size": 14056
+  },
+  {
+   "path": "usr/share/ucode/fw4.uc",
+   "sha256": "dc63c82c0db351aa5d80178e6fc3f1928ea6ddb4c4336354598dce353dfeae20",
+   "size": 79301
+  },
+  {
+   "path": "usr/share/ucode/luci/controller/admin/index.uc",
+   "sha256": "7d7a5dc3e694ad232e4e0f3d01db17c2f5502338aa8c4fc44fa714b0b1147620",
+   "size": 4033
+  },
+  {
+   "path": "usr/share/ucode/luci/controller/admin/uci.uc",
+   "sha256": "ac75cfef7d74f87ed7f957778004a7bf486c76df699398c215795b4947e0c93e",
+   "size": 3304
+  },
+  {
+   "path": "usr/share/ucode/luci/dispatcher.uc",
+   "sha256": "25d68f743b5bef73d78c7f77bc171f9fe00a51cbdcc66e14f5976746c6591965",
+   "size": 21964
+  },
+  {
+   "path": "usr/share/ucode/luci/http.uc",
+   "sha256": "68f8a7dffc7bccdfe98956cb3b6e0e087592c86049a2b83d061e5be3585fa5fa",
+   "size": 13202
+  },
+  {
+   "path": "usr/share/ucode/luci/runtime.uc",
+   "sha256": "a4d1b7f166874692e1f182ce08d46dc925261c726dc589e106df0618c662927c",
+   "size": 4514
+  },
+  {
+   "path": "usr/share/ucode/luci/sys.uc",
+   "sha256": "e662affce0d33134238ca48e86e0b09b8f3ac9df52ad2fc2b3cc29a0748c2a16",
+   "size": 3368
+  },
+  {
+   "path": "usr/share/ucode/luci/template/admin_status/index.ut",
+   "sha256": "695287785f8bc8850120b6ad456f7d8a1aff27bf884da035ca1fb81aeb459f92",
+   "size": 1688
+  },
+  {
+   "path": "usr/share/ucode/luci/template/csrftoken.ut",
+   "sha256": "a2f223208d9ff2c3e1bfa808f11d74636028b4902973afb5b7f336328f7e2160",
+   "size": 603
+  },
+  {
+   "path": "usr/share/ucode/luci/template/error500.ut",
+   "sha256": "eaf2db4d399557016aa573d1e56c011634ff2aa9ccdfbedfab4442fec79b8d88",
+   "size": 1143
+  },
+  {
+   "path": "usr/share/ucode/luci/template/footer.ut",
+   "sha256": "9121ccd2495740ef2b916d158a3ec45af29057093fa882546261359f9a8ea99f",
+   "size": 1317
+  },
+  {
+   "path": "usr/share/ucode/luci/template/header.ut",
+   "sha256": "395745cc0be2e4bc9d8122502dfb52127b05fb0c28187048ac259398ea10d75b",
+   "size": 1185
+  },
+  {
+   "path": "usr/share/ucode/luci/template/sysauth.ut",
+   "sha256": "c066e4c3c1d3ed5cf5826c6f2490b0bdf84dfbbdefc298a0c85cccfa2639f327",
+   "size": 2225
+  },
+  {
+   "path": "usr/share/ucode/luci/template/themes/bootstrap/footer.ut",
+   "sha256": "572507dec48daf4179670151e8b75a1c3307a2c6deb8e91e828cdde292e2ebae",
+   "size": 694
+  },
+  {
+   "path": "usr/share/ucode/luci/template/themes/bootstrap/header.ut",
+   "sha256": "8d21e9ab68e482bcf1f2a327bd9d6399428b61c697e85cc865e11abb7954c6da",
+   "size": 3626
+  },
+  {
+   "path": "usr/share/ucode/luci/template/themes/bootstrap/sysauth.ut",
+   "sha256": "2a3ed37555cdeeb1c247666e83e46ca0fd56886ee741ef64d6dd8dfce9eebcb7",
+   "size": 1368
+  },
+  {
+   "path": "usr/share/ucode/luci/zoneinfo.uc",
+   "sha256": "9273102630b2b5ae4088224833823c334eae6d4c03f3219fa94cc59fe0025bd6",
+   "size": 15977
+  },
+  {
+   "path": "usr/share/udhcpc/default.script",
+   "sha256": "ef25c434f69211932e9bd2e4f5eed92ba2461a4b4d08e343f390ef08e274bba9",
+   "size": 1348
+  },
+  {
+   "path": "www/cgi-bin/luci",
+   "sha256": "aced6c9b2e621bb6e1dd1bb7d675925e9325ed901f49b1aabb0696a06942dacb",
+   "size": 660
+  },
+  {
+   "path": "www/index.html",
+   "sha256": "0197444ca2a7653a9273254ed699b0581bfaaa5ed9866ca6d2578eb175cd62b4",
+   "size": 838
+  },
+  {
+   "path": "www/luci-static/bootstrap/cascade.css",
+   "sha256": "3882d5b202c3d16fabc4c111a7e646135b8e11a43406648b6b30635f9a5ab64c",
+   "size": 44557
+  },
+  {
+   "path": "www/luci-static/bootstrap/favicon.png",
+   "sha256": "5f13e2b78ebb858fdec02397ceb8dd7d78b5d3c77962a2d7d18ae0cd412054b7",
+   "size": 592
+  },
+  {
+   "path": "www/luci-static/bootstrap/mobile.css",
+   "sha256": "39112bc8d4b81402772f401fd1f522959b4bc1b7ae4bee8fec3993d23e64b2d3",
+   "size": 7228
+  },
+  {
+   "path": "www/luci-static/resources/cbi.js",
+   "sha256": "c82bf9f2950c9be666342df8f76c4257a0d5bc8d130f57981ef922ba5efc800b",
+   "size": 14927
+  },
+  {
+   "path": "www/luci-static/resources/firewall.js",
+   "sha256": "9748b76dc67fce52864ec825c3e72359be33ffac4ebff39875da2a2ec8186f44",
+   "size": 10109
+  },
+  {
+   "path": "www/luci-static/resources/form.js",
+   "sha256": "78f7a9dbaff3bcdaac123690232b3c733b0bb59aa8201aabbdcd19dc868eef6f",
+   "size": 57420
+  },
+  {
+   "path": "www/luci-static/resources/fs.js",
+   "sha256": "a16640b0c6a98f8aa3c2ea48580ef53edb38e2703e9312bf2974838d15967984",
+   "size": 3721
+  },
+  {
+   "path": "www/luci-static/resources/icons/alias.png",
+   "sha256": "b2d29ba56bd7fcf967894b66682051a6997b8f25ed0b5fefbc7ca7a678198b84",
+   "size": 651
+  },
+  {
+   "path": "www/luci-static/resources/icons/bridge.png",
+   "sha256": "e61eb4cbd2c17ae32eb9d11ec2d350701e79a7ca10f0be821fe2de5b90cda68a",
+   "size": 646
+  },
+  {
+   "path": "www/luci-static/resources/icons/ethernet.png",
+   "sha256": "07bd608f1824622c07505ad8c833ad3b3a473943361cf644f288998bea55664c",
+   "size": 664
+  },
+  {
+   "path": "www/luci-static/resources/icons/loading.gif",
+   "sha256": "69c7e0ae8b2d765c632a9a3916c65fe8c1d19aba802aa274e44ec9252030d43d",
+   "size": 1786
+  },
+  {
+   "path": "www/luci-static/resources/icons/port_up.png",
+   "sha256": "396c52cb9a005b9d37ba484ab6a9074c9a099f95da8f52a18a550bc421a870bf",
+   "size": 561
+  },
+  {
+   "path": "www/luci-static/resources/icons/signal-none.png",
+   "sha256": "27d892086fb51b9a9be181215eacb94fe735a25474148820d90b6b86f82d778c",
+   "size": 624
+  },
+  {
+   "path": "www/luci-static/resources/icons/switch.png",
+   "sha256": "e7b7056206790709bd865e1032821211fe7a91080ebae580b99ebe014eea9dbb",
+   "size": 656
+  },
+  {
+   "path": "www/luci-static/resources/icons/vlan.png",
+   "sha256": "e7b7056206790709bd865e1032821211fe7a91080ebae580b99ebe014eea9dbb",
+   "size": 656
+  },
+  {
+   "path": "www/luci-static/resources/icons/wifi.png",
+   "sha256": "483bdebe4dfc05a74d1247f1ca738a0a0e90242ee7b78c7fa29d1c290e3e34bc",
+   "size": 745
+  },
+  {
+   "path": "www/luci-static/resources/luci.js",
+   "sha256": "daf957bf0f7c5ebc979c2106d2f8ef0755dd9e26362109caadba7fcb722df854",
+   "size": 31142
+  },
+  {
+   "path": "www/luci-static/resources/menu-bootstrap.js",
+   "sha256": "db6f6587b772284442b033423990dd11ba677cc602bd5eabb8d762e97e9edf87",
+   "size": 2234
+  },
+  {
+   "path": "www/luci-static/resources/network.js",
+   "sha256": "b36e9519f913ef547c9c337edd1c0ab5168c1f1513398211f0bb5c39eaf3724c",
+   "size": 49274
+  },
+  {
+   "path": "www/luci-static/resources/promis.min.js",
+   "sha256": "0c2a9cac9e1b022a7727aae91d2920e0e48a95c96a563fa380cf8efa1cc96734",
+   "size": 1650
+  },
+  {
+   "path": "www/luci-static/resources/protocol/464xlat.js",
+   "sha256": "4f447837e435a29846fe958383492bf9f9f489778133ebe87b450982804d2628",
+   "size": 1001
+  },
+  {
+   "path": "www/luci-static/resources/protocol/6in4.js",
+   "sha256": "c31289eda491c5abf40c5a5b7f87ceb4110c12201a85e697511b711f1196c245",
+   "size": 2738
+  },
+  {
+   "path": "www/luci-static/resources/protocol/6rd.js",
+   "sha256": "1ec515b7b8e4029876de28a8824ef8bfd08e6a634b09494d034c38b194dd3556",
+   "size": 1844
+  },
+  {
+   "path": "www/luci-static/resources/protocol/6to4.js",
+   "sha256": "822b308567c7094e1ae92c5f72142043f2dcc9be833cf89a172581614895fcb6",
+   "size": 1140
+  },
+  {
+   "path": "www/luci-static/resources/protocol/dhcp.js",
+   "sha256": "d0bf973f0c351424c1d606330a5384960692582e3c7b2430a88b002af20849df",
+   "size": 1110
+  },
+  {
+   "path": "www/luci-static/resources/protocol/dhcpv6.js",
+   "sha256": "6e9063e24e1fc6e665af858e1c119207b9601ce2fdda8a0b77ba0267fc7c160e",
+   "size": 875
+  },
+  {
+   "path": "www/luci-static/resources/protocol/dslite.js",
+   "sha256": "a24103dfe70e4e60fa30fca6f41cbe778133e7943fcafdbcdcc1e023feb682fc",
+   "size": 1626
+  },
+  {
+   "path": "www/luci-static/resources/protocol/ipip6.js",
+   "sha256": "56b09620ad3006dc85458c638c86ac77ca812015b97a263bbfde60293ddb0595",
+   "size": 1964
+  },
+  {
+   "path": "www/luci-static/resources/protocol/l2tp.js",
+   "sha256": "f4948416318ddca59523de947399fea8f2fef58771200cacd7112d080b0bded7",
+   "size": 1243
+  },
+  {
+   "path": "www/luci-static/resources/protocol/map.js",
+   "sha256": "827bcbf8c14c5568c4b45bd1c33296c87dffa629394eb4d392d20fce81b7aee2",
+   "size": 2455
+  },
+  {
+   "path": "www/luci-static/resources/protocol/ppp.js",
+   "sha256": "c1946dab2cac4c60f674fc96ae05a0247d6eb1660ba607d839247ae9964e0b4c",
+   "size": 3472
+  },
+  {
+   "path": "www/luci-static/resources/protocol/pppoa.js",
+   "sha256": "0e81463b8c9796468b45ea8a37ddaaaa99fd4c314ba75cc95469b0cf3aba8311",
+   "size": 3170
+  },
+  {
+   "path": "www/luci-static/resources/protocol/pppoe.js",
+   "sha256": "94706ef5e790a78ec0c0f83666868721bd97611ca9a3e5f300f06046177c09de",
+   "size": 2945
+  },
+  {
+   "path": "www/luci-static/resources/protocol/pptp.js",
+   "sha256": "5c3efeb0929a34edc7df2b65cb90086264a55bb632068ffa0d67cf6c2c5f783c",
+   "size": 2785
+  },
+  {
+   "path": "www/luci-static/resources/protocol/static.js",
+   "sha256": "8763ddaf90c5e3bdb4c2912f80c0d25391f83e3d19816bcd22180ab6c00d0a7d",
+   "size": 5227
+  },
+  {
+   "path": "www/luci-static/resources/rpc.js",
+   "sha256": "7b4e2d2b3c17ed5e7c7e3410ebffeea9f88ae72441f5831a660a160fa9f3b876",
+   "size": 4102
+  },
+  {
+   "path": "www/luci-static/resources/svg/bandwidth.svg",
+   "sha256": "428952de7ccc917962976e986c592286a3007ede906c24737294b825d1b49bc8",
+   "size": 1065
+  },
+  {
+   "path": "www/luci-static/resources/svg/channel_analysis.svg",
+   "sha256": "60af494f0ccb0a91090809abbf50e4f4f2c8363676189a96a0b14fd0d4eaed48",
+   "size": 1677
+  },
+  {
+   "path": "www/luci-static/resources/svg/connections.svg",
+   "sha256": "4d86cd04ad441e69b4a8cc7a3f981537583a2409067dc1169202b4bf9a2bea30",
+   "size": 1162
+  },
+  {
+   "path": "www/luci-static/resources/svg/load.svg",
+   "sha256": "7ca5af93823d258f1daeef6ebf101c17cc9988617537f3d9d384fc66ca0aee24",
+   "size": 1187
+  },
+  {
+   "path": "www/luci-static/resources/svg/wifirate.svg",
+   "sha256": "b7c402dc75654fdd0265dd633f9cf1812e25c0b647111a059d9844f8b0d64a5d",
+   "size": 973
+  },
+  {
+   "path": "www/luci-static/resources/svg/wireless.svg",
+   "sha256": "48aae26243051dcf67e6232519c50a068e36db6e4b2b601c913bece854002b17",
+   "size": 1066
+  },
+  {
+   "path": "www/luci-static/resources/tools/firewall.js",
+   "sha256": "22190810ac18cc5ba403117474aaf5e7d2d8c22a7acf94b6f0f26be2cbed18fa",
+   "size": 14520
+  },
+  {
+   "path": "www/luci-static/resources/tools/network.js",
+   "sha256": "04e5f08975752895bdcfef63958e02b0b91d8a3dabd8c2483f106a3b0bb44a0e",
+   "size": 28315
+  },
+  {
+   "path": "www/luci-static/resources/tools/prng.js",
+   "sha256": "08d16f93f36a5c4ac65f87b32f0d3e54b6d3d8fc2ec1607f75bbaae507a63ad7",
+   "size": 1275
+  },
+  {
+   "path": "www/luci-static/resources/tools/views.js",
+   "sha256": "43ba41fd63a2954d9e2eccc38f33461a9639de7908e7f27fc8ec4e19c8c4b2d6",
+   "size": 994
+  },
+  {
+   "path": "www/luci-static/resources/tools/widgets.js",
+   "sha256": "e87686c6edbcedc9b6ce6977b5b89a22ae02233f2fcf5ff690ab3cb09bd0ab39",
+   "size": 14293
+  },
+  {
+   "path": "www/luci-static/resources/uci.js",
+   "sha256": "054104f6734d79d985923e76b58c72dcb0e8e886a3c132245a2d3828917c9791",
+   "size": 8299
+  },
+  {
+   "path": "www/luci-static/resources/ui.js",
+   "sha256": "bb4890ad6b6d8685c0cd6797d9ab2dc9327263b9130693dc41872299cdfc536a",
+   "size": 78042
+  },
+  {
+   "path": "www/luci-static/resources/validation.js",
+   "sha256": "d10efaf94670236701a005d30a17b440a77749e0c562888dde178946b583ac41",
+   "size": 15237
+  },
+  {
+   "path": "www/luci-static/resources/view/bootstrap/sysauth.js",
+   "sha256": "51d6133be37f8abe07701700d8d6f93c94e5bb8c57dc9a94a8d20a62c5c3511b",
+   "size": 643
+  },
+  {
+   "path": "www/luci-static/resources/view/firewall/custom.js",
+   "sha256": "8f17e4e289ac29263d3b5a42e0b81929cd4b2870bd930588e66e3863157fd1a4",
+   "size": 1034
+  },
+  {
+   "path": "www/luci-static/resources/view/firewall/forwards.js",
+   "sha256": "920feef28171ccecc278c5f5e5e71be6bb8433637b9572c7dd9e46b38d497f16",
+   "size": 11835
+  },
+  {
+   "path": "www/luci-static/resources/view/firewall/ipsets.js",
+   "sha256": "d0be4cad4cc4646e2e2effa68eb204eb42efbd931242a5848ca5c27104fa57f8",
+   "size": 5071
+  },
+  {
+   "path": "www/luci-static/resources/view/firewall/rules.js",
+   "sha256": "643a695818a9066d05c36ddd5cbd96224b9a5f886ac87dcd5deab7d77d09b024",
+   "size": 16776
+  },
+  {
+   "path": "www/luci-static/resources/view/firewall/snats.js",
+   "sha256": "f847ee6be7362a115aa0f500e1420aef3243a5860380cb41755dd31c92ebf972",
+   "size": 12221
+  },
+  {
+   "path": "www/luci-static/resources/view/firewall/zones.js",
+   "sha256": "e8b15a0a92d735733164eced498d41bf1fc3bd12a11d942ede0cf3719ef924f8",
+   "size": 13031
+  },
+  {
+   "path": "www/luci-static/resources/view/network/dhcp.js",
+   "sha256": "e9ae1b1d3cc679d9cca2a01fa56dd0c171f8bd3b099a842a28c692905a8c9d76",
+   "size": 34093
+  },
+  {
+   "path": "www/luci-static/resources/view/network/diagnostics.js",
+   "sha256": "30fa52f720b964153f9ae37d60e745ab639a2094b217b1278128dda64798ba4d",
+   "size": 4362
+  },
+  {
+   "path": "www/luci-static/resources/view/network/interfaces.js",
+   "sha256": "d9dcc0d1473e46bae96fc855c7feae27f140e9f4892fd6c3b5578dd74acf2e91",
+   "size": 51730
+  },
+  {
+   "path": "www/luci-static/resources/view/network/routes.js",
+   "sha256": "08dd2894a013ddef939c1ac9191e7a431742fc6a946367a99f859fb0dc52676d",
+   "size": 7586
+  },
+  {
+   "path": "www/luci-static/resources/view/network/switch.js",
+   "sha256": "f644b03e601445bf00f8893e9d410e973dcba6e256f26439ac9988b6ecc6c1fd",
+   "size": 9031
+  },
+  {
+   "path": "www/luci-static/resources/view/network/wireless.js",
+   "sha256": "6c79181e84d7982e1fffc60495eed53e1430ddcc6a775ff6065e4ef5dca34dc1",
+   "size": 73229
+  },
+  {
+   "path": "www/luci-static/resources/view/opkg.js",
+   "sha256": "3ca529b8f8b6181fec453cef363a432c8f763fc9c07ed33d9aa0f3b6bde15c75",
+   "size": 27795
+  },
+  {
+   "path": "www/luci-static/resources/view/status/bandwidth.js",
+   "sha256": "565ab21e5d54367c424f9cd1f1fa95994e9dd4fdeeb67b4681ecc2140754bc8a",
+   "size": 6997
+  },
+  {
+   "path": "www/luci-static/resources/view/status/channel_analysis.js",
+   "sha256": "e40253e0febfe6df0c91f6cea987363b6f599e41c608d9c31a8166e9814c8cab",
+   "size": 11510
+  },
+  {
+   "path": "www/luci-static/resources/view/status/connections.js",
+   "sha256": "36c3373724890fa3bf664ce86e52e37ed7c170747a74ac722d586748dccce2b1",
+   "size": 9772
+  },
+  {
+   "path": "www/luci-static/resources/view/status/dmesg.js",
+   "sha256": "ecde42ef85ffd61f32aefc6f03f7b62fced8f9677674597a67a339db9de228f2",
+   "size": 1260
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/10_system.js",
+   "sha256": "84b2f3fdd4dd2c3cd2d487e8d6ac0f814de7237a0e8636e473f404abda7a7e18",
+   "size": 1744
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/20_memory.js",
+   "sha256": "6866fd4d1a2b607a34a55cd7efc2a4260d52040aedcd24a7d59deff44844a728",
+   "size": 1377
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/25_storage.js",
+   "sha256": "ecd87b67c0b3be6a318b19c49186bcfcca7cd39a495df7e09f1569048b7f401b",
+   "size": 1725
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/29_ports.js",
+   "sha256": "9de15803faa07ab81f57c6906fd05a9216328c13a219e717f0c77147d388b977",
+   "size": 8754
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/30_network.js",
+   "sha256": "2767c838e72b0b6c5dfdf34695a939db077fb7372684d98d590a41878e14f016",
+   "size": 2625
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/40_dhcp.js",
+   "sha256": "19c4c534949fbc8b78cebbd199605de8cc266b811f99056eb15873d78916205e",
+   "size": 4556
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/50_dsl.js",
+   "sha256": "304f898cb8a8f06bcb56a41cc5cf4edb4c637be7acde007894a2fe125c996a2a",
+   "size": 1162
+  },
+  {
+   "path": "www/luci-static/resources/view/status/include/60_wifi.js",
+   "sha256": "dffffac2a2580c62150513bc11bfbf10d9dfe83dafa99e64d5b40bb5810db3ec",
+   "size": 8909
+  },
+  {
+   "path": "www/luci-static/resources/view/status/index.js",
+   "sha256": "4a0f2449e072f0e60736c217520de3bdb7dbfe0531a928218919dfc621dd15a1",
+   "size": 2117
+  },
+  {
+   "path": "www/luci-static/resources/view/status/iptables.js",
+   "sha256": "d0a16a173124c85bd24cef821c604d43d4b691c08689c23748a9f027a15b86dd",
+   "size": 9656
+  },
+  {
+   "path": "www/luci-static/resources/view/status/load.js",
+   "sha256": "c46d18b8f5485e6638156627dddd1a4703fb8922a49d208aca4ba3c797d326a1",
+   "size": 7008
+  },
+  {
+   "path": "www/luci-static/resources/view/status/nftables.js",
+   "sha256": "f196ac1aa0090c4796fd6e91a890b37c1ca7776409bded7bccd4d8f63ca1f66f",
+   "size": 18067
+  },
+  {
+   "path": "www/luci-static/resources/view/status/processes.js",
+   "sha256": "936c72320ac627d8e193a4bbcbcd90539316d3740cd273669e9e6c1b91e5d6a3",
+   "size": 1840
+  },
+  {
+   "path": "www/luci-static/resources/view/status/routes.js",
+   "sha256": "060ae05e24f46bda2b41e355174de89eda88d14c474cccac3d7134edbd8a0366",
+   "size": 7277
+  },
+  {
+   "path": "www/luci-static/resources/view/status/syslog.js",
+   "sha256": "a4d1f708165e832d4eb02b0178ceb8160babbfb3abf1699342720b3845ddbdac",
+   "size": 1404
+  },
+  {
+   "path": "www/luci-static/resources/view/status/wireless.js",
+   "sha256": "61568a672915b80e8b0231d196cd76380af2e3ae72213a45641e1e432c2eec27",
+   "size": 8564
+  },
+  {
+   "path": "www/luci-static/resources/view/system/crontab.js",
+   "sha256": "44d39dbe6fc25b130fd08aeea875f5eb94a298cbdf716d80f1b875931e31a338",
+   "size": 975
+  },
+  {
+   "path": "www/luci-static/resources/view/system/dropbear.js",
+   "sha256": "eca4b4449a37af4604270bd3419c7e4a3e225f8e9da2c3e5e17b07afff8ad0a7",
+   "size": 1270
+  },
+  {
+   "path": "www/luci-static/resources/view/system/flash.js",
+   "sha256": "387c2b4c7f0ed64cbadf8de14ec359f0fdb2da6f53d30464cd628bf3be7a9ab7",
+   "size": 14334
+  },
+  {
+   "path": "www/luci-static/resources/view/system/led-trigger/heartbeat.js",
+   "sha256": "223d2088b989dd3eeb9a0d265a6e3e7baa8a4cd4d09aad4a01bd01d5d3bd6d2a",
+   "size": 560
+  },
+  {
+   "path": "www/luci-static/resources/view/system/led-trigger/netdev.js",
+   "sha256": "6c479025b92a859f8ffe3e35dc68218d83484675c53001737cba23a1b4d1a179",
+   "size": 655
+  },
+  {
+   "path": "www/luci-static/resources/view/system/led-trigger/timer.js",
+   "sha256": "59498fbb07aa56d90233e423ac8202d88a324f047f638d80f47293991458e0b4",
+   "size": 549
+  },
+  {
+   "path": "www/luci-static/resources/view/system/leds.js",
+   "sha256": "a76a3a5cde7eaf1e0ae4b2789fff73aa5cbd539328dd6273cd49c2c482681389",
+   "size": 2897
+  },
+  {
+   "path": "www/luci-static/resources/view/system/mounts.js",
+   "sha256": "d667a4fc0e58f7a8c3bdd095356a4ab3179c820c69a5348300b2838fb5d82a5c",
+   "size": 11473
+  },
+  {
+   "path": "www/luci-static/resources/view/system/password.js",
+   "sha256": "b2b6ced9438815ac9fec8b837072a54205724cf6cd5e9dda7af773272a88f332",
+   "size": 2671
+  },
+  {
+   "path": "www/luci-static/resources/view/system/reboot.js",
+   "sha256": "37b3951704d0721ccfd094383992ea3b23759824adc564625702bdbf40fcedf1",
+   "size": 1301
+  },
+  {
+   "path": "www/luci-static/resources/view/system/sshkeys.js",
+   "sha256": "bcb840c3c5fae3df470a20233ae195d76dc4b9a88dfa7aa61485c4ac4cf242e8",
+   "size": 6857
+  },
+  {
+   "path": "www/luci-static/resources/view/system/startup.js",
+   "sha256": "79afd9caa911c2ab7f3a813a478653b92e1c8137cfbc2b1976bae9da6a833ebf",
+   "size": 3784
+  },
+  {
+   "path": "www/luci-static/resources/view/system/system.js",
+   "sha256": "4314e15f57b8de64845e511a1b53a7be4fb71c80b92d3d35d56bd7849dea99ba",
+   "size": 7014
+  },
+  {
+   "path": "www/luci-static/resources/view/system/uhttpd.js",
+   "sha256": "7dfd80c12735752ea5e80535eca84436fe2a839052980c67eb980da71e9cc2d6",
+   "size": 640
+  }
+ ],
+ "certs": [],
+ "endpoints": [
+  "0.openwrt.pool.ntp.org",
+  "1.openwrt.pool.ntp.org",
+  "2.openwrt.pool.ntp.org",
+  "3.openwrt.pool.ntp.org",
+  "alert-message.info",
+  "btn.info",
+  "bugs.openwrt.org",
+  "candelatech.com",
+  "cbi-tooltip.info",
+  "ctx.info",
+  "data.local",
+  "datatracker.ietf.org",
+  "dev.openwrt.org",
+  "dhcp.lan",
+  "downloads.openwrt.org",
+  "draghandle.style.top",
+  "dropdown.style.top",
+  "example.com",
+  "example.lan",
+  "example.org",
+  "forum.openwrt.org",
+  "github.com",
+  "gmail.com",
+  "goessner.net",
+  "he.net",
+  "http://goessner.net/articles/jsonpath",
+  "http://wireless.kernel.org/en/users/documentation/hostapd",
+  "http://www.candelatech.com/ath10k-10.4.php",
+  "http://www.example.com/path/to/files",
+  "http://www.iana.org/assignments/protocol-numbers",
+  "http://www.w3.org/1999/xhtml",
+  "http://www.w3.org/2000/svg",
+  "http://www.w3.org/graphics/svg/1.1/dtd/svg11.dtd",
+  "http://www.w3.org/tr/xhtml11/dtd/xhtml11.dtd",
+  "https://bugs.openwrt.org",
+  "https://datatracker.ietf.org/doc/html/rfc2782",
+  "https://dev.openwrt.org/ticket/4108",
+  "https://downloads.openwrt.org/releases/23.05.5/packages/arm_cortex-a7_neon-vfpv4/base",
+  "https://downloads.openwrt.org/releases/23.05.5/packages/arm_cortex-a7_neon-vfpv4/luci",
+  "https://downloads.openwrt.org/releases/23.05.5/packages/arm_cortex-a7_neon-vfpv4/packages",
+  "https://downloads.openwrt.org/releases/23.05.5/packages/arm_cortex-a7_neon-vfpv4/routing",
+  "https://downloads.openwrt.org/releases/23.05.5/packages/arm_cortex-a7_neon-vfpv4/telephony",
+  "https://downloads.openwrt.org/releases/23.05.5/targets/ipq40xx/generic/packages",
+  "https://forum.openwrt.org",
+  "https://github.com/openwrt/luci",
+  "https://github.com/openwrt/openwrt/issues/5066",
+  "https://matt.ucc.asn.au/dropbear/dropbear.html",
+  "https://openwrt.org",
+  "https://openwrt.org/docs/guide-user/troubleshooting",
+  "https://www.rfc-editor.org/rfc/rfc1918",
+  "https://www.rfc-editor.org/rfc/rfc4193",
+  "https://www.rfc-editor.org/rfc/rfc4291",
+  "https://www.rfc-editor.org/rfc/rfc6303",
+  "ihost.netflix.com",
+  "internal.example.com",
+  "ldapserver.example.com",
+  "libssh.org",
+  "mein.io",
+  "midlink.org",
+  "mycompany.local",
+  "openssh.com",
+  "openssl.org",
+  "openwrt.lan",
+  "openwrt.org",
+  "phrozen.org",
+  "private.example.com",
+  "proto.local",
+  "r.top",
+  "rc.local",
+  "rect.top",
+  "rect.top-containerrect.top",
+  "relay.example.com",
+  "router.lan",
+  "router.local",
+  "rowrect.top",
+  "sip.example.com",
+  "tooltipdiv.style.top",
+  "trrect.top",
+  "uk.org",
+  "ul.style.top",
+  "wifi.mycompany.com",
+  "wireless.kernel.org",
+  "www.candelatech.com",
+  "www.example.com",
+  "www.iana.org",
+  "www.openwrt.org",
+  "www.rfc-editor.org",
+  "www.w3.org"
+ ],
+ "cred_templates": [
+  "daemon:set",
+  "dnsmasq:set",
+  "ftp:set",
+  "logd:set",
+  "network:set",
+  "nobody:set",
+  "ntp:set",
+  "root:empty",
+  "ubus:set"
+ ],
+ "sdk_tokens": [
+  "Broadcom",
+  "Marvell",
+  "MediaTek",
+  "OpenWrt",
+  "Qualcomm",
+  "busybox 1.36.1"
+ ],
+ "unpack": {
+  "ok": true,
+  "files": 427
+ }
+}

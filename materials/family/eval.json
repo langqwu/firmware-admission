@@ -1,0 +1,197 @@
+{
+ "corpus": {
+  "firmware": 39,
+  "families": 7
+ },
+ "labels": {
+  "AS01": "ASUS",
+  "AS02": "ASUS",
+  "AS05": "ASUS",
+  "AS07": "ASUS",
+  "DC07": "D-Link_DCS",
+  "DC08": "D-Link_DCS",
+  "DR02": "D-Link_DIR",
+  "DR03": "D-Link_DIR",
+  "DR05": "D-Link_DIR",
+  "DR06": "D-Link_DIR",
+  "DR07": "D-Link_DIR",
+  "NEG01": "OpenWrt",
+  "NEG02": "OpenWrt",
+  "NEG03": "OpenWrt",
+  "NEG04": "OpenWrt",
+  "NEG05": "OpenWrt",
+  "NEG06": "OpenWrt",
+  "NEG07": "OpenWrt",
+  "NEG08": "OpenWrt",
+  "NEG09": "OpenWrt",
+  "NEG10": "OpenWrt",
+  "NEG11": "OpenWrt",
+  "NEG12": "OpenWrt",
+  "NEG13": "OpenWrt",
+  "TD01": "Tenda",
+  "TD02": "Tenda",
+  "TD03": "Tenda",
+  "TD04": "Tenda",
+  "TD05": "Tenda",
+  "TP01": "Tapo",
+  "TP02": "Tapo",
+  "TP03": "Tapo",
+  "TP04": "Tapo",
+  "TP05": "Tapo",
+  "TW01": "TRENDnet_TEW",
+  "TW02": "TRENDnet_TEW",
+  "TW03": "TRENDnet_TEW",
+  "TW04": "TRENDnet_TEW",
+  "TW05": "TRENDnet_TEW"
+ },
+ "full": {
+  "pairs_positive": 94,
+  "pairs_negative": 1232,
+  "confusion": {
+   "confirmed": {
+    "tp": 84,
+    "fp": 4
+   },
+   "likely": {
+    "tp": 0,
+    "fp": 6
+   },
+   "possible": {
+    "tp": 0,
+    "fp": 0
+   }
+  },
+  "precision": {
+   "confirmed": 0.9545454545454546,
+   "likely": 0.0,
+   "possible": null,
+   "any": 0.8936170212765957
+  },
+  "recall": 0.8936170212765957,
+  "predictions": 94,
+  "provenance_coverage": 1.0,
+  "cross_family_fp_rate": 0.008116883116883116
+ },
+ "baselines": {
+  "model_prefix": {
+   "pairs_positive": 94,
+   "pairs_negative": 1232,
+   "confusion": {
+    "confirmed": {
+     "tp": 0,
+     "fp": 0
+    },
+    "likely": {
+     "tp": 54,
+     "fp": 0
+    },
+    "possible": {
+     "tp": 0,
+     "fp": 0
+    }
+   },
+   "precision": {
+    "confirmed": null,
+    "likely": 1.0,
+    "possible": null,
+    "any": 1.0
+   },
+   "recall": 0.574468085106383,
+   "predictions": 54,
+   "provenance_coverage": 0.0,
+   "cross_family_fp_rate": 0.0
+  },
+  "file_hash_only": {
+   "pairs_positive": 94,
+   "pairs_negative": 1232,
+   "confusion": {
+    "confirmed": {
+     "tp": 84,
+     "fp": 4
+    },
+    "likely": {
+     "tp": 0,
+     "fp": 0
+    },
+    "possible": {
+     "tp": 0,
+     "fp": 6
+    }
+   },
+   "precision": {
+    "confirmed": 0.9545454545454546,
+    "likely": null,
+    "possible": 0.0,
+    "any": 0.8936170212765957
+   },
+   "recall": 0.8936170212765957,
+   "predictions": 94,
+   "provenance_coverage": 1.0,
+   "cross_family_fp_rate": 0.008116883116883116
+  },
+  "cert_only": {
+   "pairs_positive": 94,
+   "pairs_negative": 1232,
+   "confusion": {
+    "confirmed": {
+     "tp": 0,
+     "fp": 0
+    },
+    "likely": {
+     "tp": 50,
+     "fp": 6
+    },
+    "possible": {
+     "tp": 0,
+     "fp": 0
+    }
+   },
+   "precision": {
+    "confirmed": null,
+    "likely": 0.8928571428571429,
+    "possible": null,
+    "any": 0.8928571428571429
+   },
+   "recall": 0.5319148936170213,
+   "predictions": 56,
+   "provenance_coverage": 1.0,
+   "cross_family_fp_rate": 0.00487012987012987
+  }
+ },
+ "per_family": {
+  "ASUS": {
+   "anchors": 4,
+   "anchor_member_pairs": 12,
+   "hit_pairs": 12
+  },
+  "D-Link_DCS": {
+   "anchors": 2,
+   "anchor_member_pairs": 2,
+   "hit_pairs": 2
+  },
+  "D-Link_DIR": {
+   "anchors": 5,
+   "anchor_member_pairs": 20,
+   "hit_pairs": 12
+  },
+  "Tenda": {
+   "anchors": 5,
+   "anchor_member_pairs": 20,
+   "hit_pairs": 20
+  },
+  "Tapo": {
+   "anchors": 5,
+   "anchor_member_pairs": 20,
+   "hit_pairs": 20
+  },
+  "TRENDnet_TEW": {
+   "anchors": 5,
+   "anchor_member_pairs": 20,
+   "hit_pairs": 18
+  }
+ },
+ "notes": [
+  "留一验证用锚点自身静态特征作为证据集合；A2 的运行期 evidence.json 单点案例见 impact_A2.json",
+  "每条结论最多取前 20 个候选，被截断的候选不计入召回"
+ ]
+}

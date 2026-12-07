@@ -7,8 +7,10 @@ import pytest
 from src.family import rules
 
 
-def test_file_hash_is_confirmed() -> None:
-    assert rules.level_for_object("file") == "confirmed"
+def test_single_file_is_possible_two_files_are_confirmed() -> None:
+    # 校准：单个共享文件只作线索，≥2 个共享文件才算确认
+    assert rules.level_for_object("file") == "possible"
+    assert rules.level_for_object("file2") == "confirmed"
 
 
 def test_cert_is_likely() -> None:
@@ -42,7 +44,8 @@ def test_endpoint_low_jaccard_rejected() -> None:
 
 def test_best_level_takes_highest_and_none_when_empty() -> None:
     assert rules.best_level(["sdk", "cert"]) == "likely"
-    assert rules.best_level(["sdk", "file"]) == "confirmed"
+    assert rules.best_level(["sdk", "file"]) == "possible"
+    assert rules.best_level(["file", "file2", "cert"]) == "confirmed"
     assert rules.best_level([]) is None
 
 

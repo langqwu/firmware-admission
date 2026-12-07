@@ -38,7 +38,7 @@ def test_leave_one_out_counts(tmp_path: Path) -> None:
     result = ev.evaluate(fdir, labels, index)
     full = result["full"]
     assert full["pairs_positive"] == 2
-    assert full["precision"]["confirmed"] == 1.0
+    assert full["precision"]["any"] == 1.0
     assert full["recall"] == 1.0
     assert full["cross_family_fp_rate"] == 0.0
     assert full["provenance_coverage"] == 1.0

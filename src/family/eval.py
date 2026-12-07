@@ -174,6 +174,8 @@ def evaluate(feature_dir: str | Path, labels: dict[str, str],
     }
     per_family: dict[str, dict[str, Any]] = {}
     for fid, fam in families.items():
+        if fam in NEGATIVE_FAMILIES:
+            continue
         members = [f for f, g in families.items() if g == fam and f != fid]
         if not members:
             continue
@@ -221,11 +223,12 @@ def build_report(result: dict[str, Any], index: dict[str, Any]) -> str:
         "",
         "| 共享物 | 匹配 | 等级 |",
         "|---|---|---|",
-        "| 文件 SHA-256 | 精确相等（同 check_code 命中） | 确认 |",
+        "| 文件 SHA-256（≥2 个共享，同厂商） | 精确相等 | 确认 |",
+        "| 单个共享文件 | 精确相等 | 可能（仅线索） |",
         "| 证书 SPKI | 精确相等 | 很可能 |",
         "| 端点集合 | 共同域名≥2 且 Jaccard≥0.6 | 很可能 |",
         "| 口令模板 | 模板哈希相等 | 很可能 |",
-        "| SDK/组件版本 | 令牌相等 | 可能 |",
+        "| SDK/组件版本 | 只作排查提示，不出结论 | — |",
         "",
         "## 3 留一验证",
         "",

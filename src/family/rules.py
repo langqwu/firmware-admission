@@ -33,7 +33,10 @@ _OBJECT_BY_CATEGORY = {"CRED": "cred", "UNAUTH": "file", "EGRESS": "endpoint"}
 
 # 共享物 → 等级（§4.2）；"确认" 只给文件哈希，且必须能指到具体路径与锚点证据
 _LEVEL_BY_OBJECT = {
-    "file": "confirmed",
+    # 校准（2026-12-07）：实测单文件命中在跨族误报里占绝大多数（同 SDK 打包），
+    # 故单个共享文件只记「可能」（排查线索），≥2 个共享文件（file2）才记「确认」。
+    "file": "possible",
+    "file2": "confirmed",
     "cert": "likely",
     "endpoint": "likely",
     "cred": "likely",

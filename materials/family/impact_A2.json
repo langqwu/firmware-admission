@@ -1,0 +1,112 @@
+{
+ "anchor": "DC08",
+ "anchor_family": "D-Link",
+ "rule_version": 1,
+ "results": [
+  {
+   "firmware_id": "DC07",
+   "family": "D-Link",
+   "model": "DCS-960L",
+   "level": "confirmed",
+   "shared": [
+    {
+     "type": "file",
+     "value": "74a7128f962d89c699562467e0d0d5ee3378c252c507e69433fb612293d7e397",
+     "path": "bin/curl"
+    },
+    {
+     "type": "file",
+     "value": "9ba3a1a93d519881fbe2dabf9b4a273d502065997ff0a8af9da45506b5b59414",
+     "path": "bin/stunnel"
+    },
+    {
+     "type": "file",
+     "value": "edd6373b6ded0696de10448b8ae353b58ae4f448404d8506f01c606943f26f70",
+     "path": "etc/Wireless/RTL8192CD_static.dat"
+    },
+    {
+     "type": "file",
+     "value": "313b2547f2cb1dbca47c94cf114cd5d4ff77af1935d8bee4aef158b96e7a7b33",
+     "path": "etc/Wireless/wscd.conf"
+    },
+    {
+     "type": "file",
+     "value": "ddc59ea6326aff6d460a6973ecf15b6e1200ae540fd858b64d8490a51eed0b66",
+     "path": "etc/asound.conf"
+    },
+    {
+     "type": "file",
+     "value": "cce493f95a1515cebb1fc4f28c8ef4a4711998716f1d49d771c9a05b59679128",
+     "path": "etc/mime.types"
+    },
+    {
+     "type": "file",
+     "value": "6b88bbe56c275889f93a5daf9d0e9bb1d253467febd5806c23c562b89e3a2031",
+     "path": "etc/openssl.cnf"
+    },
+    {
+     "type": "file",
+     "value": "348f2890f9f1a39b895543e0dd0f8d412ae67528b0d315e7948843b0363d743c",
+     "path": "etc/rc.d/init.d/HNAPPushService-0"
+    }
+   ],
+   "evidence_refs": [],
+   "action": "block"
+  },
+  {
+   "firmware_id": "DR02",
+   "family": "D-Link",
+   "model": "DIR-816L",
+   "level": "confirmed",
+   "shared": [
+    {
+     "type": "file",
+     "value": "8d9a725b3f5fd2fde812e4e1c4567530fee8596633db2b62268ea6f2353fb766",
+     "path": "lib/ld-uClibc-0.9.30.3.so"
+    },
+    {
+     "type": "file",
+     "value": "13a4d67547d4d0229cce13f4a264ef6f0ca50b1893d89218529aee12b67763d9",
+     "path": "lib/libcrypt-0.9.30.3.so"
+    },
+    {
+     "type": "file",
+     "value": "08823063efea4d01635fdf7913426cb02dafcef23830b6523a1e26a70d217fd1",
+     "path": "lib/libdl-0.9.30.3.so"
+    },
+    {
+     "type": "file",
+     "value": "5688057f154b9544b211ee2724663dd0ae2105e0fe7bb0e879ec2f91ce87057c",
+     "path": "lib/libgcc_s.so.1"
+    },
+    {
+     "type": "file",
+     "value": "8f1ed8bcaecd760528708e2571fbab3c6281365f8da06e35696cf695d6b8e5e6",
+     "path": "lib/libm-0.9.30.3.so"
+    },
+    {
+     "type": "file",
+     "value": "74e810a94e0ffff50fcda45bffbc5b48f47ff628176b355f763984da6b1e2510",
+     "path": "lib/libnsl-0.9.30.3.so"
+    },
+    {
+     "type": "file",
+     "value": "6b8756660f90b80f56aaee9f345caaecc17d3d49bd1b4903bd49eb60a4c19dab",
+     "path": "lib/libpthread-0.9.30.3.so"
+    },
+    {
+     "type": "file",
+     "value": "2d5ce878170e534c83d263470ac8feaec2edc0cc96dd9e549fe637633e4fed1e",
+     "path": "lib/libresolv-0.9.30.3.so"
+    }
+   ],
+   "evidence_refs": [],
+   "action": "block"
+  }
+ ],
+ "summary": {
+  "confirmed": 2,
+  "likely": 0,
+  "possible": 0
+ }
+}

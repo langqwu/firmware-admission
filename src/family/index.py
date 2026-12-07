@@ -49,6 +49,14 @@ def build_index(features: Iterable[dict[str, Any]]) -> dict[str, Any]:
         if any(t.endswith(":empty") for t in templates):
             creds.setdefault(cred_hash(templates), []).append(fid)
         sdk[fid] = list(fw.get("sdk_tokens", []))
+    # 区分度过滤（IDF 思路）：同一哈希出现的固件数 ≥ max(4, 20% 语料) 时，视为公共组件
+    # （uClibc/libgcc 工具链、Realtek defnodes 网管框架、busybox 等），不作为同族证据。
+    # 计划 §5.5 已把「共享 SDK 导致误报」列为固定误差类别，这里在索引层直接剔除。
+    limit = max(4, int(round(0.2 * len(firmwares))))
+    ubiquitous = {h for h, hits in files.items()
+                  if len({x[0] for x in hits}) >= limit}
+    for h in ubiquitous:
+        del files[h]
     shared_files = sum(1 for v in files.values() if len({x[0] for x in v}) > 1)
     return {
         "version": INDEX_VERSION,
@@ -62,6 +70,7 @@ def build_index(features: Iterable[dict[str, Any]]) -> dict[str, Any]:
             "firmware_count": len(firmwares),
             "file_hash_count": len(files),
             "file_hash_shared": shared_files,
+            "file_hash_ubiquitous_dropped": len(ubiquitous),
             "cert_count": len(certs),
             "family_count": len({f["family"] for f in firmwares}),
         },

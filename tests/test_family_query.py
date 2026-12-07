@@ -24,20 +24,26 @@ def _fw(fid: str, family: str, files=None, certs=None, endpoints=None,
 
 
 FWS = [
-    _fw("A", "DCS", files=[("usr/sbin/httpd", "h1")], certs=[("etc/cert.pem", "s1")],
+    _fw("A", "DCS", files=[("usr/sbin/httpd", "h1"), ("usr/sbin/eventd", "h2")],
+        certs=[("etc/cert.pem", "s1")],
         endpoints=["a.example.com", "b.example.com"], creds=["admin:empty"]),
-    _fw("B", "DCS", files=[("usr/sbin/httpd", "h1")], endpoints=["x.only.com"],
+    _fw("B", "DCS", files=[("usr/sbin/httpd", "h1"), ("usr/sbin/eventd", "h2")],
+        endpoints=["x.only.com"],
         creds=["root:set"], sdk=["other-sdk"]),
     _fw("C", "DIR", certs=[("etc/cert.pem", "s1")], endpoints=["y.only.com"],
         creds=["root:set"], sdk=["other-sdk"]),
     _fw("D", "TEW", endpoints=["a.example.com", "b.example.com", "c.example.com"],
         creds=["root:set"], sdk=["other-sdk"]),
-    _fw("E", "Vigor", endpoints=["z.only.com"], creds=["root:set"],
-        sdk=["busybox 1.19"]),
+    _fw("E", "Vigor", endpoints=["z.only.com"], creds=["root:set"], sdk=["busybox 1.19"]),
 ]
 INDEX = idx_mod.build_index(FWS)
-EVIDENCE = [{"id": "E-A-1", "check_code": "UNAUTH_MGMT_ENDPOINT",
-             "raw_ref": "usr/sbin/httpd@0x22690", "level": "E3", "confidence": 0.3}]
+EVIDENCE = [
+    {"id": "E-A-1", "check_code": "UNAUTH_MGMT_ENDPOINT",
+     "raw_ref": "usr/sbin/httpd@0x22690", "level": "E3", "confidence": 0.3},
+    {"id": "E-A-3", "check_code": "UNAUTH_INFO_DISCLOSURE",
+     "raw_ref": "usr/sbin/eventd:12", "level": "E3", "confidence": 0.3},
+]
+ONE_EVIDENCE = EVIDENCE[:1]
 
 
 def test_levels_and_provenance() -> None:
@@ -48,7 +54,7 @@ def test_levels_and_provenance() -> None:
     assert "E-A-1" in got["B"]["evidence_refs"]
     assert got["C"]["level"] == "likely"
     assert got["D"]["level"] == "likely"
-    assert got["E"]["level"] == "possible"
+    assert "E" not in got  # SDK 令牌不单独出结论
 
 
 def test_self_excluded_and_actions_mapped() -> None:
@@ -57,8 +63,23 @@ def test_self_excluded_and_actions_mapped() -> None:
     by_level = {r["level"]: r["action"] for r in out["results"]}
     assert by_level["confirmed"] == "block"
     assert by_level["likely"] == "monitor"
-    assert by_level["possible"] == "upgrade"
-    assert out["summary"] == {"confirmed": 1, "likely": 2, "possible": 1}
+    assert out["summary"] == {"confirmed": 1, "likely": 2, "possible": 0}
+
+
+def test_single_shared_file_is_only_possible() -> None:
+    fws = [_fw("P1", "FamX", files=[("bin/a", "only-one")], creds=["u1:empty"]),
+           _fw("P2", "FamX", files=[("bin/a", "only-one")], creds=["u2:empty"])]
+    idx = idx_mod.build_index(fws)
+    out = q.impact(fws[0], [], idx)
+    assert out["results"][0]["level"] == "possible"
+
+
+def test_single_shared_file_is_only_possible() -> None:
+    fws = [_fw("P1", "FamX", files=[("bin/a", "only-one")], creds=["u1:empty"]),
+           _fw("P2", "FamX", files=[("bin/a", "only-one")], creds=["u2:empty"])]
+    idx = idx_mod.build_index(fws)
+    out = q.impact(fws[0], [], idx)
+    assert out["results"][0]["level"] == "possible"
 
 
 def test_top_limit_applied() -> None:
@@ -72,14 +93,17 @@ def test_raw_ref_parsing() -> None:
     assert q.path_from_raw_ref("/usr/sbin/eventd@0x22690") == "usr/sbin/eventd"
 
 
-def test_unresolvable_raw_ref_yields_no_confirmed() -> None:
+def test_raw_ref_only_affects_provenance() -> None:
+    """raw_ref 指错路径不影响指纹匹配，只影响出处标注。"""
     ev = [{"id": "E-A-2", "check_code": "UNAUTH_MGMT_ENDPOINT",
            "raw_ref": "missing/binary@0x10"}]
     out = q.impact(FWS[0], ev, INDEX)
-    assert all(r["level"] != "confirmed" for r in out["results"])
+    best = out["results"][0]
+    assert best["firmware_id"] == "B" and best["level"] == "confirmed"
+    assert best["evidence_refs"] == []
 
 
 def test_index_stats_and_cred_hash_stability() -> None:
     assert INDEX["stats"]["firmware_count"] == 5
-    assert INDEX["stats"]["file_hash_shared"] == 1
+    assert INDEX["stats"]["file_hash_shared"] == 2
     assert idx_mod.cred_hash(["a:set", "b:empty"]) == idx_mod.cred_hash(["b:empty", "a:set"])
