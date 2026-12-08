@@ -1,0 +1,6 @@
+# MaaS 证据语义仲裁配置。API Key 只能从环境变量或仓库外 env 文件读取。
+model: deepseek-v4.1-flash-1017
+base_url: https://api.modelarts-maas.com/openai/v1
+prompt_version: evidence-audit-v1
+timeout_s: 30
+max_retries: 1

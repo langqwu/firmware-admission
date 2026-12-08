@@ -1,0 +1,80 @@
+{
+  "schema": "firmware-admission.outcomes/1",
+  "firmware_id": "R3",
+  "run_id": "R3-negative-preflight",
+  "generated_at": "2026-12-08T18:20:00+08:00",
+  "checks": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供 --base-url"
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供目标主机"
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供 --rootfs"
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供受控 WAN 的 flows 与采集元数据"
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供受控 WAN 的 flows 与采集元数据"
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供受控 WAN 的 flows 与采集元数据"
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供 --base-url"
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供 --base-url"
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供 --base-url"
+    }
+  }
+}

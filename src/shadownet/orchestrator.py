@@ -16,7 +16,9 @@ from pathlib import Path
 from typing import Any, Sequence
 
 from src.config import ANCHORS_PATH, load_yaml
+from src.ai_review import apply_ai_reviews, load_review_results
 from src.exposure import assess_exposure, load_checks
+from src.outcomes import ProbeOutcome, load_outcomes
 from src.policy import build_policy, endpoints_from_evidence
 from src.report import build_report, decision_from_exposure, render_markdown
 from src.schema import Evidence, Firmware
@@ -56,6 +58,8 @@ class RunOptions:
     replay_rounds: int = 3
     tap: str | None = None
     static_evidence: Sequence[Path] | Path | None = None
+    outcomes_path: Path | None = None
+    ai_reviews_path: Path | None = None
     out_root: Path = DEFAULT_OUT_ROOT
     pcap_root: Path = DEFAULT_PCAP_ROOT
 
@@ -239,18 +243,59 @@ def _collect(
     for item in static_paths or []:
         static_evidence.extend(_load_static(Path(item)))
     evidence = static_evidence + runtime_evidence
+    if options.ai_reviews_path:
+        reviews = load_review_results(options.ai_reviews_path)
+        evidence, removed = apply_ai_reviews(evidence, reviews)
+        artifacts["ai_review"] = str(
+            _dump(
+                out_dir / "ai_review.json",
+                {
+                    "reviews": len(reviews),
+                    "accepted": sum(item.accepted for item in reviews),
+                    "removed_evidence_ids": removed,
+                },
+            )
+        )
     evidence_stats = {
         **evidence_stats,
-        "static": len(static_evidence),
-        "runtime": len(runtime_evidence),
+        "static": sum(item in evidence for item in static_evidence),
+        "runtime": sum(item in evidence for item in runtime_evidence),
+        "removed_by_ai": (
+            len(static_evidence) + len(runtime_evidence) - len(evidence)
+        ),
     }
     artifacts["evidence"] = str(
         _dump(out_dir / "evidence.json", [item.__dict__ for item in evidence])
     )
 
+    outcome_map = None
+    if options.outcomes_path:
+        checks = load_checks()
+        document = load_outcomes(
+            options.outcomes_path,
+            expected_codes={check.code for check in checks},
+            require_complete=True,
+        )
+        if document.firmware_id != firmware_id:
+            raise ValueError(
+                f"outcomes.firmware_id={document.firmware_id!r} 与运行 {firmware_id!r} 不一致"
+            )
+        outcome_map = document.status_map()
+        evidence_codes = {item.check_code for item in evidence}
+        for code, outcome in list(outcome_map.items()):
+            if outcome.status == "found" and code not in evidence_codes:
+                outcome_map[code] = ProbeOutcome(
+                    code,
+                    "not_tested",
+                    reason=f"AI 过滤后保留证据为 0：{outcome.raw_ref}",
+                )
+        document = replace(document, checks=outcome_map)
+        artifacts["outcomes"] = str(_dump(out_dir / "outcomes.json", document.to_dict()))
+
     exposure = assess_exposure(
         evidence,
         load_checks(),
+        outcome_map,
         assurance_min=logical.scenario.compliance.assurance_min,
     )
     decision = decision_from_exposure(firmware_id, evidence, exposure)
@@ -280,6 +325,7 @@ def _collect(
         "flow_stats": flow_stats,
         "evidence": len(evidence),
         "evidence_stats": evidence_stats,
+        "ai_reviewed": bool(options.ai_reviews_path),
         "decision": _decision_payload(decision),
         "policy_rules": len(policy.rules),
         "policy_rule_texts": list(policy.rules),
@@ -349,7 +395,9 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
         "profile": scenario.meta.profile,
         "evidence_eligible": device_tap,
         "decision_basis": (
-            "static+runtime"
+            "static+runtime+ai-review"
+            if (device_tap and options.static_evidence and options.ai_reviews_path)
+            else "static+runtime"
             if (device_tap and options.static_evidence)
             else ("device-tap" if device_tap else "stub-self-test")
         ),

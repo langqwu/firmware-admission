@@ -35,6 +35,16 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="静态/历史证据 JSON，多个文件用逗号分隔，与运行时证据合并判定",
     )
+    item.add_argument(
+        "--outcomes",
+        default=None,
+        help="严格负向探针生成的 outcomes.json；pass 必须由它提供 9 项 clear",
+    )
+    item.add_argument(
+        "--ai-reviews",
+        default=None,
+        help="MaaS 预计算的 ai_reviews.json；只允许删除被 reject 的 E3 候选",
+    )
     item.add_argument("--out-root", default="materials/shadownet/runs")
     item.add_argument("--pcap-root", default="data/shadownet")
 
@@ -71,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
                 if args.static_evidence
                 else None
             ),
+            outcomes_path=Path(args.outcomes) if args.outcomes else None,
+            ai_reviews_path=Path(args.ai_reviews) if args.ai_reviews else None,
             out_root=Path(args.out_root),
             pcap_root=Path(args.pcap_root),
         )

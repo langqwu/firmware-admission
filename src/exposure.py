@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from src.config import BASELINE_PATH, load_yaml, validate_baseline
+from src.outcomes import ProbeOutcome, load_outcomes
 from src.schema import Evidence, EvidenceLevel, Verdict
 
 __all__ = ["CheckSpec", "ExposureResult", "assess_exposure", "load_checks", "main"]
@@ -107,7 +108,7 @@ def _group_evidence(evidence: Sequence[Evidence], known: set[str]) -> dict[str, 
 def _resolve_statuses(
     checks: Sequence[CheckSpec],
     grouped: Mapping[str, list[Evidence]],
-    outcomes: Mapping[str, str] | None,
+    outcomes: Mapping[str, str | ProbeOutcome] | None,
 ) -> dict[str, str]:
     codes = {check.code for check in checks}
     if outcomes is None:
@@ -122,7 +123,15 @@ def _resolve_statuses(
 
     statuses: dict[str, str] = {}
     for check in checks:
-        status = outcomes.get(check.code, "not_tested")
+        outcome = outcomes.get(check.code, "not_tested")
+        if isinstance(outcome, ProbeOutcome):
+            status = outcome.status
+        else:
+            status = str(outcome)
+            if status == "clear":
+                raise ValueError(
+                    f"{check.code} 的 clear 必须是带 probe/command/raw_ref 的 ProbeOutcome"
+                )
         if status not in _STATUSES:
             raise ValueError(
                 f"{check.code}.status 只接受 {sorted(_STATUSES)}，收到 {status!r}"
@@ -225,6 +234,7 @@ def _decide_verdict(
     exposure: float,
     assurance: float,
     *,
+    all_clear: bool,
     pass_max: float,
     conditional_max: float,
     assurance_min: float,
@@ -234,6 +244,8 @@ def _decide_verdict(
     if assurance >= assurance_min and exposure > conditional_max:
         return Verdict.REJECT
     if hard_conditional or assurance < assurance_min or exposure > pass_max:
+        return Verdict.CONDITIONAL
+    if not all_clear:
         return Verdict.CONDITIONAL
     return Verdict.PASS
 
@@ -256,7 +268,7 @@ def _decision_confidence(
 def assess_exposure(
     evidence: Sequence[Evidence],
     checks: Sequence[CheckSpec],
-    outcomes: Mapping[str, str] | None = None,
+    outcomes: Mapping[str, str | ProbeOutcome] | None = None,
     *,
     pass_max: float = 0.2,
     conditional_max: float = 0.6,
@@ -265,14 +277,14 @@ def assess_exposure(
     """计算加权敞口、证据保障度与三态判定。
 
     ``outcomes`` 缺省时：有 Evidence 的检查项记 found，其余记 not_tested。
-    要得到 clear，必须由调用方显式传入（T1-2 只产出阳性发现，不能把“没扫到”当 clear）。
+    要得到 clear，必须传入通过严格校验的 ``ProbeOutcome``；纯字符串 clear 会被拒绝。
+    pass 还要求 9 项全部为 clear，避免低权重未测项被阈值掩盖。
     """
     _validate_thresholds(pass_max, conditional_max, assurance_min)
     checks = list(checks)
     total_weight = _validate_checks(checks)
     grouped = _group_evidence(evidence, {check.code for check in checks})
     statuses = _resolve_statuses(checks, grouped, outcomes)
-
     (
         exposure_num,
         assurance_num,
@@ -288,6 +300,7 @@ def assess_exposure(
         hard_conditional,
         exposure,
         assurance,
+        all_clear=all(status == "clear" for status in statuses.values()),
         pass_max=pass_max,
         conditional_max=conditional_max,
         assurance_min=assurance_min,
@@ -379,11 +392,9 @@ def _load_evidence_file(path: str | Path) -> tuple[list[Evidence], str | None]:
     return evidence, firmware_id
 
 
-def _load_outcomes(path: str | Path) -> dict[str, str]:
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError("outcomes JSON 根节点必须是对象")
-    return {str(key): str(value) for key, value in data.items()}
+def _load_outcomes(path: str | Path) -> dict[str, ProbeOutcome]:
+    codes = {check.code for check in load_checks()}
+    return load_outcomes(path, expected_codes=codes).status_map()
 
 
 def main(argv: list[str] | None = None) -> int:

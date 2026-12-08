@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from src.exposure import CheckSpec, assess_exposure, load_checks, main
+from src.outcomes import OutcomesDocument, ProbeOutcome, write_outcomes
 from src.schema import Evidence, EvidenceLevel, Verdict
 
 CHECKS = [
@@ -31,8 +32,22 @@ def _evidence(
     )
 
 
-def _outcomes(**statuses: str) -> dict[str, str]:
-    return statuses
+def _outcomes(**statuses: str) -> dict[str, str | ProbeOutcome]:
+    return {
+        code: (
+            ProbeOutcome(
+                code,
+                "clear",
+                probe="test",
+                command="pytest",
+                raw_ref="tests/test_exposure.py:1",
+                observed="测试负向探针完成",
+            )
+            if status == "clear"
+            else status
+        )
+        for code, status in statuses.items()
+    }
 
 
 def test_all_clear_passes() -> None:
@@ -151,6 +166,19 @@ def test_unknown_check_or_inconsistent_status_raises() -> None:
         assess_exposure(
             [_evidence("CRIT", EvidenceLevel.E3, 0.5)], CHECKS, {"CRIT": "clear"}
         )
+    with pytest.raises(ValueError, match="ProbeOutcome"):
+        assess_exposure([], CHECKS, {"CRIT": "clear"})
+
+
+def test_pass_requires_every_check_clear() -> None:
+    result = assess_exposure(
+        [],
+        CHECKS,
+        _outcomes(CRIT="clear", HIGH="clear", MED="not_tested"),
+    )
+
+    assert result.verdict is Verdict.CONDITIONAL
+    assert result.assurance > 0.6
 
 
 def test_load_checks_reads_all_nine_baseline_checks() -> None:
@@ -173,8 +201,24 @@ def test_main_accepts_explicit_outcomes_for_pass_sample(tmp_path: Path) -> None:
         json.dumps({"firmware_id": "CLEAN", "evidence": []}, ensure_ascii=False),
         encoding="utf-8",
     )
-    outcomes = {check.code: "clear" for check in load_checks()}
-    outcomes_path.write_text(json.dumps(outcomes, ensure_ascii=False), encoding="utf-8")
+    checks = load_checks()
+    document = OutcomesDocument(
+        firmware_id="CLEAN",
+        run_id="probe-1",
+        generated_at="2026-12-08T12:00:00+08:00",
+        checks={
+            check.code: ProbeOutcome(
+                check.code,
+                "clear",
+                probe="test-negative",
+                command="pytest",
+                raw_ref="tests/test_exposure.py:1",
+                observed="测试负向探针完成",
+            )
+            for check in checks
+        },
+    )
+    write_outcomes(outcomes_path, document)
 
     assert (
         main(

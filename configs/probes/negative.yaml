@@ -1,0 +1,48 @@
+# 非破坏性负向探针的通用候选面。目标地址、rootfs、flows 由 CLI 显式提供。
+
+user_agent: FirmwareAdmission-NegativeProbe/1.0
+timeout_s: 5
+
+login_paths:
+  - /
+  - /login
+  - /login.html
+
+management_paths:
+  - /
+  - /login
+  - /HNAP1/
+  - /cgi-bin/
+  - /goform/
+  - /setup.cgi
+  - /apply.cgi
+
+command_paths:
+  - /setup.cgi
+  - /apply.cgi
+  - /goform/
+  - /cgi-bin/
+
+disclosure_paths:
+  - /config.xml
+  - /backup.cfg
+  - /device_status
+  - /status.json
+  - /system_status
+
+public_path_prefixes:
+  - /
+  - /wizard/
+
+default_credentials:
+  - {username: admin, password: ""}
+  - {username: admin, password: admin}
+  - {username: admin, password: password}
+  - {username: root, password: ""}
+  - {username: root, password: root}
+  - {username: guest, password: guest}
+
+service_ports:
+  ftp: 21
+  ssh: 22
+  telnet: 23

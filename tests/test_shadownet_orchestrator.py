@@ -144,6 +144,67 @@ def test_static_evidence_is_merged_with_runtime(tmp_path):
     assert summary["decision_basis"] == "static+runtime"
 
 
+def test_ai_review_can_only_remove_rejected_e3(tmp_path):
+    static = tmp_path / "static.json"
+    static.write_text(
+        json.dumps(
+            [
+                {
+                    "id": "E-ST-E3-001",
+                    "firmware_id": "A2",
+                    "check_code": "UNAUTH_MGMT_ENDPOINT",
+                    "level": "E3",
+                    "confidence": 0.3,
+                    "raw_ref": "static.json#1",
+                    "detail": "帮助页链接",
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    reviews = tmp_path / "ai-reviews.json"
+    reviews.write_text(
+        json.dumps(
+            [
+                {
+                    "evidence_id": "E-ST-E3-001",
+                    "decision": "reject",
+                    "grounded_quote": "帮助页链接",
+                    "reason": "不是管理接口",
+                    "confidence": 0.9,
+                    "accepted": True,
+                    "model": "deepseek-v4.1-flash-1017",
+                    "prompt_version": "evidence-audit-v1",
+                    "latency_ms": 10,
+                    "usage": {"total_tokens": 1},
+                    "request_id": "req-1",
+                    "input_sha256": "abc",
+                    "error": "",
+                }
+            ],
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+
+    summary = run(
+        _options(
+            tmp_path,
+            mode="netns",
+            tap="tap2_0",
+            static_evidence=static,
+            ai_reviews_path=reviews,
+        ),
+        runner=DryRunRunner(),
+    )
+
+    assert summary["evidence"] == 0
+    assert summary["decision_basis"] == "static+runtime+ai-review"
+    assert (
+        tmp_path / "runs" / "t1" / "ai_review.json"
+    ).is_file()
+
+
 class _FailingRunner:
     def run(self, command):
         return SimpleNamespace(id=command.id, returncode=1, stdout="", stderr="boom")

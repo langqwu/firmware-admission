@@ -12,5 +12,11 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
+# 本地密钥与 MaaS 配置（示例文件可显式例外）
+.env
+.env.*
+*.env
+!.env.example
+
 # 文档生成流水线中间产物
 output/

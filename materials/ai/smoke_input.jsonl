@@ -1,0 +1,1 @@
+{"evidence_id":"E-R3-SMOKE-001","check_code":"UNAUTH_MGMT_ENDPOINT","raw_ref":"materials/runtime-probes/R3/cgi.body:1","snippet":"ng-app=\"error404\"","context":"该请求虽然返回 HTTP 200，但页面正文是统一错误页；检查项要求判断是否存在未认证管理接口。","level":"E3"}

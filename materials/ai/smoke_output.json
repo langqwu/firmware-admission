@@ -1,0 +1,21 @@
+[
+  {
+    "evidence_id": "E-R3-SMOKE-001",
+    "decision": "reject",
+    "grounded_quote": "ng-app=\"error404\"",
+    "reason": "snippet 仅为错误页标记 error404，不能证明存在未认证管理接口，反而与统一错误页相符。",
+    "confidence": 0.95,
+    "accepted": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "prompt_version": "evidence-audit-v1",
+    "latency_ms": 8797,
+    "usage": {
+      "prompt_tokens": 228,
+      "total_tokens": 384,
+      "completion_tokens": 156
+    },
+    "request_id": "688f10d9878e9b16fa2a0abddb1d31dd",
+    "input_sha256": "5e2d991c00972038d13918214066f46fb0104bee7fe15e67ed3b8443d198891f",
+    "error": ""
+  }
+]
