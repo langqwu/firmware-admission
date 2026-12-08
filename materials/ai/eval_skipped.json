@@ -1,0 +1,108 @@
+{
+  "generated_at": "2026-12-08",
+  "source_files": [
+    "materials/evidence_sample_a1.json",
+    "materials/evidence_sample_a2.json",
+    "materials/evidence_sample.json",
+    "materials/evidence_sample_a3_19.json",
+    "materials/evidence_sample_clean_openwrt.json",
+    "materials/firmae/evidence_sample_R1.json",
+    "materials/firmae/evidence_sample_R2.json",
+    "materials/firmae/evidence_sample_R3.json",
+    "materials/firmae/evidence_sample_C1.json",
+    "materials/firmae/evidence_sample_C2.json",
+    "materials/firmae/evidence_sample_C3.json",
+    "materials/firmae/evidence_sample_C4.json",
+    "materials/firmae/evidence_sample_C5.json",
+    "materials/firmae/evidence_sample_OPENWRT.json"
+  ],
+  "source_candidate_count": 182,
+  "sampled_pairs": 45,
+  "sampled_rows": 90,
+  "candidate_rows": 45,
+  "non_candidate_control_rows": 45,
+  "skipped_count": 8,
+  "skipped": [
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0001",
+      "firmware_id": "OPENWRT",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "raw_ref": "etc/passwd:1",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/passwd:1'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0002",
+      "firmware_id": "OPENWRT",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "raw_ref": "etc/config/firewall:31",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/config/firewall:31'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0003",
+      "firmware_id": "OPENWRT",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "raw_ref": "etc/config/firewall:57",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/config/firewall:57'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0004",
+      "firmware_id": "OPENWRT",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "raw_ref": "etc/device_info:2",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/device_info:2'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0005",
+      "firmware_id": "OPENWRT",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "raw_ref": "etc/opkg/customfeeds.conf:3",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/opkg/customfeeds.conf:3'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0006",
+      "firmware_id": "OPENWRT",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "raw_ref": "etc/opkg/distfeeds.conf:1",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/opkg/distfeeds.conf:1'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0007",
+      "firmware_id": "OPENWRT",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "raw_ref": "etc/protocols:3",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/protocols:3'"
+    },
+    {
+      "stage": "candidate_extract",
+      "source_evidence_id": "E-OPENWRT-0008",
+      "firmware_id": "OPENWRT",
+      "check_code": "UNAUTH_MGMT_ENDPOINT",
+      "raw_ref": "etc/config/uhttpd:58",
+      "rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "source_file": "materials/firmae/evidence_sample_OPENWRT.json",
+      "reason": "raw_ref 文件不存在: 'etc/config/uhttpd:58'"
+    }
+  ],
+  "note": "非候选对照只表示未被现有静态规则选为候选，不是人工阴性标签。"
+}
