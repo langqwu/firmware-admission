@@ -65,6 +65,26 @@ FirmAE 最终只把设备的 LAN 接口接到 `tap4_0`；默认配置中的 NTP 
 - `tcpdump_25s.txt`：被动流量
 - `*.headers` / `*.body`：关键响应原文
 - `firmae/`：FirmAE 结果、网络日志和 `qemu.final.serial.tail.txt`（最后 200 行）
+- `negative-preflight/outcomes.json`：执行器缺输入时的保守结果，9 项全部
+  `not_tested`，证明系统不会把“未执行”误写成 `clear`
+
+## 2026-12-08 判据升级
+
+负向检查执行器已落地为 `src.probe_runner`。本轮不再允许手写 `clear`：
+
+```bash
+python -m src.probe_runner all \
+  --firmware-id R3 \
+  --run-id R3-negative-01 \
+  --base-url http://192.168.0.1 \
+  --rootfs /path/to/squashfs-root \
+  --flows materials/shadownet/runs/R3-negative-01/flows.jsonl \
+  --capture-meta materials/shadownet/runs/R3-negative-01/capture-meta.json \
+  --out-dir materials/runtime-probes/R3/negative-01
+```
+
+每个 `clear` 必须同时有 probe、command、raw_ref、observed；缺少 WAN 采集门禁时，
+3 项 EGRESS 会保持 `not_tested`。
 
 ## 下一步
 

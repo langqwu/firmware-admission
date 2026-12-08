@@ -4,18 +4,18 @@
     <Text style={{ fontSize: 14, color: '#8C8577' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#2A3A4A', marginTop: 12 }} />
-  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#F6F4EF', marginTop: 22 }}>AI 证据仲裁待接入，判定仍留给规则</Text>
+  <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#F6F4EF', marginTop: 22 }}>MaaS 证据仲裁已接入，判定仍留给规则</Text>
   <Text style={{ fontSize: 16, color: '#B7C2CC', marginTop: 8 }}>
     规则负责“找出候选”，模型负责“判断真假、解释清楚”，判定不交给模型
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 30 }}>
     <Box style={{ flex: 1, paddingRight: 42 }}>
-      <Text style={{ fontSize: 14, color: '#E9C3A6', letterSpacing: 2 }}>设计中的 AI 三件事</Text>
+      <Text style={{ fontSize: 14, color: '#E9C3A6', letterSpacing: 2 }}>AI 的已实现范围</Text>
       {[
-        { t: '语义复核', d: '删掉文档链接、帮助页、测试标记这类误报，减少人工翻固件' },
-        { t: '引用约束解释', d: '每条结论必须能回到原文，找不到依据就不进报告' },
-        { t: '编排与留痕', d: '听懂“给这台设备做体检”，选技能、排队、留调用链' },
+        { t: 'E3 语义复核', d: '对文档链接、帮助页、测试标记这类候选做 support、reject 或 uncertain' },
+        { t: '逐字引用守卫', d: '结论必须复制原始片段中的连续原文，引用失败就降级，不进入肯定结论' },
+        { t: '脱敏调用留痕', d: '记录模型、耗时、token 和请求 ID，不记录 API Key 与原始片段' },
       ].map((item) => (
         <Box key={item.t} style={{ marginTop: 16 }}>
           <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#F6F4EF' }}>{item.t}</Text>
@@ -27,10 +27,11 @@
     <Box style={{ width: 1, background: '#2A3A4A' }} />
 
     <Box style={{ flex: 1, paddingLeft: 42 }}>
-      <Text style={{ fontSize: 14, color: '#8FA3B4', letterSpacing: 2 }}>AI 不碰三件事</Text>
+      <Text style={{ fontSize: 14, color: '#8FA3B4', letterSpacing: 2 }}>AI 不碰的判定边界</Text>
       {[
         { t: '不判定', d: '通过 / 有条件 / 拒绝由确定性规则算，模型没有投票权' },
-        { t: '不改结论', d: '同一份固件、同一个场景，结论必须可复现' },
+        { t: '不改 clear', d: '删除 E3 候选后只能回落到 not_tested，不能升级成 clear' },
+        { t: '不改等级', d: 'E1/E2 不进入模型复核，证据等级由确定性链路保留' },
         { t: '不编依据', d: '没有原文支撑的风险描述直接拒绝生成' },
       ].map((item) => (
         <Box key={item.t} style={{ marginTop: 16 }}>
@@ -43,7 +44,7 @@
 
   <Box style={{ marginTop: 26, paddingTop: 12, borderTop: '1px solid #2A3A4A' }}>
     <Text style={{ fontSize: 15, color: '#8FA3B4' }}>
-      当前状态：MaaS 待接入；验收目标为独立标注候选证据上的误报召回 ≥ 0.8、真实证据保留 ≥ 0.95、引用可验证 100%
+      当前状态：1 条真实 MaaS 烟雾调用通过，80–100 条评测待补；9 项负向探针完成前不产生 clear 或 pass
     </Text>
   </Box>
 

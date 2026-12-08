@@ -1,11 +1,80 @@
 {
-  "CRED_DEFAULT_ADMIN_WEB": "clear",
-  "CRED_DEFAULT_SERVICE_LOGIN": "clear",
-  "CRED_HARDCODED_SECRET": "clear",
-  "UNAUTH_MGMT_ENDPOINT": "clear",
-  "UNAUTH_COMMAND_EXEC": "clear",
-  "UNAUTH_INFO_DISCLOSURE": "clear",
-  "EGRESS_FIXED_CLOUD_ENDPOINT": "clear",
-  "EGRESS_PLAINTEXT_CHANNEL": "clear",
-  "EGRESS_UNREGISTERED_THIRD_PARTY": "clear"
+  "schema": "firmware-admission.outcomes/1",
+  "firmware_id": "OPENWRT-CLEAN",
+  "run_id": "openwrt-clean-legacy-reclassification",
+  "generated_at": "2026-12-08T18:00:00+08:00",
+  "checks": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有负向探针命令与原始响应，按 2026-12-08 严判据作废"
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有服务端口负向探针产物，按严判据作废"
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史扫描摘要不能证明完整负向覆盖，按严判据作废"
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有逐接口负向请求集，按严判据作废"
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有非破坏性注入请求与响应，按严判据作废"
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有敏感路径负向请求集，按严判据作废"
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有受控 WAN 采集，按严判据作废"
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有受控 WAN flow 分析，按严判据作废"
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "历史手工 clear 没有受控 WAN 域名对照，按严判据作废"
+    }
+  }
 }
