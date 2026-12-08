@@ -1,0 +1,125 @@
+{
+  "ietf-access-control-list:acls": {
+    "acl": [
+      {
+        "aces": {
+          "ace": [
+            {
+              "actions": {
+                "forwarding": "accept"
+              },
+              "matches": {
+                "ipv4": {
+                  "ietf-acldns:dst-dnsname": "ntp1.dlink.com",
+                  "protocol": 17
+                },
+                "udp": {
+                  "destination-port": {
+                    "operator": "eq",
+                    "port": 123
+                  }
+                }
+              },
+              "name": "from-0"
+            },
+            {
+              "actions": {
+                "forwarding": "accept"
+              },
+              "matches": {
+                "ipv4": {
+                  "ietf-acldns:dst-dnsname": "signal.auto.mydlink.com",
+                  "protocol": 6
+                },
+                "tcp": {
+                  "destination-port": {
+                    "operator": "eq",
+                    "port": 443
+                  },
+                  "ietf-mud:direction-initiated": "from-device"
+                }
+              },
+              "name": "from-1"
+            }
+          ]
+        },
+        "name": "mud-a2-from",
+        "type": "ipv4-acl-type"
+      },
+      {
+        "aces": {
+          "ace": [
+            {
+              "actions": {
+                "forwarding": "accept"
+              },
+              "matches": {
+                "ipv4": {
+                  "ietf-acldns:src-dnsname": "ntp1.dlink.com",
+                  "protocol": 17
+                },
+                "udp": {
+                  "source-port": {
+                    "operator": "eq",
+                    "port": 123
+                  }
+                }
+              },
+              "name": "to-0"
+            },
+            {
+              "actions": {
+                "forwarding": "accept"
+              },
+              "matches": {
+                "ipv4": {
+                  "ietf-acldns:src-dnsname": "signal.auto.mydlink.com",
+                  "protocol": 6
+                },
+                "tcp": {
+                  "ietf-mud:direction-initiated": "from-device",
+                  "source-port": {
+                    "operator": "eq",
+                    "port": 443
+                  }
+                }
+              },
+              "name": "to-1"
+            }
+          ]
+        },
+        "name": "mud-a2-to",
+        "type": "ipv4-acl-type"
+      }
+    ]
+  },
+  "ietf-mud:mud": {
+    "cache-validity": 48,
+    "firmware-rev": "1.07.102",
+    "from-device-policy": {
+      "access-lists": {
+        "access-list": [
+          {
+            "name": "mud-a2-from"
+          }
+        ]
+      }
+    },
+    "is-supported": true,
+    "last-update": "2026-12-08T12:00:00+08:00",
+    "mfg-name": "D-Link",
+    "model-name": "DCS-960L",
+    "mud-url": "https://raw.githubusercontent.com/langqwu/firmware-admission/main/materials/contracts/dcs-runtime/policy.mud.json",
+    "mud-version": 1,
+    "systeminfo": "D-Link DCS-960L",
+    "to-device-policy": {
+      "access-lists": {
+        "access-list": [
+          {
+            "name": "mud-a2-to"
+          }
+        ]
+      }
+    }
+  }
+}

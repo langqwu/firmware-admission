@@ -1,0 +1,4 @@
+{
+  "reference": "remove admission contract A2",
+  "schema": "admission.rollback/1"
+}

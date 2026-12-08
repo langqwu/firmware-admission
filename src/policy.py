@@ -2,7 +2,7 @@
 
 输入是已识别的端点（来自 `src.evidence` 的出向外联证据），输出 `Policy`：
 - 粒度：FQDN / vendor-group / ASN；
-- 载体：ACL 行 或 MUD JSON 行；
+- 载体：ACL 行或 MUD 策略意图；标准 RFC 8520 文件由 `src.mud` 生成；
 - 回滚引用：必填，由调用方生成；
 - ASN 回退：只要最终粒度是 ASN，`Policy.asn_fallback` 必为 True，规则文本也带
   ``asn-fallback`` 标注，禁止静默回退。

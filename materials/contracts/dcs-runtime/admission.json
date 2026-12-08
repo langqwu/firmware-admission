@@ -1,0 +1,41 @@
+{
+  "approval_status": "pending",
+  "contract_id": "ADM-1B7549D008A9",
+  "decision": {
+    "confidence": 0.9,
+    "evidence_ids": [
+      "E-A2-0001",
+      "E-A2-0002",
+      "E-A2-E1-0001",
+      "E-A2-E2-0001",
+      "E-A2-E2-0002",
+      "E-RT-A2-E2-001",
+      "E-RT-A2-E1-002"
+    ],
+    "exposure": 0.9323943661971832,
+    "reasons": [
+      "红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝",
+      "证据不足：加权保障度 assurance=0.341 < 0.60，未测项或弱证据占比较高，不能直接放行",
+      "风险项 4 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.90)；UNAUTH_MGMT_ENDPOINT(E2,c=0.70)；UNAUTH_INFO_DISCLOSURE(E2,c=0.70)；EGRESS_UNREGISTERED_THIRD_PARTY(E1,c=0.90)"
+    ],
+    "verdict": "reject"
+  },
+  "expires_at": "2026-12-09T12:00:00+08:00",
+  "firmware": {
+    "id": "A2",
+    "model": "DCS-960L",
+    "sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130",
+    "source_url": "https://legacyfiles.us.dlink.com/DCS-960L/REVA/FIRMWARE/DCS-960L_REVA_FIRMWARE_1.07.102.zip",
+    "vendor": "D-Link",
+    "version": "1.07.102"
+  },
+  "generated_at": "2026-12-08T12:00:00+08:00",
+  "policy": {
+    "asn_fallback": false,
+    "granularity": "fqdn",
+    "rollback_ref": "remove admission contract A2",
+    "rule_format": "acl"
+  },
+  "scenario": "campus",
+  "schema": "admission.contract/1"
+}
