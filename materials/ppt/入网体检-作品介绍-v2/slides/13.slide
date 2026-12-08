@@ -1,10 +1,10 @@
 <Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
   <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>04 复杂度 · 同族影响面</Text>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>04 复杂度 · 同族影响候选</Text>
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一台出问题，同族哪些型号受影响</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一台出问题，哪些同族型号优先复测</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
     单台判定回答“这一台”；影响面回答“这一批还有谁”
   </Text>
@@ -14,7 +14,7 @@
       {[
         { k: '共享物', v: '固件与二进制的文件哈希、证书指纹、硬编码域名、默认口令模板、SDK 或组件版本' },
         { k: '怎么定级', v: '确认：同厂商 ≥2 个文件哈希相同；很可能：共享证书、端点或口令模板未复现；可能：仅单个共享文件，只作线索' },
-        { k: '输出', v: '受影响型号清单、共享物、证据出处、处置建议（阻断 / 监控 / 升级），按型号分组' },
+        { k: '输出', v: '优先复测型号清单、共享物、证据出处、处置建议（阻断 / 监控 / 升级），按型号分组' },
         { k: '为什么难', v: '要维护跨固件的特征库与相似度索引，把每条影响结论落回共享物与出处，并支持批量任务的增量更新' },
       ].map((row, i) => (
         <Box key={row.k} style={{ flexDirection: 'row', paddingTop: 16, paddingBottom: 16, borderTop: i === 0 ? 'none' : '1px solid #E4DED3' }}>
@@ -42,7 +42,7 @@
   </Box>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
-    <Text style={{ fontSize: 14, color: '#5E6B77' }}>同族影响面</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>同族影响候选</Text>
     <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>13</Text>
   </Box>
 </Slide>

@@ -14,7 +14,7 @@
       {[
         { n: '12', u: '个固件', d: '摄像头 6 / 路由器 6，合计 102,458,570 字节，逐件记录 SHA-256' },
         { n: '3', u: '个锚点', d: 'Tenda O4 V1.0.0.19 / D-Link DCS-960L 1.07.102 / Tenda AC15 V15.03.05.18' },
-        { n: '0.36', u: '覆盖率', d: '108 格已核 39 格，AI 预标 + 人工核验，不把机器一致性报成 κ' },
+        { n: '0.36', u: '覆盖率', d: '108 格已核 39 格，规则初标 + 人工核验，不把机器一致性报成 κ' },
       ].map((item) => (
         <Box key={item.u} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 12, paddingBottom: 12, borderBottom: '1px solid #E4DED3' }}>
           <Text style={{ width: 104, fontSize: 34, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial', lineHeight: 1 }}>{item.n}</Text>

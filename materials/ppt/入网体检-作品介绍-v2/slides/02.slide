@@ -10,8 +10,8 @@
     {[
       { no: '01', name: '问题', desc: '现有准入方案为什么给不出上线前的结论', page: '04', score: '背景与价值' },
       { no: '02', name: '方案与创新', desc: '影子设备怎么取证据，三件别人做不到的事', page: '05', score: '创新性 60%' },
-      { no: '03', name: '证据', desc: '数据集、关键代码、真设备实测', page: '09', score: '数据集 / 代码 / 指标' },
-      { no: '04', name: '效果与落地', desc: '策略闭环、行业对比、同族影响面、华为云落地', page: '11', score: '应用价值 40%' },
+      { no: '03', name: '证据', desc: '数据集、关键代码、影子设备实测', page: '09', score: '数据集 / 代码 / 指标' },
+      { no: '04', name: '效果与落地', desc: '策略闭环、行业对比、同族影响候选、华为云落地', page: '11', score: '应用价值 40%' },
     ].map((item) => (
       <Box key={item.no} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 18, paddingBottom: 18, borderBottom: '1px solid #D9D3C7' }}>
         <Text style={{ width: 76, fontSize: 28, fontWeight: 'bold', color: '#17334D', fontFamily: 'Arial' }}>{item.no}</Text>

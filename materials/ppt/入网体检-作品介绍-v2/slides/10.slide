@@ -1,10 +1,10 @@
 <Slide style={{ width: 1280, height: 720, padding: 60, background: '#F6F4EF', fontFamily: '微软雅黑', position: 'relative' }}>
   <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>03 证据 · 真设备</Text>
+    <Text style={{ fontSize: 14, color: '#B4562F', letterSpacing: 3 }}>03 证据 · 影子设备</Text>
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一台真相机，判为拒绝</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一台厂商固件影子设备，判为拒绝</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
     D-Link DCS-960L · 固件 1.07.102 · 影子设备跑完后采集 120 秒
   </Text>

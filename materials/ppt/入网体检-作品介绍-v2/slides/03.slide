@@ -4,7 +4,7 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一个固件进去，一份可回放的结论出来</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一个固件进去，一份可回放的准入契约出来</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
     网管不用拆机、不用先联网，上传厂商固件即可
   </Text>
@@ -14,7 +14,7 @@
       {[
         { tag: '输入', main: '厂商公开固件', sub: '官网直链下载，记录 SHA-256，可复现' },
         { tag: '中间', main: '影子设备 + 影子网络', sub: 'QEMU 起机，独立网段，假 DNS / HTTPS / NTP，全程抓包' },
-        { tag: '输出', main: '判定 + 策略 + 同族影响面', sub: '通过 / 有条件 / 拒绝；最小权限规则；同族影响面已首版实现' },
+        { tag: '输出', main: '判定 + 准入契约 + 影响候选', sub: '通过 / 有条件 / 拒绝；MUD/ACL 与回滚；同族影响候选已首版实现' },
       ].map((row, idx) => (
         <Box key={row.tag} style={{ flexDirection: 'row', paddingTop: 16, paddingBottom: 16, borderTop: idx === 0 ? 'none' : '1px solid #E4DED3' }}>
           <Text style={{ width: 60, fontSize: 14, color: '#B4562F', letterSpacing: 2, paddingTop: 4 }}>{row.tag}</Text>
@@ -25,13 +25,13 @@
         </Box>
       ))}
       <Text style={{ fontSize: 15, color: '#3D4A57', marginTop: 18 }}>
-        同一套流水线，换场景配置就换结论：校园宽松、企业收敛
+        同一套流水线，换场景配置就换准入契约：校园宽松、企业收敛
       </Text>
     </Box>
 
     <Box style={{ flex: 1, borderLeft: '1px solid #D9D3C7', paddingLeft: 34 }}>
       {[
-        { n: '7', u: '条证据', d: '真设备一次运行，E1/E2/E3 分级' },
+        { n: '7', u: '条证据', d: '影子设备一次运行，E1/E2/E3 分级' },
         { n: '0.0', u: '误杀率', d: '9 次应放行全部放行' },
         { n: '14', u: '秒', d: '一条命令出全套产物' },
       ].map((item) => (

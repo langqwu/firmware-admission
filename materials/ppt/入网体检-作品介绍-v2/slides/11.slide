@@ -24,9 +24,9 @@
     <Box style={{ flex: 1, borderLeft: '1px solid #D9D3C7', paddingLeft: 34 }}>
       {[
         { k: '漏放 · 应拦 3 次', v: '0', note: 'denied 端点全部超时，一次都没漏' },
-        { k: '放行规则 · 真设备', v: '2 条', note: 'tcp 443 + udp 123，只放实测到的' },
+        { k: '放行规则 · 影子设备', v: '2 条', note: 'tcp 443 + udp 123，只放实测到的' },
         { k: '撤回后残留', v: '0', note: '网卡、命名空间、策略表全部清空' },
-        { k: '端到端耗时', v: '14s', note: '模拟设备；真设备 188 秒（含 120 秒观察窗）' },
+        { k: '端到端耗时', v: '14s', note: '模拟设备；影子设备 188 秒（含 120 秒观察窗）' },
       ].map((row) => (
         <Box key={row.k} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingTop: 9, paddingBottom: 9, borderBottom: '1px solid #E4DED3' }}>
           <Text style={{ width: 200, fontSize: 15, color: '#5E6B77' }}>{row.k}</Text>
@@ -38,7 +38,7 @@
   </Box>
 
   <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 24 }}>
-    232 项自动化测试通过；每一次回放与撤回都有日志与 nft 计数作证
+    全量测试通过：268 passed / 2 skipped；每一次回放与撤回都有日志与 nft 计数作证
   </Text>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
