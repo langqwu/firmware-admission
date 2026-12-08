@@ -16,8 +16,9 @@
 
 ## 硬约束
 
-- 只改 `src/`、`tests/`、`configs/`、`materials/`
-- `docs/`、`data/` 只读；`sources/` 可改（2026-12-06 负责人授权，可按需清理/重建，最大 64 MB 且不入库）
+- 可改 `src/`、`tests/`、`configs/`、`materials/`、`docs/`
+- `data/` 只读；`sources/` 可改（2026-12-06 负责人授权，可按需清理/重建，最大 64 MB 且不入库）
+- `docs/` 自 2026-12-08 起可由码道同步维护，修改时必须与代码、实验产物和当前阶段保持一致
 - 完成标准：`python -m pytest -q` 通过
 - 提交信息带 `[codearts]`
 - 不编数据、不碰真机/现网、不提交密钥
