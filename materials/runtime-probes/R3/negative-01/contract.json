@@ -1,0 +1,33 @@
+{
+  "approval_status": "pending",
+  "contract_id": "ADM-ACB6B3DD35B7",
+  "decision": {
+    "confidence": 0.8464788732394366,
+    "evidence_ids": [
+      "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001"
+    ],
+    "exposure": 0.17042253521126763,
+    "reasons": [
+      "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
+    ],
+    "verdict": "conditional"
+  },
+  "expires_at": "2026-12-09T17:48:06+08:00",
+  "firmware": {
+    "id": "R3",
+    "model": "DIR-825E",
+    "sha256": "6dcec8ef3f552c7c1c95b71463e2c80f3f586003124030df349c15f4a64487bd",
+    "source_url": "https://fwupdate.dlink.ru/pub/Router/DIR-825/Firmware/2021.07.21-16.18_DIR_825E_RT8197F_3.0.3_release.bin",
+    "vendor": "D-Link",
+    "version": "3.0.3"
+  },
+  "generated_at": "2026-12-08T17:48:06+08:00",
+  "policy": {
+    "asn_fallback": false,
+    "granularity": "fqdn",
+    "rollback_ref": "remove admission contract R3",
+    "rule_format": "acl"
+  },
+  "scenario": "campus",
+  "schema": "admission.contract/1"
+}

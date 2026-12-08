@@ -14,9 +14,10 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 from src.exposure import ExposureResult, assess_exposure, load_checks
+from src.outcomes import ProbeOutcome, load_outcomes
 from src.policy import build_policy, endpoints_from_evidence
 from src.schema import Decision, Evidence, Firmware, Policy
 
@@ -79,6 +80,7 @@ def build_report(
     evidence: Sequence[Evidence],
     policy: Policy | None = None,
     exposure_result: ExposureResult | None = None,
+    outcomes: Mapping[str, ProbeOutcome] | None = None,
 ) -> dict[str, Any]:
     """组装可序列化的判定报告；不写文件。"""
     evidence_list = list(evidence)
@@ -109,6 +111,10 @@ def build_report(
         "static_only": static_only,
         "disclaimer": _DISCLAIMER_STATIC if static_only else _DISCLAIMER_MIXED,
     }
+    if outcomes is not None:
+        report["outcomes"] = {
+            code: outcome.to_dict() for code, outcome in sorted(outcomes.items())
+        }
     if policy is not None:
         report["policy"] = {
             "granularity": policy.granularity.value,
@@ -178,8 +184,11 @@ def _render_evidence_section(evidence: dict[str, Any]) -> list[str]:
     return lines
 
 
-def _render_policy_section(policy: dict[str, Any] | None) -> list[str]:
-    lines = ["", "## 3. 策略", ""]
+def _render_policy_section(
+    policy: dict[str, Any] | None,
+    section_number: int = 3,
+) -> list[str]:
+    lines = ["", f"## {section_number}. 策略", ""]
     if policy is None:
         lines.append("本样例未生成策略。")
         return lines
@@ -199,12 +208,34 @@ def _render_policy_section(policy: dict[str, Any] | None) -> list[str]:
     return lines
 
 
+def _render_outcome_section(outcomes: dict[str, Any] | None) -> list[str]:
+    if outcomes is None:
+        return []
+    lines = [
+        "",
+        "## 3. 严格检查结果",
+        "",
+        "| 检查项 | 状态 | probe | raw_ref | observed / reason |",
+        "|---|---|---|---|---|",
+    ]
+    for code, item in outcomes.items():
+        detail = item.get("observed") or item.get("reason", "")
+        lines.append(
+            f"| {_safe_cell(code)} | {_safe_cell(item.get('status'))} | "
+            f"{_safe_cell(item.get('probe', ''))} | "
+            f"{_safe_cell(item.get('raw_ref', ''))} | {_safe_cell(detail)} |"
+        )
+    return lines
+
+
 def render_markdown(report: dict[str, Any]) -> str:
     """把报告 dict 渲染为中文 Markdown。"""
     lines = _render_summary(report)
     lines += _render_evidence_section(report["evidence"])
-    lines += _render_policy_section(report.get("policy"))
-    lines += ["", "## 4. 口径与限制", "", f"- {report['disclaimer']}"]
+    lines += _render_outcome_section(report.get("outcomes"))
+    section = 4 if report.get("outcomes") is not None else 3
+    lines += _render_policy_section(report.get("policy"), section)
+    lines += ["", f"## {section + 1}. 口径与限制", "", f"- {report['disclaimer']}"]
     lines.append("- 阈值/置信度为 provisional，锚点集校准前不得写入材料指标。")
     return "\n".join(lines) + "\n"
 
@@ -246,18 +277,34 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", default=None)
     parser.add_argument("--format", choices=("md", "json"), default="md")
     parser.add_argument("--with-policy", action="store_true")
+    parser.add_argument("--outcomes", default=None)
+    parser.add_argument("--rollback-ref", default=None)
     args = parser.parse_args(argv)
 
     try:
         evidence = _load_evidence(args.evidence)
-        result = assess_exposure(evidence, load_checks())
+        checks = load_checks()
+        outcome_map = None
+        if args.outcomes:
+            document = load_outcomes(
+                args.outcomes,
+                expected_codes={check.code for check in checks},
+                require_complete=True,
+            )
+            if document.firmware_id != args.firmware_id:
+                raise ValueError(
+                    f"outcomes.firmware_id={document.firmware_id!r} "
+                    f"与 {args.firmware_id!r} 不一致"
+                )
+            outcome_map = document.status_map()
+        result = assess_exposure(evidence, checks, outcome_map)
         decision = decision_from_exposure(args.firmware_id, evidence, result)
         policy = None
         if args.with_policy:
             policy = build_policy(
                 args.firmware_id,
                 endpoints_from_evidence(evidence),
-                rollback_ref=f"rb-{args.firmware_id}",
+                rollback_ref=args.rollback_ref or f"rb-{args.firmware_id}",
             )
         firmware = Firmware(
             id=args.firmware_id,
@@ -268,7 +315,7 @@ def main(argv: list[str] | None = None) -> int:
             source_url=args.source_url,
             family=None,
         )
-        report = build_report(firmware, decision, evidence, policy, result)
+        report = build_report(firmware, decision, evidence, policy, result, outcome_map)
     except (OSError, KeyError, ValueError) as exc:
         print(f"报告生成失败: {exc}", file=sys.stderr)
         return 2

@@ -1,0 +1,93 @@
+{
+  "firmware_id": "R3",
+  "verdict": "conditional",
+  "confidence": 0.8464788732394366,
+  "exposure": 0.17042253521126763,
+  "assurance": 0.8464788732394366,
+  "reasons": [
+    "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
+  ],
+  "per_check": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "not_tested",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 1.0,
+      "assurance": 0.0,
+      "level": null,
+      "confidence": null
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "clear",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "clear",
+      "severity": "High",
+      "weight": 0.8,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "clear",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "clear",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "clear",
+      "severity": "Medium",
+      "weight": 0.6,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "clear",
+      "severity": "Medium",
+      "weight": 0.6,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "clear",
+      "severity": "High",
+      "weight": 0.8,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "found",
+      "severity": "Low",
+      "weight": 0.3,
+      "risk": 0.21,
+      "assurance": 0.7,
+      "level": "E2",
+      "confidence": 0.7
+    }
+  }
+}

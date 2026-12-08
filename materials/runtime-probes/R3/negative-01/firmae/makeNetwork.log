@@ -1,0 +1,16 @@
+[*] Infer test: /etc/init.d/rcS (POSIX shell script, ASCII text executable)
+[*] web service: None
+Running firmware 4: terminating after 360 secs...
+qemu-system-mipsel: terminating on signal 2 from pid 1835 (timeout)
+Infer NVRAM default file!
+
+[*] Interfaces: [('br0', '192.168.0.1')]
+[*] ports: []
+[*] networkInfo: [('192.168.0.1', 'eth0', 2, None, 'br0')]
+has vlan ethernet
+[*] filter network info: [('192.168.0.1', 'eth0', 2, None, 'br0')]
+===== Check inferred emulation start =====
+[*] Inferred network: terminating after 360 secs...
+[*] Waiting web service... from 192.168.0.1: terminating after 360 secs...
+qemu-system-mipsel: terminating on signal 15 from pid 2114 ()
+=====  Check inferred emulation end  =====

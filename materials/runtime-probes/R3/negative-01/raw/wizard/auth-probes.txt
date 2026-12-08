@@ -1,0 +1,56 @@
+reading from file /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01/raw/wizard/auth-probes.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+2026-12-08 17:50:06.340302 IP 192.168.0.2.58064 > 192.168.0.1.80: Flags [S], seq 3357639227, win 64240, options [mss 1460,sackOK,TS val 2820044495 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:50:06.341048 IP 192.168.0.1.80 > 192.168.0.2.58064: Flags [S.], seq 759934425, ack 3357639228, win 28960, options [mss 1460,nop,nop,TS val 22932 ecr 2820044495,nop,wscale 5], length 0
+2026-12-08 17:50:06.341098 IP 192.168.0.2.58064 > 192.168.0.1.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 2820044496 ecr 22932], length 0
+2026-12-08 17:50:06.537103 IP 192.168.0.2.58064 > 192.168.0.1.80: Flags [P.], seq 1:81, ack 1, win 63, options [nop,nop,TS val 2820044692 ecr 22932], length 80: HTTP: GET /admin HTTP/1.1
+2026-12-08 17:50:06.538888 IP 192.168.0.1.80 > 192.168.0.2.58064: Flags [.], ack 81, win 905, options [nop,nop,TS val 22982 ecr 2820044692], length 0
+2026-12-08 17:50:06.542761 IP 192.168.0.1.80 > 192.168.0.2.58064: Flags [P.], seq 1:129, ack 81, win 905, options [nop,nop,TS val 22983 ecr 2820044692], length 128: HTTP: HTTP/1.1 301 Moved Permanently
+2026-12-08 17:50:06.542805 IP 192.168.0.2.58064 > 192.168.0.1.80: Flags [.], ack 129, win 63, options [nop,nop,TS val 2820044698 ecr 22983], length 0
+2026-12-08 17:50:06.544323 IP 192.168.0.1.80 > 192.168.0.2.58064: Flags [F.], seq 129, ack 81, win 905, options [nop,nop,TS val 22983 ecr 2820044698], length 0
+2026-12-08 17:50:06.586620 IP 192.168.0.2.58064 > 192.168.0.1.80: Flags [.], ack 130, win 63, options [nop,nop,TS val 2820044742 ecr 22983], length 0
+2026-12-08 17:50:06.637699 IP 192.168.0.2.58064 > 192.168.0.1.80: Flags [F.], seq 81, ack 130, win 63, options [nop,nop,TS val 2820044793 ecr 22983], length 0
+2026-12-08 17:50:06.638771 IP 192.168.0.1.80 > 192.168.0.2.58064: Flags [.], ack 82, win 905, options [nop,nop,TS val 23007 ecr 2820044793], length 0
+2026-12-08 17:50:06.660714 IP 192.168.0.2.58076 > 192.168.0.1.80: Flags [S], seq 3026442712, win 64240, options [mss 1460,sackOK,TS val 2805535335 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:50:06.661289 IP 192.168.0.1.80 > 192.168.0.2.58076: Flags [S.], seq 1334856716, ack 3026442713, win 28960, options [mss 1460,nop,nop,TS val 23012 ecr 2805535335,nop,wscale 5], length 0
+2026-12-08 17:50:06.661337 IP 192.168.0.2.58076 > 192.168.0.1.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 2805535335 ecr 23012], length 0
+2026-12-08 17:50:06.850318 IP 192.168.0.2.58076 > 192.168.0.1.80: Flags [P.], seq 1:81, ack 1, win 63, options [nop,nop,TS val 2805535524 ecr 23012], length 80: HTTP: GET /admin HTTP/1.1
+2026-12-08 17:50:06.851125 IP 192.168.0.1.80 > 192.168.0.2.58076: Flags [.], ack 81, win 905, options [nop,nop,TS val 23060 ecr 2805535524], length 0
+2026-12-08 17:50:06.852307 IP 192.168.0.1.80 > 192.168.0.2.58076: Flags [P.], seq 1:129, ack 81, win 905, options [nop,nop,TS val 23060 ecr 2805535524], length 128: HTTP: HTTP/1.1 301 Moved Permanently
+2026-12-08 17:50:06.852358 IP 192.168.0.2.58076 > 192.168.0.1.80: Flags [.], ack 129, win 63, options [nop,nop,TS val 2805535526 ecr 23060], length 0
+2026-12-08 17:50:06.853917 IP 192.168.0.1.80 > 192.168.0.2.58076: Flags [F.], seq 129, ack 81, win 905, options [nop,nop,TS val 23061 ecr 2805535526], length 0
+2026-12-08 17:50:06.894653 IP 192.168.0.2.58076 > 192.168.0.1.80: Flags [.], ack 130, win 63, options [nop,nop,TS val 2805535569 ecr 23061], length 0
+2026-12-08 17:50:06.963697 IP 192.168.0.2.58076 > 192.168.0.1.80: Flags [F.], seq 81, ack 130, win 63, options [nop,nop,TS val 2805535638 ecr 23061], length 0
+2026-12-08 17:50:06.964510 IP 192.168.0.1.80 > 192.168.0.2.58076: Flags [.], ack 82, win 905, options [nop,nop,TS val 23088 ecr 2805535638], length 0
+2026-12-08 17:50:06.988905 IP 192.168.0.2.58086 > 192.168.0.1.80: Flags [S], seq 3757971427, win 64240, options [mss 1460,sackOK,TS val 430344010 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:50:06.989561 IP 192.168.0.1.80 > 192.168.0.2.58086: Flags [S.], seq 684262589, ack 3757971428, win 28960, options [mss 1460,nop,nop,TS val 23095 ecr 430344010,nop,wscale 5], length 0
+2026-12-08 17:50:06.989611 IP 192.168.0.2.58086 > 192.168.0.1.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 430344011 ecr 23095], length 0
+2026-12-08 17:50:07.263499 IP 192.168.0.2.58086 > 192.168.0.1.80: Flags [P.], seq 1:81, ack 1, win 63, options [nop,nop,TS val 430344284 ecr 23095], length 80: HTTP: GET /admin HTTP/1.1
+2026-12-08 17:50:07.264358 IP 192.168.0.1.80 > 192.168.0.2.58086: Flags [.], ack 81, win 905, options [nop,nop,TS val 23163 ecr 430344284], length 0
+2026-12-08 17:50:07.266041 IP 192.168.0.1.80 > 192.168.0.2.58086: Flags [P.], seq 1:129, ack 81, win 905, options [nop,nop,TS val 23164 ecr 430344284], length 128: HTTP: HTTP/1.1 301 Moved Permanently
+2026-12-08 17:50:07.266081 IP 192.168.0.2.58086 > 192.168.0.1.80: Flags [.], ack 129, win 63, options [nop,nop,TS val 430344287 ecr 23164], length 0
+2026-12-08 17:50:07.267253 IP 192.168.0.1.80 > 192.168.0.2.58086: Flags [F.], seq 129, ack 81, win 905, options [nop,nop,TS val 23164 ecr 430344287], length 0
+2026-12-08 17:50:07.310630 IP 192.168.0.2.58086 > 192.168.0.1.80: Flags [.], ack 130, win 63, options [nop,nop,TS val 430344332 ecr 23164], length 0
+2026-12-08 17:50:07.369549 IP 192.168.0.2.58086 > 192.168.0.1.80: Flags [F.], seq 81, ack 130, win 63, options [nop,nop,TS val 430344391 ecr 23164], length 0
+2026-12-08 17:50:07.370237 IP 192.168.0.1.80 > 192.168.0.2.58086: Flags [.], ack 82, win 905, options [nop,nop,TS val 23190 ecr 430344391], length 0
+2026-12-08 17:50:07.394994 IP 192.168.0.2.58090 > 192.168.0.1.80: Flags [S], seq 2267064259, win 64240, options [mss 1460,sackOK,TS val 867462193 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:50:07.395867 IP 192.168.0.1.80 > 192.168.0.2.58090: Flags [S.], seq 3038383216, ack 2267064260, win 28960, options [mss 1460,nop,nop,TS val 23196 ecr 867462193,nop,wscale 5], length 0
+2026-12-08 17:50:07.395928 IP 192.168.0.2.58090 > 192.168.0.1.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 867462194 ecr 23196], length 0
+2026-12-08 17:50:07.591762 IP 192.168.0.2.58090 > 192.168.0.1.80: Flags [P.], seq 1:81, ack 1, win 63, options [nop,nop,TS val 867462390 ecr 23196], length 80: HTTP: GET /admin HTTP/1.1
+2026-12-08 17:50:07.592520 IP 192.168.0.1.80 > 192.168.0.2.58090: Flags [.], ack 81, win 905, options [nop,nop,TS val 23245 ecr 867462390], length 0
+2026-12-08 17:50:07.593991 IP 192.168.0.1.80 > 192.168.0.2.58090: Flags [P.], seq 1:129, ack 81, win 905, options [nop,nop,TS val 23246 ecr 867462390], length 128: HTTP: HTTP/1.1 301 Moved Permanently
+2026-12-08 17:50:07.594029 IP 192.168.0.2.58090 > 192.168.0.1.80: Flags [.], ack 129, win 63, options [nop,nop,TS val 867462392 ecr 23246], length 0
+2026-12-08 17:50:07.595165 IP 192.168.0.1.80 > 192.168.0.2.58090: Flags [F.], seq 129, ack 81, win 905, options [nop,nop,TS val 23246 ecr 867462392], length 0
+2026-12-08 17:50:07.638586 IP 192.168.0.2.58090 > 192.168.0.1.80: Flags [.], ack 130, win 63, options [nop,nop,TS val 867462437 ecr 23246], length 0
+2026-12-08 17:50:07.688189 IP 192.168.0.2.58090 > 192.168.0.1.80: Flags [F.], seq 81, ack 130, win 63, options [nop,nop,TS val 867462486 ecr 23246], length 0
+2026-12-08 17:50:07.688959 IP 192.168.0.1.80 > 192.168.0.2.58090: Flags [.], ack 82, win 905, options [nop,nop,TS val 23269 ecr 867462486], length 0
+2026-12-08 17:50:07.711516 IP 192.168.0.2.58100 > 192.168.0.1.80: Flags [S], seq 292957120, win 64240, options [mss 1460,sackOK,TS val 107252922 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:50:07.712116 IP 192.168.0.1.80 > 192.168.0.2.58100: Flags [S.], seq 1275914112, ack 292957121, win 28960, options [mss 1460,nop,nop,TS val 23275 ecr 107252922,nop,wscale 5], length 0
+2026-12-08 17:50:07.712165 IP 192.168.0.2.58100 > 192.168.0.1.80: Flags [.], ack 1, win 63, options [nop,nop,TS val 107252923 ecr 23275], length 0
+2026-12-08 17:50:07.919855 IP 192.168.0.2.58100 > 192.168.0.1.80: Flags [P.], seq 1:81, ack 1, win 63, options [nop,nop,TS val 107253131 ecr 23275], length 80: HTTP: GET /admin HTTP/1.1
+2026-12-08 17:50:07.920790 IP 192.168.0.1.80 > 192.168.0.2.58100: Flags [.], ack 81, win 905, options [nop,nop,TS val 23327 ecr 107253131], length 0
+2026-12-08 17:50:07.922011 IP 192.168.0.1.80 > 192.168.0.2.58100: Flags [P.], seq 1:129, ack 81, win 905, options [nop,nop,TS val 23328 ecr 107253131], length 128: HTTP: HTTP/1.1 301 Moved Permanently
+2026-12-08 17:50:07.922047 IP 192.168.0.2.58100 > 192.168.0.1.80: Flags [.], ack 129, win 63, options [nop,nop,TS val 107253133 ecr 23328], length 0
+2026-12-08 17:50:07.923628 IP 192.168.0.1.80 > 192.168.0.2.58100: Flags [F.], seq 129, ack 81, win 905, options [nop,nop,TS val 23328 ecr 107253133], length 0
+2026-12-08 17:50:07.970566 IP 192.168.0.2.58100 > 192.168.0.1.80: Flags [.], ack 130, win 63, options [nop,nop,TS val 107253182 ecr 23328], length 0
+2026-12-08 17:50:08.010422 IP 192.168.0.2.58100 > 192.168.0.1.80: Flags [F.], seq 81, ack 130, win 63, options [nop,nop,TS val 107253221 ecr 23328], length 0
+2026-12-08 17:50:08.011044 IP 192.168.0.1.80 > 192.168.0.2.58100: Flags [.], ack 82, win 905, options [nop,nop,TS val 23350 ecr 107253221], length 0

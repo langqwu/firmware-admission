@@ -1,0 +1,13 @@
+*   Trying 192.168.0.1:9999...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Connected to 192.168.0.1 (192.168.0.1) port 9999 (#0)
+> GET / HTTP/1.1
+> Host: 192.168.0.1:9999
+> User-Agent: curl/7.81.0
+> Accept: */*
+> 
+* Recv failure: Connection reset by peer
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection 0
+curl: (56) Recv failure: Connection reset by peer

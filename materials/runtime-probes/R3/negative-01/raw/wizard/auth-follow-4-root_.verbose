@@ -1,0 +1,44 @@
+*   Trying 192.168.0.1:80...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Connected to 192.168.0.1 (192.168.0.1) port 80 (#0)
+* Server auth using Digest with user 'root'
+> GET /admin/ HTTP/1.1
+> Host: 192.168.0.1
+> User-Agent: curl/7.81.0
+> Accept: */*
+> 
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 303 See other
+< Location: /wizard/index-wizard.html
+* no chunk, no close, no size. Assume close to signal end
+< 
+{ [0 bytes data]
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection 0
+* Issue another request to this URL: 'http://root@192.168.0.1/wizard/index-wizard.html'
+* Hostname 192.168.0.1 was found in DNS cache
+*   Trying 192.168.0.1:80...
+* Connected to 192.168.0.1 (192.168.0.1) port 80 (#1)
+* Server auth using Digest with user 'root'
+> GET /wizard/index-wizard.html HTTP/1.1
+> Host: 192.168.0.1
+> User-Agent: curl/7.81.0
+> Accept: */*
+> 
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+< Content-Security-Policy: default-src *; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self'
+< X-Frame-Options: SAMEORIGIN
+< X-XSS-Protection: 1; mode=block
+< X-Content-Type-Options: nosniff
+< Date: Thu, 01 Jan 1970 00:06:41 GMT
+< Etag: "60f823fe.1706"
+< Content-Type: text/html
+< Content-Length: 1706
+< Connection: close
+< Accept-Ranges: bytes
+< 
+{ [1706 bytes data]
+100  1706  100  1706    0     0   4495      0 --:--:-- --:--:-- --:--:--  4495
+* Closing connection 1

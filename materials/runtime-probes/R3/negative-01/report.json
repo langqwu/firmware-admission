@@ -1,0 +1,215 @@
+{
+  "firmware": {
+    "id": "R3",
+    "vendor": "D-Link",
+    "model": "DIR-825E",
+    "version": "3.0.3",
+    "sha256": "6dcec8ef3f552c7c1c95b71463e2c80f3f586003124030df349c15f4a64487bd",
+    "source_url": "https://fwupdate.dlink.ru/pub/Router/DIR-825/Firmware/2021.07.21-16.18_DIR_825E_RT8197F_3.0.3_release.bin",
+    "family": null
+  },
+  "decision": {
+    "verdict": "conditional",
+    "confidence": 0.8464788732394366,
+    "exposure": 0.17042253521126763,
+    "reasons": [
+      "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
+    ],
+    "evidence_ids": [
+      "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001"
+    ]
+  },
+  "evidence": {
+    "total": 1,
+    "by_level": {
+      "E1": 0,
+      "E2": 1,
+      "E3": 0
+    },
+    "by_category": {
+      "CRED": 0,
+      "UNAUTH": 0,
+      "EGRESS": 1
+    },
+    "items": [
+      {
+        "id": "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001",
+        "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+        "level": "E2",
+        "confidence": 0.7,
+        "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+        "detail": "host=pool.ntp.org udp://pool.ntp.org:53 在受控 WAN 中出现未登记外联"
+      }
+    ]
+  },
+  "policy": {
+    "granularity": "fqdn",
+    "rule_format": "acl",
+    "rule_count": 1,
+    "asn_fallback": false,
+    "rollback_ref": "remove admission contract R3",
+    "rules": [
+      "permit udp any host pool.ntp.org eq 53"
+    ]
+  },
+  "static_only": false,
+  "disclaimer": "本报告含 E1/E2 证据；实测结论必须带报文/响应原文 raw_ref。",
+  "outcomes": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "完成 3 个入口探测，但未发现可提交口令的登录表单；不能把“未出现表单”记为默认口令 clear"
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "clear",
+      "probe": "service-ports-closed",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/services.json",
+      "observed": "3 个服务端口均明确拒绝连接",
+      "reason": ""
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "clear",
+      "probe": "rootfs-hardcoded-secret-scan",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/static-secrets.json",
+      "observed": "扫描 rootfs 后产出 1 条 E3，其中硬编码密钥 0 条",
+      "reason": ""
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "clear",
+      "probe": "controlled-wan-capture",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "observed": "WAN 采集 208.811 秒，观察到设备发帧 120、回帧 129，1 个归属域名",
+      "reason": ""
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "clear",
+      "probe": "controlled-wan-capture-plaintext",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "observed": "观察到 0 条 HTTP/80 外联 flow",
+      "reason": ""
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "found",
+      "probe": "controlled-wan-capture-allowlist",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "observed": "未登记域名 1 个: pool.ntp.org",
+      "reason": ""
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "clear",
+      "probe": "non-destructive-command-injection",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/http/command-injection.json",
+      "observed": "完成 4 个非破坏性注入请求，未回显探针标记",
+      "reason": ""
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "clear",
+      "probe": "unauth-sensitive-paths",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/http/info-disclosure.json",
+      "observed": "完成 5 个候选敏感路径探测，未发现可读敏感字段",
+      "reason": ""
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "clear",
+      "probe": "unauth-management-paths",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/http/management.json",
+      "observed": "完成 6 个候选接口负向请求，均拒绝或匹配统一错误模板",
+      "reason": ""
+    }
+  },
+  "assurance": 0.8464788732394366,
+  "per_check": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "not_tested",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 1.0,
+      "assurance": 0.0,
+      "level": null,
+      "confidence": null
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "clear",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "clear",
+      "severity": "High",
+      "weight": 0.8,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "clear",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "clear",
+      "severity": "Critical",
+      "weight": 1.0,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "clear",
+      "severity": "Medium",
+      "weight": 0.6,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "clear",
+      "severity": "Medium",
+      "weight": 0.6,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "clear",
+      "severity": "High",
+      "weight": 0.8,
+      "risk": 0.0,
+      "assurance": 1.0,
+      "level": null,
+      "confidence": null
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "found",
+      "severity": "Low",
+      "weight": 0.3,
+      "risk": 0.21,
+      "assurance": 0.7,
+      "level": "E2",
+      "confidence": 0.7
+    }
+  }
+}

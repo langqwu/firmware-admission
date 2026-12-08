@@ -1,0 +1,5 @@
+1 admin: rc=0
+2 admin:admin rc=0
+3 admin:password rc=0
+4 root: rc=0
+5 root:root rc=0

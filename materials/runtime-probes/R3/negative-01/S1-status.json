@@ -1,0 +1,63 @@
+{
+  "schema": "firmware-admission.s1-result/1",
+  "task": "S1",
+  "run_id": "R3-negative-01",
+  "firmware_id": "R3",
+  "status": "not_passed",
+  "instrumentation_blocked": true,
+  "decision": "conditional",
+  "outcomes": {
+    "total": 9,
+    "clear": 7,
+    "found": 1,
+    "not_tested": 1
+  },
+  "blockers": [
+    {
+      "check_code": "CRED_DEFAULT_ADMIN_WEB",
+      "status": "not_tested",
+      "reason": "设备处于初始化向导，公开路径没有登录表单；已知默认凭据请求只返回向导页或 303，未出现 401/Digest challenge，不能证明凭据被接受或拒绝。"
+    },
+    {
+      "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+      "status": "found",
+      "reason": "受控 WAN 捕获到设备发往 10.199.0.1:53 的 108 次 pool.ntp.org DNS 查询。"
+    }
+  ],
+  "runtime": {
+    "environment": "FirmAE/QEMU shadow device",
+    "lan_tap": "tap4_0",
+    "lan_guest": "192.168.0.1",
+    "wan_tap": "r3wan0",
+    "wan_guest": "10.199.0.112",
+    "wan_capture_seconds": 208.811,
+    "wan_frames_from_device": 120,
+    "wan_frames_to_device": 129,
+    "wan_observed_device_mac": "ee:ee:ee:ee:ee:e0"
+  },
+  "port_9999": {
+    "protocol": "TR-069 Connection Request over HTTP/TCP",
+    "configured": "start_port=9000, end_port=9999, authenticate=0, empty connection-request credentials",
+    "runtime": "TCP connect succeeds; bare/empty-Basic/HTTP1.0 GET is read then reset without an HTTP response or authentication challenge",
+    "artifacts": [
+      "materials/runtime-probes/R3/negative-01/raw/tr069/summary.txt",
+      "materials/runtime-probes/R3/negative-01/raw/tr069/port9999.pcap"
+    ]
+  },
+  "ai_review": {
+    "static_candidates": 1,
+    "reviewed": 1,
+    "accepted": 1,
+    "decision": "support",
+    "affected_final_verdict": false,
+    "trace": "materials/runtime-probes/R3/negative-01/ai-review-trace.jsonl"
+  },
+  "artifacts": {
+    "outcomes": "materials/runtime-probes/R3/negative-01/outcomes.json",
+    "evidence": "materials/runtime-probes/R3/negative-01/evidence.json",
+    "decision": "materials/runtime-probes/R3/negative-01/decision.json",
+    "contract": "materials/runtime-probes/R3/negative-01/contract.json",
+    "rollback": "materials/runtime-probes/R3/negative-01/rollback.json",
+    "report": "materials/runtime-probes/R3/negative-01/report.md"
+  }
+}

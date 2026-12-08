@@ -1,0 +1,14 @@
+{
+  "schema": "firmware-admission.qemu-wan-bridge/1",
+  "tap": "r3wan0",
+  "qemu_socket_port": 2001,
+  "connected": true,
+  "duration_s": 208.811,
+  "frames_from_device": 120,
+  "frames_to_device": 129,
+  "device_mac_counts": {
+    "ee:ee:ee:ee:ee:e0": 120
+  },
+  "observed_device_traffic": true,
+  "error": ""
+}

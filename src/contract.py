@@ -13,6 +13,7 @@ from typing import Any, Iterable, Sequence
 
 from src.exposure import assess_exposure, load_checks
 from src.mud import build_mud_file, render_mud_json
+from src.outcomes import load_outcomes
 from src.policy import Endpoint, build_policy, endpoints_from_evidence
 from src.report import decision_from_exposure
 from src.schema import Decision, Evidence, Firmware, Policy
@@ -237,6 +238,7 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--generated-at", default=None)
     parser.add_argument("--ttl-hours", type=int, default=24)
     parser.add_argument("--mud-url", default=None)
+    parser.add_argument("--outcomes", default=None)
     return parser.parse_args(argv)
 
 
@@ -259,7 +261,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     try:
         evidence = _load_evidence(args.evidence)
-        exposure = assess_exposure(evidence, load_checks())
+        checks = load_checks()
+        outcome_map = None
+        if args.outcomes:
+            document = load_outcomes(
+                args.outcomes,
+                expected_codes={check.code for check in checks},
+                require_complete=True,
+            )
+            if document.firmware_id != firmware.id:
+                raise ValueError(
+                    f"outcomes.firmware_id={document.firmware_id!r} "
+                    f"与 {firmware.id!r} 不一致"
+                )
+            outcome_map = document.status_map()
+        exposure = assess_exposure(evidence, checks, outcome_map)
         decision = decision_from_exposure(firmware.id, evidence, exposure)
         endpoints = endpoints_from_evidence(evidence)
         policy = build_policy(

@@ -1,0 +1,19 @@
+*   Trying 192.168.0.1:80...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Connected to 192.168.0.1 (192.168.0.1) port 80 (#0)
+* Server auth using Digest with user 'admin'
+> GET /admin HTTP/1.1
+> Host: 192.168.0.1
+> User-Agent: curl/7.81.0
+> Accept: */*
+> 
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 301 Moved Permanently
+< Location: /admin/
+< Date: Thu, 01 Jan 1970 00:06:29 GMT
+< Content-Length: 0
+< Connection: close
+< 
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection 0

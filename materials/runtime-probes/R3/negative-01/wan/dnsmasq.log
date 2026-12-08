@@ -1,0 +1,100 @@
+Dec  8 17:44:26 dnsmasq[682]: started, version 2.91 DNS disabled
+Dec  8 17:44:26 dnsmasq[682]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset no-nftset auth DNSSEC loop-detect inotify dumpfile
+Dec  8 17:44:26 dnsmasq-dhcp[682]: DHCP, IP range 10.199.0.100 -- 10.199.0.150, lease time 1h
+Dec  8 17:44:26 dnsmasq-dhcp[682]: DHCP, sockets bound exclusively to interface r3wan0
+Dec  8 17:45:26 dnsmasq-dhcp[682]: 1981246724 available DHCP range: 10.199.0.100 -- 10.199.0.150
+Dec  8 17:45:26 dnsmasq-dhcp[682]: 1981246724 vendor class: udhcp 1.26.2
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 DHCPDISCOVER(r3wan0) ee:ee:ee:ee:ee:e0 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 tags: r3wan0
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 DHCPOFFER(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 requested options: 15:domain-name, 28:broadcast, 33:static-route, 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 requested options: 42:ntp-server, 43:vendor-encap, 121:classless-static-route, 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 requested options: 249
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 next server: 10.199.0.1
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  1 option: 53 message-type  2
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 54 server-identifier  10.199.0.1
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 51 lease-time  1h
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 58 T1  30m
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 59 T2  52m30s
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 28 broadcast  10.199.0.255
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  6 dns-server  10.199.0.1
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  3 router  10.199.0.1
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 available DHCP range: 10.199.0.100 -- 10.199.0.150
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 vendor class: udhcp 1.26.2
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 DHCPDISCOVER(r3wan0) ee:ee:ee:ee:ee:e0 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 tags: r3wan0
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 DHCPOFFER(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:45:29 dnsmasq-dhcp[682]: 1981246724 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 15:domain-name, 28:broadcast, 33:static-route, 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 42:ntp-server, 43:vendor-encap, 121:classless-static-route, 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 249
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 next server: 10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  1 option: 53 message-type  2
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 54 server-identifier  10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 51 lease-time  1h
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 58 T1  30m
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 59 T2  52m30s
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 28 broadcast  10.199.0.255
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  6 dns-server  10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  3 router  10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 available DHCP range: 10.199.0.100 -- 10.199.0.150
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 vendor class: udhcp 1.26.2
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 DHCPREQUEST(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 tags: r3wan0
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 DHCPACK(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 15:domain-name, 28:broadcast, 33:static-route, 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 42:ntp-server, 43:vendor-encap, 121:classless-static-route, 
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 requested options: 249
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 next server: 10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  1 option: 53 message-type  5
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 54 server-identifier  10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 51 lease-time  1h
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 58 T1  30m
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 59 T2  52m30s
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option: 28 broadcast  10.199.0.255
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  6 dns-server  10.199.0.1
+Dec  8 17:45:30 dnsmasq-dhcp[682]: 1981246724 sent size:  4 option:  3 router  10.199.0.1
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 available DHCP range: 10.199.0.100 -- 10.199.0.150
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 vendor class: udhcp 1.26.2
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 DHCPDISCOVER(r3wan0) ee:ee:ee:ee:ee:e0 
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 tags: r3wan0
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 DHCPOFFER(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 requested options: 15:domain-name, 28:broadcast, 33:static-route, 
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 requested options: 42:ntp-server, 43:vendor-encap, 121:classless-static-route, 
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 requested options: 249
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 next server: 10.199.0.1
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  1 option: 53 message-type  2
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 54 server-identifier  10.199.0.1
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 51 lease-time  1h
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 58 T1  30m
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 59 T2  52m30s
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 28 broadcast  10.199.0.255
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option:  6 dns-server  10.199.0.1
+Dec  8 17:46:01 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option:  3 router  10.199.0.1
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 available DHCP range: 10.199.0.100 -- 10.199.0.150
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 vendor class: udhcp 1.26.2
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 DHCPREQUEST(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 tags: r3wan0
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 DHCPACK(r3wan0) 10.199.0.112 ee:ee:ee:ee:ee:e0 
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 requested options: 1:netmask, 3:router, 6:dns-server, 12:hostname, 
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 requested options: 15:domain-name, 28:broadcast, 33:static-route, 
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 requested options: 42:ntp-server, 43:vendor-encap, 121:classless-static-route, 
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 requested options: 249
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 next server: 10.199.0.1
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  1 option: 53 message-type  5
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 54 server-identifier  10.199.0.1
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 51 lease-time  1h
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 58 T1  30m
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 59 T2  52m30s
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option:  1 netmask  255.255.255.0
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option: 28 broadcast  10.199.0.255
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option:  6 dns-server  10.199.0.1
+Dec  8 17:46:02 dnsmasq-dhcp[682]: 2805786120 sent size:  4 option:  3 router  10.199.0.1
+Dec  8 17:47:55 dnsmasq[682]: exiting on receipt of SIGTERM

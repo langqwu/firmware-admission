@@ -1,0 +1,87 @@
+{
+  "ietf-access-control-list:acls": {
+    "acl": [
+      {
+        "aces": {
+          "ace": [
+            {
+              "actions": {
+                "forwarding": "accept"
+              },
+              "matches": {
+                "ipv4": {
+                  "ietf-acldns:dst-dnsname": "pool.ntp.org",
+                  "protocol": 17
+                },
+                "udp": {
+                  "destination-port": {
+                    "operator": "eq",
+                    "port": 53
+                  }
+                }
+              },
+              "name": "from-0"
+            }
+          ]
+        },
+        "name": "mud-r3-from",
+        "type": "ipv4-acl-type"
+      },
+      {
+        "aces": {
+          "ace": [
+            {
+              "actions": {
+                "forwarding": "accept"
+              },
+              "matches": {
+                "ipv4": {
+                  "ietf-acldns:src-dnsname": "pool.ntp.org",
+                  "protocol": 17
+                },
+                "udp": {
+                  "source-port": {
+                    "operator": "eq",
+                    "port": 53
+                  }
+                }
+              },
+              "name": "to-0"
+            }
+          ]
+        },
+        "name": "mud-r3-to",
+        "type": "ipv4-acl-type"
+      }
+    ]
+  },
+  "ietf-mud:mud": {
+    "cache-validity": 48,
+    "firmware-rev": "3.0.3",
+    "from-device-policy": {
+      "access-lists": {
+        "access-list": [
+          {
+            "name": "mud-r3-from"
+          }
+        ]
+      }
+    },
+    "is-supported": true,
+    "last-update": "2026-12-08T17:48:06+08:00",
+    "mfg-name": "D-Link",
+    "model-name": "DIR-825E",
+    "mud-url": "https://raw.githubusercontent.com/langqwu/firmware-admission/main/materials/runtime-probes/R3/negative-01/contract/policy.mud.json",
+    "mud-version": 1,
+    "systeminfo": "D-Link DIR-825E",
+    "to-device-policy": {
+      "access-lists": {
+        "access-list": [
+          {
+            "name": "mud-r3-to"
+          }
+        ]
+      }
+    }
+  }
+}

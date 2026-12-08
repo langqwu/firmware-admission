@@ -96,3 +96,32 @@ python -m src.probe_runner all \
 4. WAN 第二接口接入受控网络并完成采集；
 5. 端口 9999 的服务身份和鉴权状态确认；
 6. 9 项检查均有可追溯 clear 证据。
+
+## 2026-12-08 严格重跑结果（R3-negative-01）
+
+本轮重启 DIR-825E 影子设备并补上第二张受控 WAN tap，结果仍是
+**`not_passed` / instrumentation blocked**，不是产品 pass：
+
+- strict outcomes 恰好 9 项：**7 clear / 1 found / 1 not_tested**；
+- `CRED_DEFAULT_ADMIN_WEB=not_tested`：设备停在初始化向导，公开路径没有登录表单；
+  已知默认凭据请求只得到 303/200 向导页，服务端没有下发 401/Digest challenge，
+  因而不能把“未出现表单”写成默认口令 clear；
+- `EGRESS_UNREGISTERED_THIRD_PARTY=found`：受控 WAN 在 208.811 秒内观察到设备
+  发帧 120、回帧 129，并捕获到 108 次 `pool.ntp.org` DNS 查询；
+- 严格计算得到 `decision=conditional`，`U=0.1704`、`A=0.8465`、`conf=0.8465`；
+- 端口 9999 已确认是 TR-069 Connection Request 的 HTTP/TCP 服务：TCP 可连接，
+  裸 GET、空 Basic 和 HTTP/1.0 GET 均被读入后以 RST 结束，没有 HTTP 响应或
+  authentication challenge；
+- 静态 E3 `E-R3-0001` 已完成一次真实 MaaS 复核，结论 `support`，未修改 E1/E2
+  或最终 verdict。
+
+完整产物：
+
+- `negative-01/S1-status.json`
+- `negative-01/outcomes.json` / `evidence.json`
+- `negative-01/decision.json`
+- `negative-01/contract.json` / `rollback.json`
+- `negative-01/contract/manifest.sha256`
+- `negative-01/report.md`
+- `negative-01/ai-review.json` / `ai-review-trace.jsonl`
+- `negative-01/wan/r3wan0.pcap` / `wan-capture.txt` / `capture-meta.json`

@@ -1,0 +1,20 @@
+{
+  "target": "192.168.0.1",
+  "attempts": [
+    {
+      "service": "ftp",
+      "port": 21,
+      "state": "closed"
+    },
+    {
+      "service": "ssh",
+      "port": 22,
+      "state": "closed"
+    },
+    {
+      "service": "telnet",
+      "port": 23,
+      "state": "closed"
+    }
+  ]
+}

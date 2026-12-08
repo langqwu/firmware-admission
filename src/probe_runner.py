@@ -395,6 +395,12 @@ def _probe_web_credentials(
         _save_json(artifact, {"attempts": attempts, "forms": len(forms), "error": str(exc)})
         return ProbeOutcome("CRED_DEFAULT_ADMIN_WEB", "not_tested", reason=str(exc)), []
     _save_json(artifact, {"attempts": attempts, "forms": len(forms)})
+    if not forms:
+        reason = (
+            f"完成 {len(attempts)} 个入口探测，但未发现可提交口令的登录表单；"
+            "不能把“未出现表单”记为默认口令 clear"
+        )
+        return ProbeOutcome("CRED_DEFAULT_ADMIN_WEB", "not_tested", reason=reason), []
     if findings:
         return (
             ProbeOutcome(
@@ -785,17 +791,45 @@ def _egress_summary(
     flows_path: Path,
     capture_meta_path: Path,
     allowed_hosts: Iterable[str],
+    *,
+    base_dir: Path,
 ) -> dict[str, Any]:
     meta = json.loads(capture_meta_path.read_text(encoding="utf-8"))
+    artifact_fields = ("bridge_summary", "capture_artifact", "capture_text_artifact")
+    artifacts_exist = all(
+        isinstance(meta.get(field), str)
+        and str(meta[field]).strip()
+        and not Path(str(meta[field])).is_absolute()
+        and (base_dir / str(meta[field])).is_file()
+        and (base_dir / str(meta[field])).stat().st_size > 0
+        for field in artifact_fields
+    ) if isinstance(meta, dict) else False
     healthy = (
         isinstance(meta, dict)
         and meta.get("wan_attached") is True
         and meta.get("capture_health") == "ok"
         and isinstance(meta.get("duration_s"), (int, float))
         and float(meta["duration_s"]) > 0
+        and isinstance(meta.get("packet_count"), int)
+        and meta["packet_count"] > 0
+        and isinstance(meta.get("frames_from_device"), int)
+        and meta["frames_from_device"] > 0
+        and isinstance(meta.get("frames_to_device"), int)
+        and meta["frames_to_device"] > 0
+        and isinstance(meta.get("device_mac_counts"), dict)
+        and bool(meta["device_mac_counts"])
+        and artifacts_exist
     )
     flows = _load_jsonl(flows_path)
     hosts = sorted({_flow_host(flow) for flow in flows if _flow_host(flow)})
+    host_endpoints: dict[str, dict[str, Any]] = {}
+    for flow in flows:
+        host = _flow_host(flow)
+        if host and host not in host_endpoints:
+            host_endpoints[host] = {
+                "port": int(flow.get("dport", 0)),
+                "proto": str(flow.get("proto", "")),
+            }
     http_flows = [
         flow
         for flow in flows
@@ -808,6 +842,7 @@ def _egress_summary(
         "healthy": healthy,
         "flows": len(flows),
         "hosts": hosts,
+        "host_endpoints": host_endpoints,
         "allowed_hosts": sorted(allowed),
         "unregistered_hosts": unregistered,
         "plaintext_flows": len(http_flows),
@@ -824,7 +859,9 @@ def _egress_outcomes(summary: dict[str, Any], ref: str, command: str) -> list[Pr
             raw_ref=ref,
             observed=(
                 f"WAN 采集 {summary['capture_meta']['duration_s']} 秒，"
-                f"观察到 {len(summary['hosts'])} 个归属域名"
+                f"观察到设备发帧 {summary['capture_meta']['frames_from_device']}、"
+                f"回帧 {summary['capture_meta']['frames_to_device']}，"
+                f"{len(summary['hosts'])} 个归属域名"
             ),
         ),
         ProbeOutcome(
@@ -849,10 +886,35 @@ def _egress_outcomes(summary: dict[str, Any], ref: str, command: str) -> list[Pr
     ]
 
 
-def _egress_evidence(outcomes: Sequence[ProbeOutcome], ref: str) -> list[Evidence]:
+def _egress_evidence(
+    outcomes: Sequence[ProbeOutcome],
+    ref: str,
+    summary: Mapping[str, Any],
+) -> list[Evidence]:
     evidence: list[Evidence] = []
     for outcome in outcomes:
         if outcome.status != "found":
+            continue
+        if outcome.check_code == "EGRESS_UNREGISTERED_THIRD_PARTY":
+            for host in summary["unregistered_hosts"]:
+                endpoint = summary["host_endpoints"].get(host, {})
+                port = int(endpoint.get("port", 0))
+                proto = str(endpoint.get("proto", "tcp"))
+                scheme = "https" if port == 443 else "http" if port == 80 else proto
+                evidence.append(
+                    Evidence(
+                        id=f"E-PROBE-{outcome.check_code}-{len(evidence) + 1:03d}",
+                        firmware_id="runtime",
+                        check_code=outcome.check_code,
+                        level=EvidenceLevel.E2,
+                        confidence=0.7,
+                        raw_ref=ref,
+                        detail=(
+                            f"host={host} {scheme}://{host}:{port} "
+                            "在受控 WAN 中出现未登记外联"
+                        ),
+                    )
+                )
             continue
         evidence.append(
             Evidence(
@@ -878,7 +940,12 @@ def analyze_egress(
     command: str,
 ) -> ProbeSuiteResult:
     """分析受控 WAN 采集；采集健康门禁不通过时三项均为 not_tested。"""
-    summary = _egress_summary(flows_path, capture_meta_path, allowed_hosts)
+    summary = _egress_summary(
+        flows_path,
+        capture_meta_path,
+        allowed_hosts,
+        base_dir=base_dir,
+    )
     ref = _relative_ref(_save_json(artifact, summary), base_dir)
     if not summary["healthy"]:
         reason = f"受控 WAN 采集门禁未通过: {capture_meta_path.as_posix()}"
@@ -893,7 +960,7 @@ def analyze_egress(
             ]
         )
     outcomes = _egress_outcomes(summary, ref, command)
-    evidence = _egress_evidence(outcomes, ref)
+    evidence = _egress_evidence(outcomes, ref, summary)
     return ProbeSuiteResult(outcomes, evidence)
 
 

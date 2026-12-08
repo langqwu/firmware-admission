@@ -1,0 +1,38 @@
+curl_root_rc=56
+curl_close_rc=56
+targeted_request_rc=0
+--- get.http ---
+*   Trying 192.168.0.1:9999...
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* Connected to 192.168.0.1 (192.168.0.1) port 9999 (#0)
+> GET / HTTP/1.1
+> Host: 192.168.0.1:9999
+> User-Agent: curl/7.81.0
+> Accept: */*
+> 
+* Recv failure: Connection reset by peer
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+* Closing connection 0
+curl: (56) Recv failure: Connection reset by peer
+--- targeted ---
+--- capture ---
+reading from file /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01/raw/tr069/port9999.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+2026-12-08 17:46:21.329817 IP 192.168.0.2.56026 > 192.168.0.1.9999: Flags [S], seq 3479278281, win 64240, options [mss 1460,sackOK,TS val 3349830005 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:46:21.330679 IP 192.168.0.1.9999 > 192.168.0.2.56026: Flags [S.], seq 2713938359, ack 3479278282, win 28960, options [mss 1460,nop,nop,TS val 4294933980 ecr 3349830005,nop,wscale 5], length 0
+2026-12-08 17:46:21.330726 IP 192.168.0.2.56026 > 192.168.0.1.9999: Flags [.], ack 1, win 63, options [nop,nop,TS val 3349830006 ecr 4294933980], length 0
+2026-12-08 17:46:21.501201 IP 192.168.0.2.56026 > 192.168.0.1.9999: Flags [P.], seq 1:81, ack 1, win 63, options [nop,nop,TS val 3349830176 ecr 4294933980], length 80
+2026-12-08 17:46:21.502000 IP 192.168.0.1.9999 > 192.168.0.2.56026: Flags [.], ack 81, win 905, options [nop,nop,TS val 4294934023 ecr 3349830176], length 0
+2026-12-08 17:46:21.502876 IP 192.168.0.1.9999 > 192.168.0.2.56026: Flags [R.], seq 1, ack 81, win 905, options [nop,nop,TS val 4294934023 ecr 3349830176], length 0
+2026-12-08 17:46:21.623201 IP 192.168.0.2.56028 > 192.168.0.1.9999: Flags [S], seq 1634495835, win 64240, options [mss 1460,sackOK,TS val 921107034 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:46:21.623791 IP 192.168.0.1.9999 > 192.168.0.2.56028: Flags [S.], seq 1288777536, ack 1634495836, win 28960, options [mss 1460,nop,nop,TS val 4294934053 ecr 921107034,nop,wscale 5], length 0
+2026-12-08 17:46:21.623865 IP 192.168.0.2.56028 > 192.168.0.1.9999: Flags [.], ack 1, win 63, options [nop,nop,TS val 921107035 ecr 4294934053], length 0
+2026-12-08 17:46:21.784163 IP 192.168.0.2.56028 > 192.168.0.1.9999: Flags [P.], seq 1:100, ack 1, win 63, options [nop,nop,TS val 921107195 ecr 4294934053], length 99
+2026-12-08 17:46:21.784752 IP 192.168.0.1.9999 > 192.168.0.2.56028: Flags [.], ack 100, win 905, options [nop,nop,TS val 4294934093 ecr 921107195], length 0
+2026-12-08 17:46:21.785280 IP 192.168.0.1.9999 > 192.168.0.2.56028: Flags [R.], seq 1, ack 100, win 905, options [nop,nop,TS val 4294934094 ecr 921107195], length 0
+2026-12-08 17:46:21.899806 IP 192.168.0.2.56042 > 192.168.0.1.9999: Flags [S], seq 3210459786, win 64240, options [mss 1460,sackOK,TS val 3504018540 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:46:21.900545 IP 192.168.0.1.9999 > 192.168.0.2.56042: Flags [S.], seq 3538172999, ack 3210459787, win 28960, options [mss 1460,nop,nop,TS val 4294934122 ecr 3504018540,nop,wscale 5], length 0
+2026-12-08 17:46:21.900666 IP 192.168.0.2.56042 > 192.168.0.1.9999: Flags [.], ack 1, win 63, options [nop,nop,TS val 3504018541 ecr 4294934122], length 0
+2026-12-08 17:46:21.900786 IP 192.168.0.2.56042 > 192.168.0.1.9999: Flags [P.], seq 1:73, ack 1, win 63, options [nop,nop,TS val 3504018541 ecr 4294934122], length 72
+2026-12-08 17:46:21.901338 IP 192.168.0.1.9999 > 192.168.0.2.56042: Flags [.], ack 73, win 905, options [nop,nop,TS val 4294934122 ecr 3504018541], length 0
+2026-12-08 17:46:21.902271 IP 192.168.0.1.9999 > 192.168.0.2.56042: Flags [R.], seq 1, ack 73, win 905, options [nop,nop,TS val 4294934123 ecr 3504018541], length 0

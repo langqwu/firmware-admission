@@ -1,0 +1,20 @@
+{
+  "firmware_id": "R3",
+  "rootfs": "/mnt/r3root",
+  "counts": {
+    "CRED": 1,
+    "UNAUTH": 0,
+    "EGRESS": 0
+  },
+  "evidence": [
+    {
+      "id": "E-R3-0001",
+      "firmware_id": "R3",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "level": "E3",
+      "confidence": 0.3,
+      "raw_ref": "default/passwd:1",
+      "detail": "静态发现可登录账号 root（uid=0, shell=/bin/sh）；是否为默认口令待影子设备实测 TODO(measure)"
+    }
+  ]
+}

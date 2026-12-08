@@ -1,0 +1,80 @@
+{
+  "schema": "firmware-admission.outcomes/1",
+  "firmware_id": "R3",
+  "run_id": "R3-negative-01",
+  "generated_at": "2026-12-08T17:50:49+08:00",
+  "checks": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "完成 3 个入口探测，但未发现可提交口令的登录表单；不能把“未出现表单”记为默认口令 clear"
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "clear",
+      "probe": "service-ports-closed",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/services.json",
+      "observed": "3 个服务端口均明确拒绝连接",
+      "reason": ""
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "clear",
+      "probe": "rootfs-hardcoded-secret-scan",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/static-secrets.json",
+      "observed": "扫描 rootfs 后产出 1 条 E3，其中硬编码密钥 0 条",
+      "reason": ""
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "clear",
+      "probe": "controlled-wan-capture",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "observed": "WAN 采集 208.811 秒，观察到设备发帧 120、回帧 129，1 个归属域名",
+      "reason": ""
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "clear",
+      "probe": "controlled-wan-capture-plaintext",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "observed": "观察到 0 条 HTTP/80 外联 flow",
+      "reason": ""
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "found",
+      "probe": "controlled-wan-capture-allowlist",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "observed": "未登记域名 1 个: pool.ntp.org",
+      "reason": ""
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "clear",
+      "probe": "non-destructive-command-injection",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/http/command-injection.json",
+      "observed": "完成 4 个非破坏性注入请求，未回显探针标记",
+      "reason": ""
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "clear",
+      "probe": "unauth-sensitive-paths",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/http/info-disclosure.json",
+      "observed": "完成 5 个候选敏感路径探测，未发现可读敏感字段",
+      "reason": ""
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "clear",
+      "probe": "unauth-management-paths",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-negative-01 --out-dir /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/http/management.json",
+      "observed": "完成 6 个候选接口负向请求，均拒绝或匹配统一错误模板",
+      "reason": ""
+    }
+  }
+}

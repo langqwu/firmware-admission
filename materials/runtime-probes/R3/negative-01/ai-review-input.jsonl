@@ -1,0 +1,1 @@
+{"evidence_id": "E-R3-0001", "check_code": "CRED_DEFAULT_SERVICE_LOGIN", "raw_ref": "default/passwd:1", "snippet": "root::0:0:root:/root:/bin/sh", "context": "Telnet/SSH 服务默认凭据可登录"}

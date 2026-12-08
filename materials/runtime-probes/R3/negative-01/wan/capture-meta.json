@@ -1,0 +1,17 @@
+{
+  "schema": "firmware-admission.wan-capture/1",
+  "interface": "r3wan0",
+  "wan_attached": true,
+  "capture_health": "ok",
+  "duration_s": 208.811,
+  "packet_count": 249,
+  "frames_from_device": 120,
+  "frames_to_device": 129,
+  "device_mac_counts": {
+    "ee:ee:ee:ee:ee:e0": 120
+  },
+  "tcpdump_packets": 232,
+  "bridge_summary": "materials/runtime-probes/R3/negative-01/wan/bridge.json",
+  "capture_artifact": "materials/runtime-probes/R3/negative-01/wan/r3wan0.pcap",
+  "capture_text_artifact": "materials/runtime-probes/R3/negative-01/wan/wan-capture.txt"
+}

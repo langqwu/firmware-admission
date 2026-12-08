@@ -1,0 +1,7 @@
+reading from file /mnt/e/dsh_talking/firmware-admission/materials/runtime-probes/R3/negative-01/raw/tr069/basic-empty-header.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+2026-12-08 17:46:37.307895 IP 192.168.0.2.45708 > 192.168.0.1.9999: Flags [S], seq 3388902062, win 64240, options [mss 1460,sackOK,TS val 2448841628 ecr 0,nop,wscale 10], length 0
+2026-12-08 17:46:37.308575 IP 192.168.0.1.9999 > 192.168.0.2.45708: Flags [S.], seq 3943481548, ack 3388902063, win 28960, options [mss 1460,nop,nop,TS val 4294937974 ecr 2448841628,nop,wscale 5], length 0
+2026-12-08 17:46:37.308634 IP 192.168.0.2.45708 > 192.168.0.1.9999: Flags [.], ack 1, win 63, options [nop,nop,TS val 2448841629 ecr 4294937974], length 0
+2026-12-08 17:46:37.452211 IP 192.168.0.2.45708 > 192.168.0.1.9999: Flags [P.], seq 1:108, ack 1, win 63, options [nop,nop,TS val 2448841772 ecr 4294937974], length 107
+2026-12-08 17:46:37.452701 IP 192.168.0.1.9999 > 192.168.0.2.45708: Flags [.], ack 108, win 905, options [nop,nop,TS val 4294938010 ecr 2448841772], length 0
+2026-12-08 17:46:37.453199 IP 192.168.0.1.9999 > 192.168.0.2.45708: Flags [R.], seq 1, ack 108, win 905, options [nop,nop,TS val 4294938010 ecr 2448841772], length 0

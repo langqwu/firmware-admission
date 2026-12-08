@@ -1,0 +1,14 @@
+{
+  "firmware_id": "R3",
+  "evidence": [
+    {
+      "id": "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001",
+      "firmware_id": "runtime",
+      "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+      "level": "E2",
+      "confidence": 0.7,
+      "raw_ref": "materials/runtime-probes/R3/negative-01/raw/egress.json",
+      "detail": "host=pool.ntp.org udp://pool.ntp.org:53 在受控 WAN 中出现未登记外联"
+    }
+  ]
+}

@@ -41,6 +41,26 @@ class _MarkerHandler(_ErrorPageHandler):
         super().do_GET()
 
 
+class _LoginFailureHandler(_ErrorPageHandler):
+    def do_GET(self) -> None:
+        body = (
+            b"<html><body><form method='post' action='/login'>"
+            b"<input name='user'><input type='password' name='pass'>"
+            b"</form></body></html>"
+        )
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self) -> None:
+        body = b"login failed"
+        self.send_response(401)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
 def _server(handler):
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -61,7 +81,7 @@ def _config(port: int) -> NegativeProbeConfig:
 
 
 def test_http_error_template_produces_auditable_clear(tmp_path: Path) -> None:
-    server = _server(_ErrorPageHandler)
+    server = _server(_LoginFailureHandler)
     try:
         base = f"http://127.0.0.1:{server.server_port}"
         result = run_http_probes(
@@ -77,6 +97,27 @@ def test_http_error_template_produces_auditable_clear(tmp_path: Path) -> None:
     assert {item.status for item in result.outcomes} == {"clear"}
     assert all(item.raw_ref for item in result.outcomes)
     assert all((tmp_path / item.raw_ref).is_file() for item in result.outcomes)
+
+
+def test_missing_login_form_is_not_tested_not_clear(tmp_path: Path) -> None:
+    server = _server(_ErrorPageHandler)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        result = run_http_probes(
+            base,
+            _config(server.server_port),
+            tmp_path,
+            base_dir=tmp_path,
+            command="python -m src.probe_runner all",
+        )
+    finally:
+        server.shutdown()
+
+    credential = next(
+        item for item in result.outcomes if item.check_code == "CRED_DEFAULT_ADMIN_WEB"
+    )
+    assert credential.status == "not_tested"
+    assert "未发现可提交口令的登录表单" in credential.reason
 
 
 def test_command_marker_is_found_and_creates_e1(tmp_path: Path) -> None:
@@ -190,9 +231,28 @@ def test_egress_unknown_host_is_found(tmp_path: Path) -> None:
     }
     flows = tmp_path / "flows.jsonl"
     flows.write_text(json.dumps(flow) + "\n", encoding="utf-8")
+    pcap = tmp_path / "wan.pcap"
+    pcap.write_bytes(b"\xd4\xc3\xb2\xa1" + b"\x00" * 24)
+    text = tmp_path / "wan.txt"
+    text.write_text("2026-12-08 12:00:00 packet\n", encoding="utf-8")
+    bridge = tmp_path / "bridge.json"
+    bridge.write_text("{}", encoding="utf-8")
     meta = tmp_path / "capture.json"
     meta.write_text(
-        json.dumps({"wan_attached": True, "capture_health": "ok", "duration_s": 60}),
+        json.dumps(
+            {
+                "wan_attached": True,
+                "capture_health": "ok",
+                "duration_s": 60,
+                "packet_count": 2,
+                "frames_from_device": 1,
+                "frames_to_device": 1,
+                "device_mac_counts": {"ee:ee:ee:ee:ee:e0": 1},
+                "bridge_summary": "bridge.json",
+                "capture_artifact": "wan.pcap",
+                "capture_text_artifact": "wan.txt",
+            }
+        ),
         encoding="utf-8",
     )
 
@@ -208,6 +268,46 @@ def test_egress_unknown_host_is_found(tmp_path: Path) -> None:
 
     assert statuses["EGRESS_PLAINTEXT_CHANNEL"] == "found"
     assert statuses["EGRESS_UNREGISTERED_THIRD_PARTY"] == "found"
+
+
+def test_egress_requires_observed_device_frames(tmp_path: Path) -> None:
+    flows = tmp_path / "flows.jsonl"
+    flows.write_text("", encoding="utf-8")
+    pcap = tmp_path / "wan.pcap"
+    pcap.write_bytes(b"\xd4\xc3\xb2\xa1" + b"\x00" * 24)
+    text = tmp_path / "wan.txt"
+    text.write_text("2026-12-08 12:00:00 packet\n", encoding="utf-8")
+    bridge = tmp_path / "bridge.json"
+    bridge.write_text("{}", encoding="utf-8")
+    meta = tmp_path / "capture.json"
+    meta.write_text(
+        json.dumps(
+            {
+                "wan_attached": True,
+                "capture_health": "ok",
+                "duration_s": 60,
+                "packet_count": 1,
+                "frames_from_device": 0,
+                "frames_to_device": 1,
+                "device_mac_counts": {},
+                "bridge_summary": "bridge.json",
+                "capture_artifact": "wan.pcap",
+                "capture_text_artifact": "wan.txt",
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    result = analyze_egress(
+        flows,
+        meta,
+        tmp_path / "egress.json",
+        allowed_hosts=[],
+        base_dir=tmp_path,
+        command="python -m src.probe_runner all",
+    )
+
+    assert {item.status for item in result.outcomes} == {"not_tested"}
 
 
 def test_missing_inputs_never_become_clear(tmp_path: Path) -> None:
