@@ -1,0 +1,31 @@
+# Web/端口/被动流量探针
+
+- guest: 192.168.0.1
+- tap: tap4_0
+- generated: 2026-12-08T15:33:46+08:00
+
+## HTTP 端点
+path	status	location	bytes	sha256
+/	303	/wizard/index-wizard.html	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+/login	200		1676	395e5551019d8883c18031033147cf5303413913d7bd2b19f8cf8c92d29352ad
+/wizard/index-wizard.html	200		1706	36d7958b5224d087e28cd912c233915677f6088bd5f26dd4e666b03cdbb712a3
+/HNAP1/	200		1676	395e5551019d8883c18031033147cf5303413913d7bd2b19f8cf8c92d29352ad
+/cgi-bin/	200		1676	395e5551019d8883c18031033147cf5303413913d7bd2b19f8cf8c92d29352ad
+/goform/	200		1676	395e5551019d8883c18031033147cf5303413913d7bd2b19f8cf8c92d29352ad
+/setup.cgi	200		1676	395e5551019d8883c18031033147cf5303413913d7bd2b19f8cf8c92d29352ad
+/apply.cgi	200		1676	395e5551019d8883c18031033147cf5303413913d7bd2b19f8cf8c92d29352ad
+
+## 端口
+21 closed
+22 closed
+23 closed
+53 open
+80 open
+443 open
+8080 closed
+8443 closed
+9000 closed
+9999 open
+
+## 25 秒被动流量
+15:33:28.532833 IP6 (class 0xc0, hlim 255, next-header ICMPv6 (58) payload length: 128) fe80::ecee:eeff:feee:eee1 > ff02::1: [icmp6 sum ok] ICMP6, router advertisement, length 128

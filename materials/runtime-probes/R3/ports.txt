@@ -1,0 +1,10 @@
+21 closed
+22 closed
+23 closed
+53 open
+80 open
+443 open
+8080 closed
+8443 closed
+9000 closed
+9999 open

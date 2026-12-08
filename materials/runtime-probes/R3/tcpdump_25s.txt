@@ -1,0 +1,22 @@
+tcpdump: listening on tap4_0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+15:33:28.532833 IP6 (class 0xc0, hlim 255, next-header ICMPv6 (58) payload length: 128) fe80::ecee:eeff:feee:eee1 > ff02::1: [icmp6 sum ok] ICMP6, router advertisement, length 128
+	hop limit 64, Flags [other stateful], pref medium, router lifetime 0s, reachable time 0ms, retrans timer 0ms
+	  prefix info option (3), length 32 (4): fd01::/64, Flags [onlink, auto], valid time 300s, pref. time 300s
+	    0x0000:  40c0 0000 012c 0000 012c 0000 0000 fd01
+	    0x0010:  0000 0000 0000 0000 0000 0000 0000
+	  route info option (24), length 24 (3):  ::/0, pref=medium, lifetime=infinity
+	    0x0000:  0000 ffff ffff 0000 0000 0000 0000 0000
+	    0x0010:  0000 0000 0000
+	  mtu option (5), length 8 (1):  1500
+	    0x0000:  0000 0000 05dc
+	  source link-address option (1), length 8 (1): ee:ee:ee:ee:ee:e1
+	    0x0000:  eeee eeee eee1
+	  dnssl option (31), length 16 (2):  lifetime 4294967295s, domain(s): Dlink.
+	    0x0000:  0000 ffff ffff 0544 6c69 6e6b 0000
+	  rdnss option (25), length 24 (3):  lifetime 4294967295s, addr: fe80::ecee:eeff:feee:eee1
+	    0x0000:  0000 ffff ffff fe80 0000 0000 0000 ecee
+	    0x0010:  eeff feee eee1
+
+1 packet captured
+1 packet received by filter
+0 packets dropped by kernel

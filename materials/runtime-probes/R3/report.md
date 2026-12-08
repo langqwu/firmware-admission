@@ -1,0 +1,78 @@
+# DIR-825E 影子设备 pass 尝试记录
+
+- 日期：2026-12-08
+- 固件：`2021.07.21-16.18_DIR_825E_RT8197F_3.0.3_release.bin`
+- SHA-256：`6dcec8ef3f552c7c1c95b71463e2c80f3f586003124030df349c15f4a64487bd`
+- 架构：`mipsel`
+- FirmAE IID：4
+- 影子设备地址：`192.168.0.1/24`
+- host tap 地址：`192.168.0.2/24`
+
+## 运行结果
+
+FirmAE 完成解包、架构识别、网络推断和最终启动：
+
+- ping：`true`
+- Web：`true`
+- 根路径：HTTP 303 → `/wizard/index-wizard.html`
+- 内核：Linux 3.10.90+
+- 本次结束后已停止 QEMU，并删除遗留 `tap4_0`
+
+## 已探测项
+
+| 检查 | 观察 | 结论 |
+|---|---|---|
+| SSH 22 | closed | 服务不存在 |
+| Telnet 23 | closed；默认配置也写 `telnet.enable=false` | 服务不存在 |
+| FTP 21 | closed | 服务不存在 |
+| DNS 53 | open | 预期网络服务 |
+| HTTP/HTTPS 80/443 | open，根路径进入初始化向导 | 管理面存在 |
+| 8080/8443 | closed | 服务不存在 |
+| 9000 | closed | 未监听 |
+| 9999 | open；HTTP/HTTPS 请求均被重置 | 疑似 TR-069 Connection Request 端口，待专项验证 |
+
+未知的典型 CGI/HNAP 路径都返回同一个错误页：
+
+- `/HNAP1/`
+- `/cgi-bin/`
+- `/goform/`
+- `/setup.cgi`
+- `/apply.cgi`
+
+这些响应均为 1676 字节、同一 SHA-256，页面 `ng-app="error404"`，不能把 HTTP 200 当作未授权接口命中。
+
+## 外联观察
+
+25 秒被动抓包只看到设备发出的 IPv6 路由公告，没有看到 DNS、NTP 或第三方 TCP/UDP 连接。
+
+FirmAE 最终只把设备的 LAN 接口接到 `tap4_0`；默认配置中的 NTP 和 TR-069 外联路径没有可观测的 WAN 出口。因此本次只能写“当前 tap 上未观察到外联”，不能把 3 项 EGRESS 检查判为 clear。
+
+## 为什么没有得到 pass
+
+当前运行时证据映射只从正向 flow 生成 `found`，没有为全部 9 项检查生成可审计的 `clear` 负向证据：
+
+- 默认口令和未授权接口只有部分人工探针；
+- 命令注入与信息泄露没有产品化负向测试；
+- WAN 没有接入，外联检查不存在可判定的测试路径；
+- 端口 9999 仍是 `TODO(measure)`，不能忽略。
+
+因此本轮状态是 **`not_passed / instrumentation_blocked`**，不是产品 pass，也不是固件失败。
+
+## 产物
+
+- `http_endpoints.tsv`：接口状态、Location、长度和 SHA-256
+- `ports.txt`：常见端口
+- `tcpdump_25s.txt`：被动流量
+- `*.headers` / `*.body`：关键响应原文
+- `firmae/`：FirmAE 结果、网络日志和 `qemu.final.serial.tail.txt`（最后 200 行）
+
+## 下一步
+
+要实现可信 pass，需要新增“负向检查执行器”，为每一项输出 `probe / command / evidence / clear|found|not_tested`。至少在以下条件全部满足后才能生成 pass：
+
+1. 默认 Web/服务口令字典探测完成且失败；
+2. 已知未授权接口与命令注入探针完成且未命中；
+3. 敏感信息接口完成负向测试；
+4. WAN 第二接口接入受控网络并完成采集；
+5. 端口 9999 的服务身份和鉴权状态确认；
+6. 9 项检查均有可追溯 clear 证据。

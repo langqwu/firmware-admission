@@ -1,0 +1,200 @@
+[  291.442068] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  291.443038] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  291.443784] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  291.444628] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  291.446212] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  291.446983] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  297.458045] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  297.459863] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  297.460603] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  297.463296] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  297.465398] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  297.466798] firmadyne: sys_socket[PID: 570 (ntpd)]: family:2, type:1, protocol:17
+[  303.241399] firmadyne: sys_socket[PID: 597 (resident)]: family:1, type:1, protocol:0
+[  303.245017] firmadyne: sys_setsockopt[PID: 597 (resident)]: fd:3, level:65535, optname:4101
+[  303.247732] firmadyne: sys_socket[PID: 597 (resident)]: family:1, type:1, protocol:0
+[  303.248074] firmadyne: sys_setsockopt[PID: 597 (resident)]: fd:3, level:65535, optname:4101
+[  303.276056] firmadyne: sys_socket[PID: 597 (resident)]: family:1, type:1, protocol:0
+[  303.276378] firmadyne: sys_setsockopt[PID: 597 (resident)]: fd:3, level:65535, optname:4101
+[  303.320805] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  303.323270] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  303.324090] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  303.326251] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  303.327108] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  303.327751] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  309.342673] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  309.344167] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  309.345373] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  309.347716] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  309.348726] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  309.350341] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  315.362471] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  315.364628] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  315.367433] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  315.369381] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  315.372487] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  315.373959] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  321.386704] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  321.388891] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  321.391134] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  321.392231] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  321.393008] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  321.394334] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  322.397624] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.397914] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.398168] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.398360] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.400501] firmadyne: sys_socket[PID: 443 (anweb)]: family:1, type:2, protocol:0
+[  322.409059] firmadyne: sys_setsockopt[PID: 443 (anweb)]: fd:8, level:65535, optname:128
+[  322.429647] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.430027] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.430229] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.430459] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.436024] firmadyne: sys_setsockopt[PID: 444 (anweb)]: fd:8, level:65535, optname:128
+[  322.459655] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.459905] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.460087] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.460249] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.462718] firmadyne: sys_setsockopt[PID: 445 (anweb)]: fd:8, level:65535, optname:128
+[  322.489756] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.489945] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.490117] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.490275] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.492414] firmadyne: sys_setsockopt[PID: 442 (anweb)]: fd:8, level:65535, optname:128
+[  322.516529] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.516728] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.516900] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.517061] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.519054] firmadyne: sys_setsockopt[PID: 446 (anweb)]: fd:8, level:65535, optname:128
+[  322.545620] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.545832] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.546002] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.546164] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.548319] firmadyne: sys_setsockopt[PID: 443 (anweb)]: fd:8, level:65535, optname:128
+[  322.579491] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.579744] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.579922] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.580081] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.581038] firmadyne: sys_socket[PID: 444 (anweb)]: family:1, type:2, protocol:0
+[  322.590215] firmadyne: sys_setsockopt[PID: 444 (anweb)]: fd:8, level:65535, optname:128
+[  322.618683] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.619011] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.619211] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.619376] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.622956] firmadyne: sys_setsockopt[PID: 445 (anweb)]: fd:8, level:65535, optname:128
+[  322.647467] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.647684] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.647859] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.648019] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.650251] firmadyne: sys_setsockopt[PID: 442 (anweb)]: fd:8, level:65535, optname:128
+[  322.673782] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.673993] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.674172] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.674334] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.676900] firmadyne: sys_setsockopt[PID: 446 (anweb)]: fd:8, level:65535, optname:128
+[  322.700000] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.700207] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.700381] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.700545] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.703247] firmadyne: sys_setsockopt[PID: 443 (anweb)]: fd:8, level:65535, optname:128
+[  322.726346] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.726539] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.726717] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.726876] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.729331] firmadyne: sys_setsockopt[PID: 444 (anweb)]: fd:8, level:65535, optname:128
+[  322.753324] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.753620] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.753789] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.753947] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.756321] firmadyne: sys_setsockopt[PID: 445 (anweb)]: fd:8, level:65535, optname:128
+[  322.779433] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.779695] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.779876] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.780062] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.782802] firmadyne: sys_setsockopt[PID: 442 (anweb)]: fd:8, level:65535, optname:128
+[  322.829329] firmadyne: inet_accept[PID: 275 (dnsmasq)]:
+[  322.830430] firmadyne: sys_socket[PID: 275 (dnsmasq)]: family:2, type:1, protocol:0
+[  322.831492] firmadyne: sys_setsockopt[PID: 275 (dnsmasq)]: fd:14, level:0, optname:8
+[  322.836155] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.836361] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.836541] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.836700] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.838530] firmadyne: sys_setsockopt[PID: 446 (anweb)]: fd:8, level:65535, optname:128
+[  322.842353] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.842553] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.842725] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.842894] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.844296] firmadyne: sys_setsockopt[PID: 443 (anweb)]: fd:8, level:65535, optname:128
+[  322.872096] firmadyne: inet_accept[PID: 430 (resident)]:
+[  322.887718] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.887973] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.888149] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.888310] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.889872] firmadyne: sys_socket[PID: 444 (anweb)]: family:1, type:2, protocol:0
+[  322.899003] firmadyne: sys_setsockopt[PID: 444 (anweb)]: fd:8, level:65535, optname:128
+[  322.903367] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.903644] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.903846] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.904005] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.907727] firmadyne: sys_setsockopt[PID: 445 (anweb)]: fd:8, level:65535, optname:128
+[  322.932311] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.932663] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.932847] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.933010] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.935136] firmadyne: sys_setsockopt[PID: 442 (anweb)]: fd:8, level:65535, optname:128
+[  322.959813] firmadyne: inet_accept[PID: 441 (anweb)]:
+[  322.960025] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:8
+[  322.960197] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4102
+[  322.960355] firmadyne: sys_setsockopt[PID: 441 (anweb)]: fd:8, level:65535, optname:4101
+[  322.962701] firmadyne: sys_setsockopt[PID: 446 (anweb)]: fd:8, level:65535, optname:128
+[  327.406139] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  327.408161] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  327.409023] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  327.410557] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  327.411506] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  327.412663] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  329.594702] firmadyne: sys_setsockopt[PID: 275 (dnsmasq)]: fd:4, level:41, optname:17
+[  333.426850] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  333.427990] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  333.428713] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  333.430579] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  333.431716] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  333.432813] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  339.446567] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  339.448192] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  339.448990] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  339.450607] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  339.451391] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  339.452195] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  345.466074] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  345.467151] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  345.467979] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  345.468820] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  345.470431] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  345.471273] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  351.486050] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  351.487319] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  351.488512] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  351.490846] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  351.492115] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  351.493144] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  357.506351] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  357.507850] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  357.508739] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  357.510336] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  357.511189] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  357.511991] firmadyne: sys_socket[PID: 601 (ntpd)]: family:2, type:1, protocol:17
+[  358.597841] firmadyne: inet_accept[PID: 430 (resident)]:
+[  358.613003] firmadyne: inet_accept[PID: 430 (resident)]:
+[  363.287607] firmadyne: sys_socket[PID: 627 (resident)]: family:1, type:1, protocol:0
+[  363.288073] firmadyne: sys_setsockopt[PID: 627 (resident)]: fd:3, level:65535, optname:4101
+[  363.289232] firmadyne: sys_socket[PID: 627 (resident)]: family:1, type:1, protocol:0
+[  363.290196] firmadyne: sys_setsockopt[PID: 627 (resident)]: fd:3, level:65535, optname:4101
+[  363.315830] firmadyne: sys_socket[PID: 627 (resident)]: family:1, type:1, protocol:0
+[  363.316199] firmadyne: sys_setsockopt[PID: 627 (resident)]: fd:3, level:65535, optname:4101
+[  363.369691] firmadyne: sys_socket[PID: 631 (ntpd)]: family:2, type:1, protocol:17
+[  363.371074] firmadyne: sys_socket[PID: 631 (ntpd)]: family:2, type:1, protocol:17
+[  363.371810] firmadyne: sys_socket[PID: 631 (ntpd)]: family:2, type:1, protocol:17
+[  363.373174] firmadyne: sys_socket[PID: 631 (ntpd)]: family:2, type:1, protocol:17
+[  363.374918] firmadyne: sys_socket[PID: 631 (ntpd)]: family:2, type:1, protocol:17
+[  363.375678] firmadyne: sys_socket[PID: 631 (ntpd)]: family:2, type:1, protocol:17
