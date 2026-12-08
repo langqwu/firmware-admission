@@ -74,14 +74,6 @@ def test_single_shared_file_is_only_possible() -> None:
     assert out["results"][0]["level"] == "possible"
 
 
-def test_single_shared_file_is_only_possible() -> None:
-    fws = [_fw("P1", "FamX", files=[("bin/a", "only-one")], creds=["u1:empty"]),
-           _fw("P2", "FamX", files=[("bin/a", "only-one")], creds=["u2:empty"])]
-    idx = idx_mod.build_index(fws)
-    out = q.impact(fws[0], [], idx)
-    assert out["results"][0]["level"] == "possible"
-
-
 def test_top_limit_applied() -> None:
     out = q.impact(FWS[0], EVIDENCE, INDEX, top=1)
     assert len(out["results"]) == 1

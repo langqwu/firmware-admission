@@ -33,7 +33,6 @@ _HOST_RE = re.compile(r"host=([A-Za-z0-9_.:-]+)")
 _SCHEME_RE = re.compile(r"\b(https?|udp|tcp)://")
 _SCHEME_TEXT_RE = re.compile(r"\b(https?)\s+外联地址")
 _PORT_RE = re.compile(r"\b[0-9a-z.-]+:(\d{1,5})\b")
-_PORT_RE = re.compile(r"\b[0-9a-z.-]+:(\d{1,5})\b")
 _DOMAIN_LABEL_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$")
 
 
@@ -132,11 +131,6 @@ def _as_granularity(value: Granularity | str) -> Granularity:
 
 def _as_rule_format(value: RuleFormat | str) -> RuleFormat:
     return value if isinstance(value, RuleFormat) else RuleFormat(value)
-
-
-def _proto(endpoint: Endpoint) -> str:
-    """UDP 端点（NTP/SSDP 等）放宽要写 udp，否则策略会把该服务误杀。"""
-    return "udp" if endpoint.scheme == "udp" else "tcp"
 
 
 def _proto(endpoint: Endpoint) -> str:
