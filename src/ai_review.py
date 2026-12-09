@@ -40,9 +40,25 @@ DEFAULT_MODEL = "deepseek-v4.1-flash-1017"
 DEFAULT_BASE_URL = "https://api.modelarts-maas.com/openai/v1"
 DEFAULT_ENV_FILE = Path.home() / ".config" / "firmware-admission" / "maas.env"
 _DECISIONS = frozenset({"support", "reject", "uncertain"})
+_MAX_COMPLETION_TOKENS = 1024
 _OUTPUT_KEYS = frozenset(
     {"evidence_id", "decision", "grounded_quote", "reason", "confidence"}
 )
+
+
+class _ReviewFailure(ValueError):
+    """携带结构性校验与引用校验状态，供评测层分别统计。"""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        schema_valid: bool,
+        quote_verified: bool,
+    ) -> None:
+        super().__init__(message)
+        self.schema_valid = schema_valid
+        self.quote_verified = quote_verified
 
 
 @dataclass(frozen=True)
@@ -92,6 +108,8 @@ class AIReviewResult:
     request_id: str = ""
     input_sha256: str = ""
     error: str = ""
+    schema_valid: bool = True
+    quote_verified: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -108,6 +126,8 @@ class AIReviewResult:
             "request_id": self.request_id,
             "input_sha256": self.input_sha256,
             "error": self.error,
+            "schema_valid": self.schema_valid,
+            "quote_verified": self.quote_verified,
         }
 
 
@@ -232,11 +252,19 @@ def _validate_output(value: Mapping[str, Any], item: AIReviewInput) -> AIReviewR
         raise ValueError("confidence 必须是数值")
     if not 0.0 <= float(confidence) <= 1.0:
         raise ValueError("confidence 必须在 [0,1]")
-    if decision in {"support", "reject"}:
-        if not quote or quote not in item.snippet:
-            raise ValueError("grounded_quote 必须逐字出现在原始 snippet 中")
-    elif quote and quote not in item.snippet:
-        raise ValueError("uncertain 引用也不能伪造")
+    quote_verified = bool(quote) and quote in item.snippet
+    if decision in {"support", "reject"} and not quote_verified:
+        raise _ReviewFailure(
+            "grounded_quote 必须逐字出现在原始 snippet 中",
+            schema_valid=True,
+            quote_verified=False,
+        )
+    if decision == "uncertain" and quote and not quote_verified:
+        raise _ReviewFailure(
+            "uncertain 引用也不能伪造",
+            schema_valid=True,
+            quote_verified=False,
+        )
     return AIReviewResult(
         evidence_id=item.evidence_id,
         decision=str(decision),
@@ -248,6 +276,8 @@ def _validate_output(value: Mapping[str, Any], item: AIReviewInput) -> AIReviewR
         prompt_version="",
         latency_ms=0,
         input_sha256=hashlib.sha256(item.snippet.encode("utf-8")).hexdigest(),
+        schema_valid=True,
+        quote_verified=quote_verified,
     )
 
 
@@ -304,6 +334,8 @@ class MaaSReviewer:
     def review(self, item: AIReviewInput) -> AIReviewResult:
         started = time.monotonic()
         error = ""
+        schema_valid = False
+        quote_verified = False
         for _attempt in range(self.config.max_retries + 1):
             try:
                 result = self._review_once(item)
@@ -318,6 +350,12 @@ class MaaSReviewer:
                 )
             except (RuntimeError, ValueError) as exc:
                 error = str(exc)
+                if isinstance(exc, _ReviewFailure):
+                    schema_valid = exc.schema_valid
+                    quote_verified = exc.quote_verified
+                else:
+                    schema_valid = False
+                    quote_verified = False
         elapsed = int((time.monotonic() - started) * 1000)
         return AIReviewResult(
             evidence_id=item.evidence_id,
@@ -331,13 +369,15 @@ class MaaSReviewer:
             latency_ms=elapsed,
             input_sha256=hashlib.sha256(item.snippet.encode("utf-8")).hexdigest(),
             error=error,
+            schema_valid=schema_valid,
+            quote_verified=quote_verified,
         )
 
     def _review_once(self, item: AIReviewInput) -> AIReviewResult:
         payload = {
             "model": self.config.model,
             "temperature": 0,
-            "max_tokens": 512,
+            "max_tokens": _MAX_COMPLETION_TOKENS,
             "messages": [
                 {"role": "system", "content": _system_prompt()},
                 {
@@ -361,7 +401,11 @@ class MaaSReviewer:
         try:
             response_payload = json.loads(raw.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError):
-            raise ValueError("MaaS HTTP 响应不是 JSON") from None
+            raise _ReviewFailure(
+                "MaaS HTTP 响应不是 JSON",
+                schema_valid=False,
+                quote_verified=False,
+            ) from None
         content = _extract_content(response_payload)
         result = _validate_output(_parse_json_content(content), item)
         usage = response_payload.get("usage", {})
@@ -383,6 +427,8 @@ class MaaSReviewer:
             usage=usage_int,
             request_id=response_headers.get("x-request-id", ""),
             input_sha256=result.input_sha256,
+            schema_valid=True,
+            quote_verified=result.quote_verified,
         )
 
 
@@ -616,6 +662,13 @@ def load_review_results(path: str | Path) -> list[AIReviewResult]:
                 request_id=str(raw["request_id"]),
                 input_sha256=str(raw["input_sha256"]),
                 error=str(raw["error"]),
+                schema_valid=bool(raw.get("schema_valid", raw["accepted"])),
+                quote_verified=bool(
+                    raw.get(
+                        "quote_verified",
+                        raw["accepted"] and bool(str(raw["grounded_quote"]).strip()),
+                    )
+                ),
             )
         )
     return reviews

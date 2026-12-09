@@ -45,6 +45,30 @@ python -m src.ai_review review \
 
 真实模型调用未发生前，不写准确率、延迟或成本数字。
 
+批量评测与统计：
+
+```powershell
+.\.venv\Scripts\python.exe -m src.ai_eval `
+  --env-file "C:\Users\user\.config\firmware-admisson\maas.env" `
+  --output materials\ai\predictions.jsonl `
+  --result materials\ai\eval_result.json `
+  --report materials\ai\eval_result.md `
+  --trace materials\ai\review_trace.jsonl `
+  --calls materials\ai\maas_calls.jsonl `
+  --cache materials\ai\maas_cache.jsonl `
+  --max-total-tokens 200000
+```
+
+`maas_cache.jsonl` 记录每次真实调用的完整复核结果，重跑时按
+`model + prompt_version + evidence_id + snippet_sha256` 命中；`--retry-failed`
+只重跑未通过严格校验的缓存项。`maas_calls.jsonl` 保留全部失败与重试留痕，
+但不含 API Key、原文片段、引用正文或理由正文。
+
+2026-12-09 的 S3 结果见 `materials/ai/eval_result.md`：90 条唯一请求共观察 4 次
+初始严格校验失败并单独重试，最终 90/90 通过 Schema；规则+AI F1 未优于规则基线，
+材料中不得表述为“AI 已证明有效”。当前 env 未提供可核验单价，金额只能记为
+`TODO(verify)`，token 用量按实际调用记录统计。
+
 影子流水线消费预计算复核结果：
 
 ```bash
