@@ -25,6 +25,17 @@ verdict_thresholds:
   pass_max: 0.2
   conditional_max: 0.6
 
+# ---- Pass v2 六门槛（provisional，需由 clean control 预注册后冻结）----
+# 该配置只约束最终 pass 收敛，不替代 verdict_thresholds 的敞口计算。
+pass_v2:
+  provisional: true
+  min_stability_runs: 3
+  min_endpoint_jaccard: 0.85
+  required_environment:
+    - firmae
+    - physical
+  require_artifact_manifest: true
+
 # ---- 各证据等级的默认置信度（与 configs/judgement.yaml 的 E1/E2/E3 对齐）----
 default_confidence:
   E1: 0.9
@@ -73,7 +84,9 @@ data_sources:
     purpose: "公开发布的可复现固件样本"
 
 # ---- 三类 9 项检查项 ----
-# 每项字段：code / category / name / severity / weight / source
+# 每项字段：code / category / name / severity / weight / source / pass_blocking
+# pass_blocking=false 只用于可由最小权限策略精确约束、且仍计入敞口分数的
+# 出向行为项；任何硬域发现或 not_tested 仍不能得到 pass。
 checks:
   # CRED：默认口令
   - code: CRED_DEFAULT_ADMIN_WEB
@@ -81,6 +94,7 @@ checks:
     name: "Web 管理界面默认口令可登录"
     severity: Critical
     weight: 1.0
+    pass_blocking: true
     source: "DefaultCreds-cheat-sheet（3,711 条）+ OWASP WSTG-ATHN-02 默认凭据测试方法"
 
   - code: CRED_DEFAULT_SERVICE_LOGIN
@@ -88,6 +102,7 @@ checks:
     name: "Telnet/SSH 服务默认凭据可登录"
     severity: Critical
     weight: 1.0
+    pass_blocking: true
     source: "RouterSploit creds 模块 + DefaultCreds-cheat-sheet"
 
   - code: CRED_HARDCODED_SECRET
@@ -95,6 +110,7 @@ checks:
     name: "固件内硬编码口令/密钥文件"
     severity: High
     weight: 0.8
+    pass_blocking: true
     source: "固件解包静态检索（影子设备内复核）"
 
   # UNAUTH：未授权接口
@@ -103,6 +119,7 @@ checks:
     name: "未认证访问管理接口（goform/cgi 等）"
     severity: Critical
     weight: 1.0
+    pass_blocking: true
     source: "RouterSploit scanners 模块 + NVD 公开未授权访问漏洞"
 
   - code: UNAUTH_COMMAND_EXEC
@@ -110,6 +127,7 @@ checks:
     name: "未授权命令注入/诊断接口执行"
     severity: Critical
     weight: 1.0
+    pass_blocking: true
     source: "NVD / Exploit-DB 公开命令注入漏洞"
 
   - code: UNAUTH_INFO_DISCLOSURE
@@ -117,6 +135,7 @@ checks:
     name: "未授权读取设备信息/配置文件"
     severity: Medium
     weight: 0.6
+    pass_blocking: true
     source: "NVD 公开信息披露类漏洞"
 
   # EGRESS：出向外联
@@ -125,6 +144,7 @@ checks:
     name: "硬编码云平台/厂商服务端外联地址"
     severity: Medium
     weight: 0.6
+    pass_blocking: false
     source: "固件解包静态检索（域名、URL、证书）"
 
   - code: EGRESS_PLAINTEXT_CHANNEL
@@ -132,6 +152,7 @@ checks:
     name: "外联走明文或无证书校验的通道"
     severity: High
     weight: 0.8
+    pass_blocking: true
     source: "影子设备抓包（隔离仿真环境）"
 
   - code: EGRESS_UNREGISTERED_THIRD_PARTY
@@ -139,4 +160,5 @@ checks:
     name: "未登记的第三方域名/CDN 外联"
     severity: Low
     weight: 0.3
+    pass_blocking: false
     source: "影子设备抓包对照厂商域名清单 + abuse.ch 公开情报"

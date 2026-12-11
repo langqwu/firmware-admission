@@ -1,0 +1,68 @@
+Dec 10 18:47:53 dnsmasq[758]: started, version 2.91 cachesize 150
+Dec 10 18:47:53 dnsmasq[758]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset no-nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 10 18:47:53 dnsmasq[758]: warning: no upstream servers configured
+Dec 10 18:47:53 dnsmasq[758]: cleared cache
+Dec 10 18:47:59 dnsmasq[758]: query[A] update.vendor.example from 192.168.0.240
+Dec 10 18:47:59 dnsmasq[758]: config update.vendor.example is 10.99.0.10
+Dec 10 18:48:00 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:00 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:48:00 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:00 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:48:00 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:00 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:48:09 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:48:09 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:48:15 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:15 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:48:25 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:48:25 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:48:30 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:30 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:48:30 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:30 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:48:30 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:30 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:48:30 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:30 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:48:41 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:48:41 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:48:46 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:48:46 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:48:57 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:48:57 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:49:01 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:01 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:49:01 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:01 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:49:01 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:01 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:49:01 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:01 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:49:14 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:49:14 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:49:17 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:17 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:49:30 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:49:30 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:49:32 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:32 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:49:32 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:32 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:49:32 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:32 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:49:32 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:32 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:49:46 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:49:46 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:49:48 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:49:48 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20
+Dec 10 18:50:02 dnsmasq[758]: query[A] signal.auto.mydlink.com from 192.168.0.20
+Dec 10 18:50:02 dnsmasq[758]: config signal.auto.mydlink.com is 10.99.0.20
+Dec 10 18:50:03 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:50:03 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:50:04 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:50:04 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:50:04 dnsmasq[758]: query[AAAA] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:50:04 dnsmasq[758]: config error is REFUSED (EDE: not ready)
+Dec 10 18:50:04 dnsmasq[758]: query[A] ntp1.dlink.com from 192.168.0.20
+Dec 10 18:50:04 dnsmasq[758]: config ntp1.dlink.com is 10.99.0.20

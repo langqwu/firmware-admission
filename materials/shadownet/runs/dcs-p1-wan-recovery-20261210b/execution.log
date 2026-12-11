@@ -1,0 +1,9 @@
+started_at=2026-12-10T21:52:35+08:00
+device_host=192.168.0.20
+tap=tap2_0
+pre_seconds=45
+outage_seconds=45
+post_seconds=60
+https_status=503
+configured_device_host=192.168.0.20
+finished_at=2026-12-10T21:55:40+08:00

@@ -1,0 +1,167 @@
+{
+  "gate": "P0",
+  "limitations": [
+    "正式 P0 场景回执覆盖 3/3 指 FirmAE 影子设备与隔离网络中的结构化运行回执，不等于物理设备或真实交换机验证。",
+    "企业卡由真实设备源验证未登记云外联阻断；允许路径和管理拒绝路径由受控客户端验证 forward 策略，材料不得混写为设备主动行为。",
+    "该状态不改变厂商固件 strict pass=0，也不证明跨设备安全泛化。"
+  ],
+  "matrix_fingerprint": "a66811319e87be9ea919ee627032b0e2688c76d0883ff3e26930e2192b9ff91f",
+  "receipts": {
+    "onboarding-static-ipv4": {
+      "assertion_results": {
+        "fixed-cloud-flow": {
+          "evidence_refs": [
+            "flows.jsonl"
+          ],
+          "observed": {
+            "denied_cloud_ip": "10.99.0.20",
+            "device_cloud_flows": 8,
+            "device_source": "192.168.0.20"
+          },
+          "status": "pass"
+        },
+        "unknown-blocked": {
+          "evidence_refs": [
+            "card-observations.jsonl",
+            "verification.jsonl"
+          ],
+          "observed": {
+            "actor": "192.168.0.20",
+            "deny_cloud_packets": 34,
+            "deny_default_packets": 9
+          },
+          "status": "pass"
+        }
+      },
+      "card_sha256": "2f9e6b65cf7ded11d15f92905f5d83cf9aa6e57cb58db31918a82a11bf1217fd",
+      "execution_status": "success",
+      "run_dir": "materials/shadownet/runs/dcs-onboarding-enterprise-c5",
+      "run_id": "dcs-onboarding-enterprise-c5",
+      "run_manifest_sha256": "0c0eb3630526878a8a2fcbf5e22b15156dbdcca2ebaf2f40198516fb71b7bae8"
+    },
+    "routing-enterprise-dual-zone": {
+      "assertion_results": {
+        "blocked-cloud-counter": {
+          "evidence_refs": [
+            "verification.jsonl"
+          ],
+          "observed": {
+            "deny_cloud_packets": 35
+          },
+          "status": "pass"
+        },
+        "device-cloud-blocked": {
+          "evidence_refs": [
+            "flows.jsonl"
+          ],
+          "observed": {
+            "actor": "192.168.0.20",
+            "flows": 9,
+            "response_seen": false,
+            "route": "192.168.0.20->10.99.0.20:443/tcp"
+          },
+          "status": "pass"
+        },
+        "management-block": {
+          "evidence_refs": [
+            "capture.pcap"
+          ],
+          "observed": {
+            "actor": "192.168.0.240",
+            "response_seen": false,
+            "route": "192.168.0.240->10.10.10.10:22/tcp",
+            "scope": "controlled-client-forward-check"
+          },
+          "status": "pass"
+        },
+        "update-path-allowed": {
+          "evidence_refs": [
+            "flows.jsonl"
+          ],
+          "observed": {
+            "actor": "192.168.0.240",
+            "response_seen": true,
+            "route": "192.168.0.240->10.99.0.10:443/tcp",
+            "scope": "controlled-client-forward-check"
+          },
+          "status": "pass"
+        }
+      },
+      "card_sha256": "7fbddfb0bbdbff762a32a7880d410f394846a12590cdc87f353b89adb8ab641b",
+      "execution_status": "success",
+      "run_dir": "materials/shadownet/runs/dcs-routing-enterprise-card-c5",
+      "run_id": "dcs-routing-enterprise-card-c5",
+      "run_manifest_sha256": "3e2ceb379a1426cb1093c51cdabad01b2b817290118ed437181e8380c2a0558b"
+    },
+    "stability-triple-reset": {
+      "assertion_results": {
+        "round-endpoints": {
+          "evidence_refs": [
+            "flows.jsonl"
+          ],
+          "observed": {
+            "endpoint_jaccard": 1.0,
+            "endpoint_sets": [
+              [
+                "192.168.0.240:137/udp",
+                "192.168.0.2:137/udp",
+                "224.0.0.251:5353/udp"
+              ],
+              [
+                "192.168.0.240:137/udp",
+                "192.168.0.2:137/udp",
+                "224.0.0.251:5353/udp"
+              ],
+              [
+                "192.168.0.240:137/udp",
+                "192.168.0.2:137/udp",
+                "224.0.0.251:5353/udp"
+              ]
+            ],
+            "run_ids": [
+              "dir868l-reset-360-1",
+              "dir868l-reset-360-2",
+              "dir868l-reset-360-3"
+            ]
+          },
+          "status": "pass"
+        },
+        "round-third-party": {
+          "evidence_refs": [
+            "lineage.jsonl"
+          ],
+          "observed": {
+            "maximum_changed_rule_count": 0,
+            "maximum_new_endpoint_ratio": 0.0,
+            "minimum_pairwise_jaccard": 1.0,
+            "stable": true
+          },
+          "status": "pass"
+        }
+      },
+      "card_sha256": "6935e4c105e3c3b80a48b31d7bfe01c3aecedbd0ca4bff381c9f90cb6d45ce12",
+      "execution_status": "success",
+      "run_dir": "materials/shadownet/runs/dir868l-stability-card-c5",
+      "run_id": "dir868l-stability-card-c5",
+      "run_manifest_sha256": "3b0cb9109254deecc464b5a52287170c50f9483f479c075edf762ab4b76bb281"
+    }
+  },
+  "schema": "risk-card-runtime-coverage/v1",
+  "status": {
+    "coverage_satisfied": true,
+    "gate": "P0",
+    "invalid_receipts": [],
+    "missing_card_ids": [],
+    "not_ready_card_ids": [],
+    "required_card_ids": [
+      "onboarding-static-ipv4",
+      "routing-enterprise-dual-zone",
+      "stability-triple-reset"
+    ],
+    "valid_executed_card_ids": [
+      "onboarding-static-ipv4",
+      "routing-enterprise-dual-zone",
+      "stability-triple-reset"
+    ]
+  }
+}

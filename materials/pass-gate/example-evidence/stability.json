@@ -1,0 +1,31 @@
+{
+  "schema": "firmware-admission.stability-evidence/1",
+  "run_ids": [
+    "run-1",
+    "run-2",
+    "run-3"
+  ],
+  "endpoint_sets": [
+    [
+      "example.invalid:443"
+    ],
+    [
+      "example.invalid:443"
+    ],
+    [
+      "example.invalid:443"
+    ]
+  ],
+  "endpoint_jaccard": 1.0,
+  "key_services": [
+    {
+      "name": "example-web",
+      "stable": false
+    }
+  ],
+  "raw_refs": [
+    "run-1.jsonl",
+    "run-2.jsonl",
+    "run-3.jsonl"
+  ]
+}

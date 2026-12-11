@@ -1,0 +1,1118 @@
+{
+  "schema": "firmware-admission.family-integrity/1",
+  "generated_at": "2026-12-10T21:20:10.114322+08:00",
+  "corpus": {
+    "firmware_count": 40,
+    "exact_duplicate_clusters": [],
+    "shared_file_pair_count": 211,
+    "shared_file_pairs": [
+      {
+        "left": "DR07",
+        "right": "DR08",
+        "shared_files": 803
+      },
+      {
+        "left": "DR05",
+        "right": "DR06",
+        "shared_files": 801
+      },
+      {
+        "left": "DC07",
+        "right": "DC08",
+        "shared_files": 783
+      },
+      {
+        "left": "TW01",
+        "right": "TW02",
+        "shared_files": 721
+      },
+      {
+        "left": "DR02",
+        "right": "DR05",
+        "shared_files": 548
+      },
+      {
+        "left": "DR02",
+        "right": "DR06",
+        "shared_files": 526
+      },
+      {
+        "left": "DR05",
+        "right": "TW02",
+        "shared_files": 428
+      },
+      {
+        "left": "DR05",
+        "right": "TW01",
+        "shared_files": 424
+      },
+      {
+        "left": "TD01",
+        "right": "TD02",
+        "shared_files": 402
+      },
+      {
+        "left": "DR06",
+        "right": "TW02",
+        "shared_files": 388
+      },
+      {
+        "left": "DR06",
+        "right": "TW01",
+        "shared_files": 386
+      },
+      {
+        "left": "DR06",
+        "right": "DR07",
+        "shared_files": 336
+      },
+      {
+        "left": "DR05",
+        "right": "DR07",
+        "shared_files": 328
+      },
+      {
+        "left": "NEG10",
+        "right": "NEG11",
+        "shared_files": 327
+      },
+      {
+        "left": "NEG01",
+        "right": "NEG07",
+        "shared_files": 325
+      },
+      {
+        "left": "DR02",
+        "right": "DR07",
+        "shared_files": 324
+      },
+      {
+        "left": "DR06",
+        "right": "DR08",
+        "shared_files": 323
+      },
+      {
+        "left": "DR05",
+        "right": "DR08",
+        "shared_files": 315
+      },
+      {
+        "left": "TD03",
+        "right": "TD04",
+        "shared_files": 315
+      },
+      {
+        "left": "DR02",
+        "right": "DR08",
+        "shared_files": 314
+      },
+      {
+        "left": "DR02",
+        "right": "TW02",
+        "shared_files": 312
+      },
+      {
+        "left": "DR02",
+        "right": "TW01",
+        "shared_files": 308
+      },
+      {
+        "left": "AS02",
+        "right": "AS07",
+        "shared_files": 302
+      },
+      {
+        "left": "TD01",
+        "right": "TD03",
+        "shared_files": 296
+      },
+      {
+        "left": "TP01",
+        "right": "TP03",
+        "shared_files": 294
+      },
+      {
+        "left": "TD02",
+        "right": "TD03",
+        "shared_files": 287
+      },
+      {
+        "left": "TD01",
+        "right": "TD04",
+        "shared_files": 282
+      },
+      {
+        "left": "NEG04",
+        "right": "NEG05",
+        "shared_files": 279
+      },
+      {
+        "left": "TD02",
+        "right": "TD04",
+        "shared_files": 272
+      },
+      {
+        "left": "NEG04",
+        "right": "NEG09",
+        "shared_files": 262
+      },
+      {
+        "left": "NEG05",
+        "right": "NEG09",
+        "shared_files": 261
+      },
+      {
+        "left": "NEG02",
+        "right": "NEG03",
+        "shared_files": 251
+      },
+      {
+        "left": "NEG01",
+        "right": "NEG12",
+        "shared_files": 243
+      },
+      {
+        "left": "DR07",
+        "right": "TW02",
+        "shared_files": 239
+      },
+      {
+        "left": "DR07",
+        "right": "TW01",
+        "shared_files": 237
+      },
+      {
+        "left": "NEG04",
+        "right": "NEG08",
+        "shared_files": 237
+      },
+      {
+        "left": "NEG04",
+        "right": "NEG06",
+        "shared_files": 236
+      },
+      {
+        "left": "NEG05",
+        "right": "NEG06",
+        "shared_files": 236
+      },
+      {
+        "left": "NEG05",
+        "right": "NEG08",
+        "shared_files": 236
+      },
+      {
+        "left": "NEG06",
+        "right": "NEG08",
+        "shared_files": 236
+      },
+      {
+        "left": "NEG01",
+        "right": "NEG04",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG01",
+        "right": "NEG05",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG01",
+        "right": "NEG06",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG01",
+        "right": "NEG08",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG02",
+        "right": "NEG04",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG02",
+        "right": "NEG05",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG04",
+        "right": "NEG07",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG04",
+        "right": "NEG11",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG05",
+        "right": "NEG07",
+        "shared_files": 235
+      },
+      {
+        "left": "NEG05",
+        "right": "NEG11",
+        "shared_files": 235
+      }
+    ],
+    "cross_family_shared_clusters": [
+      {
+        "left": "AS01",
+        "right": "DR05",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS01",
+        "right": "DR06",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS01",
+        "right": "DR07",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS01",
+        "right": "DR08",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS01",
+        "right": "TD01",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS01",
+        "right": "TD02",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS01",
+        "right": "TD03",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS01",
+        "right": "TD04",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS01",
+        "right": "TW05",
+        "left_family": "ASUS",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 25
+      },
+      {
+        "left": "AS02",
+        "right": "DR05",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS02",
+        "right": "DR06",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS02",
+        "right": "DR07",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS02",
+        "right": "DR08",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS02",
+        "right": "TD01",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS02",
+        "right": "TD02",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS02",
+        "right": "TD03",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 2
+      },
+      {
+        "left": "AS02",
+        "right": "TD04",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 2
+      },
+      {
+        "left": "AS05",
+        "right": "DR05",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS05",
+        "right": "DR06",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS05",
+        "right": "DR07",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS05",
+        "right": "DR08",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "AS05",
+        "right": "TD01",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 5
+      },
+      {
+        "left": "AS05",
+        "right": "TD02",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 5
+      },
+      {
+        "left": "AS05",
+        "right": "TD03",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 3
+      },
+      {
+        "left": "AS05",
+        "right": "TD04",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 2
+      },
+      {
+        "left": "AS07",
+        "right": "DR05",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS07",
+        "right": "DR06",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS07",
+        "right": "DR07",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS07",
+        "right": "DR08",
+        "left_family": "ASUS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 9
+      },
+      {
+        "left": "AS07",
+        "right": "TD01",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS07",
+        "right": "TD02",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 4
+      },
+      {
+        "left": "AS07",
+        "right": "TD03",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 2
+      },
+      {
+        "left": "AS07",
+        "right": "TD04",
+        "left_family": "ASUS",
+        "right_family": "Tenda",
+        "shared_files": 2
+      },
+      {
+        "left": "DC07",
+        "right": "DR02",
+        "left_family": "D-Link_DCS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "DC08",
+        "right": "DR02",
+        "left_family": "D-Link_DCS",
+        "right_family": "D-Link_DIR",
+        "shared_files": 10
+      },
+      {
+        "left": "DR02",
+        "right": "TW01",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 308
+      },
+      {
+        "left": "DR02",
+        "right": "TW02",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 312
+      },
+      {
+        "left": "DR02",
+        "right": "TW05",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 3
+      },
+      {
+        "left": "DR05",
+        "right": "TD01",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tenda",
+        "shared_files": 3
+      },
+      {
+        "left": "DR05",
+        "right": "TD02",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tenda",
+        "shared_files": 3
+      },
+      {
+        "left": "DR05",
+        "right": "TP01",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tapo",
+        "shared_files": 11
+      },
+      {
+        "left": "DR05",
+        "right": "TP03",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tapo",
+        "shared_files": 11
+      },
+      {
+        "left": "DR05",
+        "right": "TW01",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 424
+      },
+      {
+        "left": "DR05",
+        "right": "TW02",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 428
+      },
+      {
+        "left": "DR05",
+        "right": "TW03",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 73
+      },
+      {
+        "left": "DR05",
+        "right": "TW05",
+        "left_family": "D-Link_DIR",
+        "right_family": "TRENDnet_TEW",
+        "shared_files": 90
+      },
+      {
+        "left": "DR06",
+        "right": "TD01",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tenda",
+        "shared_files": 3
+      },
+      {
+        "left": "DR06",
+        "right": "TD02",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tenda",
+        "shared_files": 3
+      },
+      {
+        "left": "DR06",
+        "right": "TP01",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tapo",
+        "shared_files": 11
+      },
+      {
+        "left": "DR06",
+        "right": "TP03",
+        "left_family": "D-Link_DIR",
+        "right_family": "Tapo",
+        "shared_files": 11
+      }
+    ],
+    "cross_family_cluster_count": 87,
+    "warnings": [
+      "存在跨族高频共享文件，需核对公共 SDK 或复制夹具"
+    ],
+    "action": "review_candidates_only"
+  },
+  "labels": {
+    "total": 64,
+    "valid": 0,
+    "invalid": 64,
+    "approval_complete": 0,
+    "approval_pending": 0,
+    "timestamp_valid": 0,
+    "release_ready": false,
+    "invalid_rows": [
+      {
+        "row": 2,
+        "id": "AS01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 3,
+        "id": "AS02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 4,
+        "id": "AS03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 5,
+        "id": "AS04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 6,
+        "id": "AS05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 7,
+        "id": "AS06",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 8,
+        "id": "AS07",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 9,
+        "id": "DC01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 10,
+        "id": "DC02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 11,
+        "id": "DC03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 12,
+        "id": "DC04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 13,
+        "id": "DC05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 14,
+        "id": "DC06",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 15,
+        "id": "DC07",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 16,
+        "id": "DC08",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 17,
+        "id": "DR01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 18,
+        "id": "DR02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 19,
+        "id": "DR03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 20,
+        "id": "DR04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 21,
+        "id": "DR05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 22,
+        "id": "DR06",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 23,
+        "id": "DR07",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 24,
+        "id": "DR08",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 25,
+        "id": "NEG01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 26,
+        "id": "NEG02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 27,
+        "id": "NEG03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 28,
+        "id": "NEG04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 29,
+        "id": "NEG05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 30,
+        "id": "NEG06",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 31,
+        "id": "NEG07",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 32,
+        "id": "NEG08",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 33,
+        "id": "NEG09",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 34,
+        "id": "NEG10",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 35,
+        "id": "NEG11",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 36,
+        "id": "NEG12",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 37,
+        "id": "NEG13",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 38,
+        "id": "TD01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 39,
+        "id": "TD02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 40,
+        "id": "TD03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 41,
+        "id": "TD04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 42,
+        "id": "TD05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 43,
+        "id": "TP01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 44,
+        "id": "TP02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 45,
+        "id": "TP03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 46,
+        "id": "TP04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 47,
+        "id": "TP05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 48,
+        "id": "TV01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 49,
+        "id": "TV02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 50,
+        "id": "TV03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 51,
+        "id": "TV04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 52,
+        "id": "TV05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 53,
+        "id": "TW01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 54,
+        "id": "TW02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 55,
+        "id": "TW03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 56,
+        "id": "TW04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 57,
+        "id": "TW05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 58,
+        "id": "TW06",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 59,
+        "id": "VG01",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 60,
+        "id": "VG02",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 61,
+        "id": "VG03",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 62,
+        "id": "VG04",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 63,
+        "id": "VG05",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 64,
+        "id": "VG06",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      },
+      {
+        "row": 65,
+        "id": "VG07",
+        "errors": [
+          "缺少字段: label_source,source_version,labeled_at,reviewer,approval_status"
+        ]
+      }
+    ],
+    "features_without_labels": [],
+    "labels_without_features": [
+      "AS03",
+      "AS04",
+      "AS06",
+      "DC01",
+      "DC02",
+      "DC03",
+      "DC04",
+      "DC05",
+      "DC06",
+      "DR01",
+      "DR04",
+      "TV01",
+      "TV02",
+      "TV03",
+      "TV04",
+      "TV05",
+      "TW06",
+      "VG01",
+      "VG02",
+      "VG03",
+      "VG04",
+      "VG05",
+      "VG06",
+      "VG07"
+    ]
+  },
+  "label_schema": [
+    "id",
+    "family_id",
+    "label_source",
+    "source_version",
+    "labeled_at",
+    "reviewer",
+    "approval_status"
+  ],
+  "limitations": [
+    "重复簇与跨族共享只生成复核线索，不改变同族归属或固件 verdict。",
+    "缺少来源、版本、时间和审批链的现有标签不得作为发布级人工真值。",
+    "合成夹具审批不能冒充真实人工审批。"
+  ]
+}

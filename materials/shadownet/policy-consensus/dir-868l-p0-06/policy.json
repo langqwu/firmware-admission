@@ -1,0 +1,17 @@
+{
+  "approval_ref": null,
+  "approval_status": "not_requested",
+  "asn_fallback": false,
+  "firmware_id": "DIR-868L",
+  "granularity": "fqdn",
+  "lease_expires_at": "2026-12-11T10:35:47.727937+00:00",
+  "rollback_ref": "nft delete table inet admission_p0_06_dir868l",
+  "rule_count": 0,
+  "rule_format": "acl",
+  "rules": [],
+  "source_run_ids": [
+    "dir868l-reset-360-1",
+    "dir868l-reset-360-2",
+    "dir868l-reset-360-3"
+  ]
+}

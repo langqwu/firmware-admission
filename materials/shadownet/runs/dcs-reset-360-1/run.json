@@ -1,0 +1,154 @@
+{
+  "schema": "shadownet.run/2",
+  "run_id": "dcs-reset-360-1",
+  "mode": "netns",
+  "topology": "routed_vlan",
+  "executed": true,
+  "scenario": "campus",
+  "profile": "campus_guest",
+  "evidence_eligible": true,
+  "decision_basis": "device-tap",
+  "plan_commands": 86,
+  "scenario_facts": {
+    "egress_default": "allow",
+    "ingress_default": "deny",
+    "ingress_rules": 2,
+    "egress_allow": 2,
+    "egress_deny": 1,
+    "assurance_min": 0.6,
+    "required_checks": [
+      "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "UNAUTH_MGMT_ENDPOINT"
+    ],
+    "unknown_sink_action": "accept"
+  },
+  "policy_table": "admission_880b9ee3",
+  "network_policy_verified": true,
+  "ok": true,
+  "degraded": false,
+  "error": null,
+  "replay": {
+    "skipped": true,
+    "reason": "firmae 模式无 netns，回放测不到设备行为"
+  },
+  "observations": [],
+  "nft_counters": {
+    "allow-established": {
+      "packets": 21,
+      "bytes": 4040
+    },
+    "allow-update": {
+      "packets": 1,
+      "bytes": 60
+    },
+    "deny-cloud": {
+      "packets": 3,
+      "bytes": 180
+    },
+    "deny-management": {
+      "packets": 2,
+      "bytes": 120
+    },
+    "allow-east-west": {
+      "packets": 1,
+      "bytes": 60
+    },
+    "deny-default": {
+      "packets": 0,
+      "bytes": 0
+    }
+  },
+  "verify": {
+    "schema": "shadownet.routed-verify/1",
+    "topology": "routed_vlan",
+    "status": "PASS",
+    "execution_ok": true,
+    "evidence_eligible": true,
+    "checks": {
+      "router_dns": true,
+      "allow_update": true,
+      "deny_cloud": true,
+      "deny_management": true,
+      "allow_east_west": true,
+      "allow_update_counter": true,
+      "deny_cloud_counter": true,
+      "deny_management_counter": true,
+      "allow_east_west_counter": true,
+      "residual_zero": true
+    },
+    "counters": {
+      "allow-established": {
+        "packets": 21,
+        "bytes": 4040
+      },
+      "allow-update": {
+        "packets": 1,
+        "bytes": 60
+      },
+      "deny-cloud": {
+        "packets": 3,
+        "bytes": 180
+      },
+      "deny-management": {
+        "packets": 2,
+        "bytes": 120
+      },
+      "allow-east-west": {
+        "packets": 1,
+        "bytes": 60
+      },
+      "deny-default": {
+        "packets": 0,
+        "bytes": 0
+      }
+    }
+  },
+  "artifacts": {
+    "flows": "materials/shadownet/runs/dcs-reset-360-1/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/dcs-reset-360-1/flows_summary.json",
+    "evidence": "materials/shadownet/runs/dcs-reset-360-1/evidence.json",
+    "decision": "materials/shadownet/runs/dcs-reset-360-1/decision.json",
+    "policy": "materials/shadownet/runs/dcs-reset-360-1/policy.json",
+    "report": "materials/shadownet/runs/dcs-reset-360-1/report.md",
+    "verification": "materials/shadownet/runs/dcs-reset-360-1/verification.jsonl"
+  },
+  "flows": 8,
+  "flow_stats": {
+    "packets": 73,
+    "flows": 8,
+    "warnings": [],
+    "with_domain": 0,
+    "with_sni": 0,
+    "with_dns_correlation": 0,
+    "with_http": 0
+  },
+  "evidence": 0,
+  "evidence_stats": {
+    "mapped_flows": 0,
+    "unmapped_flows": 8,
+    "unattributed_flows": 8,
+    "evidence": 0,
+    "by_code": {},
+    "hosts": {},
+    "static": 0,
+    "runtime": 0,
+    "suggested_by_ai": 0,
+    "approved_by_human": 0,
+    "removed_after_human_approval": 0
+  },
+  "ai_reviewed": false,
+  "decision": {
+    "firmware_id": "A2",
+    "verdict": "conditional",
+    "confidence": 0.0,
+    "exposure": 1.0,
+    "reasons": [
+      "证据不足：加权保障度 assurance=0.000 < 0.60，未测项或弱证据占比较高，不能直接放行"
+    ],
+    "evidence_ids": []
+  },
+  "policy_rules": 0,
+  "policy_rule_texts": [],
+  "endpoints": 0,
+  "firmware": "A2"
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "shadownet.run/2",
+  "run_id": "p1-service-plan-malformed",
+  "mode": "dry-run",
+  "topology": "single_veth",
+  "executed": false,
+  "scenario": "enterprise",
+  "profile": "enterprise_intranet",
+  "fault_profile": null,
+  "service_fault": {
+    "kind": "http-malformed",
+    "status": null
+  },
+  "evidence_eligible": false,
+  "decision_basis": "none",
+  "plan_commands": 40,
+  "scenario_facts": {
+    "egress_default": "deny",
+    "ingress_default": "deny",
+    "ingress_rules": 1,
+    "egress_allow": 2,
+    "egress_deny": 2,
+    "assurance_min": 0.7,
+    "required_checks": [
+      "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "EGRESS_PLAINTEXT_CHANNEL",
+      "UNAUTH_MGMT_ENDPOINT"
+    ],
+    "unknown_sink_action": "drop"
+  },
+  "policy_table": "admission_73ae8702",
+  "network_policy_verified": false,
+  "ok": true,
+  "degraded": false,
+  "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
+  "observations": [
+    {
+      "host": "update.vendor.example",
+      "expect": "allow",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "update.vendor.example",
+      "expect": "allow",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "update.vendor.example",
+      "expect": "allow",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    }
+  ],
+  "verify": null
+}

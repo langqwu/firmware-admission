@@ -1,0 +1,26 @@
+[
+  {
+    "id": "DCS-NTP-E1-001",
+    "evidence_class": "E1",
+    "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+    "summary": "DCS-960L generated device-originated NTPv3 requests to the controlled host after its NTP server was set to 192.168.0.2",
+    "source_ip": "192.168.0.1",
+    "destination_ip": "192.168.0.2",
+    "destination_port": 123,
+    "protocol": "udp",
+    "request_count": 16,
+    "response_count": 16,
+    "raw_refs": [
+      "materials/shadownet/runs/dcs-p1-device-ntp-20261210/tap2_0.pcap#host=192.168.0.1,port=123",
+      "materials/shadownet/runs/dcs-p1-device-ntp-20261210/ntp.log#1-16"
+    ],
+    "observed": "Packet capture and controlled-server log both show a client request from the device to the controlled NTP service; the server returned a valid response for each request.",
+    "scope_limits": [
+      "FirmAE QEMU only",
+      "normal NTP sync only",
+      "not a physical device",
+      "not evidence of fail-open",
+      "not P1-03 acceptance"
+    ]
+  }
+]

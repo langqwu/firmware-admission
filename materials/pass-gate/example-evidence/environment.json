@@ -1,0 +1,16 @@
+{
+  "schema": "firmware-admission.environment-evidence/1",
+  "environment_fidelity": "stub",
+  "userland_reached": false,
+  "userland_raw_ref": "userland.json",
+  "services": [
+    {
+      "name": "example-web",
+      "host": "192.0.2.10",
+      "port": 443,
+      "protocol": "tcp",
+      "reachable": false,
+      "raw_ref": "service.json"
+    }
+  ]
+}

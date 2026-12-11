@@ -1,0 +1,46 @@
+{
+  "allow-established": {
+    "packets": 47,
+    "bytes": 6654
+  },
+  "allow-update": {
+    "packets": 1,
+    "bytes": 60
+  },
+  "deny-cloud": {
+    "packets": 3,
+    "bytes": 180
+  },
+  "deny-management": {
+    "packets": 2,
+    "bytes": 120
+  },
+  "allow-east-west": {
+    "packets": 1,
+    "bytes": 60
+  },
+  "allow-onvif": {
+    "packets": 1,
+    "bytes": 60
+  },
+  "allow-mqtt": {
+    "packets": 1,
+    "bytes": 60
+  },
+  "deny-rtsp-management": {
+    "packets": 2,
+    "bytes": 120
+  },
+  "deny-onvif-management": {
+    "packets": 2,
+    "bytes": 120
+  },
+  "deny-mqtt-management": {
+    "packets": 2,
+    "bytes": 120
+  },
+  "deny-default": {
+    "packets": 0,
+    "bytes": 0
+  }
+}

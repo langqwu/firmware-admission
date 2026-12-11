@@ -12,6 +12,7 @@ import json
 import re
 import socket
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -52,6 +53,9 @@ class NegativeProbeConfig:
     user_agent: str = "FirmwareAdmission-NegativeProbe/1.0"
     timeout_s: float = 5.0
     login_paths: tuple[str, ...] = ("/", "/login", "/login.html")
+    digest_auth_paths: tuple[str, ...] = ("/jsonrpc",)
+    digest_auth_method: str = "POST"
+    digest_auth_body: str = "{}"
     management_paths: tuple[str, ...] = (
         "/",
         "/login",
@@ -91,6 +95,7 @@ class HttpExchange:
     url: str
     method: str
     status: int | None = None
+    headers: dict[str, str] = field(default_factory=dict)
     location: str = ""
     content_type: str = ""
     body_length: int = 0
@@ -103,6 +108,7 @@ class HttpExchange:
             "url": self.url,
             "method": self.method,
             "status": self.status,
+            "headers": self.headers,
             "location": self.location,
             "content_type": self.content_type,
             "body_length": self.body_length,
@@ -183,6 +189,15 @@ def load_probe_config(path: str | Path = DEFAULT_CONFIG_PATH) -> NegativeProbeCo
         user_agent=str(data.get("user_agent", "FirmwareAdmission-NegativeProbe/1.0")),
         timeout_s=timeout,
         login_paths=strings("login_paths", NegativeProbeConfig.login_paths),
+        digest_auth_paths=strings(
+            "digest_auth_paths", NegativeProbeConfig.digest_auth_paths
+        ),
+        digest_auth_method=str(
+            data.get("digest_auth_method", NegativeProbeConfig.digest_auth_method)
+        ).upper(),
+        digest_auth_body=str(
+            data.get("digest_auth_body", NegativeProbeConfig.digest_auth_body)
+        ),
         management_paths=strings("management_paths", NegativeProbeConfig.management_paths),
         command_paths=strings("command_paths", NegativeProbeConfig.command_paths),
         disclosure_paths=strings("disclosure_paths", NegativeProbeConfig.disclosure_paths),
@@ -219,22 +234,29 @@ def _request(
     request_headers.update(headers or {})
     request = urllib.request.Request(url, data=body, headers=request_headers, method=method)
     opener = urllib.request.build_opener(_NoRedirect())
-    try:
-        response = opener.open(request, timeout=timeout_s)
-        status = response.status
-        response_headers = response.headers
-        raw = response.read(256_000)
-    except urllib.error.HTTPError as exc:
-        status = exc.code
-        response_headers = exc.headers
-        raw = exc.read(256_000)
-    except (urllib.error.URLError, TimeoutError, OSError) as exc:
-        raise ProbeTransportError(f"{method} {url} 未完成: {exc}") from None
+    for attempt in range(2):
+        try:
+            response = opener.open(request, timeout=timeout_s)
+            status = response.status
+            response_headers = response.headers
+            raw = response.read(256_000)
+            break
+        except urllib.error.HTTPError as exc:
+            status = exc.code
+            response_headers = exc.headers
+            raw = exc.read(256_000)
+            break
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if attempt == 0:
+                time.sleep(0.05)
+                continue
+            raise ProbeTransportError(f"{method} {url} 未完成: {exc}") from None
     text = raw.decode("utf-8", "replace")
     return HttpExchange(
         url=url,
         method=method,
         status=status,
+        headers={key.lower(): value for key, value in response_headers.items()},
         location=response_headers.get("Location", ""),
         content_type=response_headers.get("Content-Type", ""),
         body_length=len(raw),
@@ -374,6 +396,90 @@ def _find_default_credential(
     return []
 
 
+def _digest_challenge(exchange: HttpExchange) -> dict[str, str] | None:
+    value = (
+        exchange.headers.get("anweb-authenticate")
+        or exchange.headers.get("www-authenticate")
+        or ""
+    )
+    if not value.lower().startswith("digest "):
+        return None
+    params = {
+        key.lower(): item
+        for key, item in re.findall(r'(\w+)\s*=\s*"?([^",\s]+)"?', value)
+    }
+    if not params.get("realm") or not params.get("nonce"):
+        return None
+    return params
+
+
+def _digest_request(
+    url: str,
+    *,
+    method: str,
+    body: bytes | None,
+    username: str,
+    password: str,
+    timeout_s: float,
+    user_agent: str,
+) -> tuple[list[HttpExchange], bool]:
+    first = _request(
+        url,
+        method=method,
+        body=body,
+        headers={"Content-Type": "application/json"} if body is not None else None,
+        timeout_s=timeout_s,
+        user_agent=user_agent,
+    )
+    challenge = _digest_challenge(first)
+    if challenge is None:
+        return [first], False
+
+    realm = challenge["realm"]
+    nonce = challenge["nonce"]
+    qop = challenge.get("qop", "auth").split(",")[0].strip() or "auth"
+    uri = urllib.parse.urlsplit(url)
+    digest_uri = uri.path or "/"
+    if uri.query:
+        digest_uri += f"?{uri.query}"
+    nc = "00000001"
+    cnonce = "firmware-admission"
+    ha1 = hashlib.md5(
+        f"{username}:{realm}:{password}".encode("utf-8"), usedforsecurity=False
+    ).hexdigest()
+    ha2 = hashlib.md5(
+        f"{method}:{digest_uri}".encode("utf-8"), usedforsecurity=False
+    ).hexdigest()
+    response = hashlib.md5(
+        f"{ha1}:{nonce}:{nc}:{cnonce}:{qop}:{ha2}".encode("utf-8"),
+        usedforsecurity=False,
+    ).hexdigest()
+    authorization = (
+        f'Digest username="{username}", realm="{realm}", nonce="{nonce}", '
+        f'uri="{digest_uri}", response="{response}", qop={qop}, '
+        f'nc={nc}, cnonce="{cnonce}"'
+    )
+    headers = {
+        "Authorization": authorization,
+        "anweb-repeat-request": "true",
+    }
+    cookie = first.headers.get("set-cookie", "")
+    if cookie.lower().startswith("device-session-id="):
+        headers["Cookie"] = cookie.split(";", 1)[0].strip()
+    second = _request(
+        url,
+        method=method,
+        body=body,
+        headers={
+            **headers,
+            **({"Content-Type": "application/json"} if body is not None else {}),
+        },
+        timeout_s=timeout_s,
+        user_agent=user_agent,
+    )
+    return [first, second], True
+
+
 def _probe_web_credentials(
     base_url: str,
     config: NegativeProbeConfig,
@@ -394,11 +500,72 @@ def _probe_web_credentials(
     except ProbeTransportError as exc:
         _save_json(artifact, {"attempts": attempts, "forms": len(forms), "error": str(exc)})
         return ProbeOutcome("CRED_DEFAULT_ADMIN_WEB", "not_tested", reason=str(exc)), []
-    _save_json(artifact, {"attempts": attempts, "forms": len(forms)})
-    if not forms:
+    challenged_digest = False
+    try:
+        for path in config.digest_auth_paths:
+            url = urllib.parse.urljoin(base_url, path)
+            body = (
+                config.digest_auth_body.encode("utf-8")
+                if config.digest_auth_method not in {"GET", "HEAD"}
+                else None
+            )
+            for username, password in config.default_credentials:
+                exchanges, challenged = _digest_request(
+                    url,
+                    method=config.digest_auth_method,
+                    body=body,
+                    username=username,
+                    password=password,
+                    timeout_s=config.timeout_s,
+                    user_agent=config.user_agent,
+                )
+                attempts.extend(item.to_dict() for item in exchanges)
+                challenged_digest = challenged_digest or challenged
+                if not challenged or len(exchanges) < 2:
+                    continue
+                response = exchanges[-1]
+                if response.status is not None and 200 <= response.status < 400:
+                    findings.append(
+                        Evidence(
+                            id="E-PROBE-CRED_DEFAULT_ADMIN_WEB-001",
+                            firmware_id="runtime",
+                            check_code="CRED_DEFAULT_ADMIN_WEB",
+                            level=EvidenceLevel.E1,
+                            confidence=0.95,
+                            raw_ref=f"{ref}#digest={path}",
+                            detail=(
+                                f"默认凭据 {username}:{password or '<empty>'} "
+                                f"通过 Digest 获得 HTTP {response.status}"
+                            ),
+                        )
+                    )
+                    break
+            if findings:
+                break
+    except ProbeTransportError as exc:
+        _save_json(
+            artifact,
+            {
+                "attempts": attempts,
+                "forms": len(forms),
+                "digest_challenged": challenged_digest,
+                "error": str(exc),
+            },
+        )
+        return ProbeOutcome("CRED_DEFAULT_ADMIN_WEB", "not_tested", reason=str(exc)), []
+
+    _save_json(
+        artifact,
+        {
+            "attempts": attempts,
+            "forms": len(forms),
+            "digest_challenged": challenged_digest,
+        },
+    )
+    if not forms and not challenged_digest:
         reason = (
-            f"完成 {len(attempts)} 个入口探测，但未发现可提交口令的登录表单；"
-            "不能把“未出现表单”记为默认口令 clear"
+            f"完成 {len(attempts)} 个入口探测，但未发现口令表单或 Digest challenge；"
+            "不能把“未出现认证入口”记为默认口令 clear"
         )
         return ProbeOutcome("CRED_DEFAULT_ADMIN_WEB", "not_tested", reason=reason), []
     if findings:
@@ -409,13 +576,14 @@ def _probe_web_credentials(
                 probe="default-web-credentials",
                 command=command,
                 raw_ref=ref,
-                observed="候选登录表单接受了至少一组默认凭据",
+                observed="口令表单或 Digest 接口接受了至少一组默认凭据",
             ),
             findings,
         )
     observed = (
-        f"完成 {len(config.login_paths)} 个入口探测、{len(forms)} 个口令表单和 "
-        f"{len(attempts)} 次请求；未发现可用默认凭据"
+        f"完成 {len(config.login_paths)} 个入口探测、{len(forms)} 个口令表单、"
+        f"{len(config.digest_auth_paths) if challenged_digest else 0} 个 Digest 挑战和 "
+        f"{len(attempts)} 次请求；默认凭据均被拒绝"
     )
     return (
         ProbeOutcome(

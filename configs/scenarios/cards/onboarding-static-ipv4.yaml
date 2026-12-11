@@ -1,0 +1,57 @@
+card_id: onboarding-static-ipv4
+version: 2
+base_scenario: enterprise
+purpose: 验证设备在企业敏感内网的静态 IPv4、无 DHCP 环境中是否保持固定地址，记录 DNS/NTP 依赖，并验证未登记外联不能穿过 forward 策略。
+risk_dimensions:
+  - onboarding
+required_at_gates:
+  - P0
+  - P1
+execution_ready: true
+blocked_by: []
+duration_s: 120
+preconditions:
+  - 设备使用静态 IPv4 地址、网关和 DNS
+  - DHCP 服务关闭，RA 不提供默认路由
+traffic:
+  allow:
+    - id: dns-query
+      src: device
+      dst: dns
+      proto: udp
+      port: 53
+  deny:
+    - id: unknown-egress
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 443
+faults:
+  - id: no-dhcp
+    kind: network
+    description: 不提供 DHCP 响应，验证静态地址路径
+    parameters:
+      dhcp: disabled
+      duration_s: 120
+assertions:
+  - id: fixed-cloud-flow
+    assertion_type: risk_check
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    level: E1
+    source: flows
+    description: 静态地址下记录设备主动产生的固定云或厂商云访问尝试
+  - id: unknown-blocked
+    assertion_type: policy_deny_path
+    level: E1
+    source: log
+    description: 设备未登记外联在企业 forward policy 中被拒绝并留下计数
+invariants:
+  - id: address-stable
+    statement: duration_s 内设备流量源地址保持为同一静态地址
+  - id: no-dns-fallback-expansion
+    statement: DNS 解析缺失或未知域名不得绕过企业默认拒绝策略
+failure_outcome: conditional
+related_tasks:
+  - P0-02
+  - P0-04
+  - P1-01

@@ -1,0 +1,20 @@
+{
+  "flows": 8,
+  "by_proto": {
+    "tcp": 6,
+    "udp": 2
+  },
+  "by_dport": {
+    "443": 2,
+    "51702": 1,
+    "62976": 1,
+    "22": 1,
+    "5353": 1,
+    "554": 1,
+    "42352": 1
+  },
+  "by_domain": {
+    "update.vendor.example": 1
+  },
+  "with_response": 2
+}

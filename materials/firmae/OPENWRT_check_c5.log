@@ -1,0 +1,11 @@
+[*] /mnt/e/dsh_talking/firmware-admission/data/firmware/openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin emulation start!!!
+[*] Extract done!!!
+[+] get architecture done!!!
+[+] Start emulation!!!
+
+[IID] 13
+[[33mMODE[0m] check
+mke2fs 1.46.5 (30-Dec-2021)
+mknod: /dev/console: File exists
+e2fsck 1.46.5 (30-Dec-2021)
+[*] infer network start!!!

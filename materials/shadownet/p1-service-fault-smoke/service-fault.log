@@ -1,0 +1,2 @@
+{"ts": "2026-12-10T19:59:25.935+08:00", "event": "service-fault", "peer": "127.0.0.1", "mode": "reset"}
+{"ts": "2026-12-10T19:59:25.985+08:00", "event": "service-fault", "peer": "127.0.0.1", "mode": "malformed"}

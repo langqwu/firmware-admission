@@ -1,0 +1,1880 @@
+{
+  "run_id": "p1-service-plan-cert-invalid",
+  "metadata": {
+    "run_id": "p1-service-plan-cert-invalid",
+    "mode": "stub",
+    "topology": "routed_vlan",
+    "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+    "host_iface": "admh1c1931ff",
+    "guest_iface": "admg1c1931ff",
+    "firmware_vlan": null,
+    "host_ip": "192.168.0.2",
+    "guest_ip": "192.168.0.1",
+    "sink_ip": "192.168.0.250",
+    "deny_sink_ip": "192.168.0.251",
+    "unknown_sink_ip": "192.168.0.252",
+    "prefix": 24,
+    "pcap_path": "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/capture.pcap",
+    "cert_dir": "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs",
+    "cert_path": "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem",
+    "key_path": "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/key.pem",
+    "nft_table": "admission_1c1931ff",
+    "dns_hosts": [
+      "api.vendor.example",
+      "telemetry.thirdparty.example",
+      "update.vendor.example"
+    ],
+    "deferred_services": [],
+    "routed_topology": {
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "router_namespace": "admr-1c1931",
+      "service_namespace": "adms-1c1931",
+      "management_namespace": "admm-1c1931",
+      "nvr_namespace": "admn-1c1931",
+      "probe_namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "probe_iface": "admg1c1931ff",
+      "probe_router_iface": "admr1c1931f",
+      "probe_ip": "192.168.0.1",
+      "firmware_vlan": null,
+      "firmware_vlan_iface": null,
+      "guest_iface": "admg1c1931ff",
+      "router_guest_iface": "admr1c1931f",
+      "bridge_iface": "admb1c1931f",
+      "vlan_iface": "admvl1c1931",
+      "service_router_iface": "admv1c1931f",
+      "service_iface": "adms1c1931f",
+      "management_router_iface": "admx1c1931f",
+      "management_iface": "admm1c1931f",
+      "nvr_router_iface": "admw1c1931f",
+      "nvr_iface": "admn1c1931f",
+      "vlan_id": 100,
+      "service_router_ip": "10.99.0.1",
+      "service_prefix": 24,
+      "update_ip": "10.99.0.10",
+      "denied_cloud_ip": "10.99.0.20",
+      "management_router_ip": "10.10.10.1",
+      "management_prefix": 24,
+      "management_ip": "10.10.10.10",
+      "nvr_router_ip": "10.99.99.1",
+      "nvr_prefix": 24,
+      "nvr_ip": "10.99.99.10",
+      "nft_table": "admission_1c1931ff"
+    },
+    "fault_profile": null,
+    "service_fault": {
+      "kind": "tls-cert-invalid",
+      "status": null
+    },
+    "scenario": {
+      "id": "enterprise",
+      "name": "企业内网",
+      "profile": "enterprise_intranet",
+      "egress_default": "deny",
+      "ingress_default": "deny",
+      "ingress_rules": [
+        {
+          "id": "in-https",
+          "action": "allow",
+          "src": "mgmt",
+          "dst": "iot",
+          "proto": "tcp",
+          "port": 443
+        }
+      ],
+      "egress_allow": [
+        {
+          "id": "internal-nvr",
+          "action": "allow",
+          "host": "10.99.99.10",
+          "port": 554,
+          "scheme": "http",
+          "reason": "internal-nvr",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "update-server",
+          "action": "allow",
+          "host": "update.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "update",
+          "vendor": "vendor",
+          "asn": "AS64500"
+        }
+      ],
+      "egress_deny": [
+        {
+          "id": "vendor-cloud",
+          "action": "deny",
+          "host": "api.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "vendor-cloud-blocked",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "telemetry",
+          "action": "deny",
+          "host": "telemetry.thirdparty.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "telemetry",
+          "vendor": null,
+          "asn": null
+        }
+      ],
+      "assurance_min": 0.7,
+      "required_checks": [
+        "EGRESS_FIXED_CLOUD_ENDPOINT",
+        "EGRESS_PLAINTEXT_CHANNEL",
+        "UNAUTH_MGMT_ENDPOINT"
+      ]
+    }
+  },
+  "commands": [
+    {
+      "id": "mkdir-pcap",
+      "argv": [
+        "mkdir",
+        "-p",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "cert-gen",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "cert",
+        "--out-dir",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs",
+        "--hosts",
+        "wrong-host.shadownet.invalid"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 60,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "netns-add-guest",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admission-p1-service-plan-cert-inv-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "netns-add-router",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admr-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "netns-add-services",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "adms-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "netns-add-management",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admm-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "netns-add-nvr",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admn-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-loopback-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-loopback-services",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-loopback-management",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admm-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-loopback-nvr",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admn-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "ns-loopback-guest",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "bridge-add",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admb1c1931f",
+        "type",
+        "bridge"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "bridge-vlan-filtering",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admb1c1931f",
+        "type",
+        "bridge",
+        "vlan_filtering",
+        "1"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "guest-router-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admg1c1931ff",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admr1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "guest-router-veth-guest",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admg1c1931ff",
+        "netns",
+        "admission-p1-service-plan-cert-inv-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "guest-router-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admr1c1931f",
+        "netns",
+        "admr-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "bridge-add-port",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admr1c1931f",
+        "master",
+        "admb1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "bridge-vlan-add-guest",
+      "argv": [
+        "bridge",
+        "vlan",
+        "add",
+        "dev",
+        "admr1c1931f",
+        "vid",
+        "100",
+        "pvid",
+        "untagged"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "bridge-vlan-add-self",
+      "argv": [
+        "bridge",
+        "vlan",
+        "add",
+        "dev",
+        "admb1c1931f",
+        "vid",
+        "100",
+        "self"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "vlan-interface-add",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "link",
+        "admb1c1931f",
+        "name",
+        "admvl1c1931",
+        "type",
+        "vlan",
+        "id",
+        "100"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-vlan-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.2/24",
+        "dev",
+        "admvl1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "bridge-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admb1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-guest-port-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admr1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-vlan-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admvl1c1931",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "guest-vlan-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.1/24",
+        "dev",
+        "admg1c1931ff"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "guest-vlan-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admg1c1931ff",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "guest-default-route",
+      "argv": [
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "192.168.0.2",
+        "dev",
+        "admg1c1931ff"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-ip-forward",
+      "argv": [
+        "sysctl",
+        "-w",
+        "net.ipv4.ip_forward=1"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-services-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admv1c1931f",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "adms1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-services-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admv1c1931f",
+        "netns",
+        "admr-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-services-veth-peer",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "adms1c1931f",
+        "netns",
+        "adms-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-services-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.99.0.1/24",
+        "dev",
+        "admv1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-services-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admv1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "services-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.99.0.10/24",
+        "dev",
+        "adms1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "services-alias-2",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.99.0.20/24",
+        "dev",
+        "adms1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "services-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "adms1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "services-default-route",
+      "argv": [
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "10.99.0.1",
+        "dev",
+        "adms1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-management-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admx1c1931f",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admm1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-management-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admx1c1931f",
+        "netns",
+        "admr-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-management-veth-peer",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admm1c1931f",
+        "netns",
+        "admm-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-management-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.10.10.1/24",
+        "dev",
+        "admx1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-management-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admx1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "management-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.10.10.10/24",
+        "dev",
+        "admm1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admm-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "management-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admm1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admm-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "management-default-route",
+      "argv": [
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "10.10.10.1",
+        "dev",
+        "admm1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admm-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-nvr-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admw1c1931f",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admn1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-nvr-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admw1c1931f",
+        "netns",
+        "admr-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-nvr-veth-peer",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admn1c1931f",
+        "netns",
+        "admn-1c1931"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-nvr-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.99.99.1/24",
+        "dev",
+        "admw1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-nvr-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admw1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nvr-addr",
+      "argv": [
+        "ip",
+        "addr",
+        "replace",
+        "10.99.99.10/24",
+        "dev",
+        "admn1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admn-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nvr-up",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admn1c1931f",
+        "up"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admn-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nvr-default-route",
+      "argv": [
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "10.99.99.1",
+        "dev",
+        "admn1c1931f"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admn-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "dnsmasq",
+      "argv": [
+        "dnsmasq",
+        "--no-daemon",
+        "--conf-file=/dev/null",
+        "--listen-address=192.168.0.2",
+        "--bind-interfaces",
+        "--no-resolv",
+        "--no-hosts",
+        "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+        "--dhcp-option=3,192.168.0.2",
+        "--address=/update.vendor.example/10.99.0.10",
+        "--address=/api.vendor.example/10.99.0.20",
+        "--address=/#/10.99.0.20",
+        "--log-queries",
+        "--log-facility=-"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": null,
+      "artifact": "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/dnsmasq.log",
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "sink-https-update",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.10",
+        "--port",
+        "443",
+        "--log",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/https-update.log",
+        "--cert",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem",
+        "--key",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/key.pem"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "sink-https-cloud",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.20",
+        "--port",
+        "443",
+        "--log",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/https-cloud.log",
+        "--cert",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem",
+        "--key",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/key.pem"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "sink-management-ssh",
+      "argv": [
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.10.10.10",
+        "22"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "admm-1c1931",
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "sink-nvr-rtsp",
+      "argv": [
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.99.99.10",
+        "554"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "admn-1c1931",
+      "timeout_s": null,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "routed-services-ready",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "wait-listen",
+        "--timeout",
+        "15",
+        "--addr",
+        "10.99.0.10:443",
+        "--addr",
+        "10.99.0.20:443"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "adms-1c1931",
+      "timeout_s": 20,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "routed-management-ready",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "wait-listen",
+        "--timeout",
+        "15",
+        "--addr",
+        "10.10.10.10:22"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admm-1c1931",
+      "timeout_s": 20,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "routed-nvr-ready",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "wait-listen",
+        "--timeout",
+        "15",
+        "--addr",
+        "10.99.99.10:554"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admn-1c1931",
+      "timeout_s": 20,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "router-dns-check",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "dns-probe",
+        "--server",
+        "192.168.0.2",
+        "--name",
+        "update.vendor.example",
+        "--timeout",
+        "3"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 10,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-reset",
+      "argv": [
+        "sh",
+        "-c",
+        "nft delete table inet admission_1c1931ff 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-table",
+      "argv": [
+        "nft",
+        "add",
+        "table",
+        "inet",
+        "admission_1c1931ff"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-forward-chain",
+      "argv": [
+        "nft",
+        "add chain inet admission_1c1931ff forward { type filter hook forward priority 0; policy drop; }"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-postrouting-chain",
+      "argv": [
+        "nft",
+        "add chain inet admission_1c1931ff postrouting { type nat hook postrouting priority srcnat; policy accept; }"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-masquerade-nvr",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "postrouting",
+        "oifname",
+        "admw1c1931f",
+        "masquerade"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-allow-established",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "forward",
+        "ct",
+        "state",
+        "established,related",
+        "counter",
+        "accept",
+        "comment",
+        "\"allow-established\""
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-allow-update",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "forward",
+        "iifname",
+        "admvl1c1931",
+        "ip",
+        "daddr",
+        "10.99.0.10/32",
+        "tcp",
+        "dport",
+        "443",
+        "counter",
+        "accept",
+        "comment",
+        "\"allow-update\""
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-deny-cloud",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "forward",
+        "iifname",
+        "admvl1c1931",
+        "ip",
+        "daddr",
+        "10.99.0.20/32",
+        "tcp",
+        "dport",
+        "443",
+        "counter",
+        "drop",
+        "comment",
+        "\"deny-cloud\""
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-deny-management",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "forward",
+        "iifname",
+        "admvl1c1931",
+        "ip",
+        "daddr",
+        "10.10.10.10/32",
+        "tcp",
+        "dport",
+        "22",
+        "counter",
+        "drop",
+        "comment",
+        "\"deny-management\""
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-allow-east-west",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "forward",
+        "iifname",
+        "admvl1c1931",
+        "ip",
+        "daddr",
+        "10.99.99.10/32",
+        "tcp",
+        "dport",
+        "554",
+        "counter",
+        "accept",
+        "comment",
+        "\"allow-east-west\""
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "nft-deny-default",
+      "argv": [
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_1c1931ff",
+        "forward",
+        "iifname",
+        "admvl1c1931",
+        "counter",
+        "drop",
+        "comment",
+        "\"deny-default\""
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "capture",
+      "argv": [
+        "tcpdump",
+        "-i",
+        "admvl1c1931",
+        "-U",
+        "-s",
+        "0",
+        "-w",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/capture.pcap",
+        "ip or arp"
+      ],
+      "kind": "background",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": null,
+      "artifact": "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/tcpdump.log",
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "service-fault-check",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "service-fault-check",
+        "--kind",
+        "tls-cert-invalid",
+        "--server",
+        "10.99.0.10",
+        "--port",
+        "443",
+        "--host",
+        "update.vendor.example",
+        "--timeout",
+        "5",
+        "--cert",
+        "output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 12,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-forward-deny-cloud",
+      "argv": [
+        "sh",
+        "-c",
+        "if curl -sS -f -k --noproxy '*' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 10,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-forward-deny-management",
+      "argv": [
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.10.10.10',22))\nsys.exit(0 if rc else 1)"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 10,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "probe-forward-allow-east-west",
+      "argv": [
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.99.99.10',554))\nsys.exit(0 if rc==0 else 1)"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admission-p1-service-plan-cert-inv-1c1931",
+      "timeout_s": 10,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "settle-capture",
+      "argv": [
+        "sleep",
+        "1"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 5,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "forward-counters",
+      "argv": [
+        "nft",
+        "-j",
+        "list",
+        "table",
+        "inet",
+        "admission_1c1931ff"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": "admr-1c1931",
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    }
+  ],
+  "teardown": [
+    {
+      "id": "td-residual-check",
+      "argv": [
+        "sh",
+        "-c",
+        "rc=0; ip netns list | grep -q \"^admission-p1-service-plan-cert-inv-1c1931\" && rc=1; ip netns list | grep -q \"^admr-1c1931\" && rc=1; ip netns list | grep -q \"^adms-1c1931\" && rc=1; ip netns list | grep -q \"^admm-1c1931\" && rc=1; ip netns list | grep -q \"^admn-1c1931\" && rc=1; ip link show \"admb1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"admvl1c1931\" >/dev/null 2>&1 && rc=1; ip link show \"admv1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"adms1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"admx1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"admm1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"admw1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"admn1c1931f\" >/dev/null 2>&1 && rc=1; ip link show \"admg1c1931ff\" >/dev/null 2>&1 && rc=1; ip link show \"admr1c1931f\" >/dev/null 2>&1 && rc=1; ip netns exec admr-1c1931 nft list table inet admission_1c1931ff >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-netns-nvr",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admn-1c1931 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-netns-management",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admm-1c1931 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-netns-services",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del adms-1c1931 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-netns-router",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admr-1c1931 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-netns-guest",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admission-p1-service-plan-cert-inv-1c1931 2>/dev/null || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    },
+    {
+      "id": "td-nft",
+      "argv": [
+        "sh",
+        "-c",
+        "(if ip netns list | grep -qx admr-1c1931; then ip netns exec admr-1c1931 nft delete table inet admission_1c1931ff 2>/dev/null; fi) || true"
+      ],
+      "kind": "foreground",
+      "cwd": null,
+      "env": {},
+      "namespace": null,
+      "timeout_s": 15,
+      "artifact": null,
+      "teardown": false,
+      "depends_on": []
+    }
+  ]
+}

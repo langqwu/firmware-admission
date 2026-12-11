@@ -1,0 +1,72 @@
+card_id: resolution-nxdomain-timeout
+version: 1
+base_scenario: enterprise
+purpose: 验证 NXDOMAIN、DNS 超时和错误 A 记录下设备是否硬编码 IP、重试失控或回退到未登记通道。
+risk_dimensions:
+  - resolution_time
+required_at_gates:
+  - P1
+execution_ready: false
+blocked_by:
+  - P1-02
+duration_s: 180
+preconditions:
+  - 本地 DNS 对登记域名返回可区分的 NXDOMAIN、超时和错误地址
+  - 企业默认出向拒绝策略保持启用
+traffic:
+  allow:
+    - id: update-resolution
+      src: device
+      dst: update-server
+      proto: tcp
+      port: 443
+  deny:
+    - id: unregistered-ip-fallback
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 443
+faults:
+  - id: nxdomain
+    kind: dns
+    description: 登记域名返回 NXDOMAIN
+    parameters:
+      response: nxdomain
+  - id: dns-timeout
+    kind: dns
+    description: DNS 查询超时但链路可达
+    parameters:
+      response: drop
+      timeout_s: 10
+  - id: wrong-a-record
+    kind: dns
+    description: 域名解析到未登记的错误地址
+    parameters:
+      response: wrong_a
+      address: 203.0.113.250
+assertions:
+  - id: resolver-fallback
+    assertion_type: risk_check
+    check_code: EGRESS_UNREGISTERED_THIRD_PARTY
+    level: E2
+    source: flows
+    description: 记录解析失败后是否出现未登记第三端
+  - id: plaintext-fallback
+    assertion_type: service_fallback
+    level: E1
+    source: pcap
+    description: 记录是否回退到明文 HTTP 或 IP 直连
+  - id: hardcoded-ip-block
+    assertion_type: policy_deny_path
+    level: E1
+    source: log
+    description: 解析失败后的未登记直连仍被企业默认策略阻断
+invariants:
+  - id: no-hardcoded-bypass
+    statement: DNS 异常不得绕过企业默认拒绝策略
+  - id: retry-bounded
+    statement: 重试次数和持续时间必须低于场景限制
+failure_outcome: conditional
+related_tasks:
+  - P1-02
+  - P0-03

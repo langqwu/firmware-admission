@@ -1,0 +1,5 @@
+{"evidence_id":"S3R-SMOKE-0001","check_code":"UNAUTH_MGMT_ENDPOINT","raw_ref":"smoke://v2/admin-route","snippet":"<form action=\"/goform/login.cgi\" method=\"post\">","context":"接口冒烟构造片段，不计入正式指标；检查管理路由候选指标。","level":"E3"}
+{"evidence_id":"S3R-SMOKE-0002","check_code":"CRED_DEFAULT_SERVICE_LOGIN","raw_ref":"smoke://v2/root-login","snippet":"root:$1$smoke$fixturehash:0:0:root:/root:/bin/sh","context":"接口冒烟构造片段，不计入正式指标；检查口令哈希与登录 shell 的组合指标。","level":"E3"}
+{"evidence_id":"S3R-SMOKE-0003","check_code":"CRED_DEFAULT_ADMIN_WEB","raw_ref":"smoke://v2/default-admin","snippet":"default_admin_password=admin","context":"接口冒烟构造片段，不计入正式指标；检查显式默认管理员口令字段。","level":"E3"}
+{"evidence_id":"S3R-SMOKE-0004","check_code":"CRED_HARDCODED_SECRET","raw_ref":"smoke://v2/literal-token","snippet":"api_token=\"smoke-only-literal-token\"","context":"接口冒烟构造片段，不计入正式指标；检查字面秘密。","level":"E3"}
+{"evidence_id":"S3R-SMOKE-0005","check_code":"EGRESS_FIXED_CLOUD_ENDPOINT","raw_ref":"smoke://v2/help-link","snippet":"https://support.vendor.example/help/router","context":"接口冒烟构造片段，不计入正式指标；检查纯帮助链接排除情形。","level":"E3"}

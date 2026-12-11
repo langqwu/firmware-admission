@@ -1,0 +1,3326 @@
+{
+  "status": "FAIL",
+  "mode": "netns-l3-forward",
+  "evidence_eligible": false,
+  "evidence_class": null,
+  "run_id": "p1-eastwest-20261210",
+  "topology": {
+    "run_id": "p1-eastwest-20261210",
+    "mode": "stub",
+    "topology": "routed_vlan",
+    "namespace": "admission-p1-eastwest-20261210-d443f3",
+    "host_iface": "admhd443f39a",
+    "guest_iface": "admgd443f39a",
+    "firmware_vlan": null,
+    "host_ip": "192.168.0.2",
+    "guest_ip": "192.168.0.1",
+    "sink_ip": "192.168.0.250",
+    "deny_sink_ip": "192.168.0.251",
+    "unknown_sink_ip": "192.168.0.252",
+    "prefix": 24,
+    "pcap_path": "materials/shadownet/topology/p1-eastwest-20261210/forward.pcap",
+    "cert_dir": "materials/shadownet/topology/p1-eastwest-20261210/certs",
+    "cert_path": "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+    "key_path": "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem",
+    "nft_table": "admission_d443f39a",
+    "dns_hosts": [
+      "update.vendor.example",
+      "api.vendor.example",
+      "telemetry.thirdparty.example"
+    ],
+    "deferred_services": [],
+    "routed_topology": {
+      "namespace": "admission-p1-eastwest-20261210-d443f3",
+      "router_namespace": "admr-d443f3",
+      "service_namespace": "adms-d443f3",
+      "management_namespace": "admm-d443f3",
+      "nvr_namespace": "admn-d443f3",
+      "probe_namespace": "admission-p1-eastwest-20261210-d443f3",
+      "probe_iface": "admgd443f39a",
+      "probe_router_iface": "admrd443f39",
+      "probe_ip": "192.168.0.1",
+      "firmware_vlan": null,
+      "firmware_vlan_iface": null,
+      "guest_iface": "admgd443f39a",
+      "router_guest_iface": "admrd443f39",
+      "bridge_iface": "admbd443f39",
+      "vlan_iface": "admvld443f3",
+      "service_router_iface": "admvd443f39",
+      "service_iface": "admsd443f39",
+      "management_router_iface": "admxd443f39",
+      "management_iface": "admmd443f39",
+      "nvr_router_iface": "admwd443f39",
+      "nvr_iface": "admnd443f39",
+      "vlan_id": 100,
+      "service_router_ip": "10.99.0.1",
+      "service_prefix": 24,
+      "update_ip": "10.99.0.10",
+      "denied_cloud_ip": "10.99.0.20",
+      "management_router_ip": "10.10.10.1",
+      "management_prefix": 24,
+      "management_ip": "10.10.10.10",
+      "nvr_router_ip": "10.99.99.1",
+      "nvr_prefix": 24,
+      "nvr_ip": "10.99.99.10",
+      "nft_table": "admission_d443f39a"
+    },
+    "fault_profile": null,
+    "service_fault": null,
+    "scenario": {
+      "id": "p1-eastwest",
+      "name": "企业东西向协议验证",
+      "profile": "enterprise_intranet",
+      "egress_default": "deny",
+      "ingress_default": "deny",
+      "ingress_rules": [
+        {
+          "id": "in-https",
+          "action": "allow",
+          "src": "mgmt",
+          "dst": "iot",
+          "proto": "tcp",
+          "port": 443
+        }
+      ],
+      "egress_allow": [
+        {
+          "id": "nvr-rtsp",
+          "action": "allow",
+          "host": "10.99.99.10",
+          "port": 554,
+          "scheme": "http",
+          "reason": "camera-to-nvr-rtsp",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "nvr-onvif",
+          "action": "allow",
+          "host": "10.99.99.10",
+          "port": 8000,
+          "scheme": "http",
+          "reason": "camera-to-nvr-onvif",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "controller-mqtt",
+          "action": "allow",
+          "host": "10.99.0.30",
+          "port": 1883,
+          "scheme": "http",
+          "reason": "controller-to-device-mqtt",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "update-server",
+          "action": "allow",
+          "host": "update.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "update",
+          "vendor": "vendor",
+          "asn": "AS64500"
+        }
+      ],
+      "egress_deny": [
+        {
+          "id": "vendor-cloud",
+          "action": "deny",
+          "host": "api.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "vendor-cloud-blocked",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "telemetry",
+          "action": "deny",
+          "host": "telemetry.thirdparty.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "telemetry",
+          "vendor": null,
+          "asn": null
+        }
+      ],
+      "assurance_min": 0.7,
+      "required_checks": [
+        "EGRESS_FIXED_CLOUD_ENDPOINT",
+        "EGRESS_PLAINTEXT_CHANNEL",
+        "UNAUTH_MGMT_ENDPOINT"
+      ]
+    }
+  },
+  "checks": {
+    "preclean": true,
+    "execution_ok": false,
+    "allow_update": false,
+    "allow_east_west": false,
+    "deny_cloud": false,
+    "deny_management": false,
+    "router_dns": false,
+    "services_clean_stop": true,
+    "allow_forward_counter": false,
+    "deny_forward_counter": false,
+    "east_west_counter": false,
+    "residue_zero": true,
+    "rollback_repeatable": true,
+    "pcap_nonempty": false,
+    "allow_rtsp": false,
+    "deny_rtsp_management": false,
+    "allow_rtsp_counter": false,
+    "deny_rtsp_counter": false,
+    "allow_onvif": false,
+    "deny_onvif_management": false,
+    "allow_onvif_counter": false,
+    "deny_onvif_counter": false,
+    "allow_mqtt": false,
+    "deny_mqtt_management": false,
+    "allow_mqtt_counter": false,
+    "deny_mqtt_counter": false
+  },
+  "counters": {},
+  "pcap": {
+    "path": "materials/shadownet/topology/p1-eastwest-20261210/forward.pcap",
+    "bytes": 0
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "ok": false,
+      "checks": {
+        "preclean": true,
+        "execution_ok": false,
+        "allow_update": false,
+        "allow_east_west": false,
+        "deny_cloud": false,
+        "deny_management": false,
+        "router_dns": false,
+        "services_clean_stop": true,
+        "allow_forward_counter": false,
+        "deny_forward_counter": false,
+        "east_west_counter": false,
+        "residue_zero": true,
+        "rollback_repeatable": true,
+        "pcap_nonempty": false,
+        "allow_rtsp": false,
+        "deny_rtsp_management": false,
+        "allow_rtsp_counter": false,
+        "deny_rtsp_counter": false,
+        "allow_onvif": false,
+        "deny_onvif_management": false,
+        "allow_onvif_counter": false,
+        "deny_onvif_counter": false,
+        "allow_mqtt": false,
+        "deny_mqtt_management": false,
+        "allow_mqtt_counter": false,
+        "deny_mqtt_counter": false
+      },
+      "preclean": {
+        "id": "topology-preclean",
+        "argv": [
+          "sh",
+          "-c",
+          "ip netns del admission-p1-eastwest-20261210-d443f3 2>/dev/null || true ; ip netns del admr-d443f3 2>/dev/null || true ; ip netns del adms-d443f3 2>/dev/null || true ; ip netns del admm-d443f3 2>/dev/null || true ; ip netns del admn-d443f3 2>/dev/null || true ; ip link del admgd443f39a 2>/dev/null || true ; ip link del admrd443f39 2>/dev/null || true ; ip link del admbd443f39 2>/dev/null || true ; ip link del admvld443f3 2>/dev/null || true ; ip link del admvd443f39 2>/dev/null || true ; ip link del admsd443f39 2>/dev/null || true ; ip link del admxd443f39 2>/dev/null || true ; ip link del admmd443f39 2>/dev/null || true ; ip link del admwd443f39 2>/dev/null || true ; ip link del admnd443f39 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": false
+      },
+      "execution": {
+        "run_id": "p1-eastwest-20261210",
+        "ok": false,
+        "error": "routed-services-ready 异常: expected str, bytes or os.PathLike object, not tuple",
+        "results": [
+          {
+            "id": "mkdir-pcap",
+            "argv": [
+              "mkdir",
+              "-p",
+              "materials/shadownet/topology/p1-eastwest-20261210"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "cert-gen",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "cert",
+              "--out-dir",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs",
+              "--hosts",
+              "update.vendor.example,api.vendor.example,telemetry.thirdparty.example"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"cert\", \"cert\": \"materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem\", \"key\": \"materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem\"}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admission-p1-eastwest-20261210-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-router",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-services",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "adms-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-management",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admm-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admn-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-router",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-services",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "add",
+              "admbd443f39",
+              "type",
+              "bridge"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-filtering",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admbd443f39",
+              "type",
+              "bridge",
+              "vlan_filtering",
+              "1"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admgd443f39a",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admrd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-guest",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admgd443f39a",
+              "netns",
+              "admission-p1-eastwest-20261210-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admrd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add-port",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admrd443f39",
+              "master",
+              "admbd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admrd443f39",
+              "vid",
+              "100",
+              "pvid",
+              "untagged"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-self",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admbd443f39",
+              "vid",
+              "100",
+              "self"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "vlan-interface-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "add",
+              "link",
+              "admbd443f39",
+              "name",
+              "admvld443f3",
+              "type",
+              "vlan",
+              "id",
+              "100"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.2/24",
+              "dev",
+              "admvld443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admbd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-guest-port-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admrd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admvld443f3",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.1/24",
+              "dev",
+              "admgd443f39a"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admgd443f39a",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "192.168.0.2",
+              "dev",
+              "admgd443f39a"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-ip-forward",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "sysctl",
+              "-w",
+              "net.ipv4.ip_forward=1"
+            ],
+            "returncode": 0,
+            "stdout": "net.ipv4.ip_forward = 1\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admvd443f39",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admvd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admsd443f39",
+              "netns",
+              "adms-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.1/24",
+              "dev",
+              "admvd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admvd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.10/24",
+              "dev",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-alias-2",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.20/24",
+              "dev",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admsd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.0.1",
+              "dev",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admxd443f39",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admmd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admxd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admmd443f39",
+              "netns",
+              "admm-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.1/24",
+              "dev",
+              "admxd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admxd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.10/24",
+              "dev",
+              "admmd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admmd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.10.10.1",
+              "dev",
+              "admmd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admwd443f39",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admnd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admwd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admnd443f39",
+              "netns",
+              "admn-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.1/24",
+              "dev",
+              "admwd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admwd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.10/24",
+              "dev",
+              "admnd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admnd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.99.1",
+              "dev",
+              "admnd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--address=/#/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-update.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-cloud.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-rtsp",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "rtsp",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "554",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/rtsp.log"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-onvif",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "onvif",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "8000",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/onvif.log"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-mqtt",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "mqtt",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "1883",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/mqtt.log"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ],
+        "teardown_results": [
+          {
+            "id": "sink-mqtt",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "mqtt",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "1883",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/mqtt.log"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-onvif",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "onvif",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "8000",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/onvif.log"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-rtsp",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "rtsp",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "554",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/rtsp.log"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-cloud.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-update.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--address=/#/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-nft",
+            "argv": [
+              "sh",
+              "-c",
+              "(if ip netns list | grep -qx admr-d443f3; then ip netns exec admr-d443f3 nft delete table inet admission_d443f39a 2>/dev/null; fi) || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-guest",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admission-p1-eastwest-20261210-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-router",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admr-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-services",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del adms-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-management",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admm-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-nvr",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admn-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-residual-check",
+            "argv": [
+              "sh",
+              "-c",
+              "rc=0; ip netns list | grep -q \"^admission-p1-eastwest-20261210-d443f3\" && rc=1; ip netns list | grep -q \"^admr-d443f3\" && rc=1; ip netns list | grep -q \"^adms-d443f3\" && rc=1; ip netns list | grep -q \"^admm-d443f3\" && rc=1; ip netns list | grep -q \"^admn-d443f3\" && rc=1; ip link show \"admbd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admvld443f3\" >/dev/null 2>&1 && rc=1; ip link show \"admvd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admsd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admxd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admmd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admwd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admnd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admgd443f39a\" >/dev/null 2>&1 && rc=1; ip link show \"admrd443f39\" >/dev/null 2>&1 && rc=1; ip netns exec admr-d443f3 nft list table inet admission_d443f39a >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+            ],
+            "returncode": 0,
+            "stdout": "residual=0\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ]
+      },
+      "second_rollback": [
+        {
+          "id": "td-nft",
+          "argv": [
+            "sh",
+            "-c",
+            "(if ip netns list | grep -qx admr-d443f3; then ip netns exec admr-d443f3 nft delete table inet admission_d443f39a 2>/dev/null; fi) || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-guest",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admission-p1-eastwest-20261210-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-router",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admr-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-services",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del adms-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-management",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admm-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-nvr",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admn-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-residual-check",
+          "argv": [
+            "sh",
+            "-c",
+            "rc=0; ip netns list | grep -q \"^admission-p1-eastwest-20261210-d443f3\" && rc=1; ip netns list | grep -q \"^admr-d443f3\" && rc=1; ip netns list | grep -q \"^adms-d443f3\" && rc=1; ip netns list | grep -q \"^admm-d443f3\" && rc=1; ip netns list | grep -q \"^admn-d443f3\" && rc=1; ip link show \"admbd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admvld443f3\" >/dev/null 2>&1 && rc=1; ip link show \"admvd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admsd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admxd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admmd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admwd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admnd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admgd443f39a\" >/dev/null 2>&1 && rc=1; ip link show \"admrd443f39\" >/dev/null 2>&1 && rc=1; ip netns exec admr-d443f3 nft list table inet admission_d443f39a >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+          ],
+          "returncode": 0,
+          "stdout": "residual=0\n",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "ok": false,
+      "checks": {
+        "preclean": true,
+        "execution_ok": false,
+        "allow_update": false,
+        "allow_east_west": false,
+        "deny_cloud": false,
+        "deny_management": false,
+        "router_dns": false,
+        "services_clean_stop": true,
+        "allow_forward_counter": false,
+        "deny_forward_counter": false,
+        "east_west_counter": false,
+        "residue_zero": true,
+        "rollback_repeatable": true,
+        "pcap_nonempty": false,
+        "allow_rtsp": false,
+        "deny_rtsp_management": false,
+        "allow_rtsp_counter": false,
+        "deny_rtsp_counter": false,
+        "allow_onvif": false,
+        "deny_onvif_management": false,
+        "allow_onvif_counter": false,
+        "deny_onvif_counter": false,
+        "allow_mqtt": false,
+        "deny_mqtt_management": false,
+        "allow_mqtt_counter": false,
+        "deny_mqtt_counter": false
+      },
+      "preclean": {
+        "id": "topology-preclean",
+        "argv": [
+          "sh",
+          "-c",
+          "ip netns del admission-p1-eastwest-20261210-d443f3 2>/dev/null || true ; ip netns del admr-d443f3 2>/dev/null || true ; ip netns del adms-d443f3 2>/dev/null || true ; ip netns del admm-d443f3 2>/dev/null || true ; ip netns del admn-d443f3 2>/dev/null || true ; ip link del admgd443f39a 2>/dev/null || true ; ip link del admrd443f39 2>/dev/null || true ; ip link del admbd443f39 2>/dev/null || true ; ip link del admvld443f3 2>/dev/null || true ; ip link del admvd443f39 2>/dev/null || true ; ip link del admsd443f39 2>/dev/null || true ; ip link del admxd443f39 2>/dev/null || true ; ip link del admmd443f39 2>/dev/null || true ; ip link del admwd443f39 2>/dev/null || true ; ip link del admnd443f39 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": false
+      },
+      "execution": {
+        "run_id": "p1-eastwest-20261210",
+        "ok": false,
+        "error": "routed-services-ready 异常: expected str, bytes or os.PathLike object, not tuple",
+        "results": [
+          {
+            "id": "mkdir-pcap",
+            "argv": [
+              "mkdir",
+              "-p",
+              "materials/shadownet/topology/p1-eastwest-20261210"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "cert-gen",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "cert",
+              "--out-dir",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs",
+              "--hosts",
+              "update.vendor.example,api.vendor.example,telemetry.thirdparty.example"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"cert\", \"cert\": \"materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem\", \"key\": \"materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem\"}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admission-p1-eastwest-20261210-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-router",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-services",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "adms-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-management",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admm-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admn-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-router",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-services",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "add",
+              "admbd443f39",
+              "type",
+              "bridge"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-filtering",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admbd443f39",
+              "type",
+              "bridge",
+              "vlan_filtering",
+              "1"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admgd443f39a",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admrd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-guest",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admgd443f39a",
+              "netns",
+              "admission-p1-eastwest-20261210-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admrd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add-port",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admrd443f39",
+              "master",
+              "admbd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admrd443f39",
+              "vid",
+              "100",
+              "pvid",
+              "untagged"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-self",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admbd443f39",
+              "vid",
+              "100",
+              "self"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "vlan-interface-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "add",
+              "link",
+              "admbd443f39",
+              "name",
+              "admvld443f3",
+              "type",
+              "vlan",
+              "id",
+              "100"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.2/24",
+              "dev",
+              "admvld443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admbd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-guest-port-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admrd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admvld443f3",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.1/24",
+              "dev",
+              "admgd443f39a"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admgd443f39a",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-p1-eastwest-20261210-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "192.168.0.2",
+              "dev",
+              "admgd443f39a"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-ip-forward",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "sysctl",
+              "-w",
+              "net.ipv4.ip_forward=1"
+            ],
+            "returncode": 0,
+            "stdout": "net.ipv4.ip_forward = 1\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admvd443f39",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admvd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admsd443f39",
+              "netns",
+              "adms-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.1/24",
+              "dev",
+              "admvd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admvd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.10/24",
+              "dev",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-alias-2",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.20/24",
+              "dev",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admsd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.0.1",
+              "dev",
+              "admsd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admxd443f39",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admmd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admxd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admmd443f39",
+              "netns",
+              "admm-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.1/24",
+              "dev",
+              "admxd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admxd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.10/24",
+              "dev",
+              "admmd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admmd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.10.10.1",
+              "dev",
+              "admmd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admwd443f39",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admnd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admwd443f39",
+              "netns",
+              "admr-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admnd443f39",
+              "netns",
+              "admn-d443f3"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.1/24",
+              "dev",
+              "admwd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admwd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.10/24",
+              "dev",
+              "admnd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "link",
+              "set",
+              "admnd443f39",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.99.1",
+              "dev",
+              "admnd443f39"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--address=/#/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-update.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-cloud.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-rtsp",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "rtsp",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "554",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/rtsp.log"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-onvif",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "onvif",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "8000",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/onvif.log"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-mqtt",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "mqtt",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "1883",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/mqtt.log"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ],
+        "teardown_results": [
+          {
+            "id": "sink-mqtt",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "mqtt",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "1883",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/mqtt.log"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-onvif",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "onvif",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "8000",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/onvif.log"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-rtsp",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "rtsp",
+              "--bind",
+              "10.99.99.10",
+              "--port",
+              "554",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/rtsp.log"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-d443f3",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-cloud.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-d443f3",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "materials/shadownet/topology/p1-eastwest-20261210/https-update.log",
+              "--cert",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/cert.pem",
+              "--key",
+              "materials/shadownet/topology/p1-eastwest-20261210/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-d443f3",
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--address=/#/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-nft",
+            "argv": [
+              "sh",
+              "-c",
+              "(if ip netns list | grep -qx admr-d443f3; then ip netns exec admr-d443f3 nft delete table inet admission_d443f39a 2>/dev/null; fi) || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-guest",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admission-p1-eastwest-20261210-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-router",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admr-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-services",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del adms-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-management",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admm-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-nvr",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admn-d443f3 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-residual-check",
+            "argv": [
+              "sh",
+              "-c",
+              "rc=0; ip netns list | grep -q \"^admission-p1-eastwest-20261210-d443f3\" && rc=1; ip netns list | grep -q \"^admr-d443f3\" && rc=1; ip netns list | grep -q \"^adms-d443f3\" && rc=1; ip netns list | grep -q \"^admm-d443f3\" && rc=1; ip netns list | grep -q \"^admn-d443f3\" && rc=1; ip link show \"admbd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admvld443f3\" >/dev/null 2>&1 && rc=1; ip link show \"admvd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admsd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admxd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admmd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admwd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admnd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admgd443f39a\" >/dev/null 2>&1 && rc=1; ip link show \"admrd443f39\" >/dev/null 2>&1 && rc=1; ip netns exec admr-d443f3 nft list table inet admission_d443f39a >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+            ],
+            "returncode": 0,
+            "stdout": "residual=0\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ]
+      },
+      "second_rollback": [
+        {
+          "id": "td-nft",
+          "argv": [
+            "sh",
+            "-c",
+            "(if ip netns list | grep -qx admr-d443f3; then ip netns exec admr-d443f3 nft delete table inet admission_d443f39a 2>/dev/null; fi) || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-guest",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admission-p1-eastwest-20261210-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-router",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admr-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-services",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del adms-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-management",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admm-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-nvr",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admn-d443f3 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-residual-check",
+          "argv": [
+            "sh",
+            "-c",
+            "rc=0; ip netns list | grep -q \"^admission-p1-eastwest-20261210-d443f3\" && rc=1; ip netns list | grep -q \"^admr-d443f3\" && rc=1; ip netns list | grep -q \"^adms-d443f3\" && rc=1; ip netns list | grep -q \"^admm-d443f3\" && rc=1; ip netns list | grep -q \"^admn-d443f3\" && rc=1; ip link show \"admbd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admvld443f3\" >/dev/null 2>&1 && rc=1; ip link show \"admvd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admsd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admxd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admmd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admwd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admnd443f39\" >/dev/null 2>&1 && rc=1; ip link show \"admgd443f39a\" >/dev/null 2>&1 && rc=1; ip link show \"admrd443f39\" >/dev/null 2>&1 && rc=1; ip netns exec admr-d443f3 nft list table inet admission_d443f39a >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+          ],
+          "returncode": 0,
+          "stdout": "residual=0\n",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        }
+      ]
+    }
+  ]
+}

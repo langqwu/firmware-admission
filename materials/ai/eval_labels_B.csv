@@ -1,0 +1,91 @@
+evidence_id,label,note
+EVAL-0001,support,配置将 HNAP 路径映射到管理服务，直接支持候选。
+EVAL-0002,reject,仅为 HTTP 请求分发失败错误文本，未指向管理端点。
+EVAL-0003,support,账号文件中存在可用 root 口令哈希及登录 shell。
+EVAL-0004,support,存在 LuCI 管理 CGI 路径，支持候选。
+EVAL-0005,support,口令文件中存在可用的 root 口令哈希。
+EVAL-0006,reject,仅为日期配置值，与硬编码机密无关。
+EVAL-0007,support,存在配置下载 CGI 路径，支持管理端点候选。
+EVAL-0008,support,账号文件中存在可用 root 口令哈希及登录 shell。
+EVAL-0009,reject,仅为程序运行提示，与云服务外联无关。
+EVAL-0010,support,口令文件中存在可用的 root 口令哈希。
+EVAL-0011,support,存在固件下载 CGI 路径，支持管理端点候选。
+EVAL-0012,support,存在固件下载 CGI 路径，支持管理端点候选。
+EVAL-0013,reject,仅为普通 UPnP 版本配置，与云服务外联无关。
+EVAL-0014,reject,仅为输入解析格式字符串，未体现管理端点。
+EVAL-0015,reject,仅为普通 UPnP 版本配置，与云服务外联无关。
+EVAL-0016,support,存在配置下载 CGI 路径，支持管理端点候选。
+EVAL-0017,support,存在固件下载 CGI 路径，支持管理端点候选。
+EVAL-0018,reject,仅为普通 UPnP 设备名称配置，与云服务外联无关。
+EVAL-0019,reject,仅为文件不存在错误文本，未体现管理端点。
+EVAL-0020,support,Web 基础配置存在编码后的默认口令赋值。
+EVAL-0021,support,Web 基础配置存在明文默认口令赋值。
+EVAL-0022,reject,仅为套接字打开失败错误文本，未体现管理端点。
+EVAL-0023,support,存在固定的厂商云服务 HTTPS 地址。
+EVAL-0024,reject,UPnP 字段仅配置厂商首页链接，属于普通网址。
+EVAL-0025,support,存在 LuCI 管理 CGI 路径，支持候选。
+EVAL-0026,reject,仅为不支持的 HTTP 协议错误文本，未体现管理端点。
+EVAL-0027,reject,仅为文件系统挂载配置，与硬编码机密无关。
+EVAL-0028,reject,仅为固件版本字符串，与硬编码机密无关。
+EVAL-0029,reject,UPnP 字段仅配置厂商首页链接，属于普通网址。
+EVAL-0030,reject,仅为 JSON 结束符号，不能支持云服务外联候选。
+EVAL-0031,reject,仅为厂商帮助页面链接，不是固定的服务端地址。
+EVAL-0032,support,存在配置上传 CGI 路径，支持管理端点候选。
+EVAL-0033,reject,仅为固件版本字符串，与默认服务登录无关。
+EVAL-0034,uncertain,仅见配置段标题，未显示任何管理端点。
+EVAL-0035,reject,仅为无线状态配置字段，与云服务外联无关。
+EVAL-0036,reject,仅为第三方网站首页链接，不是厂商服务端地址。
+EVAL-0037,reject,账号口令被禁用且 shell 不可登录，不支持默认登录候选。
+EVAL-0038,support,Web 基础配置存在明文默认口令赋值。
+EVAL-0039,support,存在固定的厂商云服务 HTTPS 地址。
+EVAL-0040,reject,仅为 JSON 开始符号，不能支持云服务外联候选。
+EVAL-0041,reject,仅为无线发射功率配置，与云服务外联无关。
+EVAL-0042,support,存在固定的厂商云服务 HTTPS 地址。
+EVAL-0043,support,账号文件中存在可用 root 口令哈希及登录 shell。
+EVAL-0044,reject,仅为设备主机名配置，与默认 Web 口令无关。
+EVAL-0045,support,账号文件中存在可用 root 口令哈希及登录 shell。
+EVAL-0046,reject,仅为 HTTP 服务监听提示，未体现管理端点或认证状态。
+EVAL-0047,reject,仅为第三方网站首页链接，不是厂商服务端地址。
+EVAL-0048,reject,仅为软件版本字符串，与默认服务登录无关。
+EVAL-0049,reject,仅为第三方网站首页链接，不是厂商服务端地址。
+EVAL-0050,reject,路径指向本地化邮件文本资源，不是管理接口。
+EVAL-0051,uncertain,仅显示默认用户名，未提供默认口令或登录依据。
+EVAL-0052,support,存在固定的厂商云服务 HTTPS 地址。
+EVAL-0053,reject,仅为时间同步开关配置，与默认 Web 口令无关。
+EVAL-0054,reject,仅为日志开关配置，与默认 Web 口令无关。
+EVAL-0055,reject,仅为厂商帮助页面链接，不是固定的服务端地址。
+EVAL-0056,reject,仅为会话标识不存在错误文本，未体现管理端点。
+EVAL-0057,reject,仅为内存不足错误文本，未体现管理端点。
+EVAL-0058,uncertain,仅见测试口令变量比较，未出现硬编码机密值。
+EVAL-0059,reject,仅为请求类型错误文本，未体现管理端点。
+EVAL-0060,uncertain,仅见测试口令变量比较，未出现硬编码机密值。
+EVAL-0061,reject,仅为无线发射功率配置，与云服务外联无关。
+EVAL-0062,support,存在配置下载 CGI 路径，支持管理端点候选。
+EVAL-0063,support,存在 goform 管理路径，支持管理端点候选。
+EVAL-0064,reject,账号口令被禁用且 shell 不可登录，不支持默认登录候选。
+EVAL-0065,support,存在 LuCI 管理 CGI 路径，支持候选。
+EVAL-0066,support,账号文件中存在可用 root 口令哈希及登录 shell。
+EVAL-0067,reject,仅为厂商帮助页面链接，不是固定的服务端地址。
+EVAL-0068,support,口令文件中存在可用的 root 口令哈希。
+EVAL-0069,reject,仅为普通 UPnP 厂商名称配置，与云服务外联无关。
+EVAL-0070,reject,仅为告警开关配置，与默认 Web 口令无关。
+EVAL-0071,support,Web 基础配置存在明文默认口令赋值。
+EVAL-0072,reject,仅为 HTTP 请求错误文本，未体现管理端点。
+EVAL-0073,reject,路径指向本地化邮件文本资源，不是管理接口。
+EVAL-0074,support,存在固件下载 CGI 路径，支持管理端点候选。
+EVAL-0075,reject,仅为无线状态配置字段，与云服务外联无关。
+EVAL-0076,reject,仅为 TLS 插件加载失败提示，不支持未认证管理端点候选。
+EVAL-0077,support,存在固定的厂商 DDNS 服务域名。
+EVAL-0078,reject,仅为厂商帮助页面链接，不是固定的服务端地址。
+EVAL-0079,reject,UPnP 字段仅配置厂商首页链接，属于普通网址。
+EVAL-0080,reject,仅为流程结束标记，与硬编码机密无关。
+EVAL-0081,reject,仅为套接字监听提示，未体现管理端点或认证状态。
+EVAL-0082,reject,UPnP 字段仅配置厂商首页链接，属于普通网址。
+EVAL-0083,reject,账号口令被禁用且 shell 不可登录，不支持默认登录候选。
+EVAL-0084,support,存在固件升级 CGI 路径，支持管理端点候选。
+EVAL-0085,support,存在配置下载 CGI 路径，支持管理端点候选。
+EVAL-0086,reject,仅为厂商帮助页面链接，不是固定的服务端地址。
+EVAL-0087,support,Web 基础配置存在明文默认口令赋值。
+EVAL-0088,reject,仅为第三方网站首页链接，不是厂商服务端地址。
+EVAL-0089,reject,仅为日志分隔提示文本，与硬编码机密无关。
+EVAL-0090,reject,仅为命令行帮助文本，与云服务外联无关。

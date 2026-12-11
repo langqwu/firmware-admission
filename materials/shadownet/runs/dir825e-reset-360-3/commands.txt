@@ -1,0 +1,217 @@
+# run_id=dir825e-reset-360-3
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p materials/shadownet/runs/dir825e-reset-360-3
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir materials/shadownet/runs/dir825e-reset-360-3/certs --hosts api.vendor.example,telemetry.thirdparty.example
+# id=netns-add-router kind=foreground timeout=15
+ip netns add admr-00d7ad
+# id=netns-add-services kind=foreground timeout=15
+ip netns add adms-00d7ad
+# id=netns-add-management kind=foreground timeout=15
+ip netns add admm-00d7ad
+# id=netns-add-nvr kind=foreground timeout=15
+ip netns add admn-00d7ad
+# id=netns-add-probe kind=foreground timeout=15
+ip netns add admp-00d7ad
+# id=ns-loopback-router kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set lo up
+# id=ns-loopback-services kind=foreground timeout=15
+ip netns exec adms-00d7ad ip link set lo up
+# id=ns-loopback-management kind=foreground timeout=15
+ip netns exec admm-00d7ad ip link set lo up
+# id=ns-loopback-nvr kind=foreground timeout=15
+ip netns exec admn-00d7ad ip link set lo up
+# id=ns-loopback-probe kind=foreground timeout=15
+ip netns exec admp-00d7ad ip link set lo up
+# id=bridge-add kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link add admb00d7ad8 type bridge
+# id=bridge-vlan-filtering kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admb00d7ad8 type bridge vlan_filtering 1
+# id=tap-move-router kind=foreground timeout=15
+ip link set tap4_0 netns admr-00d7ad
+# id=tap-parent-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set tap4_0 up
+# id=firmware-vlan-move-router kind=foreground timeout=15
+ip link set tap4_0.2 netns admr-00d7ad
+# id=firmware-vlan-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set tap4_0.2 up
+# id=bridge-add-port kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set tap4_0.2 master admb00d7ad8
+# id=bridge-vlan-add-guest kind=foreground timeout=15
+ip netns exec admr-00d7ad bridge vlan add dev tap4_0.2 vid 100 pvid untagged
+# id=bridge-vlan-add-self kind=foreground timeout=15
+ip netns exec admr-00d7ad bridge vlan add dev admb00d7ad8 vid 100 self
+# id=vlan-interface-add kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link add link admb00d7ad8 name admvl00d7ad type vlan id 100
+# id=router-vlan-addr kind=foreground timeout=15
+ip netns exec admr-00d7ad ip addr replace 192.168.0.2/24 dev admvl00d7ad
+# id=bridge-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admb00d7ad8 up
+# id=router-guest-port-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set tap4_0.2 up
+# id=router-vlan-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admvl00d7ad up
+# id=probe-router-veth kind=foreground timeout=15
+ip link add admq00d7ad8 type veth peer name admz00d7ad8
+# id=probe-router-veth-probe kind=foreground timeout=15
+ip link set admq00d7ad8 netns admp-00d7ad
+# id=probe-router-veth-router kind=foreground timeout=15
+ip link set admz00d7ad8 netns admr-00d7ad
+# id=probe-bridge-add-port kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admz00d7ad8 master admb00d7ad8
+# id=probe-bridge-vlan-add kind=foreground timeout=15
+ip netns exec admr-00d7ad bridge vlan add dev admz00d7ad8 vid 100 pvid untagged
+# id=probe-bridge-port-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admz00d7ad8 up
+# id=probe-vlan-addr kind=foreground timeout=15
+ip netns exec admp-00d7ad ip addr replace 192.168.0.240/24 dev admq00d7ad8
+# id=probe-vlan-up kind=foreground timeout=15
+ip netns exec admp-00d7ad ip link set admq00d7ad8 up
+# id=probe-default-route kind=foreground timeout=15
+ip netns exec admp-00d7ad ip route replace default via 192.168.0.2 dev admq00d7ad8
+# id=router-ip-forward kind=foreground timeout=15
+ip netns exec admr-00d7ad sysctl -w net.ipv4.ip_forward=1
+# id=router-services-veth kind=foreground timeout=15
+ip link add admv00d7ad8 type veth peer name adms00d7ad8
+# id=router-services-veth-router kind=foreground timeout=15
+ip link set admv00d7ad8 netns admr-00d7ad
+# id=router-services-veth-peer kind=foreground timeout=15
+ip link set adms00d7ad8 netns adms-00d7ad
+# id=router-services-addr kind=foreground timeout=15
+ip netns exec admr-00d7ad ip addr replace 10.99.0.1/24 dev admv00d7ad8
+# id=router-services-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admv00d7ad8 up
+# id=services-addr kind=foreground timeout=15
+ip netns exec adms-00d7ad ip addr replace 10.99.0.10/24 dev adms00d7ad8
+# id=services-alias-2 kind=foreground timeout=15
+ip netns exec adms-00d7ad ip addr replace 10.99.0.20/24 dev adms00d7ad8
+# id=services-up kind=foreground timeout=15
+ip netns exec adms-00d7ad ip link set adms00d7ad8 up
+# id=services-default-route kind=foreground timeout=15
+ip netns exec adms-00d7ad ip route replace default via 10.99.0.1 dev adms00d7ad8
+# id=router-management-veth kind=foreground timeout=15
+ip link add admx00d7ad8 type veth peer name admm00d7ad8
+# id=router-management-veth-router kind=foreground timeout=15
+ip link set admx00d7ad8 netns admr-00d7ad
+# id=router-management-veth-peer kind=foreground timeout=15
+ip link set admm00d7ad8 netns admm-00d7ad
+# id=router-management-addr kind=foreground timeout=15
+ip netns exec admr-00d7ad ip addr replace 10.10.10.1/24 dev admx00d7ad8
+# id=router-management-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admx00d7ad8 up
+# id=management-addr kind=foreground timeout=15
+ip netns exec admm-00d7ad ip addr replace 10.10.10.10/24 dev admm00d7ad8
+# id=management-up kind=foreground timeout=15
+ip netns exec admm-00d7ad ip link set admm00d7ad8 up
+# id=management-default-route kind=foreground timeout=15
+ip netns exec admm-00d7ad ip route replace default via 10.10.10.1 dev admm00d7ad8
+# id=router-nvr-veth kind=foreground timeout=15
+ip link add admw00d7ad8 type veth peer name admn00d7ad8
+# id=router-nvr-veth-router kind=foreground timeout=15
+ip link set admw00d7ad8 netns admr-00d7ad
+# id=router-nvr-veth-peer kind=foreground timeout=15
+ip link set admn00d7ad8 netns admn-00d7ad
+# id=router-nvr-addr kind=foreground timeout=15
+ip netns exec admr-00d7ad ip addr replace 10.99.99.1/24 dev admw00d7ad8
+# id=router-nvr-up kind=foreground timeout=15
+ip netns exec admr-00d7ad ip link set admw00d7ad8 up
+# id=nvr-addr kind=foreground timeout=15
+ip netns exec admn-00d7ad ip addr replace 10.99.99.10/24 dev admn00d7ad8
+# id=nvr-up kind=foreground timeout=15
+ip netns exec admn-00d7ad ip link set admn00d7ad8 up
+# id=nvr-default-route kind=foreground timeout=15
+ip netns exec admn-00d7ad ip route replace default via 10.99.99.1 dev admn00d7ad8
+# id=dnsmasq kind=background artifact=materials/shadownet/runs/dir825e-reset-360-3/dnsmasq.log
+ip netns exec admr-00d7ad dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --address=/api.vendor.example/10.99.0.10 --address=/telemetry.thirdparty.example/10.99.0.20 --log-queries --log-facility=- &
+# id=sink-https-update kind=background
+ip netns exec adms-00d7ad python3 -m src.shadownet.services https --bind 10.99.0.10 --port 443 --log materials/shadownet/runs/dir825e-reset-360-3/https-update.log --cert materials/shadownet/runs/dir825e-reset-360-3/certs/cert.pem --key materials/shadownet/runs/dir825e-reset-360-3/certs/key.pem &
+# id=sink-https-cloud kind=background
+ip netns exec adms-00d7ad python3 -m src.shadownet.services https --bind 10.99.0.20 --port 443 --log materials/shadownet/runs/dir825e-reset-360-3/https-cloud.log --cert materials/shadownet/runs/dir825e-reset-360-3/certs/cert.pem --key materials/shadownet/runs/dir825e-reset-360-3/certs/key.pem &
+# id=sink-management-ssh kind=background
+ip netns exec admm-00d7ad python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.10.10.10 22 &
+# id=sink-nvr-rtsp kind=background
+ip netns exec admn-00d7ad python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.99.99.10 554 &
+# id=routed-services-ready kind=foreground timeout=20
+ip netns exec adms-00d7ad python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.0.10:443 --addr 10.99.0.20:443
+# id=routed-management-ready kind=foreground timeout=20
+ip netns exec admm-00d7ad python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.10.10.10:22
+# id=routed-nvr-ready kind=foreground timeout=20
+ip netns exec admn-00d7ad python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.99.10:554
+# id=router-dns-check kind=foreground timeout=10
+ip netns exec admp-00d7ad python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3
+# id=nft-reset kind=foreground timeout=15
+ip netns exec admr-00d7ad sh -c 'nft delete table inet admission_00d7ad85 2>/dev/null || true'
+# id=nft-table kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add table inet admission_00d7ad85
+# id=nft-forward-chain kind=foreground timeout=15
+ip netns exec admr-00d7ad nft 'add chain inet admission_00d7ad85 forward { type filter hook forward priority 0; policy drop; }'
+# id=nft-postrouting-chain kind=foreground timeout=15
+ip netns exec admr-00d7ad nft 'add chain inet admission_00d7ad85 postrouting { type nat hook postrouting priority srcnat; policy accept; }'
+# id=nft-masquerade-nvr kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 postrouting oifname admw00d7ad8 masquerade
+# id=nft-allow-established kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 forward ct state established,related counter accept comment '"allow-established"'
+# id=nft-allow-update kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 forward iifname admvl00d7ad ip daddr 10.99.0.10/32 tcp dport 443 counter accept comment '"allow-update"'
+# id=nft-deny-cloud kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 forward iifname admvl00d7ad ip daddr 10.99.0.20/32 tcp dport 443 counter drop comment '"deny-cloud"'
+# id=nft-deny-management kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 forward iifname admvl00d7ad ip daddr 10.10.10.10/32 tcp dport 22 counter drop comment '"deny-management"'
+# id=nft-allow-east-west kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 forward iifname admvl00d7ad ip daddr 10.99.99.10/32 tcp dport 554 counter accept comment '"allow-east-west"'
+# id=nft-deny-default kind=foreground timeout=15
+ip netns exec admr-00d7ad nft add rule inet admission_00d7ad85 forward iifname admvl00d7ad counter drop comment '"deny-default"'
+# id=capture kind=background artifact=materials/shadownet/runs/dir825e-reset-360-3/tcpdump.log
+ip netns exec admr-00d7ad tcpdump -i admvl00d7ad -U -s 0 -w materials/shadownet/runs/dir825e-reset-360-3/capture.pcap 'ip or arp' &
+# id=probe-forward-allow-update kind=foreground timeout=10
+ip netns exec admp-00d7ad curl -sS -f -k --noproxy '*' --max-time 4 --resolve api.vendor.example:443:10.99.0.10 https://api.vendor.example:443/
+# id=probe-forward-deny-cloud kind=foreground timeout=10
+ip netns exec admp-00d7ad sh -c 'if curl -sS -f -k --noproxy '"'"'*'"'"' --max-time 3 --resolve telemetry.thirdparty.example:443:10.99.0.20 https://telemetry.thirdparty.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi'
+# id=probe-forward-deny-management kind=foreground timeout=10
+ip netns exec admp-00d7ad python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.10.10.10'"'"',22))
+sys.exit(0 if rc else 1)'
+# id=probe-forward-allow-east-west kind=foreground timeout=10
+ip netns exec admp-00d7ad python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.99.99.10'"'"',554))
+sys.exit(0 if rc==0 else 1)'
+# id=device-capture-window kind=foreground timeout=365
+sleep 360
+# id=settle-capture kind=foreground timeout=5
+sleep 1
+# id=forward-counters kind=foreground timeout=15
+ip netns exec admr-00d7ad nft -j list table inet admission_00d7ad85
+
+# teardown (LIFO)
+# id=td-tap-restore kind=foreground timeout=15
+sh -c 'ip netns exec admr-00d7ad ip link set tap4_0.2 netns 1 2>/dev/null || true; ip netns exec admr-00d7ad ip link set tap4_0 netns 1 2>/dev/null || true'
+# id=td-nft kind=foreground timeout=15
+sh -c '(if ip netns list | grep -qx admr-00d7ad; then ip netns exec admr-00d7ad nft delete table inet admission_00d7ad85 2>/dev/null; fi) || true'
+# id=td-netns-probe kind=foreground timeout=15
+sh -c 'ip netns del admp-00d7ad 2>/dev/null || true'
+# id=td-netns-router kind=foreground timeout=15
+sh -c 'ip netns del admr-00d7ad 2>/dev/null || true'
+# id=td-netns-services kind=foreground timeout=15
+sh -c 'ip netns del adms-00d7ad 2>/dev/null || true'
+# id=td-netns-management kind=foreground timeout=15
+sh -c 'ip netns del admm-00d7ad 2>/dev/null || true'
+# id=td-netns-nvr kind=foreground timeout=15
+sh -c 'ip netns del admn-00d7ad 2>/dev/null || true'
+# id=td-residual-check kind=foreground timeout=15
+sh -c 'rc=0; ip netns list | grep -q "^admp-00d7ad" && rc=1; ip netns list | grep -q "^admr-00d7ad" && rc=1; ip netns list | grep -q "^adms-00d7ad" && rc=1; ip netns list | grep -q "^admm-00d7ad" && rc=1; ip netns list | grep -q "^admn-00d7ad" && rc=1; ip link show "admb00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admvl00d7ad" >/dev/null 2>&1 && rc=1; ip link show "admv00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "adms00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admx00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admm00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admw00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admn00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admq00d7ad8" >/dev/null 2>&1 && rc=1; ip link show "admz00d7ad8" >/dev/null 2>&1 && rc=1; ip netns exec admr-00d7ad nft list table inet admission_00d7ad85 >/dev/null 2>&1 && rc=1; if [ "$rc" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0'

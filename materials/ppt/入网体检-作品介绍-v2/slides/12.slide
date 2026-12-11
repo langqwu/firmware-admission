@@ -4,9 +4,9 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>差在判断的时机</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>差在能否在入网前交付完整建议与理由</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    同类方案各管一段；只有它能在设备接入前，把“能不能进、进来能去哪”一次说清
+    同类方案各管一段；本方案把时机、证据、理由和策略连成一条准入链
   </Text>
 
   <Box style={{ marginTop: 22 }}>
@@ -30,7 +30,7 @@
           { text: '本作品', textStyle: { fontWeight: 'bold', color: '#B4562F' } },
           { text: '设备上电之前', textStyle: { fontWeight: 'bold' } },
           { text: '三态判定 + 可撤回策略', textStyle: { fontWeight: 'bold' } },
-          { text: '是，且带 E1 / E2 实测证据', textStyle: { fontWeight: 'bold', color: '#2F6F5E' } },
+          { text: '在已跑样例上，可带 E1 / E2 证据', textStyle: { fontWeight: 'bold', color: '#2F6F5E' } },
         ],
       ]}
     />

@@ -1,0 +1,17 @@
+[*] Infer test: /etc/init.d/rcS (POSIX shell script, ASCII text executable)
+[*] web service: /etc/init.d/uhttpd start
+Running firmware 5: terminating after 360 secs...
+qemu-system-mipsel: terminating on signal 2 from pid 2113 (timeout)
+Infer NVRAM default file!
+
+[*] Interfaces: []
+[*] ports: []
+[*] networkInfo: []
+[*] no network interface: bring up default network
+[*] filter network info: [('192.168.0.1', 'eth0', None, None, 'br0')]
+===== Check inferred emulation start =====
+[*] Inferred network: terminating after 360 secs...
+[*] Waiting web service... from 192.168.0.1: terminating after 360 secs...
+qemu-system-mipsel: terminating on signal 2 from pid 2451 ()
+[*] Infer test: /etc/preinit (POSIX shell script, ASCII text executable)
+[*] web service: /etc/init.d/uhttpd start

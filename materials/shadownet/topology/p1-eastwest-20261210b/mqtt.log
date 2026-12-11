@@ -1,0 +1,8 @@
+{"ts": "2026-12-10T21:00:10.721+08:00", "event": "mqtt", "packet": "CONNECT", "peer": "192.168.0.1"}
+{"ts": "2026-12-10T21:00:10.725+08:00", "event": "mqtt", "packet": "PUBLISH", "peer": "192.168.0.1", "topic": "shadownet/control", "payload_bytes": 21}
+{"ts": "2026-12-10T21:00:10.764+08:00", "event": "mqtt", "packet": "PINGREQ", "peer": "192.168.0.1"}
+{"ts": "2026-12-10T21:00:10.768+08:00", "event": "mqtt", "packet": "DISCONNECT", "peer": "192.168.0.1"}
+{"ts": "2026-12-10T21:00:31.650+08:00", "event": "mqtt", "packet": "CONNECT", "peer": "192.168.0.1"}
+{"ts": "2026-12-10T21:00:31.654+08:00", "event": "mqtt", "packet": "PUBLISH", "peer": "192.168.0.1", "topic": "shadownet/control", "payload_bytes": 21}
+{"ts": "2026-12-10T21:00:31.693+08:00", "event": "mqtt", "packet": "PINGREQ", "peer": "192.168.0.1"}
+{"ts": "2026-12-10T21:00:31.698+08:00", "event": "mqtt", "packet": "DISCONNECT", "peer": "192.168.0.1"}

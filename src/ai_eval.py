@@ -1,7 +1,8 @@
 """MaaS E3 盲测集批量调用、缓存与统计。
 
 规则基线把静态规则选出的 candidate 记为 support、同源 control 记为 reject。
-规则+AI 只能删除经过严格 JSON 与逐字引用校验的 candidate，不能补回 control。
+评测中的部署口径只让经过严格 JSON 与逐字引用校验的 AI reject 删除 candidate，
+不能补回 control；uncertain 保留原 candidate。
 """
 
 from __future__ import annotations
@@ -29,18 +30,26 @@ from src.ai_review import (
 
 __all__ = [
     "EvalItem",
+    "LockedPredictionRow",
     "PredictionRow",
+    "build_locked_prediction_row",
     "build_prediction_row",
     "deduplicate_rows",
     "evaluate_rows",
     "load_baseline_keys",
     "load_eval_items",
     "load_labels",
+    "load_locked_predictions",
+    "load_prediction_lock",
     "main",
     "mcnemar_exact",
     "prediction_from_dict",
+    "prediction_from_locked",
     "run_eval",
+    "run_locked_eval",
+    "run_predictions",
     "select_evenly_spaced",
+    "write_prediction_lock",
     "wilson_interval",
 ]
 
@@ -87,6 +96,56 @@ class EvalItem:
 
 
 @dataclass(frozen=True)
+class LockedPredictionRow:
+    evidence_id: str
+    firmware_id: str
+    check_code: str
+    raw_ref: str
+    snippet: str
+    baseline_decision: str
+    ai_decision: str
+    final_decision: str
+    accepted: bool
+    schema_valid: bool
+    quote_verified: bool
+    latency_ms: int
+    usage: dict[str, int]
+    request_id: str
+    input_sha256: str
+    error: str
+
+    @property
+    def deployment_decision(self) -> str:
+        if (
+            self.baseline_decision == "support"
+            and self.accepted
+            and self.ai_decision == "reject"
+        ):
+            return "reject"
+        return self.baseline_decision
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "evidence_id": self.evidence_id,
+            "firmware_id": self.firmware_id,
+            "check_code": self.check_code,
+            "raw_ref": self.raw_ref,
+            "snippet": self.snippet,
+            "baseline_decision": self.baseline_decision,
+            "ai_decision": self.ai_decision,
+            "final_decision": self.final_decision,
+            "accepted": self.accepted,
+            "schema_valid": self.schema_valid,
+            "quote_verified": self.quote_verified,
+            "latency_ms": self.latency_ms,
+            "usage": dict(self.usage),
+            "request_id": self.request_id,
+            "input_sha256": self.input_sha256,
+            "error": self.error,
+        }
+
+
+@dataclass(frozen=True)
 class PredictionRow:
     evidence_id: str
     firmware_id: str
@@ -105,6 +164,17 @@ class PredictionRow:
     request_id: str
     input_sha256: str
     error: str
+
+    @property
+    def deployment_decision(self) -> str:
+        """AI 默认只建议删除；uncertain 和 support 均保留规则 candidate。"""
+        if (
+            self.baseline_decision == "support"
+            and self.accepted
+            and self.ai_decision == "reject"
+        ):
+            return "reject"
+        return self.baseline_decision
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -192,14 +262,13 @@ def load_baseline_keys(manifest_path: str | Path) -> set[tuple[str, str, str]]:
     return keys
 
 
-def build_prediction_row(
+def build_locked_prediction_row(
     item: EvalItem,
-    gold_label: str,
     result: AIReviewResult,
     baseline_support: bool,
-) -> PredictionRow:
-    if gold_label not in _LABELS or result.decision not in _DECISIONS:
-        raise ValueError("gold_label 或 AI decision 非法")
+) -> LockedPredictionRow:
+    if result.decision not in _DECISIONS:
+        raise ValueError("AI decision 非法")
     baseline = "support" if baseline_support else "reject"
     if not baseline_support:
         final = "reject"
@@ -207,13 +276,12 @@ def build_prediction_row(
         final = "uncertain"
     else:
         final = result.decision
-    return PredictionRow(
+    return LockedPredictionRow(
         evidence_id=item.evidence_id,
         firmware_id=item.firmware_id,
         check_code=item.check_code,
         raw_ref=item.raw_ref,
         snippet=item.snippet,
-        gold_label=gold_label,
         baseline_decision=baseline,
         ai_decision=result.decision,
         final_decision=final,
@@ -225,6 +293,45 @@ def build_prediction_row(
         request_id=result.request_id,
         input_sha256=result.input_sha256,
         error=result.error,
+    )
+
+
+def prediction_from_locked(
+    row: LockedPredictionRow,
+    gold_label: str,
+) -> PredictionRow:
+    if gold_label not in _LABELS:
+        raise ValueError("gold_label 非法")
+    return PredictionRow(
+        evidence_id=row.evidence_id,
+        firmware_id=row.firmware_id,
+        check_code=row.check_code,
+        raw_ref=row.raw_ref,
+        snippet=row.snippet,
+        gold_label=gold_label,
+        baseline_decision=row.baseline_decision,
+        ai_decision=row.ai_decision,
+        final_decision=row.final_decision,
+        accepted=row.accepted,
+        schema_valid=row.schema_valid,
+        quote_verified=row.quote_verified,
+        latency_ms=row.latency_ms,
+        usage=dict(row.usage),
+        request_id=row.request_id,
+        input_sha256=row.input_sha256,
+        error=row.error,
+    )
+
+
+def build_prediction_row(
+    item: EvalItem,
+    gold_label: str,
+    result: AIReviewResult,
+    baseline_support: bool,
+) -> PredictionRow:
+    return prediction_from_locked(
+        build_locked_prediction_row(item, result, baseline_support),
+        gold_label,
     )
 
 
@@ -247,6 +354,38 @@ def prediction_from_dict(raw: Mapping[str, Any]) -> PredictionRow:
         raw_ref=str(raw["raw_ref"]),
         snippet=str(raw["snippet"]),
         gold_label=str(raw["gold_label"]),
+        baseline_decision=str(raw["baseline_decision"]),
+        ai_decision=str(raw["ai_decision"]),
+        final_decision=str(raw["final_decision"]),
+        accepted=raw["accepted"],
+        schema_valid=raw["schema_valid"],
+        quote_verified=raw["quote_verified"],
+        latency_ms=int(raw["latency_ms"]),
+        usage={str(key): int(value) for key, value in usage.items()},
+        request_id=str(raw.get("request_id", "")),
+        input_sha256=str(raw.get("input_sha256", "")),
+        error=str(raw.get("error", "")),
+    )
+
+
+def _locked_prediction_from_dict(raw: Mapping[str, Any]) -> LockedPredictionRow:
+    for field in ("baseline_decision", "ai_decision", "final_decision"):
+        if raw.get(field) not in _DECISIONS:
+            raise ValueError(f"{field} 非法")
+    if "gold_label" in raw:
+        raise ValueError("锁定预测不得包含 gold_label")
+    for field in ("accepted", "schema_valid", "quote_verified"):
+        if not isinstance(raw.get(field), bool):
+            raise ValueError(f"{field} 必须是 bool")
+    usage = raw.get("usage", {})
+    if not isinstance(usage, dict):
+        raise ValueError("usage 必须是对象")
+    return LockedPredictionRow(
+        evidence_id=str(raw["evidence_id"]),
+        firmware_id=str(raw["firmware_id"]),
+        check_code=str(raw["check_code"]),
+        raw_ref=str(raw["raw_ref"]),
+        snippet=str(raw["snippet"]),
         baseline_decision=str(raw["baseline_decision"]),
         ai_decision=str(raw["ai_decision"]),
         final_decision=str(raw["final_decision"]),
@@ -325,6 +464,11 @@ def _f1_counts(rows: Sequence[PredictionRow], field: str) -> float | None:
     tp = fp = fn = 0
     for row in rows:
         predicted = row.final_decision if field == "final_decision" else getattr(row, field)
+        if (
+            row.gold_label not in {"support", "reject"}
+            or predicted not in {"support", "reject"}
+        ):
+            continue
         gold_positive = row.gold_label == "support"
         predicted_positive = predicted == "support"
         tp += gold_positive and predicted_positive
@@ -367,12 +511,17 @@ def _classification_metrics(rows: Sequence[PredictionRow], field: str) -> dict[s
     uncertain = exact = wrong_delete = wrong_retain = 0
     for row in rows:
         predicted = row.final_decision if field == "final_decision" else getattr(row, field)
-        gold_positive = row.gold_label == "support"
-        predicted_positive = predicted == "support"
-        tp += gold_positive and predicted_positive
-        fp += not gold_positive and predicted_positive
-        fn += gold_positive and not predicted_positive
-        tn += not gold_positive and not predicted_positive
+        binary = (
+            row.gold_label in {"support", "reject"}
+            and predicted in {"support", "reject"}
+        )
+        if binary:
+            predicted_positive = predicted == "support"
+            gold_positive = row.gold_label == "support"
+            tp += gold_positive and predicted_positive
+            fp += not gold_positive and predicted_positive
+            fn += gold_positive and not predicted_positive
+            tn += not gold_positive and not predicted_positive
         uncertain += predicted == "uncertain"
         exact += predicted == row.gold_label
         wrong_delete += row.gold_label == "support" and predicted == "reject"
@@ -384,6 +533,7 @@ def _classification_metrics(rows: Sequence[PredictionRow], field: str) -> dict[s
     reject_total = sum(row.gold_label == "reject" for row in rows)
     return {
         "n": len(rows),
+        "classified_n": tp + fp + fn + tn,
         "confusion": {"tp": tp, "fp": fp, "tn": tn, "fn": fn},
         "precision": precision,
         "recall": recall,
@@ -459,6 +609,27 @@ def evaluate_rows(rows: Sequence[PredictionRow]) -> dict[str, Any]:
     final_correct = [row.gold_label == row.final_decision for row in rows]
     baseline_only = sum(base and not final for base, final in zip(baseline_correct, final_correct))
     final_only = sum(not base and final for base, final in zip(baseline_correct, final_correct))
+    deployment_correct = [
+        row.gold_label == row.deployment_decision for row in rows
+    ]
+    deployment_base_only = sum(
+        base and not deployed
+        for base, deployed in zip(baseline_correct, deployment_correct)
+    )
+    deployment_final_only = sum(
+        not base and deployed
+        for base, deployed in zip(baseline_correct, deployment_correct)
+    )
+    by_check = {}
+    for code in sorted({row.check_code for row in rows}):
+        group = [row for row in rows if row.check_code == code]
+        by_check[code] = {
+            "n": len(group),
+            "baseline": _classification_metrics(group, "baseline_decision"),
+            "ai_raw": _classification_metrics(group, "ai_decision"),
+            "rules_plus_ai": _classification_metrics(group, "final_decision"),
+            "deployment": _classification_metrics(group, "deployment_decision"),
+        }
     return {
         "n": len(rows),
         "label_counts": {
@@ -470,10 +641,16 @@ def evaluate_rows(rows: Sequence[PredictionRow]) -> dict[str, Any]:
         "baseline": _classification_metrics(rows, "baseline_decision"),
         "ai_raw": _classification_metrics(rows, "ai_decision"),
         "rules_plus_ai": _classification_metrics(rows, "final_decision"),
+        "deployment": _classification_metrics(rows, "deployment_decision"),
+        "by_check": by_check,
         "schema_valid": _rate_metric(sum(row.schema_valid for row in rows), len(rows)),
         "quote_verified": _rate_metric(sum(row.quote_verified for row in rows), len(rows)),
         "accepted": _rate_metric(sum(row.accepted for row in rows), len(rows)),
         "mcnemar_exact_accuracy": mcnemar_exact(baseline_only, final_only),
+        "mcnemar_deployment_accuracy": mcnemar_exact(
+            deployment_base_only,
+            deployment_final_only,
+        ),
         "latency": _latency_summary(rows),
         "tokens": _token_summary(rows),
         "failures": [
@@ -487,6 +664,106 @@ def evaluate_rows(rows: Sequence[PredictionRow]) -> dict[str, Any]:
             for row in rows
             if not row.accepted
         ],
+    }
+
+
+def _deployment_deltas(
+    overall: Mapping[str, Any],
+    deduplicated: Mapping[str, Any],
+) -> dict[str, Any]:
+    baseline = overall["baseline"]
+    deployment = overall["deployment"]
+    baseline_f1 = baseline["f1"]["value"]
+    deployment_f1 = deployment["f1"]["value"]
+    f1_delta = (
+        deployment_f1 - baseline_f1
+        if deployment_f1 is not None and baseline_f1 is not None
+        else None
+    )
+    exact_delta = (
+        deployment["exact_accuracy"]["numerator"]
+        - baseline["exact_accuracy"]["numerator"]
+    )
+    new_false_deletions = (
+        baseline["confusion"]["tp"] - deployment["confusion"]["tp"]
+    )
+    fixed_noise = deployment["confusion"]["tn"] - baseline["confusion"]["tn"]
+    dedup_baseline_f1 = deduplicated["baseline"]["f1"]["value"]
+    dedup_deployment_f1 = deduplicated["deployment"]["f1"]["value"]
+    dedup_exact_delta = (
+        deduplicated["deployment"]["exact_accuracy"]["numerator"]
+        - deduplicated["baseline"]["exact_accuracy"]["numerator"]
+    )
+    criterion_direction = bool(
+        dedup_baseline_f1 is not None
+        and dedup_deployment_f1 is not None
+        and dedup_deployment_f1 >= dedup_baseline_f1
+        and dedup_exact_delta >= 0
+    )
+    return {
+        "f1_delta": f1_delta,
+        "exact_delta": exact_delta,
+        "new_false_deletions": new_false_deletions,
+        "fixed_noise": fixed_noise,
+        "dedup_exact_delta": dedup_exact_delta,
+        "criterion_direction": criterion_direction,
+        "dedup_f1_delta": (
+            dedup_deployment_f1 - dedup_baseline_f1
+            if dedup_deployment_f1 is not None and dedup_baseline_f1 is not None
+            else None
+        ),
+    }
+
+
+def _success_criteria(
+    overall: Mapping[str, Any],
+    deduplicated: Mapping[str, Any],
+) -> dict[str, Any]:
+    delta = _deployment_deltas(overall, deduplicated)
+    f1_delta = delta["f1_delta"]
+    exact_delta = delta["exact_delta"]
+    new_false_deletions = delta["new_false_deletions"]
+    fixed_noise = delta["fixed_noise"]
+    return {
+        "f1_gain_at_least_0_05": {
+            "passed": bool(f1_delta is not None and f1_delta >= 0.05),
+            "observed": f1_delta,
+            "threshold": 0.05,
+        },
+        "exact_correct_net_gain_at_least_3": {
+            "passed": exact_delta >= 3,
+            "observed": exact_delta,
+            "threshold": 3,
+        },
+        "new_false_deletions_at_most_1": {
+            "passed": new_false_deletions <= 1,
+            "observed": new_false_deletions,
+            "threshold": 1,
+        },
+        "fixed_noise_minus_false_deletions_at_least_2": {
+            "passed": fixed_noise - new_false_deletions >= 2,
+            "observed": fixed_noise - new_false_deletions,
+            "threshold": 2,
+            "fixed_noise": fixed_noise,
+            "new_false_deletions": new_false_deletions,
+        },
+        "deduplicated_direction_consistent": {
+            "passed": delta["criterion_direction"],
+            "full_exact_delta": exact_delta,
+            "deduplicated_exact_delta": delta["dedup_exact_delta"],
+            "deduplicated_f1_delta": delta["dedup_f1_delta"],
+        },
+    }
+
+
+def _success_assessment(
+    overall: Mapping[str, Any],
+    deduplicated: Mapping[str, Any],
+) -> dict[str, Any]:
+    criteria = _success_criteria(overall, deduplicated)
+    return {
+        "passed": all(item["passed"] for item in criteria.values()),
+        "criteria": criteria,
     }
 
 
@@ -537,25 +814,40 @@ def _append_cache(path: Path, key: str, result: AIReviewResult) -> None:
 def _audit_cache(path: Path) -> dict[str, Any]:
     records = _read_jsonl(path) if path.is_file() else []
     results: list[AIReviewResult] = []
+    recorded_attempts: list[int] = []
+    attempts_complete = True
     keys: list[str] = []
     for raw in records:
         result_raw = raw.get("result")
         if not isinstance(result_raw, dict):
             continue
         try:
-            results.append(AIReviewResult(**result_raw))
+            result = AIReviewResult(**result_raw)
         except TypeError:
             continue
+        results.append(result)
+        if "attempts" in result_raw:
+            recorded_attempts.append(result.attempts)
+        else:
+            attempts_complete = False
+            recorded_attempts.append(1 + (not result.accepted))
         keys.append(str(raw.get("cache_key", "")))
     tokens = {
         name: sum(int(result.usage.get(name, 0)) for result in results)
         for name in ("prompt_tokens", "completion_tokens", "total_tokens")
     }
     failures = sum(not result.accepted for result in results)
+    http_attempts = sum(recorded_attempts)
     return {
         "calls": len(results),
         "unique_requests": len(set(keys)),
-        "retried_calls": len(results) - len(set(keys)),
+        "http_attempts": http_attempts,
+        "retried_calls": http_attempts - len(results),
+        "retry_count_status": (
+            "完整记录"
+            if attempts_complete
+            else "下界；成功路径重试未单独留痕"
+        ),
         "strict_failures": failures,
         "strict_failure_rate": _rate_metric(failures, len(results)),
         "observed_tokens": tokens,
@@ -599,6 +891,126 @@ def _write_predictions(path: Path, rows: Sequence[PredictionRow]) -> None:
             handle.write(json.dumps(row.to_dict(), ensure_ascii=False) + "\n")
 
 
+def _write_locked_predictions(
+    path: Path,
+    rows: Sequence[LockedPredictionRow],
+) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in rows:
+            handle.write(json.dumps(row.to_dict(), ensure_ascii=False) + "\n")
+
+
+def _write_reviews(path: Path, reviews: Sequence[AIReviewResult]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            [review.to_dict() for review in reviews],
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+
+def _sha256_path(path: str | Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write_prediction_lock(
+    lock_path: str | Path,
+    *,
+    eval_set_path: str | Path,
+    manifest_path: str | Path,
+    predictions_path: str | Path,
+    reviews_path: str | Path,
+    trace_path: str | Path,
+    cache_path: str | Path,
+    rows: Sequence[LockedPredictionRow],
+    model: str,
+    prompt_version: str,
+) -> dict[str, Any]:
+    """在读取任何 gold 标签前冻结预测及其哈希。"""
+    if any("gold_label" in row.to_dict() for row in rows):
+        raise ValueError("锁定预测不得包含 gold_label")
+    payload = {
+        "locked_at": datetime.now(timezone.utc).isoformat(),
+        "labels_accessed_by_locker": False,
+        "n": len(rows),
+        "model": model,
+        "prompt_version": prompt_version,
+        "eval_set": {
+            "path": str(eval_set_path),
+            "sha256": _sha256_path(eval_set_path),
+        },
+        "eval_manifest": {
+            "path": str(manifest_path),
+            "sha256": _sha256_path(manifest_path),
+        },
+        "predictions": {
+            "path": str(predictions_path),
+            "sha256": _sha256_path(predictions_path),
+        },
+        "reviews": {
+            "path": str(reviews_path),
+            "sha256": _sha256_path(reviews_path),
+        },
+        "review_trace": {
+            "path": str(trace_path),
+            "sha256": _sha256_path(trace_path),
+        },
+        "cache": {
+            "path": str(cache_path),
+            "sha256": _sha256_path(cache_path),
+        },
+    }
+    target = Path(lock_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return payload
+
+
+def load_prediction_lock(
+    lock_path: str | Path,
+    *,
+    predictions_path: str | Path,
+    reviews_path: str | Path,
+    trace_path: str | Path,
+) -> dict[str, Any]:
+    """先验证锁定哈希，调用方随后才允许读取标签。"""
+    data = json.loads(Path(lock_path).read_text(encoding="utf-8"))
+    if data.get("labels_accessed_by_locker") is not False:
+        raise ValueError("预测锁未声明标签隔离状态")
+    checks = (
+        ("predictions", predictions_path),
+        ("reviews", reviews_path),
+        ("review_trace", trace_path),
+    )
+    for name, expected_path in checks:
+        entry = data.get(name)
+        if not isinstance(entry, dict):
+            raise ValueError(f"预测锁缺少 {name}")
+        locked_path = Path(str(entry.get("path", "")))
+        actual_path = Path(expected_path)
+        if locked_path.resolve() != actual_path.resolve():
+            raise ValueError(f"预测锁 {name} 路径不一致")
+        if _sha256_path(actual_path) != str(entry.get("sha256", "")):
+            raise ValueError(f"预测锁 {name} 哈希不一致")
+    return data
+
+
+def load_locked_predictions(path: str | Path) -> list[LockedPredictionRow]:
+    rows = [_locked_prediction_from_dict(raw) for raw in _read_jsonl(Path(path))]
+    ids = [row.evidence_id for row in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("锁定预测 evidence_id 重复")
+    return rows
+
+
 def _cost_summary(
     tokens: Mapping[str, int],
     prompt_price: float | None,
@@ -639,9 +1051,16 @@ def _safe_rate(metric: Mapping[str, Any]) -> str:
     )
 
 
+def _format_ms(value: Any) -> str:
+    return f"{value:.1f}" if isinstance(value, (int, float)) else "N/A"
+
+
 def _render_family(title: str, metrics: Mapping[str, Any]) -> list[str]:
     return [
         f"### {title}",
+        "",
+        f"- 全部样本 n={metrics['n']}；二分类有效样本 "
+        f"n={metrics['classified_n']}（排除 uncertain）。",
         "",
         "| 指标 | 估计与 95% CI |",
         "|---|---:|",
@@ -663,16 +1082,15 @@ def _render_family(title: str, metrics: Mapping[str, Any]) -> list[str]:
 
 
 def _report_conclusion(result: Mapping[str, Any]) -> str:
-    overall = result["overall"]
-    raw_f1 = overall["baseline"]["f1"]["value"]
-    final_f1 = overall["rules_plus_ai"]["f1"]["value"]
-    significant = overall["mcnemar_exact_accuracy"]["p_value"] < 0.05
-    improved_f1 = raw_f1 is not None and final_f1 is not None and final_f1 > raw_f1
-    if significant and improved_f1:
-        return "观察到显著差异且 F1 提升；仍需结合小样本、重复片段与场景风险解释。"
-    elif significant:
-        return "观察到显著差异，但方向为性能下降；不得用于自动删除 E3 证据。"
-    return "未证明 AI 带来显著收益；不得据此宣称效果提升。"
+    assessment = result.get("success_assessment", {})
+    if assessment.get("passed") is True:
+        return (
+            "v2 通过预设门槛；仅在受控辅助范围内报告，仍须人工逐条批准删除 E3。"
+        )
+    return (
+        "v2 未通过预设门槛；停止在同一集合上调参后重报，"
+        "维持 AI 不自动删除 E3 的保守边界。"
+    )
 
 
 def _render_report_header(result: Mapping[str, Any]) -> list[str]:
@@ -686,17 +1104,53 @@ def _render_report_header(result: Mapping[str, Any]) -> list[str]:
         f"- 样本：全量 n={overall['n']}；去重敏感性 n={result['deduplicated']['n']}",
         f"- 标签分布：{overall['label_counts']}",
         f"- 结论：{_report_conclusion(result)}",
-        "- 统计口径：`support` 为正类；`uncertain` 不并入正负类；"
-        "误删指人工 `support` 被判 `reject`，错误保留指人工 `reject` 被判 `support`。",
+        f"- 预测锁：`{result.get('prediction_lock', {}).get('path', 'N/A')}`；"
+        f"SHA-256 `{result.get('prediction_lock', {}).get('sha256', 'N/A')}`",
+        "- 统计口径：`support` 为正类；二分类指标排除任何 gold 或预测为 "
+        "`uncertain` 的样本，三分类准确率仍按全部样本计算。",
+        "- 置信区间：比例指标使用 Wilson 95% CI；F1 使用固定随机种子的 "
+        "paired bootstrap 敏感性区间。",
+        "- 部署口径：沿用规则的 `support` candidate，只有严格通过的 AI `reject` "
+        "才删除证据；`support` 和 `uncertain` 均保留。",
         "",
         "## 全量结果",
         "",
     ]
 
 
+def _render_success_gates(result: Mapping[str, Any]) -> list[str]:
+    assessment = result.get("success_assessment")
+    if not isinstance(assessment, dict):
+        return []
+    labels = {
+        "f1_gain_at_least_0_05": "实际部署 F1 增益 >= 0.05",
+        "exact_correct_net_gain_at_least_3": "完全正确数净增 >= 3",
+        "new_false_deletions_at_most_1": "新增误删 support <= 1",
+        "fixed_noise_minus_false_deletions_at_least_2": "修复噪声比新增误删多 >= 2",
+        "deduplicated_direction_consistent": "去重口径方向一致",
+    }
+    lines = ["## 成功门槛", "", f"- 总结论：{'通过' if assessment['passed'] else '未通过'}", ""]
+    lines.extend(["| 门槛 | 观测 | 结果 |", "|---|---:|---|"])
+    for name, item in assessment["criteria"].items():
+        observed = item.get("observed")
+        if observed is None:
+            observed = {
+                "full_exact_delta": item.get("full_exact_delta"),
+                "deduplicated_exact_delta": item.get("deduplicated_exact_delta"),
+                "deduplicated_f1_delta": item.get("deduplicated_f1_delta"),
+            }
+        lines.append(
+            f"| {labels.get(name, name)} | `{observed}` | "
+            f"{'通过' if item['passed'] else '未通过'} |"
+        )
+    lines.append("")
+    return lines
+
+
 def _render_checks(result: Mapping[str, Any]) -> list[str]:
     overall = result["overall"]
-    mcnemar = overall["mcnemar_exact_accuracy"]
+    exact_mcnemar = overall["mcnemar_exact_accuracy"]
+    deploy_mcnemar = overall["mcnemar_deployment_accuracy"]
     unverified = (
         overall["quote_verified"]["denominator"]
         - overall["quote_verified"]["numerator"]
@@ -704,19 +1158,54 @@ def _render_checks(result: Mapping[str, Any]) -> list[str]:
     return [
         "## 显著性与安全检查",
         "",
-        f"- McNemar（三分类精确正确性，b={mcnemar['baseline_only']}，"
-        f"c={mcnemar['final_only']}）：p={mcnemar['p_value']:.6f}",
+        f"- McNemar（三分类记录，b={exact_mcnemar['baseline_only']}，"
+        f"c={exact_mcnemar['final_only']}）：p={exact_mcnemar['p_value']:.6f}",
+        f"- McNemar（实际部署，b={deploy_mcnemar['baseline_only']}，"
+        f"c={deploy_mcnemar['final_only']}）：p={deploy_mcnemar['p_value']:.6f}",
         f"- Schema 合法率：{_safe_rate(overall['schema_valid'])}",
         f"- 引用逐字可验证率：{_safe_rate(overall['quote_verified'])}",
-        f"- 未逐字定位引用：{unverified} 条，均不得计为 `support` 或 `reject`。",
+        f"- 未逐字定位引用：{unverified} 条；相关结果不得用于删除 E3。",
         f"- 实际调用：{result['invocations']['calls']} 次，"
         f"唯一请求 {result['invocations']['unique_requests']}，"
+        f"HTTP 尝试 {result['invocations'].get('http_attempts', 'N/A')} 次，"
         f"重试 {result['invocations']['retried_calls']} 次。",
-        f"- 首次调用严格失败：{result['invocations']['strict_failures']} 次，"
+        f"- 最终严格失败：{result['invocations']['strict_failures']} 次，"
         f"{_safe_rate(result['invocations']['strict_failure_rate'])}；"
-        "失败项已单独重试。",
+        "失败项已按配置重试。",
+        f"- 重试计数状态：{result['invocations'].get('retry_count_status', 'N/A')}。",
         f"- AI 错误升级 E1/E2 数量：{result['safety']['ai_level_upgrades']}",
         "- AI 对 control 的 `support` 不进入最终证据集；最终决策仍为规则 `reject`。",
+        "- AI 默认只生成删除建议，必须经独立人工批准后才可能删除 E3。",
+        "",
+    ]
+
+
+def _render_by_check(result: Mapping[str, Any]) -> list[str]:
+    rows = []
+    for code, metrics in result["overall"]["by_check"].items():
+        baseline = metrics["baseline"]
+        deployment = metrics["deployment"]
+        delta = (
+            deployment["exact_accuracy"]["numerator"]
+            - baseline["exact_accuracy"]["numerator"]
+        )
+        new_false_deletions = baseline["confusion"]["tp"] - deployment["confusion"]["tp"]
+        fixed_noise = deployment["confusion"]["tn"] - baseline["confusion"]["tn"]
+        rows.append(
+            f"| `{code}` | {metrics['n']} | "
+            f"{baseline['exact_accuracy']['value']:.4f} | "
+            f"{deployment['exact_accuracy']['value']:.4f} | "
+            f"{delta:+d} | "
+            f"{new_false_deletions} | "
+            f"{fixed_noise} |"
+        )
+    return [
+        "## 分检查项结果",
+        "",
+        "| 检查项 | n | 基线完全正确率 | 部署完全正确率 | 净变化 | "
+        "新增误删支持 | 修复噪声 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+        *rows,
         "",
     ]
 
@@ -731,19 +1220,21 @@ def _render_dedup_and_performance(result: Mapping[str, Any]) -> list[str]:
         "",
         f"- 按规范化 snippet 保留首次出现：n={deduplicated['n']}。",
         f"- 去重后规则基线 F1：{deduplicated['baseline']['f1']['value']}；"
-        f"规则+AI F1：{deduplicated['rules_plus_ai']['f1']['value']}。",
-        f"- 去重后 McNemar p："
-        f"{deduplicated['mcnemar_exact_accuracy']['p_value']:.6f}。",
+        f"规则+AI 实际部署 F1：{deduplicated['deployment']['f1']['value']}。",
+        f"- 去重后 McNemar（三分类记录）p："
+        f"{deduplicated['mcnemar_exact_accuracy']['p_value']:.6f}；"
+        f"（实际部署）p："
+        f"{deduplicated['mcnemar_deployment_accuracy']['p_value']:.6f}。",
         "",
         "## 性能与成本",
         "",
         f"- 延迟：n={overall['latency']['n']}，"
-        f"均值 {overall['latency']['mean_ms']:.1f} ms，"
-        f"中位数 {overall['latency']['median_ms']:.1f} ms，"
+        f"均值 {_format_ms(overall['latency']['mean_ms'])} ms，"
+        f"中位数 {_format_ms(overall['latency']['median_ms'])} ms，"
         f"P95 {overall['latency']['p95_ms']} ms。",
         f"- 实际调用延迟（含 {invocations['strict_failures']} 次失败尝试）："
-        f"均值 {invocations['latency']['mean_ms']:.1f} ms，"
-        f"中位数 {invocations['latency']['median_ms']:.1f} ms，"
+        f"均值 {_format_ms(invocations['latency']['mean_ms'])} ms，"
+        f"中位数 {_format_ms(invocations['latency']['median_ms'])} ms，"
         f"P95 {invocations['latency']['p95_ms']} ms。",
         f"- Token：{invocations['observed_tokens']}（包含重试的可观测用量）。",
         f"- 金额：{amount if amount is not None else 'N/A'} "
@@ -754,12 +1245,23 @@ def _render_dedup_and_performance(result: Mapping[str, Any]) -> list[str]:
 
 def _render_limitations(result: Mapping[str, Any]) -> list[str]:
     overall = result["overall"]
+    schema_invalid = (
+        overall["schema_valid"]["denominator"]
+        - overall["schema_valid"]["numerator"]
+    )
+    quote_unverified = (
+        overall["quote_verified"]["denominator"]
+        - overall["quote_verified"]["numerator"]
+    )
     lines = [
         "## 失败与限制",
         "",
-        f"- 未通过严格 Schema/引用校验：{len(overall['failures'])} 条。",
-        "- 最终标签为 AI 辅助盲标加人工复核，不等同于双人完整独立标注。",
-        "- 90 条中含重复文本，去重结果用于敏感性分析，不能外推为独立泛化样本。",
+        f"- 最终严格接受失败：{len(overall['failures'])} 条。",
+        f"- 最终 Schema 非法：{schema_invalid} 条。",
+        f"- 最终引用未逐字验证：{quote_unverified} 条。",
+        "- 最终标签来自双盲标注与人工裁决记录；仍需负责人复核。",
+        f"- 本集 n={overall['n']}，只对实际覆盖的检查项作受控诊断结论。",
+        "- 去重结果仅用于敏感性分析，不能外推为独立泛化样本。",
         "- 静态片段只支持 E3 候选判断，不表示已成功利用或实测漏洞。",
         "",
     ]
@@ -779,8 +1281,11 @@ def _render_markdown(result: Mapping[str, Any]) -> str:
     lines = _render_report_header(result)
     lines.extend(_render_family("AI 原始判断（仅分析）", overall["ai_raw"]))
     lines.extend(_render_family("规则基线", overall["baseline"]))
-    lines.extend(_render_family("规则+AI", overall["rules_plus_ai"]))
+    lines.extend(_render_family("规则+AI（三分类记录）", overall["rules_plus_ai"]))
+    lines.extend(_render_family("规则+AI（实际部署：uncertain 保留）", overall["deployment"]))
+    lines.extend(_render_success_gates(result))
     lines.extend(_render_checks(result))
+    lines.extend(_render_by_check(result))
     lines.extend(_render_dedup_and_performance(result))
     lines.extend(_render_limitations(result))
     return "\n".join(lines)
@@ -805,17 +1310,16 @@ def _load_aligned_items(
 
 def _execute_reviews(
     items: Sequence[EvalItem],
-    labels: Mapping[str, str],
     baseline_keys: set[tuple[str, str, str]],
     config: Any,
     cache_target: Path,
     retry_failed: bool,
     max_total_tokens: int,
-) -> tuple[list[AIReviewResult], list[PredictionRow], int]:
+) -> tuple[list[AIReviewResult], list[LockedPredictionRow], int]:
     reviewer = MaaSReviewer(config)
     cache = _load_cache(cache_target)
     results: list[AIReviewResult] = []
-    rows: list[PredictionRow] = []
+    rows: list[LockedPredictionRow] = []
     total_tokens = 0
     new_calls = 0
     for index, item in enumerate(items, 1):
@@ -839,9 +1343,8 @@ def _execute_reviews(
             item.raw_ref,
         ) in baseline_keys
         rows.append(
-            build_prediction_row(
+            build_locked_prediction_row(
                 item,
-                labels[item.evidence_id],
                 result,
                 baseline_support,
             )
@@ -860,10 +1363,12 @@ def _build_eval_result(
     items: Sequence[EvalItem],
     labels: Mapping[str, str],
     rows: Sequence[PredictionRow],
-    config: Any,
+    model: str,
+    prompt_version: str,
     cache_target: Path,
     new_calls: int,
     dataset_paths: tuple[str | Path, str | Path, str | Path],
+    prediction_lock: Mapping[str, Any] | None,
     limit: int | None,
     prompt_price: float | None,
     completion_price: float | None,
@@ -873,13 +1378,14 @@ def _build_eval_result(
     overall = evaluate_rows(rows)
     dedup_rows = deduplicate_rows(rows)
     deduplicated = evaluate_rows(dedup_rows)
+    deduplicated["dropped_duplicate_rows"] = len(rows) - len(dedup_rows)
     cache_audit = _audit_cache(cache_target)
     generated_at = datetime.now(timezone.utc).isoformat()
     result: dict[str, Any] = {
         "generated_at": generated_at,
         "mode": "smoke" if limit is not None and limit < len(labels) else "full",
-        "model": config.model,
-        "prompt_version": config.prompt_version,
+        "model": model,
+        "prompt_version": prompt_version,
         "dataset": {
             "eval_set": str(eval_set_path),
             "labels": str(labels_path),
@@ -893,10 +1399,8 @@ def _build_eval_result(
         },
         "invocations": cache_audit,
         "overall": overall,
-        "deduplicated": {
-            **deduplicated,
-            "dropped_duplicate_rows": len(rows) - len(dedup_rows),
-        },
+        "deduplicated": deduplicated,
+        "success_assessment": _success_assessment(overall, deduplicated),
         "safety": {"ai_level_upgrades": 0},
         "cost": _cost_summary(
             cache_audit["observed_tokens"],
@@ -905,7 +1409,25 @@ def _build_eval_result(
             currency,
         ),
     }
+    _add_prediction_lock_metadata(result, prediction_lock)
     return result
+
+
+def _add_prediction_lock_metadata(
+    result: dict[str, Any],
+    prediction_lock: Mapping[str, Any] | None,
+) -> None:
+    if prediction_lock is None:
+        return
+    lock_target = Path(str(prediction_lock.get("_path", "")))
+    result["prediction_lock"] = {
+        "path": str(lock_target),
+        "sha256": _sha256_path(lock_target) if lock_target.is_file() else None,
+        "locked_at": prediction_lock.get("locked_at"),
+    }
+    result["dataset"]["eval_set_sha256"] = prediction_lock.get(
+        "eval_set", {}
+    ).get("sha256")
 
 
 def _write_eval_outputs(
@@ -923,6 +1445,14 @@ def _write_eval_outputs(
     _write_predictions(Path(output_path), rows)
     write_trace(trace_path, reviews)
     _write_call_log(cache_target, Path(calls_path))
+    _write_eval_summary(result, result_path, report_path)
+
+
+def _write_eval_summary(
+    result: Mapping[str, Any],
+    result_path: str | Path,
+    report_path: str | Path,
+) -> None:
     result_target = Path(result_path)
     result_target.parent.mkdir(parents=True, exist_ok=True)
     result_target.write_text(
@@ -961,23 +1491,28 @@ def run_eval(
     baseline_keys = load_baseline_keys(manifest_path)
     config = load_maas_config(config_path, env_file=env_file)
     cache_target = Path(cache_path)
-    reviews, rows, new_calls = _execute_reviews(
+    reviews, locked_rows, new_calls = _execute_reviews(
         items,
-        labels,
         baseline_keys,
         config,
         cache_target,
         retry_failed,
         max_total_tokens,
     )
+    rows = [
+        prediction_from_locked(row, labels[row.evidence_id])
+        for row in locked_rows
+    ]
     result = _build_eval_result(
         items=items,
         labels=labels,
         rows=rows,
-        config=config,
+        model=config.model,
+        prompt_version=config.prompt_version,
         cache_target=cache_target,
         new_calls=new_calls,
         dataset_paths=(eval_set_path, labels_path, manifest_path),
+        prediction_lock=None,
         limit=limit,
         prompt_price=prompt_price,
         completion_price=completion_price,
@@ -997,6 +1532,185 @@ def run_eval(
     return result
 
 
+def run_predictions(
+    *,
+    eval_set_path: str | Path,
+    manifest_path: str | Path,
+    output_path: str | Path,
+    reviews_path: str | Path,
+    trace_path: str | Path,
+    cache_path: str | Path,
+    calls_path: str | Path,
+    lock_path: str | Path,
+    config_path: str | Path,
+    env_file: str | Path | None,
+    retry_failed: bool,
+    max_total_tokens: int,
+) -> dict[str, Any]:
+    """运行正式预测并冻结哈希；此函数没有 labels 参数。"""
+    _require_new_prediction_targets(
+        output_path,
+        reviews_path,
+        trace_path,
+        cache_path,
+        calls_path,
+        lock_path,
+    )
+    items = load_eval_items(eval_set_path)
+    baseline_keys = load_baseline_keys(manifest_path)
+    config = load_maas_config(config_path, env_file=env_file)
+    cache_target = Path(cache_path)
+    reviews, rows, new_calls = _execute_reviews(
+        items, baseline_keys, config, cache_target, retry_failed, max_total_tokens
+    )
+    output = Path(output_path)
+    reviews_target = Path(reviews_path)
+    trace_target = Path(trace_path)
+    _write_locked_predictions(output, rows)
+    _write_reviews(reviews_target, reviews)
+    write_trace(trace_target, reviews)
+    _write_call_log(cache_target, Path(calls_path))
+    lock = write_prediction_lock(
+        lock_path,
+        eval_set_path=eval_set_path,
+        manifest_path=manifest_path,
+        predictions_path=output,
+        reviews_path=reviews_target,
+        trace_path=trace_target,
+        cache_path=cache_target,
+        rows=rows,
+        model=config.model,
+        prompt_version=config.prompt_version,
+    )
+    return {
+        "n": len(rows),
+        "new_calls": new_calls,
+        "lock": lock,
+        "lock_sha256": _sha256_path(lock_path),
+    }
+
+
+def _require_new_prediction_targets(*paths: str | Path) -> None:
+    existing = [str(Path(path)) for path in paths if Path(path).exists()]
+    if existing:
+        raise FileExistsError(f"锁定预测产物已存在，禁止覆盖: {existing}")
+
+
+def _verify_lock_for_eval(
+    *,
+    eval_set_path: str | Path,
+    manifest_path: str | Path,
+    predictions_path: str | Path,
+    reviews_path: str | Path,
+    trace_path: str | Path,
+    lock_path: str | Path,
+) -> tuple[dict[str, Any], Path]:
+    lock = load_prediction_lock(
+        lock_path,
+        predictions_path=predictions_path,
+        reviews_path=reviews_path,
+        trace_path=trace_path,
+    )
+    for name, expected_path in (
+        ("eval_set", eval_set_path),
+        ("eval_manifest", manifest_path),
+    ):
+        entry = lock.get(name, {})
+        if Path(str(entry.get("path", ""))).resolve() != Path(expected_path).resolve():
+            raise ValueError(f"预测锁 {name} 路径不一致")
+        if _sha256_path(expected_path) != str(entry.get("sha256", "")):
+            raise ValueError(f"预测锁 {name} 哈希不一致")
+    cache_entry = lock.get("cache", {})
+    cache_target = Path(str(cache_entry.get("path", "")))
+    if not cache_target.is_file():
+        raise ValueError("预测锁缓存文件不存在")
+    if _sha256_path(cache_target) != str(cache_entry.get("sha256", "")):
+        raise ValueError("预测锁缓存哈希不一致")
+    return lock, cache_target
+
+
+def _align_locked_rows(
+    eval_set_path: str | Path,
+    labels_path: str | Path,
+    predictions_path: str | Path,
+) -> tuple[list[EvalItem], dict[str, str], list[PredictionRow]]:
+    items = load_eval_items(eval_set_path)
+    labels = load_labels(labels_path)
+    item_ids = [item.evidence_id for item in items]
+    if set(labels) != set(item_ids):
+        raise ValueError("标签与评测集不一致")
+    locked_rows = load_locked_predictions(predictions_path)
+    if [row.evidence_id for row in locked_rows] != item_ids:
+        raise ValueError("锁定预测与评测集顺序或 ID 不一致")
+    for item, locked in zip(items, locked_rows):
+        if (
+            item.firmware_id,
+            item.check_code,
+            item.raw_ref,
+            item.snippet,
+        ) != (
+            locked.firmware_id,
+            locked.check_code,
+            locked.raw_ref,
+            locked.snippet,
+        ):
+            raise ValueError(f"锁定预测内容不一致: {item.evidence_id}")
+    rows = [
+        prediction_from_locked(row, labels[row.evidence_id])
+        for row in locked_rows
+    ]
+    return items, labels, rows
+
+
+def run_locked_eval(
+    *,
+    eval_set_path: str | Path,
+    labels_path: str | Path,
+    manifest_path: str | Path,
+    predictions_path: str | Path,
+    reviews_path: str | Path,
+    trace_path: str | Path,
+    lock_path: str | Path,
+    result_path: str | Path,
+    report_path: str | Path,
+    prompt_price: float | None,
+    completion_price: float | None,
+    currency: str,
+) -> dict[str, Any]:
+    """先验锁、后开标签；只使用已冻结预测计算指标。"""
+    lock, cache_target = _verify_lock_for_eval(
+        eval_set_path=eval_set_path,
+        manifest_path=manifest_path,
+        predictions_path=predictions_path,
+        reviews_path=reviews_path,
+        trace_path=trace_path,
+        lock_path=lock_path,
+    )
+    items, labels, rows = _align_locked_rows(
+        eval_set_path,
+        labels_path,
+        predictions_path,
+    )
+    lock_with_path = {**lock, "_path": str(lock_path)}
+    result = _build_eval_result(
+        items=items,
+        labels=labels,
+        rows=rows,
+        model=str(lock.get("model", "")),
+        prompt_version=str(lock.get("prompt_version", "")),
+        cache_target=cache_target,
+        new_calls=0,
+        dataset_paths=(eval_set_path, labels_path, manifest_path),
+        prediction_lock=lock_with_path,
+        limit=None,
+        prompt_price=prompt_price,
+        completion_price=completion_price,
+        currency=currency,
+    )
+    _write_eval_summary(result, result_path, report_path)
+    return result
+
+
 def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="MaaS E3 评测与统计")
     parser.add_argument("--eval-set", default="materials/ai/eval_set.jsonl")
@@ -1005,9 +1719,13 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     parser.add_argument("--output", default="materials/ai/predictions.jsonl")
     parser.add_argument("--result", default="materials/ai/eval_result.json")
     parser.add_argument("--report", default="materials/ai/eval_result.md")
+    parser.add_argument("--reviews", default="materials/ai/reviews.json")
     parser.add_argument("--trace", default="materials/ai/review_trace.jsonl")
     parser.add_argument("--calls", default="materials/ai/maas_calls.jsonl")
     parser.add_argument("--cache", default="materials/ai/maas_cache.jsonl")
+    parser.add_argument("--lock", default=None)
+    parser.add_argument("--predict-only", action="store_true")
+    parser.add_argument("--evaluate-locked", action="store_true")
     parser.add_argument("--config", default="configs/ai_review.yaml")
     parser.add_argument("--env-file", default=None)
     parser.add_argument("--limit", type=int, default=None)
@@ -1019,28 +1737,78 @@ def _parse_args(argv: Sequence[str] | None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    args = _parse_args(argv)
-    try:
-        result = run_eval(
-            eval_set_path=args.eval_set,
-            labels_path=args.labels,
-            manifest_path=args.manifest,
-            output_path=args.output,
+def _run_prediction_command(args: argparse.Namespace) -> int:
+    if not args.lock:
+        raise ValueError("--predict-only 必须提供 --lock")
+    summary = run_predictions(
+        eval_set_path=args.eval_set,
+        manifest_path=args.manifest,
+        output_path=args.output,
+        reviews_path=args.reviews,
+        trace_path=args.trace,
+        cache_path=args.cache,
+        calls_path=args.calls,
+        lock_path=args.lock,
+        config_path=args.config,
+        env_file=args.env_file,
+        retry_failed=args.retry_failed,
+        max_total_tokens=args.max_total_tokens,
+    )
+    print(
+        f"n={summary['n']} new_calls={summary['new_calls']} "
+        f"lock_sha256={summary['lock_sha256']}"
+    )
+    return 0
+
+
+def _run_evaluation_command(args: argparse.Namespace) -> dict[str, Any]:
+    common = {
+        "eval_set_path": args.eval_set,
+        "labels_path": args.labels,
+        "manifest_path": args.manifest,
+    }
+    if args.evaluate_locked:
+        if not args.lock:
+            raise ValueError("--evaluate-locked 必须提供 --lock")
+        return run_locked_eval(
+            **common,
+            predictions_path=args.output,
+            reviews_path=args.reviews,
+            trace_path=args.trace,
+            lock_path=args.lock,
             result_path=args.result,
             report_path=args.report,
-            trace_path=args.trace,
-            cache_path=args.cache,
-            calls_path=args.calls,
-            config_path=args.config,
-            env_file=args.env_file,
-            limit=args.limit,
-            retry_failed=args.retry_failed,
-            max_total_tokens=args.max_total_tokens,
             prompt_price=args.prompt_price_per_1k,
             completion_price=args.completion_price_per_1k,
             currency=args.currency,
         )
+    return run_eval(
+        **common,
+        output_path=args.output,
+        result_path=args.result,
+        report_path=args.report,
+        trace_path=args.trace,
+        cache_path=args.cache,
+        calls_path=args.calls,
+        config_path=args.config,
+        env_file=args.env_file,
+        limit=args.limit,
+        retry_failed=args.retry_failed,
+        max_total_tokens=args.max_total_tokens,
+        prompt_price=args.prompt_price_per_1k,
+        completion_price=args.completion_price_per_1k,
+        currency=args.currency,
+    )
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = _parse_args(argv)
+    try:
+        if args.predict_only and args.evaluate_locked:
+            raise ValueError("--predict-only 与 --evaluate-locked 不能同时使用")
+        if args.predict_only:
+            return _run_prediction_command(args)
+        result = _run_evaluation_command(args)
     except (KeyError, OSError, RuntimeError, ValueError) as exc:
         print(f"MaaS 评测失败: {exc}", file=sys.stderr)
         return 2
@@ -1048,7 +1816,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(
         f"n={overall['n']} failures={len(overall['failures'])} "
         f"baseline_f1={overall['baseline']['f1']['value']} "
-        f"rules_ai_f1={overall['rules_plus_ai']['f1']['value']}"
+        f"rules_ai_f1={overall['deployment']['f1']['value']}"
     )
     return 0
 

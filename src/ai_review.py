@@ -29,6 +29,7 @@ __all__ = [
     "MaaSReviewer",
     "apply_ai_reviews",
     "build_review_inputs",
+    "load_approved_review_ids",
     "load_review_results",
     "load_maas_config",
     "main",
@@ -110,6 +111,7 @@ class AIReviewResult:
     error: str = ""
     schema_valid: bool = True
     quote_verified: bool = True
+    attempts: int = 1
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -128,6 +130,7 @@ class AIReviewResult:
             "error": self.error,
             "schema_valid": self.schema_valid,
             "quote_verified": self.quote_verified,
+            "attempts": self.attempts,
         }
 
 
@@ -281,7 +284,7 @@ def _validate_output(value: Mapping[str, Any], item: AIReviewInput) -> AIReviewR
     )
 
 
-def _system_prompt() -> str:
+def _system_prompt_v1() -> str:
     return (
         "你是固件准入系统的 E3 候选证据仲裁器。只判断给定 snippet 是否能支持"
         " check_code 描述的风险。必须只输出一个 JSON 对象，字段恰为 "
@@ -290,6 +293,37 @@ def _system_prompt() -> str:
         "grounded_quote 必须逐字复制 snippet 中的连续原文；引用不到就输出 uncertain。"
         "不得输出 verdict、status、evidence_level、policy，不得建议 pass/conditional/reject。"
     )
+
+
+def _system_prompt_v2() -> str:
+    return (
+        "你是固件准入系统的 E3 候选证据仲裁器。只判断给定 snippet 是否包含 "
+        "check_code 所定义的“候选级指标”，不要求证明漏洞已被利用、"
+        "未授权访问已成功或默认凭据已实际登录。"
+        "判据：UNAUTH_MGMT_ENDPOINT 中，明确的 CGI、goform、HNAP 或其他管理"
+        "路由可支持“存在管理端点候选”，缺少完整鉴权逻辑不自动否定该路径指标；"
+        "CRED_DEFAULT_SERVICE_LOGIN 中，root/管理员口令哈希与有效登录 shell 可"
+        "支持“存在服务登录候选”，不要求片段证明默认口令已经成功登录；"
+        "CRED_DEFAULT_ADMIN_WEB 中，明确的默认管理员/基础用户口令字段或值可"
+        "支持 Web 默认口令候选；CRED_HARDCODED_SECRET 中，显式口令、密钥或 "
+        "token 字面量可支持，仅比较变量名或无字面秘密时不得 support；"
+        "EGRESS_FIXED_CLOUD_ENDPOINT 中，固件配置或代码中固定为云服务/厂商"
+        "运行端点的域名、URL 或 IP 可支持，纯帮助链接、普通厂商首页展示、"
+        "版本字段和错误文本不得 support。"
+        "仅当 snippet 含有对应直接指标时 support；仅当明确落入排除情形时 "
+        "reject；指标疑似相关但片段不足或检查定义仍有歧义时 uncertain。"
+        "support/reject 必须逐字引用 snippet 中的连续原文；引用不到只能 "
+        "uncertain。只能输出 evidence_id、decision、grounded_quote、reason、"
+        "confidence 五个字段，不得输出 verdict、status、evidence_level 或 policy。"
+    )
+
+
+def _system_prompt(prompt_version: str) -> str:
+    if prompt_version == "evidence-audit-v1":
+        return _system_prompt_v1()
+    if prompt_version == "evidence-audit-v2":
+        return _system_prompt_v2()
+    raise ValueError(f"不支持的 prompt_version: {prompt_version!r}")
 
 
 Transport = Callable[
@@ -346,6 +380,7 @@ class MaaSReviewer:
                         "model": self.config.model,
                         "prompt_version": self.config.prompt_version,
                         "latency_ms": elapsed,
+                        "attempts": _attempt + 1,
                     }
                 )
             except (RuntimeError, ValueError) as exc:
@@ -371,6 +406,7 @@ class MaaSReviewer:
             error=error,
             schema_valid=schema_valid,
             quote_verified=quote_verified,
+            attempts=self.config.max_retries + 1,
         )
 
     def _review_once(self, item: AIReviewInput) -> AIReviewResult:
@@ -379,7 +415,7 @@ class MaaSReviewer:
             "temperature": 0,
             "max_tokens": _MAX_COMPLETION_TOKENS,
             "messages": [
-                {"role": "system", "content": _system_prompt()},
+                {"role": "system", "content": _system_prompt(self.config.prompt_version)},
                 {
                     "role": "user",
                     "content": json.dumps(item.to_prompt_dict(), ensure_ascii=False),
@@ -435,26 +471,53 @@ class MaaSReviewer:
 def apply_ai_reviews(
     evidence: Sequence[Evidence],
     reviews: Sequence[AIReviewResult],
-) -> tuple[list[Evidence], list[str]]:
-    """只允许删除被明确 reject 的 E3 候选；不新增证据、不改等级。"""
-    rejected: set[str] = set()
+    *,
+    approved_rejections: Iterable[str] = (),
+) -> tuple[list[Evidence], list[str], list[str]]:
+    """只建议删除被明确 reject 的 E3；默认不删除，须人工逐条批准。"""
+    by_id = {item.id: item for item in evidence}
+    suggested: list[str] = []
     for review in reviews:
         if (
             review.accepted
             and review.decision == "reject"
             and review.grounded_quote
         ):
-            rejected.add(review.evidence_id)
+            item = by_id.get(review.evidence_id)
+            if item is None:
+                continue
+            if item.level is not EvidenceLevel.E3:
+                raise ValueError(f"AI 试图删除非 E3 证据: {item.id}")
+            if review.evidence_id not in suggested:
+                suggested.append(review.evidence_id)
+
+    approved = set(approved_rejections)
+    unknown = sorted(approved - set(suggested))
+    if unknown:
+        raise ValueError(f"人工批准包含非 AI 建议项: {unknown}")
+    rejected = set(suggested) & approved
     kept: list[Evidence] = []
     removed: list[str] = []
     for item in evidence:
         if item.id in rejected:
-            if item.level is not EvidenceLevel.E3:
-                raise ValueError(f"AI 试图删除非 E3 证据: {item.id}")
             removed.append(item.id)
         else:
             kept.append(item)
-    return kept, removed
+    return kept, removed, suggested
+
+
+def load_approved_review_ids(path: str | Path) -> list[str]:
+    """读取人工批准的删除项；无批准文件时不得删除 E3。"""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    raw_items = data.get("approved_evidence_ids") if isinstance(data, dict) else data
+    if not isinstance(raw_items, list) or not all(
+        isinstance(item, str) and item.strip() for item in raw_items
+    ):
+        raise ValueError("批准文件必须是字符串数组或含 approved_evidence_ids 的对象")
+    items = [item.strip() for item in raw_items]
+    if len(items) != len(set(items)):
+        raise ValueError("批准文件中的 evidence_id 不能重复")
+    return items
 
 
 def _raw_ref_snippet(rootfs: Path, raw_ref: str, max_chars: int) -> str:
@@ -669,6 +732,7 @@ def load_review_results(path: str | Path) -> list[AIReviewResult]:
                         raw["accepted"] and bool(str(raw["grounded_quote"]).strip()),
                     )
                 ),
+                attempts=int(raw.get("attempts", 1)),
             )
         )
     return reviews

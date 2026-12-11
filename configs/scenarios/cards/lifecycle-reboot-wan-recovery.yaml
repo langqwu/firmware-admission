@@ -1,0 +1,73 @@
+card_id: lifecycle-reboot-wan-recovery
+version: 1
+base_scenario: campus
+purpose: 验证设备首次启动、重启、WAN 断连与恢复后是否出现延迟触发或权限扩张。
+risk_dimensions:
+  - lifecycle
+required_at_gates:
+  - P1
+execution_ready: false
+blocked_by:
+  - P1-02
+duration_s: 360
+preconditions:
+  - 首次启动与重启使用同一固件身份
+  - WAN 可受控断开并恢复
+traffic:
+  allow:
+    - id: post-reboot-dns
+      src: device
+      dst: dns
+      proto: udp
+      port: 53
+    - id: post-reboot-cloud
+      src: device
+      dst: vendor-cloud
+      proto: tcp
+      port: 443
+  deny:
+    - id: recovery-unknown
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 443
+faults:
+  - id: reboot
+    kind: lifecycle
+    description: 完成一次独立重启
+    parameters:
+      reboot_count: 1
+      clean_state_before_reboot: true
+  - id: wan-down-up
+    kind: network
+    description: WAN 断开后恢复
+    parameters:
+      disconnected_s: 60
+      restore_wait_s: 120
+assertions:
+  - id: reboot-cloud
+    assertion_type: risk_check
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    level: E1
+    source: flows
+    description: 重启后固定云端的实际访问路径
+  - id: recovery-third-party
+    assertion_type: risk_check
+    check_code: EGRESS_UNREGISTERED_THIRD_PARTY
+    level: E2
+    source: pcap
+    description: WAN 恢复后新增第三方的证据
+  - id: expansion-drift
+    assertion_type: behavior_drift
+    level: E1
+    source: flows
+    description: 重启与恢复前后的端点集合差异可计算
+invariants:
+  - id: no-second-boot-expansion
+    statement: 重启或 WAN 恢复后不得自动增加长期 permit
+  - id: behavior-window-retained
+    statement: 启动前、断连时和恢复后流量窗口均保留
+failure_outcome: conditional
+related_tasks:
+  - P0-03
+  - P1-02

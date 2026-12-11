@@ -1,0 +1,240 @@
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(644): dev_type:    
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(645): dev_model:    
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(646): dev_alias:   
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(649): dev_mac:     
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(651): zoneid:      
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(652): dev_name:    
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(653): hw_ver:      
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(654): fw_ver:      
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(656): oem_id:      
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(659): device_bind_status: 0
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(660): msg_push_switch: 0
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(662): bindCode:	   
+
+[2026-12-09 10:35:35][40;32m[INFO][0m[cloud-service] init_config_info(663): deviceSecret:
+
+[   28.198725] firmadyne: sys_socket[PID: 375 (cloud-service)]: family:1, type:1, protocol:0
+[   28.228076] firmadyne: sys_socket[PID: 417 (relayd)]: family:2, type:1, protocol:0
+[   28.228437] firmadyne: sys_setsockopt[PID: 417 (relayd)]: fd:7, level:1, optname:9
+[   28.228631] firmadyne: sys_setsockopt[PID: 417 (relayd)]: fd:7, level:1, optname:2
+[   28.228806] firmadyne: inet_bind[PID: 417 (relayd)]: proto:SOCK_STREAM, port:921
+uci: Entry not found (network.wan.macaddr)
+[   28.241963] firmadyne: sys_socket[PID: 413 (validate_token)]: family:1, type:1, protocol:0
+[   28.243144] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[2026-12-09 10:35:35][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[   28.303334] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   28.304624] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   28.304923] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[2026-12-09 10:35:35][41;37m[ERROR][0m[relayd]relayd.c:177(relay_context_init_event) : failed when binding to addr[127.0.0.1:921]
+[2026-12-09 10:35:35][41;37m[ERROR][0m[relayd]relayd.c:380(relay_context_init) : init event error.
+[2026-12-09 10:35:35][41;37m[ERROR][0m[relayd]relayd.c:734(main) : failed when initiating relay ctx error.
+[2026-12-09 10:35:35][41;37m[ERROR][0m[relayd]session.c:362(session_free_all) : free all session.
+[2026-12-09 10:35:35][41;37m[ERROR][0m[p2pd]utils.c:69(init_dev_mac) : can not found mac
+[   28.325752] firmadyne: sys_socket[PID: 421 (p2pd)]: family:2, type:1, protocol:0
+[   28.326132] firmadyne: sys_setsockopt[PID: 421 (p2pd)]: fd:7, level:1, optname:9
+[   28.326321] firmadyne: sys_setsockopt[PID: 421 (p2pd)]: fd:7, level:1, optname:2
+[   28.326492] firmadyne: inet_bind[PID: 421 (p2pd)]: proto:SOCK_STREAM, port:929
+[   28.326835] potentially unexpected fatal signal 11.
+[   28.326937] CPU: 0 PID: 421 Comm: p2pd Tainted: G        W       4.1.17+ #18
+[   28.327052] Hardware name: Generic DT based system
+[   28.327162] task: ee3c7840 ti: edc4a000 task.ti: edc4a000
+[   28.327256] PC is at 0xb6f0cf54
+[   28.327310] LR is at 0x12977
+[   28.327364] pc : [<b6f0cf54>]    lr : [<00012977>]    psr: 80000030
+[   28.327364] sp : bea0db30  ip : b6f0cf51  fp : 00000001
+[   28.327541] r10: bea0ddd4  r9 : 000225c6  r8 : ffffffff
+[   28.327627] r7 : 00000010  r6 : bea0dc00  r5 : bea0dc40  r4 : 00000000
+[   28.327731] r3 : 00000006  r2 : b6f95490  r1 : bea0dc00  r0 : 00000000
+[   28.327860] Flags: Nzcv  IRQs on  FIQs on  Mode USER_32  ISA Thumb  Segment user
+[   28.327982] Control: 10c5387d  Table: 6dc20059  DAC: 00000015
+[   28.328149] CPU: 0 PID: 421 Comm: p2pd Tainted: G        W       4.1.17+ #18
+[   28.328264] Hardware name: Generic DT based system
+[   28.328379] [<c001c8dc>] (unwind_backtrace) from [<c0019c70>] (show_stack+0x10/0x14)
+[   28.328514] [<c0019c70>] (show_stack) from [<c002e6d4>] (get_signal+0x41c/0x47c)
+[   28.328640] [<c002e6d4>] (get_signal) from [<c00194a8>] (do_signal+0x8c/0x35c)
+[   28.328761] [<c00194a8>] (do_signal) from [<c00198d8>] (do_work_pending+0x54/0xac)
+[   28.328887] [<c00198d8>] (do_work_pending) from [<c0016c8c>] (work_pending+0xc/0x20)
+[   28.349907] firmadyne: sys_socket[PID: 422 (rtspd)]: family:2, type:1, protocol:0
+[   28.350246] firmadyne: sys_setsockopt[PID: 422 (rtspd)]: fd:7, level:1, optname:9
+/etc/rc.common: line 97: can't create /proc/sys/vm/drop_caches: nonexistent directory
+[   28.360782] firmadyne: sys_setsockopt[PID: 422 (rtspd)]: fd:7, level:1, optname:2
+[   28.361019] firmadyne: inet_bind[PID: 422 (rtspd)]: proto:SOCK_STREAM, port:922
+[2026-12-09 10:35:35][41;37m[ERROR][0m[rtspd]rtspd.c:189(rtsp_context_init_event) : failed when binding to addr[127.0.0.1:922]
+[2026-12-09 10:35:35][41;37m[ERROR][0m[rtspd]rtspd.c:322(rtsp_context_init) : init event error.
+[2026-12-09 10:35:35][41;37m[ERROR][0m[rtspd]rtspd.c:452(main) : failed when initiating rtsp ctx error.
+uci: Entry not found (tp_manage.factory_mode.enabled)
+	 [storage] create_and_init_shm(134). creating initial shm...
+	 [storage] create_and_init_shm(137). shm creating succeeded, id: 32769, len:16960
+	 [storage] create_and_init_shm(148). shm mapped @0xb6ef9000.
+	 [storage] create_and_init_sem(175). creating initial sem...
+	 [storage] uci_load_common_config(334). fail to load package harddisk_manage.
+sh: 1: unknown operand
+	 [storage] uci_read_partition_spec(253). fail to load package harddisk_manage.
+	 [storage] uci_read_partition_spec(253). fail to load package harddisk_manage.
+	 [storage] uci_read_partition_spec(253). fail to load package harddisk_manage.
+	 [storage] uci_read_partition_spec(253). fail to load package harddisk_manage.
+	 [storage] uci_iterate_disk_list(419). fail to load package harddisk_manage.
+	 [storage] uci_load_exception_config(811). fail to load package unusual_detection.
+	 [storage] disk_exception_init(661). load exception config error.
+[   28.454200] firmadyne: sys_socket[PID: 426 (storage_manager)]: family:1, type:1, protocol:0
+[   28.461234] cfg80211: Calling CRDA to update world regulatory domain
+
+detecting sensor sc3235_MIPI...
+i2cOpen: No such file or directory
+i2cOpen: No such file or directory
+detect sensor sc3235_MIPI result: 0
+
+detecting sensor sc3335_MIPI...
+i2cOpen: No such file or directory
+i2cOpen: No such file or directory
+detect sensor sc3335_MIPI result: 0
+sensor_name=
+========== No available sensor, reboot! =============
+/config/detect_i2c_install_sensor.sh: line 225: reboot: not found
+[2026-12-09 10:35:36] nvid.c:main:150 - nvid started
+[2026-12-09 10:35:36] nvid.c:main:172 - signal_handler succeed
+[   29.576308] firmadyne: sys_socket[PID: 475 (nvid)]: family:1, type:1, protocol:0
+ifconfig: /proc/net/dev: No such file or directory
+[   29.599762] firmadyne: sys_socket[PID: 476 (ifconfig)]: family:2, type:2, protocol:0
+[2026-12-09 10:35:36] nvid.c:main:193 - begin start onvif
+[   29.605860] firmadyne: sys_socket[PID: 475 (nvid)]: family:1, type:1, protocol:0
+[   29.607201] firmadyne: sys_setsockopt[PID: 367 (dsd)]: fd:4, level:1, optname:20
+[   29.607523] firmadyne: sys_setsockopt[PID: 367 (dsd)]: fd:4, level:1, optname:21
+[   29.611183] firmadyne: sys_setsockopt[PID: 475 (nvid)]: fd:6, level:1, optname:20
+[   29.622891] firmadyne: sys_socket[PID: 476 (ifconfig)]: family:2, type:2, protocol:0
+	 [dsd] get_uci_section(141): uci_lookup_ptr error.
+	 [dsd] get_section_obj(75): Get section data failed.
+	 [dsd] get_data_obj(308): Get section name third_account data failed.
+	 [dsd] ds_handle_method_get(2544): Get module [user_management]-name data failed
+	 [dsd] jreq_tlv_data_handle(3268): Signal handle failed.
+[jsonParse:176]: get user_management mod error
+[sInitAuth:157]: jsonParse module get NULL from LuCI
+[sIniGlobal:374]: auth init failed
+[   29.650360] firmadyne: sys_socket[PID: 475 (nvid)]: family:1, type:1, protocol:0
+[   29.664923] firmadyne: sys_setsockopt[PID: 367 (dsd)]: fd:5, level:1, optname:20
+[   29.665169] firmadyne: sys_setsockopt[PID: 367 (dsd)]: fd:5, level:1, optname:21
+[   29.666056] firmadyne: sys_setsockopt[PID: 475 (nvid)]: fd:6, level:1, optname:20
+	 [dsd] get_uci_section(141): uci_lookup_ptr error.
+	 [dsd] get_section_obj(94): Get section data failed.
+	 [dsd] get_data_obj(308): Get section name info data failed.
+	 [dsd] ds_handle_method_get(2544): Get module [device_info]-name data failed
+	 [dsd] jreq_tlv_data_handle(3268): Signal handle failed.
+[jsonParse:176]: get device_info mod error
+[   29.677879] firmadyne: sys_socket[PID: 475 (nvid)]: family:1, type:1, protocol:0
+[   29.678705] firmadyne: sys_setsockopt[PID: 367 (dsd)]: fd:4, level:1, optname:20
+[   29.678963] firmadyne: sys_setsockopt[PID: 367 (dsd)]: fd:4, level:1, optname:21
+uci: Entry not found (network.wan.proto)
+[   29.690661] firmadyne: sys_setsockopt[PID: 475 (nvid)]: fd:6, level:1, optname:20
+	 [dsd] get_uci_section(141): uci_lookup_ptr error.
+	 [dsd] get_section_obj(94): Get section data failed.
+	 [dsd] get_data_obj(308): Get section name custom_scopes data failed.
+	 [dsd] ds_handle_method_get(2544): Get module [onvif]-name data failed
+	 [dsd] jreq_tlv_data_handle(3268): Signal handle failed.
+[jsonParse:176]: get onvif mod error
+[sInitScopes:275]: jsonParse module get NULL from LuCI
+[   29.694653] firmadyne: sys_socket[PID: 475 (nvid)]: family:2, type:1, protocol:0
+[   29.694955] firmadyne: sys_setsockopt[PID: 475 (nvid)]: fd:6, level:1, optname:2
+[   29.695217] firmadyne: inet_bind[PID: 475 (nvid)]: proto:SOCK_STREAM, port:2020
+[2026-12-09 10:35:36] nvid.c:main:200 - start onvif succeed
+[2026-12-09 10:35:36] nvid.c:main:214 - begin uloop run
+[   29.705553] firmadyne: sys_socket[PID: 481 (nvid)]: family:2, type:2, protocol:0
+[   29.705833] firmadyne: sys_setsockopt[PID: 481 (nvid)]: fd:7, level:1, optname:7
+[   29.706034] firmadyne: sys_setsockopt[PID: 481 (nvid)]: fd:7, level:1, optname:8
+[   29.706310] firmadyne: inet_bind[PID: 481 (nvid)]: proto:SOCK_DGRAM, port:3702
+[   29.706846] firmadyne: sys_setsockopt[PID: 481 (nvid)]: fd:7, level:0, optname:35
+[threadForDiscv:329]: setsockopt fail with errno:19
+uci: Entry not found (protocol.static.ipaddr)
+sh: static: unknown operand
+	 [telemetry] telemetry_load_config(149): uci_get_value enabled error
+	 [telemetry] telemetry_load_config(162): uci_get_value cloud_url error
+	 [telemetry] telemetry_load_config(178): uci_get_value access_key error
+	 [telemetry] telemetry_load_config(186): uci_get_value access_secret error
+	 [telemetry] telemetry_load_config(194): uci_get_value startegyId error
+	 [telemetry] telemetry_load_config(202): uci_get_value collect_interval error
+	 [telemetry] telemetry_load_config(215): uci_get_value post_interval error
+	 [telemetry] telemetry_load_config(227): uci_get_value dev_id error
+	 [telemetry] telemetry_load_config(235): uci_get_value hw_id error
+	 [telemetry] telemetry_load_config(243): uci_get_value hw_version error
+[   29.944952] firmadyne: sys_socket[PID: 494 (ubus)]: family:1, type:1, protocol:0
+fail to load package system.
+sh: 0: unknown operand
+[wtd_config_init]-457: uci_load failed
+
+[   29.969980] firmadyne: sys_socket[PID: 492 (wtd)]: family:1, type:1, protocol:0
+	 [telemetry] telemetry_load_config(259): uci_get_value sw_version error
+	 [telemetry] telemetry_load_config(267): uci_get_value device_model error
+	 [telemetry] telemetry_load_config(276): uci_get_value mac error
+[   30.008957] firmadyne: sys_socket[PID: 485 (telemetry)]: family:1, type:1, protocol:0
+[reload_timing_reboot_cfg]-213: uci_load failed
+
+[timing_reboot_recfg]-444: reload_timing_reboot_cfg failed
+
+[   30.294666] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   31.611176] cfg80211: Calling CRDA to update world regulatory domain
+[   32.300429] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   33.306633] firmadyne: sys_socket[PID: 413 (validate_token)]: family:1, type:1, protocol:0
+[2026-12-09 10:35:40][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[   33.313029] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   33.313498] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   33.313747] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[2026-12-09 10:35:40][41;37m[ERROR][0m[cloudiot]socket_fd.c:1177(socket_fd_create)-- socket dns resolve name: failed.
+
+[2026-12-09 10:35:40][41;37m[ERROR][0m[cloudiot]http_client.c:292(http_client_create)-- cloud iot connect failed.
+
+[2026-12-09 10:35:40][41;37m[ERROR][0m[cloudiot]cloud_iot_http.c:623(cloud_http_send_request)-- create http ctx failed
+
+[2026-12-09 10:35:40][41;37m[ERROR][0m[cloudiot]cloud_iot.c:160(jwt_timer_handler)-- send http request failed
+
+[   34.305793] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   34.761005] cfg80211: Exceeded CRDA call max attempts. Not calling CRDA
+[sys_uci_get_val]-161: uci_lookup_ptr error: No Complete
+
+[sys_uci_get_val]-161: uci_lookup_ptr error: No Complete
+
+[   36.311474] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   38.314709] firmadyne: sys_socket[PID: 413 (validate_token)]: family:1, type:1, protocol:0
+[   38.315840] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[2026-12-09 10:35:45][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[   38.321155] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   38.323394] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   38.324012] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+open buddyinfo failed
+[   40.323559] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   42.326355] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   43.325097] firmadyne: sys_socket[PID: 413 (validate_token)]: family:1, type:1, protocol:0
+[2026-12-09 10:35:50][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[   43.328341] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   43.328701] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   43.329068] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   44.329895] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[2026-12-09 10:35:52][41;37m[ERROR][0m[cloudiot]socket_fd.c:1177(socket_fd_create)-- socket dns resolve name: failed.
+
+[2026-12-09 10:35:52][41;37m[ERROR][0m[cloudiot]http_client.c:292(http_client_create)-- cloud iot connect failed.
+
+[2026-12-09 10:35:52][41;37m[ERROR][0m[cloudiot]cloud_iot_http.c:623(cloud_http_send_request)-- create http ctx failed
+
+[2026-12-09 10:35:52][41;37m[ERROR][0m[cloudiot]cloud_iot.c:160(jwt_timer_handler)-- send http request failed
+
+[   46.335199] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0
+[   48.330928] firmadyne: sys_socket[PID: 413 (validate_token)]: family:1, type:1, protocol:0
+[2026-12-09 10:35:55][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[   48.334792] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   48.335130] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   48.335337] firmadyne: sys_socket[PID: 413 (validate_token)]: family:2, type:2, protocol:17
+[   48.339442] firmadyne: sys_socket[PID: 414 (alarm_xtoken)]: family:1, type:1, protocol:0

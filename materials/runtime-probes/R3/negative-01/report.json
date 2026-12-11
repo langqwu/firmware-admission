@@ -9,29 +9,39 @@
     "family": null
   },
   "decision": {
-    "verdict": "conditional",
-    "confidence": 0.8464788732394366,
+    "verdict": "reject",
+    "confidence": 0.9873239436619718,
     "exposure": 0.17042253521126763,
     "reasons": [
-      "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
+      "红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝",
+      "风险项 2 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.95)；EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
     ],
     "evidence_ids": [
+      "E-PROBE-CRED_DEFAULT_ADMIN_WEB-001",
       "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001"
     ]
   },
   "evidence": {
-    "total": 1,
+    "total": 2,
     "by_level": {
-      "E1": 0,
+      "E1": 1,
       "E2": 1,
       "E3": 0
     },
     "by_category": {
-      "CRED": 0,
+      "CRED": 1,
       "UNAUTH": 0,
       "EGRESS": 1
     },
     "items": [
+      {
+        "id": "E-PROBE-CRED_DEFAULT_ADMIN_WEB-001",
+        "check_code": "CRED_DEFAULT_ADMIN_WEB",
+        "level": "E1",
+        "confidence": 0.95,
+        "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/credentials.json#digest=/jsonrpc",
+        "detail": "默认凭据 admin:admin 通过 Digest 获得 HTTP 200"
+      },
       {
         "id": "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001",
         "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
@@ -49,19 +59,19 @@
     "asn_fallback": false,
     "rollback_ref": "remove admission contract R3",
     "rules": [
-      "permit udp any host pool.ntp.org eq 53"
+      "deny udp any host pool.ntp.org eq 53"
     ]
   },
   "static_only": false,
   "disclaimer": "本报告含 E1/E2 证据；实测结论必须带报文/响应原文 raw_ref。",
   "outcomes": {
     "CRED_DEFAULT_ADMIN_WEB": {
-      "status": "not_tested",
-      "probe": "",
-      "command": "",
-      "raw_ref": "",
-      "observed": "",
-      "reason": "完成 3 个入口探测，但未发现可提交口令的登录表单；不能把“未出现表单”记为默认口令 clear"
+      "status": "found",
+      "probe": "default-web-credentials",
+      "command": ".\\venv\\Scripts\\python.exe -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth --base-url http://localhost:18080 --config configs/probes/negative.yaml",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/credentials.json",
+      "observed": "POST /jsonrpc 的未认证请求返回 401；admin:admin 通过 Digest 获得 HTTP 200；错误口令仍返回 401",
+      "reason": ""
     },
     "CRED_DEFAULT_SERVICE_LOGIN": {
       "status": "clear",
@@ -128,16 +138,16 @@
       "reason": ""
     }
   },
-  "assurance": 0.8464788732394366,
+  "assurance": 0.9873239436619718,
   "per_check": {
     "CRED_DEFAULT_ADMIN_WEB": {
-      "status": "not_tested",
+      "status": "found",
       "severity": "Critical",
       "weight": 1.0,
       "risk": 1.0,
-      "assurance": 0.0,
-      "level": null,
-      "confidence": null
+      "assurance": 1.0,
+      "level": "E1",
+      "confidence": 0.95
     },
     "CRED_DEFAULT_SERVICE_LOGIN": {
       "status": "clear",

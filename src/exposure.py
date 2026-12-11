@@ -5,6 +5,8 @@
 2. E2/E3 按 ``w * confidence`` 计风险，未测试项按 ``w`` 计最坏风险。
 3. 另算加权证据覆盖率 ``assurance``，覆盖率不足时只能给“有条件”，不能直接放行。
 4. Critical 项的 E1 是硬红线；Critical 的 E2/E3、High 的 E1 至少“有条件”。
+5. 只有 ``pass_blocking=false`` 的可约束出向项允许 found 后仍 pass；其风险仍
+   计入敞口，且所有检查项都必须已测试，策略回放/回滚由 Pass v2 继续把关。
 
 阈值是 provisional，需用锚点集校准；本模块只做计算，不把 provisional 值写成实测指标。
 """
@@ -42,6 +44,7 @@ class CheckSpec:
     name: str
     severity: str
     weight: float
+    pass_blocking: bool = True
 
 
 @dataclass(frozen=True)
@@ -67,6 +70,7 @@ def load_checks(path: str | Path = BASELINE_PATH) -> list[CheckSpec]:
             name=item["name"],
             severity=item["severity"],
             weight=float(item["weight"]),
+            pass_blocking=bool(item.get("pass_blocking", True)),
         )
         for item in data["checks"]
     ]
@@ -209,6 +213,7 @@ def _score_checks(
             "assurance": check_assurance,
             "level": chosen.level.value if chosen else None,
             "confidence": chosen.confidence if chosen else None,
+            "pass_blocking": check.pass_blocking,
         }
         if chosen is None:
             continue
@@ -234,7 +239,8 @@ def _decide_verdict(
     exposure: float,
     assurance: float,
     *,
-    all_clear: bool,
+    all_tested: bool,
+    all_blocking_clear: bool,
     pass_max: float,
     conditional_max: float,
     assurance_min: float,
@@ -245,7 +251,7 @@ def _decide_verdict(
         return Verdict.REJECT
     if hard_conditional or assurance < assurance_min or exposure > pass_max:
         return Verdict.CONDITIONAL
-    if not all_clear:
+    if not all_tested or not all_blocking_clear:
         return Verdict.CONDITIONAL
     return Verdict.PASS
 
@@ -278,7 +284,8 @@ def assess_exposure(
 
     ``outcomes`` 缺省时：有 Evidence 的检查项记 found，其余记 not_tested。
     要得到 clear，必须传入通过严格校验的 ``ProbeOutcome``；纯字符串 clear 会被拒绝。
-    pass 还要求 9 项全部为 clear，避免低权重未测项被阈值掩盖。
+    pass 要求所有检查项已测试，所有 ``pass_blocking=true`` 项 clear；只有固定
+    云外联和未登记第三方外联可由最小权限策略约束，且其风险仍计入敞口。
     """
     _validate_thresholds(pass_max, conditional_max, assurance_min)
     checks = list(checks)
@@ -300,7 +307,12 @@ def assess_exposure(
         hard_conditional,
         exposure,
         assurance,
-        all_clear=all(status == "clear" for status in statuses.values()),
+        all_tested=all(status != "not_tested" for status in statuses.values()),
+        all_blocking_clear=all(
+            statuses[check.code] == "clear"
+            for check in checks
+            if check.pass_blocking
+        ),
         pass_max=pass_max,
         conditional_max=conditional_max,
         assurance_min=assurance_min,
@@ -316,6 +328,9 @@ def assess_exposure(
         hard_reject,
         hard_conditional,
         findings,
+        policy_controlled=tuple(
+            (check, item) for check, item in findings if not check.pass_blocking
+        ),
     )
     return ExposureResult(
         exposure=exposure,
@@ -337,6 +352,7 @@ def _build_reasons(
     hard_reject: Sequence[tuple[CheckSpec, Evidence]],
     hard_conditional: Sequence[tuple[CheckSpec, Evidence]],
     findings: Sequence[tuple[CheckSpec, Evidence]],
+    policy_controlled: Sequence[tuple[CheckSpec, Evidence]],
 ) -> list[str]:
     reasons: list[str] = []
     for check, item in hard_reject:
@@ -368,6 +384,11 @@ def _build_reasons(
             for check, item in findings[:5]
         )
         reasons.append(f"风险项 {len(findings)} 个：{summary}")
+    if policy_controlled:
+        controlled = "、".join(check.code for check, _ in policy_controlled)
+        reasons.append(
+            f"非阻断策略项：{controlled}；已计入敞口，必须由最小权限策略约束并通过回放/回滚"
+        )
     return reasons
 
 
@@ -408,6 +429,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--pass-max", type=float, default=0.2)
     parser.add_argument("--conditional-max", type=float, default=0.6)
     parser.add_argument("--assurance-min", type=float, default=0.6)
+    parser.add_argument("--pass-gate-context", default=None)
     args = parser.parse_args(argv)
 
     try:
@@ -422,19 +444,35 @@ def main(argv: list[str] | None = None) -> int:
             conditional_max=args.conditional_max,
             assurance_min=args.assurance_min,
         )
+        pass_gate_result = None
+        final_result = result
+        if args.pass_gate_context:
+            from src.pass_gate import (
+                evaluate_and_apply_pass_gate_from_path,
+            )
+
+            final_result, pass_gate_result = (
+                evaluate_and_apply_pass_gate_from_path(
+                    result,
+                    args.pass_gate_context,
+                    evidence,
+                )
+            )
     except (OSError, KeyError, ValueError) as exc:
         print(f"判定失败: {exc}", file=sys.stderr)
         return 2
 
     payload = {
         "firmware_id": firmware_id,
-        "verdict": result.verdict.value,
-        "confidence": result.confidence,
-        "exposure": result.exposure,
-        "assurance": result.assurance,
-        "reasons": result.reasons,
-        "per_check": result.per_check,
+        "verdict": final_result.verdict.value,
+        "confidence": final_result.confidence,
+        "exposure": final_result.exposure,
+        "assurance": final_result.assurance,
+        "reasons": final_result.reasons,
+        "per_check": final_result.per_check,
     }
+    if pass_gate_result is not None:
+        payload["pass_gate"] = pass_gate_result.to_dict()
     text = json.dumps(payload, ensure_ascii=False, indent=2)
     if args.output:
         output = Path(args.output)

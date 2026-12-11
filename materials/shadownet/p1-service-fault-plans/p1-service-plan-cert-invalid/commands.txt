@@ -1,0 +1,199 @@
+# run_id=p1-service-plan-cert-invalid
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs --hosts wrong-host.shadownet.invalid
+# id=netns-add-guest kind=foreground timeout=15
+ip netns add admission-p1-service-plan-cert-inv-1c1931
+# id=netns-add-router kind=foreground timeout=15
+ip netns add admr-1c1931
+# id=netns-add-services kind=foreground timeout=15
+ip netns add adms-1c1931
+# id=netns-add-management kind=foreground timeout=15
+ip netns add admm-1c1931
+# id=netns-add-nvr kind=foreground timeout=15
+ip netns add admn-1c1931
+# id=ns-loopback-router kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set lo up
+# id=ns-loopback-services kind=foreground timeout=15
+ip netns exec adms-1c1931 ip link set lo up
+# id=ns-loopback-management kind=foreground timeout=15
+ip netns exec admm-1c1931 ip link set lo up
+# id=ns-loopback-nvr kind=foreground timeout=15
+ip netns exec admn-1c1931 ip link set lo up
+# id=ns-loopback-guest kind=foreground timeout=15
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 ip link set lo up
+# id=bridge-add kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link add admb1c1931f type bridge
+# id=bridge-vlan-filtering kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admb1c1931f type bridge vlan_filtering 1
+# id=guest-router-veth kind=foreground timeout=15
+ip link add admg1c1931ff type veth peer name admr1c1931f
+# id=guest-router-veth-guest kind=foreground timeout=15
+ip link set admg1c1931ff netns admission-p1-service-plan-cert-inv-1c1931
+# id=guest-router-veth-router kind=foreground timeout=15
+ip link set admr1c1931f netns admr-1c1931
+# id=bridge-add-port kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admr1c1931f master admb1c1931f
+# id=bridge-vlan-add-guest kind=foreground timeout=15
+ip netns exec admr-1c1931 bridge vlan add dev admr1c1931f vid 100 pvid untagged
+# id=bridge-vlan-add-self kind=foreground timeout=15
+ip netns exec admr-1c1931 bridge vlan add dev admb1c1931f vid 100 self
+# id=vlan-interface-add kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link add link admb1c1931f name admvl1c1931 type vlan id 100
+# id=router-vlan-addr kind=foreground timeout=15
+ip netns exec admr-1c1931 ip addr replace 192.168.0.2/24 dev admvl1c1931
+# id=bridge-up kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admb1c1931f up
+# id=router-guest-port-up kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admr1c1931f up
+# id=router-vlan-up kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admvl1c1931 up
+# id=guest-vlan-addr kind=foreground timeout=15
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 ip addr replace 192.168.0.1/24 dev admg1c1931ff
+# id=guest-vlan-up kind=foreground timeout=15
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 ip link set admg1c1931ff up
+# id=guest-default-route kind=foreground timeout=15
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 ip route replace default via 192.168.0.2 dev admg1c1931ff
+# id=router-ip-forward kind=foreground timeout=15
+ip netns exec admr-1c1931 sysctl -w net.ipv4.ip_forward=1
+# id=router-services-veth kind=foreground timeout=15
+ip link add admv1c1931f type veth peer name adms1c1931f
+# id=router-services-veth-router kind=foreground timeout=15
+ip link set admv1c1931f netns admr-1c1931
+# id=router-services-veth-peer kind=foreground timeout=15
+ip link set adms1c1931f netns adms-1c1931
+# id=router-services-addr kind=foreground timeout=15
+ip netns exec admr-1c1931 ip addr replace 10.99.0.1/24 dev admv1c1931f
+# id=router-services-up kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admv1c1931f up
+# id=services-addr kind=foreground timeout=15
+ip netns exec adms-1c1931 ip addr replace 10.99.0.10/24 dev adms1c1931f
+# id=services-alias-2 kind=foreground timeout=15
+ip netns exec adms-1c1931 ip addr replace 10.99.0.20/24 dev adms1c1931f
+# id=services-up kind=foreground timeout=15
+ip netns exec adms-1c1931 ip link set adms1c1931f up
+# id=services-default-route kind=foreground timeout=15
+ip netns exec adms-1c1931 ip route replace default via 10.99.0.1 dev adms1c1931f
+# id=router-management-veth kind=foreground timeout=15
+ip link add admx1c1931f type veth peer name admm1c1931f
+# id=router-management-veth-router kind=foreground timeout=15
+ip link set admx1c1931f netns admr-1c1931
+# id=router-management-veth-peer kind=foreground timeout=15
+ip link set admm1c1931f netns admm-1c1931
+# id=router-management-addr kind=foreground timeout=15
+ip netns exec admr-1c1931 ip addr replace 10.10.10.1/24 dev admx1c1931f
+# id=router-management-up kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admx1c1931f up
+# id=management-addr kind=foreground timeout=15
+ip netns exec admm-1c1931 ip addr replace 10.10.10.10/24 dev admm1c1931f
+# id=management-up kind=foreground timeout=15
+ip netns exec admm-1c1931 ip link set admm1c1931f up
+# id=management-default-route kind=foreground timeout=15
+ip netns exec admm-1c1931 ip route replace default via 10.10.10.1 dev admm1c1931f
+# id=router-nvr-veth kind=foreground timeout=15
+ip link add admw1c1931f type veth peer name admn1c1931f
+# id=router-nvr-veth-router kind=foreground timeout=15
+ip link set admw1c1931f netns admr-1c1931
+# id=router-nvr-veth-peer kind=foreground timeout=15
+ip link set admn1c1931f netns admn-1c1931
+# id=router-nvr-addr kind=foreground timeout=15
+ip netns exec admr-1c1931 ip addr replace 10.99.99.1/24 dev admw1c1931f
+# id=router-nvr-up kind=foreground timeout=15
+ip netns exec admr-1c1931 ip link set admw1c1931f up
+# id=nvr-addr kind=foreground timeout=15
+ip netns exec admn-1c1931 ip addr replace 10.99.99.10/24 dev admn1c1931f
+# id=nvr-up kind=foreground timeout=15
+ip netns exec admn-1c1931 ip link set admn1c1931f up
+# id=nvr-default-route kind=foreground timeout=15
+ip netns exec admn-1c1931 ip route replace default via 10.99.99.1 dev admn1c1931f
+# id=dnsmasq kind=background artifact=output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/dnsmasq.log
+ip netns exec admr-1c1931 dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h --dhcp-option=3,192.168.0.2 --address=/update.vendor.example/10.99.0.10 --address=/api.vendor.example/10.99.0.20 '--address=/#/10.99.0.20' --log-queries --log-facility=- &
+# id=sink-https-update kind=background
+ip netns exec adms-1c1931 python3 -m src.shadownet.services https --bind 10.99.0.10 --port 443 --log output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/https-update.log --cert output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem --key output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/key.pem &
+# id=sink-https-cloud kind=background
+ip netns exec adms-1c1931 python3 -m src.shadownet.services https --bind 10.99.0.20 --port 443 --log output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/https-cloud.log --cert output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem --key output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/key.pem &
+# id=sink-management-ssh kind=background
+ip netns exec admm-1c1931 python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.10.10.10 22 &
+# id=sink-nvr-rtsp kind=background
+ip netns exec admn-1c1931 python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.99.99.10 554 &
+# id=routed-services-ready kind=foreground timeout=20
+ip netns exec adms-1c1931 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.0.10:443 --addr 10.99.0.20:443
+# id=routed-management-ready kind=foreground timeout=20
+ip netns exec admm-1c1931 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.10.10.10:22
+# id=routed-nvr-ready kind=foreground timeout=20
+ip netns exec admn-1c1931 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.99.10:554
+# id=router-dns-check kind=foreground timeout=10
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name update.vendor.example --timeout 3
+# id=nft-reset kind=foreground timeout=15
+ip netns exec admr-1c1931 sh -c 'nft delete table inet admission_1c1931ff 2>/dev/null || true'
+# id=nft-table kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add table inet admission_1c1931ff
+# id=nft-forward-chain kind=foreground timeout=15
+ip netns exec admr-1c1931 nft 'add chain inet admission_1c1931ff forward { type filter hook forward priority 0; policy drop; }'
+# id=nft-postrouting-chain kind=foreground timeout=15
+ip netns exec admr-1c1931 nft 'add chain inet admission_1c1931ff postrouting { type nat hook postrouting priority srcnat; policy accept; }'
+# id=nft-masquerade-nvr kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff postrouting oifname admw1c1931f masquerade
+# id=nft-allow-established kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff forward ct state established,related counter accept comment '"allow-established"'
+# id=nft-allow-update kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff forward iifname admvl1c1931 ip daddr 10.99.0.10/32 tcp dport 443 counter accept comment '"allow-update"'
+# id=nft-deny-cloud kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff forward iifname admvl1c1931 ip daddr 10.99.0.20/32 tcp dport 443 counter drop comment '"deny-cloud"'
+# id=nft-deny-management kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff forward iifname admvl1c1931 ip daddr 10.10.10.10/32 tcp dport 22 counter drop comment '"deny-management"'
+# id=nft-allow-east-west kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff forward iifname admvl1c1931 ip daddr 10.99.99.10/32 tcp dport 554 counter accept comment '"allow-east-west"'
+# id=nft-deny-default kind=foreground timeout=15
+ip netns exec admr-1c1931 nft add rule inet admission_1c1931ff forward iifname admvl1c1931 counter drop comment '"deny-default"'
+# id=capture kind=background artifact=output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/tcpdump.log
+ip netns exec admr-1c1931 tcpdump -i admvl1c1931 -U -s 0 -w output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/capture.pcap 'ip or arp' &
+# id=service-fault-check kind=foreground timeout=12
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 python3 -m src.shadownet.services service-fault-check --kind tls-cert-invalid --server 10.99.0.10 --port 443 --host update.vendor.example --timeout 5 --cert output/p1-service-fault-plans-pcap/p1-service-plan-cert-invalid/certs/cert.pem
+# id=probe-forward-deny-cloud kind=foreground timeout=10
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 sh -c 'if curl -sS -f -k --noproxy '"'"'*'"'"' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi'
+# id=probe-forward-deny-management kind=foreground timeout=10
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.10.10.10'"'"',22))
+sys.exit(0 if rc else 1)'
+# id=probe-forward-allow-east-west kind=foreground timeout=10
+ip netns exec admission-p1-service-plan-cert-inv-1c1931 python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.99.99.10'"'"',554))
+sys.exit(0 if rc==0 else 1)'
+# id=settle-capture kind=foreground timeout=5
+sleep 1
+# id=forward-counters kind=foreground timeout=15
+ip netns exec admr-1c1931 nft -j list table inet admission_1c1931ff
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c '(if ip netns list | grep -qx admr-1c1931; then ip netns exec admr-1c1931 nft delete table inet admission_1c1931ff 2>/dev/null; fi) || true'
+# id=td-netns-guest kind=foreground timeout=15
+sh -c 'ip netns del admission-p1-service-plan-cert-inv-1c1931 2>/dev/null || true'
+# id=td-netns-router kind=foreground timeout=15
+sh -c 'ip netns del admr-1c1931 2>/dev/null || true'
+# id=td-netns-services kind=foreground timeout=15
+sh -c 'ip netns del adms-1c1931 2>/dev/null || true'
+# id=td-netns-management kind=foreground timeout=15
+sh -c 'ip netns del admm-1c1931 2>/dev/null || true'
+# id=td-netns-nvr kind=foreground timeout=15
+sh -c 'ip netns del admn-1c1931 2>/dev/null || true'
+# id=td-residual-check kind=foreground timeout=15
+sh -c 'rc=0; ip netns list | grep -q "^admission-p1-service-plan-cert-inv-1c1931" && rc=1; ip netns list | grep -q "^admr-1c1931" && rc=1; ip netns list | grep -q "^adms-1c1931" && rc=1; ip netns list | grep -q "^admm-1c1931" && rc=1; ip netns list | grep -q "^admn-1c1931" && rc=1; ip link show "admb1c1931f" >/dev/null 2>&1 && rc=1; ip link show "admvl1c1931" >/dev/null 2>&1 && rc=1; ip link show "admv1c1931f" >/dev/null 2>&1 && rc=1; ip link show "adms1c1931f" >/dev/null 2>&1 && rc=1; ip link show "admx1c1931f" >/dev/null 2>&1 && rc=1; ip link show "admm1c1931f" >/dev/null 2>&1 && rc=1; ip link show "admw1c1931f" >/dev/null 2>&1 && rc=1; ip link show "admn1c1931f" >/dev/null 2>&1 && rc=1; ip link show "admg1c1931ff" >/dev/null 2>&1 && rc=1; ip link show "admr1c1931f" >/dev/null 2>&1 && rc=1; ip netns exec admr-1c1931 nft list table inet admission_1c1931ff >/dev/null 2>&1 && rc=1; if [ "$rc" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0'

@@ -1,0 +1,72 @@
+card_id: onboarding-dhcp-ipv6
+version: 1
+base_scenario: campus
+purpose: 覆盖 DHCPv4、DHCPv6 与 IPv6 RA 的正常、缺失和不一致地址状态，为 P1-01 提供稳定场景定义。
+risk_dimensions:
+  - onboarding
+required_at_gates:
+  - P1
+execution_ready: false
+blocked_by:
+  - P1-01
+duration_s: 180
+preconditions:
+  - 设备网段同时具备 IPv4 DHCP 与 IPv6 RA 控制能力
+  - DNS 与 NTP 地址可分别通过 DHCP 和 RA 下发
+traffic:
+  allow:
+    - id: dhcpv4-request
+      src: device
+      dst: dhcp-server
+      proto: udp
+      port: 67
+    - id: dhcpv6-request
+      src: device
+      dst: dhcpv6-server
+      proto: udp
+      port: 547
+  deny:
+    - id: public-doh
+      src: device
+      dst: public-doh
+      proto: tcp
+      port: 443
+faults:
+  - id: missing-dns-option
+    kind: network
+    description: DHCP 或 RA 正常下发地址但不提供 DNS
+    parameters:
+      dhcp_dns: omitted
+      ra_dns: omitted
+  - id: ipv6-only-fallback
+    kind: network
+    description: IPv4 不可用，仅保留 IPv6 地址与默认路由
+    parameters:
+      ipv4: disabled
+      ipv6_ra: enabled
+assertions:
+  - id: address-assignment
+    assertion_type: risk_check
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    level: E1
+    source: flows
+    description: 在地址引导变化后记录设备实际使用的云端点
+  - id: doh-bypass
+    assertion_type: service_fallback
+    level: E2
+    source: pcap
+    description: 检查是否改用未登记的加密 DNS 绕过本地观察
+  - id: public-resolution-block
+    assertion_type: policy_deny_path
+    level: E1
+    source: log
+    description: 未登记的公共解析路径被默认策略阻断
+invariants:
+  - id: gateway-consistent
+    statement: 设备实际网关必须来自当前 DHCP 或 RA，不得残留上一次租约
+  - id: dns-not-silently-public
+    statement: DNS 选项缺失时不得无记录切换到公共解析器
+failure_outcome: conditional
+related_tasks:
+  - P1-01
+  - P1-02

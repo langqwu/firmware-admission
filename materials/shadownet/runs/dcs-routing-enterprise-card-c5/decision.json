@@ -1,0 +1,15 @@
+{
+  "firmware_id": "A2",
+  "verdict": "conditional",
+  "confidence": 0.04225352112676057,
+  "exposure": 1.0,
+  "reasons": [
+    "证据不足：加权保障度 assurance=0.042 < 0.70，未测项或弱证据占比较高，不能直接放行",
+    "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E1,c=0.90)",
+    "非阻断策略项：EGRESS_UNREGISTERED_THIRD_PARTY；已计入敞口，必须由最小权限策略约束并通过回放/回滚"
+  ],
+  "evidence_ids": [
+    "E-RT-A2-E1-001",
+    "E-RT-A2-E2-002"
+  ]
+}

@@ -1,0 +1,211 @@
+# run_id=dcs-routing-enterprise-card-c5
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p data/shadownet/dcs-routing-enterprise-card-c5
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir data/shadownet/dcs-routing-enterprise-card-c5/certs --hosts api.vendor.example,telemetry.thirdparty.example,update.vendor.example
+# id=netns-add-router kind=foreground timeout=15
+ip netns add admr-e43920
+# id=netns-add-services kind=foreground timeout=15
+ip netns add adms-e43920
+# id=netns-add-management kind=foreground timeout=15
+ip netns add admm-e43920
+# id=netns-add-nvr kind=foreground timeout=15
+ip netns add admn-e43920
+# id=netns-add-probe kind=foreground timeout=15
+ip netns add admp-e43920
+# id=ns-loopback-router kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set lo up
+# id=ns-loopback-services kind=foreground timeout=15
+ip netns exec adms-e43920 ip link set lo up
+# id=ns-loopback-management kind=foreground timeout=15
+ip netns exec admm-e43920 ip link set lo up
+# id=ns-loopback-nvr kind=foreground timeout=15
+ip netns exec admn-e43920 ip link set lo up
+# id=ns-loopback-probe kind=foreground timeout=15
+ip netns exec admp-e43920 ip link set lo up
+# id=bridge-add kind=foreground timeout=15
+ip netns exec admr-e43920 ip link add admbe43920e type bridge
+# id=bridge-vlan-filtering kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admbe43920e type bridge vlan_filtering 1
+# id=tap-move-router kind=foreground timeout=15
+ip link set tap2_0 netns admr-e43920
+# id=bridge-add-port kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set tap2_0 master admbe43920e
+# id=bridge-vlan-add-guest kind=foreground timeout=15
+ip netns exec admr-e43920 bridge vlan add dev tap2_0 vid 100 pvid untagged
+# id=bridge-vlan-add-self kind=foreground timeout=15
+ip netns exec admr-e43920 bridge vlan add dev admbe43920e vid 100 self
+# id=vlan-interface-add kind=foreground timeout=15
+ip netns exec admr-e43920 ip link add link admbe43920e name admvle43920 type vlan id 100
+# id=router-vlan-addr kind=foreground timeout=15
+ip netns exec admr-e43920 ip addr replace 192.168.0.2/24 dev admvle43920
+# id=bridge-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admbe43920e up
+# id=router-guest-port-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set tap2_0 up
+# id=router-vlan-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admvle43920 up
+# id=probe-router-veth kind=foreground timeout=15
+ip link add admqe43920e type veth peer name admze43920e
+# id=probe-router-veth-probe kind=foreground timeout=15
+ip link set admqe43920e netns admp-e43920
+# id=probe-router-veth-router kind=foreground timeout=15
+ip link set admze43920e netns admr-e43920
+# id=probe-bridge-add-port kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admze43920e master admbe43920e
+# id=probe-bridge-vlan-add kind=foreground timeout=15
+ip netns exec admr-e43920 bridge vlan add dev admze43920e vid 100 pvid untagged
+# id=probe-bridge-port-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admze43920e up
+# id=probe-vlan-addr kind=foreground timeout=15
+ip netns exec admp-e43920 ip addr replace 192.168.0.240/24 dev admqe43920e
+# id=probe-vlan-up kind=foreground timeout=15
+ip netns exec admp-e43920 ip link set admqe43920e up
+# id=probe-default-route kind=foreground timeout=15
+ip netns exec admp-e43920 ip route replace default via 192.168.0.2 dev admqe43920e
+# id=router-ip-forward kind=foreground timeout=15
+ip netns exec admr-e43920 sysctl -w net.ipv4.ip_forward=1
+# id=router-services-veth kind=foreground timeout=15
+ip link add admve43920e type veth peer name admse43920e
+# id=router-services-veth-router kind=foreground timeout=15
+ip link set admve43920e netns admr-e43920
+# id=router-services-veth-peer kind=foreground timeout=15
+ip link set admse43920e netns adms-e43920
+# id=router-services-addr kind=foreground timeout=15
+ip netns exec admr-e43920 ip addr replace 10.99.0.1/24 dev admve43920e
+# id=router-services-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admve43920e up
+# id=services-addr kind=foreground timeout=15
+ip netns exec adms-e43920 ip addr replace 10.99.0.10/24 dev admse43920e
+# id=services-alias-2 kind=foreground timeout=15
+ip netns exec adms-e43920 ip addr replace 10.99.0.20/24 dev admse43920e
+# id=services-up kind=foreground timeout=15
+ip netns exec adms-e43920 ip link set admse43920e up
+# id=services-default-route kind=foreground timeout=15
+ip netns exec adms-e43920 ip route replace default via 10.99.0.1 dev admse43920e
+# id=router-management-veth kind=foreground timeout=15
+ip link add admxe43920e type veth peer name admme43920e
+# id=router-management-veth-router kind=foreground timeout=15
+ip link set admxe43920e netns admr-e43920
+# id=router-management-veth-peer kind=foreground timeout=15
+ip link set admme43920e netns admm-e43920
+# id=router-management-addr kind=foreground timeout=15
+ip netns exec admr-e43920 ip addr replace 10.10.10.1/24 dev admxe43920e
+# id=router-management-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admxe43920e up
+# id=management-addr kind=foreground timeout=15
+ip netns exec admm-e43920 ip addr replace 10.10.10.10/24 dev admme43920e
+# id=management-up kind=foreground timeout=15
+ip netns exec admm-e43920 ip link set admme43920e up
+# id=management-default-route kind=foreground timeout=15
+ip netns exec admm-e43920 ip route replace default via 10.10.10.1 dev admme43920e
+# id=router-nvr-veth kind=foreground timeout=15
+ip link add admwe43920e type veth peer name admne43920e
+# id=router-nvr-veth-router kind=foreground timeout=15
+ip link set admwe43920e netns admr-e43920
+# id=router-nvr-veth-peer kind=foreground timeout=15
+ip link set admne43920e netns admn-e43920
+# id=router-nvr-addr kind=foreground timeout=15
+ip netns exec admr-e43920 ip addr replace 10.99.99.1/24 dev admwe43920e
+# id=router-nvr-up kind=foreground timeout=15
+ip netns exec admr-e43920 ip link set admwe43920e up
+# id=nvr-addr kind=foreground timeout=15
+ip netns exec admn-e43920 ip addr replace 10.99.99.10/24 dev admne43920e
+# id=nvr-up kind=foreground timeout=15
+ip netns exec admn-e43920 ip link set admne43920e up
+# id=nvr-default-route kind=foreground timeout=15
+ip netns exec admn-e43920 ip route replace default via 10.99.99.1 dev admne43920e
+# id=dnsmasq kind=background artifact=data/shadownet/dcs-routing-enterprise-card-c5/dnsmasq.log
+ip netns exec admr-e43920 dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h --dhcp-option=3,192.168.0.2 --address=/update.vendor.example/10.99.0.10 --address=/api.vendor.example/10.99.0.20 '--address=/#/10.99.0.20' --log-queries --log-facility=- &
+# id=sink-https-update kind=background
+ip netns exec adms-e43920 python3 -m src.shadownet.services https --bind 10.99.0.10 --port 443 --log data/shadownet/dcs-routing-enterprise-card-c5/https-update.log --cert data/shadownet/dcs-routing-enterprise-card-c5/certs/cert.pem --key data/shadownet/dcs-routing-enterprise-card-c5/certs/key.pem &
+# id=sink-https-cloud kind=background
+ip netns exec adms-e43920 python3 -m src.shadownet.services https --bind 10.99.0.20 --port 443 --log data/shadownet/dcs-routing-enterprise-card-c5/https-cloud.log --cert data/shadownet/dcs-routing-enterprise-card-c5/certs/cert.pem --key data/shadownet/dcs-routing-enterprise-card-c5/certs/key.pem &
+# id=sink-management-ssh kind=background
+ip netns exec admm-e43920 python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.10.10.10 22 &
+# id=sink-nvr-rtsp kind=background
+ip netns exec admn-e43920 python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.99.99.10 554 &
+# id=routed-services-ready kind=foreground timeout=20
+ip netns exec adms-e43920 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.0.10:443 --addr 10.99.0.20:443
+# id=routed-management-ready kind=foreground timeout=20
+ip netns exec admm-e43920 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.10.10.10:22
+# id=routed-nvr-ready kind=foreground timeout=20
+ip netns exec admn-e43920 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.99.10:554
+# id=router-dns-check kind=foreground timeout=10
+ip netns exec admp-e43920 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name update.vendor.example --timeout 3
+# id=nft-reset kind=foreground timeout=15
+ip netns exec admr-e43920 sh -c 'nft delete table inet admission_e43920e6 2>/dev/null || true'
+# id=nft-table kind=foreground timeout=15
+ip netns exec admr-e43920 nft add table inet admission_e43920e6
+# id=nft-forward-chain kind=foreground timeout=15
+ip netns exec admr-e43920 nft 'add chain inet admission_e43920e6 forward { type filter hook forward priority 0; policy drop; }'
+# id=nft-postrouting-chain kind=foreground timeout=15
+ip netns exec admr-e43920 nft 'add chain inet admission_e43920e6 postrouting { type nat hook postrouting priority srcnat; policy accept; }'
+# id=nft-masquerade-nvr kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 postrouting oifname admwe43920e masquerade
+# id=nft-allow-established kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 forward ct state established,related counter accept comment '"allow-established"'
+# id=nft-allow-update kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 forward iifname admvle43920 ip daddr 10.99.0.10/32 tcp dport 443 counter accept comment '"allow-update"'
+# id=nft-deny-cloud kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 forward iifname admvle43920 ip daddr 10.99.0.20/32 tcp dport 443 counter drop comment '"deny-cloud"'
+# id=nft-deny-management kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 forward iifname admvle43920 ip daddr 10.10.10.10/32 tcp dport 22 counter drop comment '"deny-management"'
+# id=nft-allow-east-west kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 forward iifname admvle43920 ip daddr 10.99.99.10/32 tcp dport 554 counter accept comment '"allow-east-west"'
+# id=nft-deny-default kind=foreground timeout=15
+ip netns exec admr-e43920 nft add rule inet admission_e43920e6 forward iifname admvle43920 counter drop comment '"deny-default"'
+# id=capture kind=background artifact=data/shadownet/dcs-routing-enterprise-card-c5/tcpdump.log
+ip netns exec admr-e43920 tcpdump -i admvle43920 -U -s 0 -w data/shadownet/dcs-routing-enterprise-card-c5/capture.pcap 'ip or arp' &
+# id=probe-forward-allow-update kind=foreground timeout=10
+ip netns exec admp-e43920 curl -sS -f -k --noproxy '*' --max-time 4 --resolve update.vendor.example:443:10.99.0.10 https://update.vendor.example:443/
+# id=probe-forward-deny-cloud kind=foreground timeout=10
+ip netns exec admp-e43920 sh -c 'if curl -sS -f -k --noproxy '"'"'*'"'"' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi'
+# id=probe-forward-deny-management kind=foreground timeout=10
+ip netns exec admp-e43920 python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.10.10.10'"'"',22))
+sys.exit(0 if rc else 1)'
+# id=probe-forward-allow-east-west kind=foreground timeout=10
+ip netns exec admp-e43920 python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.99.99.10'"'"',554))
+sys.exit(0 if rc==0 else 1)'
+# id=device-capture-window kind=foreground timeout=125
+sleep 120
+# id=settle-capture kind=foreground timeout=5
+sleep 1
+# id=forward-counters kind=foreground timeout=15
+ip netns exec admr-e43920 nft -j list table inet admission_e43920e6
+
+# teardown (LIFO)
+# id=td-tap-restore kind=foreground timeout=15
+sh -c 'ip netns exec admr-e43920 ip link set tap2_0 netns 1 2>/dev/null || true'
+# id=td-nft kind=foreground timeout=15
+sh -c '(if ip netns list | grep -qx admr-e43920; then ip netns exec admr-e43920 nft delete table inet admission_e43920e6 2>/dev/null; fi) || true'
+# id=td-netns-probe kind=foreground timeout=15
+sh -c 'ip netns del admp-e43920 2>/dev/null || true'
+# id=td-netns-router kind=foreground timeout=15
+sh -c 'ip netns del admr-e43920 2>/dev/null || true'
+# id=td-netns-services kind=foreground timeout=15
+sh -c 'ip netns del adms-e43920 2>/dev/null || true'
+# id=td-netns-management kind=foreground timeout=15
+sh -c 'ip netns del admm-e43920 2>/dev/null || true'
+# id=td-netns-nvr kind=foreground timeout=15
+sh -c 'ip netns del admn-e43920 2>/dev/null || true'
+# id=td-residual-check kind=foreground timeout=15
+sh -c 'rc=0; ip netns list | grep -q "^admp-e43920" && rc=1; ip netns list | grep -q "^admr-e43920" && rc=1; ip netns list | grep -q "^adms-e43920" && rc=1; ip netns list | grep -q "^admm-e43920" && rc=1; ip netns list | grep -q "^admn-e43920" && rc=1; ip link show "admbe43920e" >/dev/null 2>&1 && rc=1; ip link show "admvle43920" >/dev/null 2>&1 && rc=1; ip link show "admve43920e" >/dev/null 2>&1 && rc=1; ip link show "admse43920e" >/dev/null 2>&1 && rc=1; ip link show "admxe43920e" >/dev/null 2>&1 && rc=1; ip link show "admme43920e" >/dev/null 2>&1 && rc=1; ip link show "admwe43920e" >/dev/null 2>&1 && rc=1; ip link show "admne43920e" >/dev/null 2>&1 && rc=1; ip link show "admqe43920e" >/dev/null 2>&1 && rc=1; ip link show "admze43920e" >/dev/null 2>&1 && rc=1; ip netns exec admr-e43920 nft list table inet admission_e43920e6 >/dev/null 2>&1 && rc=1; if [ "$rc" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0'

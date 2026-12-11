@@ -4,17 +4,17 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一个固件进去，一份可回放的准入契约出来</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一个固件进入，产出可解释、可回放的准入建议</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    网管不用拆机、不用先联网，上传厂商固件即可
+    网管先看到是否建议进网、为什么，以及进来只能去哪
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 30 }}>
     <Box style={{ width: 660, paddingRight: 34 }}>
       {[
         { tag: '输入', main: '厂商公开固件', sub: '官网直链下载，记录 SHA-256，可复现' },
-        { tag: '中间', main: '影子设备 + 影子网络', sub: 'QEMU 起机，独立网段，假 DNS / HTTPS / NTP，全程抓包' },
-        { tag: '输出', main: '判定 + 准入契约 + 影响候选', sub: '通过 / 有条件 / 拒绝；MUD/ACL 与回滚；同族影响候选已首版实现' },
+        { tag: '中间', main: '影子设备 + 复杂场景矩阵', sub: '多网段、DHCP/DNS/NTP 故障、WAN 中断、服务异常与东西向访问' },
+        { tag: '输出', main: '准入建议 + MUD/ACL + 同族候选', sub: '三态建议、逐条理由、最小权限策略与回滚，并给出优先复测型号' },
       ].map((row, idx) => (
         <Box key={row.tag} style={{ flexDirection: 'row', paddingTop: 16, paddingBottom: 16, borderTop: idx === 0 ? 'none' : '1px solid #E4DED3' }}>
           <Text style={{ width: 60, fontSize: 14, color: '#B4562F', letterSpacing: 2, paddingTop: 4 }}>{row.tag}</Text>
@@ -25,15 +25,15 @@
         </Box>
       ))}
       <Text style={{ fontSize: 15, color: '#3D4A57', marginTop: 18 }}>
-        同一套流水线，换场景配置就换准入契约：校园宽松、企业收敛
+        校园适度开放、企业默认收敛；同一证据集可复算
       </Text>
     </Box>
 
     <Box style={{ flex: 1, borderLeft: '1px solid #D9D3C7', paddingLeft: 34 }}>
       {[
-        { n: '7', u: '条证据', d: '影子设备一次运行，E1/E2/E3 分级' },
-        { n: '0.0', u: '误杀率', d: '9 次应放行全部放行' },
-        { n: '14', u: '秒', d: '一条命令出全套产物' },
+        { n: '3', u: '台设备', d: 'DCS / DIR-825E / DIR-868L 各 3 轮，端点稳定' },
+        { n: '7', u: '个风险维度', d: '11 张场景卡；P0 必需回执 3/3' },
+        { n: '1.0', u: '稳定性', d: '3 台设备各 3 轮，端点 Jaccard 均为 1.0' },
       ].map((item) => (
         <Box key={item.u} style={{ marginBottom: 22 }}>
           <Box style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
@@ -44,7 +44,7 @@
         </Box>
       ))}
       <Text style={{ fontSize: 14, color: '#8C8577', lineHeight: 1.6 }}>
-        数据来源：materials/shadownet/runs/dcs-runtime、sn7-campus
+        来源：scenarios/、shadownet/、family/ 的可追溯产物
       </Text>
     </Box>
   </Box>

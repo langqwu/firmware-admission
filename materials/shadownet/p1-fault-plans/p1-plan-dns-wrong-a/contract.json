@@ -1,0 +1,20 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "p1-plan-dns-wrong-a",
+  "scenario": "campus",
+  "evidence_eligible": false,
+  "degraded": false,
+  "topology": "single_veth",
+  "fault_profile": {
+    "kind": "dns-wrong-a",
+    "hostname": "update.vendor.example",
+    "address": "203.0.113.250",
+    "rebind_address": null,
+    "offset_s": null,
+    "disconnected_s": null
+  },
+  "artifacts": {},
+  "verdict": null,
+  "network_policy_verified": false,
+  "out_dir": "materials\\shadownet\\p1-fault-plans\\p1-plan-dns-wrong-a"
+}

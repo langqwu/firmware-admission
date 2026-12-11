@@ -1,0 +1,15 @@
+{
+  "firmware_id": "A2",
+  "granularity": "fqdn",
+  "rule_format": "acl",
+  "rules": [
+    "permit tcp any host signal.auto.mydlink.com eq 443",
+    "permit udp any host ntp1.dlink.com eq 123"
+  ],
+  "asn_fallback": false,
+  "rollback_ref": "nft delete table inet admission_752cbccf",
+  "lease_expires_at": null,
+  "source_run_ids": [],
+  "approval_status": "not_requested",
+  "approval_ref": null
+}

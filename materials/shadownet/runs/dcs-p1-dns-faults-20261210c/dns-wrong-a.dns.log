@@ -1,0 +1,5 @@
+{"ts": "2026-12-10T21:22:42.071+08:00", "event": "dns-fault", "peer": "192.168.0.20", "name": "ntp1.dlink.com", "query_number": 1, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.251", "dropped": false}
+{"ts": "2026-12-10T21:22:45.387+08:00", "event": "dns-fault", "peer": "192.168.0.20", "name": "signal.auto.mydlink.com", "query_number": 1, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.250", "dropped": false}
+{"ts": "2026-12-10T21:22:57.108+08:00", "event": "dns-fault", "peer": "192.168.0.20", "name": "ntp1.dlink.com", "query_number": 2, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.251", "dropped": false}
+{"ts": "2026-12-10T21:22:57.114+08:00", "event": "dns-fault", "peer": "192.168.0.20", "name": "ntp1.dlink.com", "query_number": 3, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.251", "dropped": false}
+{"ts": "2026-12-10T21:23:01.663+08:00", "event": "dns-fault", "peer": "192.168.0.20", "name": "signal.auto.mydlink.com", "query_number": 2, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.250", "dropped": false}

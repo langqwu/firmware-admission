@@ -1,0 +1,5 @@
+started_at=2026-12-10T21:27:08+08:00
+device_host=192.168.0.20
+fault_kind=reset
+fault_http_status=503
+finished_at=2026-12-10T21:27:48+08:00

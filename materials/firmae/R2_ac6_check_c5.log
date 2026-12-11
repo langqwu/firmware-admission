@@ -1,0 +1,14 @@
+[*] /home/rmua/t12/batch/R2/US_AC6V1.0BR_V15.03.05.16_multi_TD01.bin emulation start!!!
+[*] Extract done!!!
+[+] get architecture done!!!
+[+] Start emulation!!!
+
+[IID] 11
+[[33mMODE[0m] check
+mke2fs 1.46.5 (30-Dec-2021)
+mknod: /dev/console: File exists
+mknod: /dev/ttyS0: File exists
+mknod: /dev/ttyS1: File exists
+e2fsck 1.46.5 (30-Dec-2021)
+[*] infer network start!!!
+kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]

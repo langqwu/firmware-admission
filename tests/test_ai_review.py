@@ -12,6 +12,7 @@ from src.ai_review import (
     MaaSReviewer,
     apply_ai_reviews,
     build_review_inputs,
+    load_approved_review_ids,
     load_review_results,
     load_maas_config,
     write_trace,
@@ -92,6 +93,38 @@ def test_invalid_quote_degrades_to_uncertain(tmp_path: Path) -> None:
     assert not result.accepted
     assert result.decision == "uncertain"
     assert "grounded_quote" in result.error
+    assert result.attempts == 2
+
+
+def test_v1_remains_default_and_v2_prompt_is_candidate_level(tmp_path: Path) -> None:
+    assert _config(tmp_path).prompt_version == "evidence-audit-v1"
+    captured: dict = {}
+    output = {
+        "evidence_id": "E-1",
+        "decision": "uncertain",
+        "grounded_quote": "",
+        "reason": "冒烟",
+        "confidence": 0.5,
+    }
+
+    def transport(url, headers, payload, timeout):
+        captured.update(payload)
+        return _response(output)
+
+    config = MaaSConfig(
+        api_url="https://example.invalid/v1/chat/completions",
+        api_key="secret-value",
+        prompt_version="evidence-audit-v2",
+    )
+    result = MaaSReviewer(config, transport=transport).review(_input())
+
+    system_prompt = captured["messages"][0]["content"]
+    assert result.accepted
+    assert "候选级指标" in system_prompt
+    assert "不要求证明漏洞已被利用" in system_prompt
+    assert "缺少完整鉴权逻辑" in system_prompt
+    assert "只能输出 evidence_id" in system_prompt
+    assert "verdict、status、evidence_level 或 policy" in system_prompt
 
 
 def test_ai_cannot_emit_verdict_or_status(tmp_path: Path) -> None:
@@ -124,7 +157,7 @@ def test_e1_cannot_enter_ai_review() -> None:
         )
 
 
-def test_apply_reviews_only_removes_rejected_e3() -> None:
+def test_apply_reviews_defaults_to_suggestion_only() -> None:
     e3 = Evidence("E-3", "FW", "UNAUTH_MGMT_ENDPOINT", EvidenceLevel.E3, 0.5, "x:1")
     e1 = Evidence("E-1", "FW", "UNAUTH_MGMT_ENDPOINT", EvidenceLevel.E1, 0.9, "x:2")
     reviews = [
@@ -133,15 +166,50 @@ def test_apply_reviews_only_removes_rejected_e3() -> None:
         )
     ]
 
-    kept, removed = apply_ai_reviews([e3, e1], reviews)
+    kept, removed, suggested = apply_ai_reviews([e3, e1], reviews)
 
-    assert removed == ["E-3"]
+    assert kept == [e3, e1]
+    assert removed == []
+    assert suggested == ["E-3"]
+
+
+def test_apply_reviews_removes_only_human_approved_e3() -> None:
+    e3 = Evidence("E-3", "FW", "UNAUTH_MGMT_ENDPOINT", EvidenceLevel.E3, 0.5, "x:1")
+    e1 = Evidence("E-1", "FW", "UNAUTH_MGMT_ENDPOINT", EvidenceLevel.E1, 0.9, "x:2")
+    review = AIReviewResult(
+        "E-3", "reject", "x", "noise", 0.9, True, "m", "v", 1
+    )
+
+    kept, removed, suggested = apply_ai_reviews(
+        [e3, e1],
+        [review],
+        approved_rejections=["E-3"],
+    )
+
     assert kept == [e1]
+    assert removed == ["E-3"]
+    assert suggested == ["E-3"]
     with pytest.raises(ValueError, match="非 E3"):
         apply_ai_reviews(
             [e1],
             [AIReviewResult("E-1", "reject", "x", "noise", 0.9, True, "m", "v", 1)],
         )
+    with pytest.raises(ValueError, match="非 AI 建议项"):
+        apply_ai_reviews([e3], [review], approved_rejections=["E-OTHER"])
+
+
+def test_load_approved_review_ids_is_strict(tmp_path: Path) -> None:
+    path = tmp_path / "approvals.json"
+    path.write_text(
+        json.dumps({"approved_evidence_ids": ["E-1", "E-2"]}),
+        encoding="utf-8",
+    )
+
+    assert load_approved_review_ids(path) == ["E-1", "E-2"]
+
+    path.write_text(json.dumps({"approved_evidence_ids": ["E-1", "E-1"]}), encoding="utf-8")
+    with pytest.raises(ValueError, match="重复"):
+        load_approved_review_ids(path)
 
 
 def test_trace_excludes_key_and_raw_snippet(tmp_path: Path) -> None:

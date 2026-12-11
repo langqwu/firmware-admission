@@ -1,0 +1,11 @@
+{
+  "schema": "firmware-admission.security-run/1",
+  "mode": "replay",
+  "command": "template replay",
+  "status": "failed",
+  "observed": "Template fixture only: deny rule was not executed, so replay is not claimed successful.",
+  "counts": {
+    "permit": 0,
+    "deny": 1
+  }
+}

@@ -4,27 +4,27 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>三步：还原、观察、定级</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>从场景搭建到准入判定，每一步都有设备源回执</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    全程一条命令，跑完自动清理，不留网卡、不留进程、不留策略表
+    11 张场景卡覆盖 7 个风险维度，每张卡同时定义触发条件、设备行为和通过标准
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 30 }}>
     {[
       {
-        no: '01', name: '还原', lead: '让固件真的跑起来',
-        items: ['解包定位文件系统，识别 TRX / LZMA / squashfs', 'QEMU 全系统仿真，起成能开机能联网的设备', '起不来就按静态记，不硬凑运行期证据'],
-        out: '产出：一台可联网的影子设备',
+        no: '01', name: '搭出场景矩阵', lead: '把网络、异常、边界拆成可执行测试',
+        items: ['入网层：DHCP、RA、DNS、NTP、路由', '路径层：单/双网段、WAN 中断、东西向', '服务层：HTTP/TLS、RTSP、ONVIF、MQTT'],
+        out: '形成 11 张卡、7 个风险维度',
       },
       {
-        no: '02', name: '观察', lead: '让它在假网络里活动',
-        items: ['独立网段，三处去向：允许 / 拒绝 / 没登记', '假 DNS、HTTPS、NTP 接住全部请求', '抓包存证，会话级记录域名、端口、是否明文'],
-        out: '产出：抓包文件 + 会话清单',
+        no: '02', name: '看设备行为', lead: '抓设备主动发起的请求、重试与回退',
+        items: ['解析/时间：超时、错误 A、rebinding、NTP 偏移', '链路：WAN down/up；记录恢复后是否新增端点', '服务/边界：503、证书失败、TLS reset、横向访问'],
+        out: '观察对象：flow、pcap、重试、回退、策略请求',
       },
       {
-        no: '03', name: '定级', lead: '把行为折成结论',
-        items: ['实测 / 单点 / 静态三级归类', '加权敞口 + 保障度 → 三态判定', '按实测端点生成放行规则，带撤回引用'],
-        out: '产出：判定 + 策略 + 报告',
+        no: '03', name: '定标准与成果', lead: '每张卡先定预期，再按设备源证据判定',
+        items: ['控制面：8/8；故障注入：9/9', '恢复扩张：0；东西向隔离：26/26', '异常端点：82B 私有帧 + 17/17 manifest'],
+        out: 'P0 必需卡 3/3；每项给出通过/失败/待测 + 证据引用',
       },
     ].map((step, idx) => (
       <Box key={step.no} style={{ flex: 1, paddingRight: idx === 2 ? 0 : 26 }}>
@@ -42,11 +42,11 @@
   </Box>
 
   <Text style={{ fontSize: 14, color: '#8C8577', marginTop: 18 }}>
-    版本可复现：命令、参数、产物全部落盘在 run 目录，换个环境能重跑出同样结果
+    场景卡 = 触发条件 + 预期行为 + 设备源回执 + 通过标准；没有设备源证据的项不进入 pass
   </Text>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
-    <Text style={{ fontSize: 14, color: '#5E6B77' }}>工作方式</Text>
+    <Text style={{ fontSize: 14, color: '#5E6B77' }}>场景矩阵与回执</Text>
     <Text style={{ fontSize: 14, color: '#5E6B77', fontFamily: 'Arial' }}>06</Text>
   </Box>
 </Slide>

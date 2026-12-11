@@ -1,0 +1,13 @@
+{
+  "schema": "firmware-admission.pass-gate-context/2",
+  "evidence_root": "example-evidence",
+  "scenario_gate": "P0",
+  "scenario_run_dirs": [],
+  "evidence": {
+    "artifact_manifest": "artifact-manifest.json",
+    "environment": "environment.json",
+    "stability": "stability.json",
+    "identity": "identity.json",
+    "security": "security.json"
+  }
+}

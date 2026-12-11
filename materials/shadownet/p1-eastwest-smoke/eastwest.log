@@ -1,0 +1,7 @@
+{"ts": "2026-12-10T20:59:18.159+08:00", "event": "rtsp", "method": "OPTIONS", "target": "rtsp://127.0.0.1:11152/stream RTSP/1.0", "peer": "127.0.0.1", "cseq": "1", "status": 200}
+{"ts": "2026-12-10T20:59:18.224+08:00", "event": "rtsp", "method": "GET", "target": "rtsp://127.0.0.1:11154/stream RTSP/1.0", "peer": "127.0.0.1", "cseq": "7", "status": 405}
+{"ts": "2026-12-10T20:59:18.300+08:00", "event": "onvif", "peer": "127.0.0.1", "path": "/onvif/device_service", "soap_action": "\"http://www.onvif.org/ver10/device/wsdl/GetSystemDateAndTime\"", "body_bytes": 208}
+{"ts": "2026-12-10T20:59:18.430+08:00", "event": "mqtt", "packet": "CONNECT", "peer": "127.0.0.1"}
+{"ts": "2026-12-10T20:59:18.431+08:00", "event": "mqtt", "packet": "PUBLISH", "peer": "127.0.0.1", "topic": "shadownet/control", "payload_bytes": 21}
+{"ts": "2026-12-10T20:59:18.431+08:00", "event": "mqtt", "packet": "PINGREQ", "peer": "127.0.0.1"}
+{"ts": "2026-12-10T20:59:18.432+08:00", "event": "mqtt", "packet": "DISCONNECT", "peer": "127.0.0.1"}

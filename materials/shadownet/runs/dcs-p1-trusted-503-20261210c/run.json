@@ -1,0 +1,51 @@
+{
+  "schema": "firmware-admission.dcs-service-fault-window/1",
+  "status": "PARTIAL",
+  "evidence_class": "FirmAE-device-source",
+  "device_evidence": true,
+  "fault_kind": "status",
+  "requested_http_status": 503,
+  "observation": "tls-handshake-or-payload-observed-no-http",
+  "trust_mode": "controlled-ca-installed-system-and-mydlink-pub",
+  "trust_anchor": {
+    "ca_cert": "ca.crt",
+    "server_cert": "server.crt"
+  },
+  "device": {
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "environment": {
+    "runtime": "FirmAE scratch/2 under WSL2 Ubuntu-22.04",
+    "interface": "tap2_0",
+    "controlled_dns": "192.168.0.2:53/udp",
+    "controlled_https": "192.168.0.2:443/tcp"
+  },
+  "observed": {
+    "device_443_packets": 16,
+    "device_443_syns": 2,
+    "service_requests": 0,
+    "http_request_observed": false,
+    "http_status_sent": false,
+    "device_443_payload_packets": 6,
+    "server_443_payload_packets": 5,
+    "device_443_7_byte_payloads": 0,
+    "service_request_peers": [],
+    "fallback_http_targets": [],
+    "device_direct_targets": [
+      "192.168.0.2:443",
+      "192.168.0.2:53"
+    ]
+  },
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 窗口，不代表物理设备。",
+    "受控 CA 已通过 controlled-ca-installed-system-and-mydlink-pub 安装到 FirmAE 根文件系统；该替换只用于受控实验，不代表厂商真实信任链。",
+    "没有服务端 event=request 时，TLS 连接、握手或加密应用数据都不能解释为设备解析了 HTTP 状态码。"
+  ],
+  "cleanup": {
+    "qemu_exited": false,
+    "kept_running": true
+  }
+}

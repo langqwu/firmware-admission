@@ -66,9 +66,23 @@ def test_validate_accepts_both_scenarios():
     validate_scenario(load_yaml(SCENARIOS / "enterprise.yaml"), source="enterprise")
 
 
-def test_load_scenarios_returns_both():
+def test_load_scenarios_returns_all_scenarios():
     scenarios = load_scenarios(SCENARIOS)
-    assert set(scenarios) == {"campus", "enterprise"}
+    assert set(scenarios) == {"campus", "enterprise", "p1-eastwest"}
+
+
+def test_load_p1_eastwest_protocols():
+    scenario = load_scenario(SCENARIOS / "p1-eastwest.yaml")
+    assert scenario.meta.profile == "enterprise_intranet"
+    assert {service.kind for service in scenario.services} >= {
+        "rtsp",
+        "onvif",
+        "mqtt",
+    }
+    assert {rule.host for rule in scenario.egress_allow} >= {
+        "10.99.99.10",
+        "10.99.0.30",
+    }
 
 
 def _bad_cidr(data):

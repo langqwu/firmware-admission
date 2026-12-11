@@ -1,0 +1,59 @@
+{
+  "schema": "firmware-admission.dcs-service-fault-window/1",
+  "status": "PARTIAL",
+  "evidence_class": "FirmAE-device-source",
+  "device_evidence": true,
+  "fault_kind": "status",
+  "requested_http_status": 503,
+  "observation": "private-tls-application-frame-observed-no-http",
+  "trust_mode": "controlled-ca-installed-system-and-mydlink-pub",
+  "trust_anchor": {
+    "ca_cert": "ca.crt",
+    "server_cert": "server.crt"
+  },
+  "device": {
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "environment": {
+    "runtime": "FirmAE scratch/2 under WSL2 Ubuntu-22.04",
+    "interface": "tap2_0",
+    "controlled_dns": "192.168.0.2:53/udp",
+    "controlled_https": "192.168.0.2:443/tcp"
+  },
+  "observed": {
+    "device_443_packets": 16,
+    "device_443_syns": 2,
+    "service_requests": 0,
+    "http_request_observed": false,
+    "http_status_sent": false,
+    "device_443_payload_packets": 6,
+    "server_443_payload_packets": 5,
+    "device_443_7_byte_payloads": 0,
+    "invalid_http_requests": 1,
+    "private_application_frame_count": 1,
+    "private_application_frame_length": 82,
+    "private_application_frame_hex": "babefefa0000000011000000000000005cb00d870000003a0002002534303765646662302d636264352d346235622d626536332d326233623633326230636331000001000d35323534303031323334353600",
+    "service_request_peers": [],
+    "fallback_http_targets": [],
+    "device_direct_targets": [
+      "192.168.0.2:443",
+      "192.168.0.2:53"
+    ]
+  },
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 窗口，不代表物理设备。",
+    "受控 CA 已通过 controlled-ca-installed-system-and-mydlink-pub 安装到 FirmAE 根文件系统；该替换只用于受控实验，不代表厂商真实信任链。",
+    "没有服务端 event=request 时，TLS 连接、握手或加密应用数据都不能解释为设备解析了 HTTP 状态码。",
+    "检测到私有 TLS 应用帧时，帧内容和业务语义仍需单独还原；不能把二进制帧误写为 HTTP 4xx/5xx 处理。"
+  ],
+  "cleanup": {
+    "qemu_exited": true,
+    "kept_running": false,
+    "tap_removed": true,
+    "controlled_services_stopped": true,
+    "image_restored": true
+  }
+}

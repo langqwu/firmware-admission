@@ -1,0 +1,31 @@
+{
+  "locked_at": "2026-12-09T08:05:06.872160+00:00",
+  "labels_accessed_by_locker": false,
+  "n": 30,
+  "model": "deepseek-v4.1-flash-1017",
+  "prompt_version": "evidence-audit-v2",
+  "eval_set": {
+    "path": "materials\\ai\\s3r\\eval_set.jsonl",
+    "sha256": "7e4ee43c43accdc26c50aff0ca147e0d2740e66b56e83140843c9fe30eda7819"
+  },
+  "eval_manifest": {
+    "path": "materials\\ai\\s3r\\eval_skipped.json",
+    "sha256": "eca95189177517d335dc6688915ae6ea401bb67be8e4e916ed0b99ff3f8984cc"
+  },
+  "predictions": {
+    "path": "materials\\ai\\s3r\\predictions_v2.jsonl",
+    "sha256": "f05cea8dfdfb6e59b512c6206ca05efcdf4927392caf33ec8e346138305875cd"
+  },
+  "reviews": {
+    "path": "materials\\ai\\s3r\\reviews_v2.json",
+    "sha256": "d51b3d7d5359cc1156ecb812928d7d2782ba0db07816099ab5c3b213ba359d29"
+  },
+  "review_trace": {
+    "path": "materials\\ai\\s3r\\review_trace_v2.jsonl",
+    "sha256": "1d04bb0ad4a250e70e25847ab2476f07c27891e14d6e4d94ffe168af704d6d9a"
+  },
+  "cache": {
+    "path": "materials\\ai\\s3r\\maas_cache_v2.jsonl",
+    "sha256": "a32163a8f7e16423992921f5dafb076bcfb085a2f6c9bbcbf3698fbe94fdf737"
+  }
+}

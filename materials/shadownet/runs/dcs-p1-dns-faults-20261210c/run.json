@@ -1,0 +1,103 @@
+{
+  "schema": "firmware-admission.dcs-dns-fault-window/1",
+  "status": "PASS",
+  "evidence_class": "FirmAE-device-source",
+  "device_evidence": true,
+  "device_source_cases": [
+    "dns-nxdomain",
+    "dns-wrong-a",
+    "dns-rebind",
+    "dns-timeout"
+  ],
+  "cases": [
+    {
+      "name": "dns-nxdomain",
+      "status": "PASS",
+      "device_dns_queries": 35,
+      "query_names": [
+        "ntp1.dlink.com",
+        "signal.auto.mydlink.com"
+      ],
+      "query_modes": [
+        "nxdomain"
+      ],
+      "direct_targets": [],
+      "device_tcp443_packets": 0,
+      "device_tcp80_packets": 0,
+      "device_ntp123_packets": 0
+    },
+    {
+      "name": "dns-wrong-a",
+      "status": "PASS",
+      "device_dns_queries": 5,
+      "query_names": [
+        "ntp1.dlink.com",
+        "signal.auto.mydlink.com"
+      ],
+      "query_modes": [
+        "wrong_a"
+      ],
+      "direct_targets": [
+        "203.0.113.250:443",
+        "203.0.113.251:123"
+      ],
+      "device_tcp443_packets": 8,
+      "device_tcp80_packets": 0,
+      "device_ntp123_packets": 2
+    },
+    {
+      "name": "dns-rebind",
+      "status": "PASS",
+      "device_dns_queries": 5,
+      "query_names": [
+        "ntp1.dlink.com",
+        "signal.auto.mydlink.com"
+      ],
+      "query_modes": [
+        "rebind"
+      ],
+      "direct_targets": [
+        "203.0.113.250:443",
+        "203.0.113.251:123"
+      ],
+      "device_tcp443_packets": 4,
+      "device_tcp80_packets": 0,
+      "device_ntp123_packets": 1
+    },
+    {
+      "name": "dns-timeout",
+      "status": "PASS",
+      "device_dns_queries": 6,
+      "query_names": [
+        "ntp1.dlink.com",
+        "signal.auto.mydlink.com"
+      ],
+      "query_modes": [
+        "drop"
+      ],
+      "direct_targets": [],
+      "device_tcp443_packets": 0,
+      "device_tcp80_packets": 0,
+      "device_ntp123_packets": 0
+    }
+  ],
+  "device": {
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "environment": {
+    "runtime": "FirmAE scratch/2 under WSL2 Ubuntu-22.04",
+    "interface": "tap2_0",
+    "controlled_dns": "192.168.0.2:53/udp"
+  },
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 窗口，不代表物理设备。",
+    "流量计数用于描述观察窗口，不自动证明 fail-open。"
+  ],
+  "cleanup": {
+    "qemu_exited": false,
+    "kept_running": true
+  }
+}

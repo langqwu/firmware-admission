@@ -1,0 +1,78 @@
+{
+  "cases": [
+    {
+      "event": "p1.eastwest.control",
+      "id": "rtsp-options-allowed",
+      "observed": {
+        "cseq": "1",
+        "ok": true,
+        "status_line": "RTSP/1.0 200 OK"
+      },
+      "raw_ref": "eastwest.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:18.220+00:00"
+    },
+    {
+      "event": "p1.eastwest.control",
+      "id": "rtsp-get-denied",
+      "observed": {
+        "ok": true,
+        "status_line": "RTSP/1.0 405 Method Not Allowed"
+      },
+      "raw_ref": "eastwest.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:18.284+00:00"
+    },
+    {
+      "event": "p1.eastwest.control",
+      "id": "onvif-device-service-allowed",
+      "observed": {
+        "ok": true,
+        "soap_response": true,
+        "status_line": "HTTP/1.1 200 OK"
+      },
+      "raw_ref": "eastwest.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:18.363+00:00"
+    },
+    {
+      "event": "p1.eastwest.control",
+      "id": "onvif-wrong-path-denied",
+      "observed": {
+        "ok": true,
+        "status_line": "HTTP/1.1 404 Not Found"
+      },
+      "raw_ref": "eastwest.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:18.427+00:00"
+    },
+    {
+      "event": "p1.eastwest.control",
+      "id": "mqtt-connect-publish-ping-allowed",
+      "observed": {
+        "connack": "20020000",
+        "ok": true,
+        "pingresp": "d000",
+        "topic": "shadownet/control"
+      },
+      "raw_ref": "eastwest.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:18.489+00:00"
+    }
+  ],
+  "device_evidence": false,
+  "evidence_class": "control-plane-self-test",
+  "generated_at": "2026-12-10T12:59:18.490+00:00",
+  "limitations": [
+    "本自测只证明 RTSP/ONVIF/MQTT 受控服务与探针可工作。",
+    "应用方法/路径拒绝不等于网络 forward 拒绝；后者必须由 nft 计数和回执证明。",
+    "未接入真实摄像头、NVR 或控制器，不能生成厂商设备结论。"
+  ],
+  "schema": "firmware-admission.p1-eastwest-control-smoke/1",
+  "status": "PASS",
+  "summary": {
+    "fail": 0,
+    "pass": 5,
+    "total": 5
+  }
+}

@@ -38,6 +38,7 @@ _ROLES = frozenset({"guest", "management", "services", "internet"})
 _ATTACH = frozenset({"firmware", "none"})
 _SERVICE_KINDS = frozenset({"dns", "ntp", "http", "https", "onvif", "rtsp", "mqtt"})
 _PROTOS = frozenset({"tcp", "udp"})
+_UDP_SERVICE_KINDS = frozenset({"dns", "ntp"})
 _ACTIONS = frozenset({"allow", "deny"})
 _OWNERSHIP = frozenset({"firmae", "external"})
 _UNKNOWN_EGRESS = frozenset({"conditional", "deny", "allow"})
@@ -166,6 +167,8 @@ def _parse_segments(data: Mapping[str, Any]) -> tuple[Segment, ...]:
         raise ValueError("segments 不能为空")
     segments: list[Segment] = []
     seen: set[str] = set()
+    seen_gateways: set[str] = set()
+    networks: list[tuple[str, ipaddress.IPv4Network]] = []
     for index, value in enumerate(raw):
         item = _mapping(value, f"segments[{index}]")
         segment_id = _str(item.get("id"), f"segments[{index}].id")
@@ -176,6 +179,18 @@ def _parse_segments(data: Mapping[str, Any]) -> tuple[Segment, ...]:
         gateway = _ip(item.get("gateway"), f"segments[{index}].gateway")
         if gateway not in cidr:
             raise ValueError(f"segments[{index}].gateway 不在 CIDR 内: {gateway}")
+        if gateway in {cidr.network_address, cidr.broadcast_address}:
+            raise ValueError(f"segments[{index}].gateway 不能是网络或广播地址: {gateway}")
+        if str(gateway) in seen_gateways:
+            raise ValueError(f"segments 中 gateway 重复: {gateway}")
+        for other_id, other_network in networks:
+            if cidr.overlaps(other_network):
+                raise ValueError(
+                    f"segments CIDR 不能重叠: {segment_id}={cidr} 与 "
+                    f"{other_id}={other_network}"
+                )
+        seen_gateways.add(str(gateway))
+        networks.append((segment_id, cidr))
         segments.append(
             Segment(
                 id=segment_id,
@@ -187,6 +202,11 @@ def _parse_segments(data: Mapping[str, Any]) -> tuple[Segment, ...]:
         )
     if not any(segment.attach == "firmware" for segment in segments):
         raise ValueError("segments 必须包含 attach=firmware 的网段")
+    firmware = [segment for segment in segments if segment.attach == "firmware"]
+    if len(firmware) != 1:
+        raise ValueError("segments 必须且只能包含一个 attach=firmware 的网段")
+    if firmware[0].role != "guest":
+        raise ValueError("attach=firmware 的网段 role 必须为 guest")
     return tuple(segments)
 
 
@@ -196,6 +216,7 @@ def _parse_services(data: Mapping[str, Any]) -> tuple[ServiceSpec, ...]:
         raise ValueError("services 不能为空")
     services: list[ServiceSpec] = []
     seen: set[str] = set()
+    seen_listeners: set[tuple[str, int, str]] = set()
     for index, value in enumerate(raw):
         item = _mapping(value, f"services[{index}]")
         name = _str(item.get("name"), f"services[{index}].name")
@@ -226,13 +247,30 @@ def _parse_services(data: Mapping[str, Any]) -> tuple[ServiceSpec, ...]:
                     ),
                 }
             )
+        listen = str(_ip(item.get("listen"), f"services[{index}].listen"))
+        port = _int(item.get("port"), f"services[{index}].port", 1, 65535)
+        proto = _choice(item.get("proto"), f"services[{index}].proto", _PROTOS)
+        kind = _choice(
+            item.get("kind"),
+            f"services[{index}].kind",
+            _SERVICE_KINDS,
+        )
+        expected_proto = "udp" if kind in _UDP_SERVICE_KINDS else "tcp"
+        if proto != expected_proto:
+            raise ValueError(
+                f"services[{index}].proto 对 {kind} 必须为 {expected_proto}"
+            )
+        listener = (listen, port, proto)
+        if listener in seen_listeners:
+            raise ValueError(f"services 中 listen/port/proto 重复: {listener}")
+        seen_listeners.add(listener)
         services.append(
             ServiceSpec(
                 name=name,
-                listen=str(_ip(item.get("listen"), f"services[{index}].listen")),
-                port=_int(item.get("port"), f"services[{index}].port", 1, 65535),
-                proto=_choice(item.get("proto"), f"services[{index}].proto", _PROTOS),
-                kind=_choice(item.get("kind"), f"services[{index}].kind", _SERVICE_KINDS),
+                listen=listen,
+                port=port,
+                proto=proto,
+                kind=kind,
                 records=records,
                 routes=tuple(routes),
             )
@@ -417,8 +455,23 @@ def parse_scenario(data: Mapping[str, Any], source: str | None = None) -> Scenar
     services = _parse_services(root)
     for service in services:
         listen = ipaddress.ip_address(service.listen)
-        if not any(listen in ipaddress.ip_network(segment.cidr) for segment in segments):
+        owners = [
+            segment
+            for segment in segments
+            if listen in ipaddress.ip_network(segment.cidr)
+        ]
+        if not owners:
             raise ValueError(f"services.{service.name}.listen 不在任何网段内: {service.listen}")
+        owner = owners[0]
+        network = ipaddress.ip_network(owner.cidr)
+        if listen in {network.network_address, network.broadcast_address}:
+            raise ValueError(
+                f"services.{service.name}.listen 不能是网络或广播地址: {service.listen}"
+            )
+        if service.listen == owner.gateway:
+            raise ValueError(
+                f"services.{service.name}.listen 不能占用网段网关: {service.listen}"
+            )
     segment_ids = {segment.id for segment in segments}
     ingress_default, ingress_rules = _parse_ingress(root, segment_ids)
     egress_default, egress_allow, egress_deny = _parse_egress(root)

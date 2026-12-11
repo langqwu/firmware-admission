@@ -1,0 +1,9 @@
+{
+  "asn_fallback": false,
+  "granularity": "fqdn",
+  "rules": [
+    "deny tcp any host signal.auto.mydlink.com eq 443",
+    "deny udp any host ntp1.dlink.com eq 123"
+  ],
+  "schema": "admission.acl/1"
+}

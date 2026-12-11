@@ -1,0 +1,111 @@
+TOKEN_LEN=32
+*   Trying 192.168.0.20:80...
+* Connected to 192.168.0.20 (192.168.0.20) port 80 (#0)
+* Server auth using Basic with user 'admin'
+> POST /cgi/admin/wdatetime.cgi HTTP/1.1
+> Host: 192.168.0.20
+> Authorization: Basic YWRtaW46
+> User-Agent: curl/7.81.0
+> Accept: */*
+> TOKEN: 1@85745319D1D28C71F40ADAC0DC71CFE4
+> Content-Type: application/x-www-form-urlencoded; charset=utf-8
+> X-Requested-With: XMLHttpRequest
+> Origin: http://192.168.0.20
+> Referer: http://192.168.0.20/setup.asp?menu=setup&page=time
+> Content-Length: 67
+> 
+} [67 bytes data]
+* Recv failure: Connection reset by peer
+* Closing connection 0
+
+HTTP:000
+TOKEN_LEN=32
+*   Trying 192.168.0.20:80...
+* Connected to 192.168.0.20 (192.168.0.20) port 80 (#0)
+* Server auth using Basic with user 'admin'
+> POST /cgi/admin/wdatetime.cgi HTTP/1.1
+> Host: 192.168.0.20
+> Authorization: Basic YWRtaW46
+> User-Agent: curl/7.81.0
+> Accept: */*
+> TOKEN: 1@6DE8AF64119CFFBE2BE019D65E4811F7
+> Content-Type: application/x-www-form-urlencoded; charset=utf-8
+> X-Requested-With: XMLHttpRequest
+> Origin: http://192.168.0.20
+> Referer: http://192.168.0.20/setup.asp?menu=setup&page=time
+> Content-Length: 67
+> 
+} [67 bytes data]
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+< Content-Type: text/plain
+< Connection: close
+< Expires: Mon, 01 Jul 1980 00:00:00 GMT
+< Cache-Control: no-cache, no-store, must-revalidate
+< Pragma: no-cache
+< Content-Length: 19
+< 
+{ [19 bytes data]
+* Closing connection 0
+2019/04/11 16:05:50
+HTTP:200
+TOKEN_LEN=32
+*   Trying 192.168.0.20:80...
+* Connected to 192.168.0.20 (192.168.0.20) port 80 (#0)
+* Server auth using Basic with user 'admin'
+> POST /cgi/admin/wdatetime.cgi HTTP/1.1
+> Host: 192.168.0.20
+> Authorization: Basic YWRtaW46
+> User-Agent: curl/7.81.0
+> Accept: */*
+> TOKEN: 1@566E045FCB8B99E35C9A726F927228C7
+> Content-Type: application/x-www-form-urlencoded; charset=utf-8
+> X-Requested-With: XMLHttpRequest
+> Origin: http://192.168.0.20
+> Referer: http://192.168.0.20/setup.asp?menu=setup&page=time
+> Content-Length: 67
+> 
+} [67 bytes data]
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+< Content-Type: text/plain
+< Connection: close
+< Expires: Mon, 01 Jul 1980 00:00:00 GMT
+< Cache-Control: no-cache, no-store, must-revalidate
+< Pragma: no-cache
+< Content-Length: 19
+< 
+{ [19 bytes data]
+* Closing connection 0
+2019/04/11 16:06:19
+HTTP:200
+TOKEN_LEN=32
+*   Trying 192.168.0.20:80...
+* Connected to 192.168.0.20 (192.168.0.20) port 80 (#0)
+* Server auth using Basic with user 'admin'
+> POST /cgi/admin/wdatetime.cgi HTTP/1.1
+> Host: 192.168.0.20
+> Authorization: Basic YWRtaW46
+> User-Agent: curl/7.81.0
+> Accept: */*
+> TOKEN: 1@C26C83A6122B22CC1B445EB3DBA29575
+> Content-Type: application/x-www-form-urlencoded; charset=utf-8
+> X-Requested-With: XMLHttpRequest
+> Origin: http://192.168.0.20
+> Referer: http://192.168.0.20/setup.asp?menu=setup&page=time
+> Content-Length: 67
+> 
+} [67 bytes data]
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+< Content-Type: text/plain
+< Connection: close
+< Expires: Mon, 01 Jul 1980 00:00:00 GMT
+< Cache-Control: no-cache, no-store, must-revalidate
+< Pragma: no-cache
+< Content-Length: 19
+< 
+{ [19 bytes data]
+* Closing connection 0
+2019/04/11 16:06:49
+HTTP:200

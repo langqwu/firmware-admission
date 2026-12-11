@@ -1,0 +1,11 @@
+table inet dcs_wan_recovery {
+	chain input {
+		type filter hook input priority filter - 10; policy accept;
+		iifname "tap2_0" drop
+	}
+
+	chain output {
+		type filter hook output priority filter - 10; policy accept;
+		oifname "tap2_0" drop
+	}
+}

@@ -6,14 +6,14 @@
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
   <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一台出问题，哪些同族型号优先复测</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    单台判定回答“这一台”；影响面回答“这一批还有谁”
+    把单台风险扩成采购排序与复测范围，每条候选回到共享物出处
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 28 }}>
     <Box style={{ width: 800, paddingRight: 34 }}>
       {[
         { k: '共享物', v: '固件与二进制的文件哈希、证书指纹、硬编码域名、默认口令模板、SDK 或组件版本' },
-        { k: '怎么定级', v: '确认：同厂商 ≥2 个文件哈希相同；很可能：共享证书、端点或口令模板未复现；可能：仅单个共享文件，只作线索' },
+        { k: '怎么定级', v: '确认：同厂商 ≥2 个文件哈希相同；很可能：共享证书或端点；可能：仅单个共享文件' },
         { k: '输出', v: '优先复测型号清单、共享物、证据出处、处置建议（阻断 / 监控 / 升级），按型号分组' },
         { k: '为什么难', v: '要维护跨固件的特征库与相似度索引，把每条影响结论落回共享物与出处，并支持批量任务的增量更新' },
       ].map((row, i) => (
@@ -28,14 +28,14 @@
     </Box>
 
     <Box style={{ flex: 1, background: '#17334D', padding: 24 }}>
-      <Text style={{ fontSize: 14, color: '#E9C3A6', letterSpacing: 2 }}>已实现 · 留一验证</Text>
+      <Text style={{ fontSize: 14, color: '#E9C3A6', letterSpacing: 2 }}>已实现 · 留一评测</Text>
       <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#F6F4EF', marginTop: 8 }}>40 台可解包语料</Text>
       <Box style={{ width: 56, height: 3, background: '#B4562F', marginTop: 16 }} />
       <Text style={{ fontSize: 15, color: '#B7C2CC', marginTop: 18, lineHeight: 1.8 }}>
         确认档精确率 100%（96/96）{'\n'}
         很可能档 6/6（证书身份）{'\n'}
         总体召回率 79.7%{'\n'}
-        出处覆盖率 100% · 跨族误报 0%{'\n'}
+        出处覆盖率 100% · 跨族误报 0%（偏乐观）{'\n'}
         5 个厂商族 + 13 台负样本
       </Text>
     </Box>

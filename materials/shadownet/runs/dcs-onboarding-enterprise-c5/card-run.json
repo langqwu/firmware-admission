@@ -1,0 +1,74 @@
+{
+  "assertion_results": {
+    "fixed-cloud-flow": {
+      "evidence_refs": [
+        "flows.jsonl"
+      ],
+      "observed": {
+        "denied_cloud_ip": "10.99.0.20",
+        "device_cloud_flows": 8,
+        "device_source": "192.168.0.20"
+      },
+      "status": "pass"
+    },
+    "unknown-blocked": {
+      "evidence_refs": [
+        "card-observations.jsonl",
+        "verification.jsonl"
+      ],
+      "observed": {
+        "actor": "192.168.0.20",
+        "deny_cloud_packets": 34,
+        "deny_default_packets": 9
+      },
+      "status": "pass"
+    }
+  },
+  "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+  "baseline_plan_sha256": "23ac9ac908b3d0c0735211f842299cd2978731fea0214dcc441ab763080e057a",
+  "card_id": "onboarding-static-ipv4",
+  "card_sha256": "2f9e6b65cf7ded11d15f92905f5d83cf9aa6e57cb58db31918a82a11bf1217fd",
+  "card_version": 2,
+  "effective_config_sha256": "85a2bb2a9ed7e02c91b020698ad69998cd5835b0a990bae2ee795c32cd13e8dd",
+  "evidence": [
+    {
+      "kind": "flows",
+      "ref": "flows.jsonl",
+      "sha256": "57dbf3e88ad2cd4a4b0d17dffbd7aef9b4319a59416f4433298bfeab773e2f09"
+    },
+    {
+      "kind": "log",
+      "ref": "card-observations.jsonl",
+      "sha256": "9883ef8155fa7cebcdaed6f75a16a2b062e2135e1821edf369de202d8bf4709b"
+    },
+    {
+      "kind": "log",
+      "ref": "verification.jsonl",
+      "sha256": "ef0f42c53b441da22941259f5e90931ded61a08b5b0c0ab7562e99206ddb594c"
+    },
+    {
+      "kind": "pcap",
+      "ref": "capture.pcap",
+      "sha256": "e1721b4694e89210d7883213ea643e7f4c636999bb8f944af786c126da8e648a"
+    }
+  ],
+  "execution_spec_sha256": "1d364c129518f728e8d614a79180cad92a1e0d969cc263d421062f31e81f4074",
+  "execution_status": "success",
+  "invariant_evidence": {
+    "address-stable": [
+      "flows.jsonl",
+      "capture.pcap"
+    ],
+    "no-dns-fallback-expansion": [
+      "card-observations.jsonl",
+      "verification.jsonl"
+    ]
+  },
+  "invariant_results": {
+    "address-stable": "pass",
+    "no-dns-fallback-expansion": "pass"
+  },
+  "run_id": "dcs-onboarding-enterprise-c5",
+  "schema": "risk-card-run/v1",
+  "semantic_sha256": "49ecdb4037dc2511390be04fc3c4fc23ce355618b4057793919652b02af37db6"
+}

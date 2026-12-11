@@ -1,0 +1,5 @@
+{"ts": "2026-12-10T21:27:12.948+08:00", "event": "service-fault", "peer": "192.168.0.20", "mode": "reset"}
+{"ts": "2026-12-10T21:27:25.989+08:00", "event": "service-fault", "peer": "192.168.0.20", "mode": "reset"}
+{"ts": "2026-12-10T21:27:32.133+08:00", "event": "service-fault", "peer": "192.168.0.20", "mode": "reset"}
+{"ts": "2026-12-10T21:27:38.262+08:00", "event": "service-fault", "peer": "192.168.0.20", "mode": "reset"}
+{"ts": "2026-12-10T21:27:44.320+08:00", "event": "service-fault", "peer": "192.168.0.20", "mode": "reset"}

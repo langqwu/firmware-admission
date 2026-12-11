@@ -1,0 +1,89 @@
+# run_id=p1-plan-ntp-offset
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p output/p1-fault-plans-pcap/p1-plan-ntp-offset
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs --hosts api.vendor.example,telemetry.thirdparty.example
+# id=netns-add kind=foreground timeout=15
+ip netns add admission-p1-plan-ntp-offset-156d83
+# id=veth-add kind=foreground timeout=15
+ip link add admh156d83bb type veth peer name admg156d83bb
+# id=veth-move kind=foreground timeout=15
+ip link set admg156d83bb netns admission-p1-plan-ntp-offset-156d83
+# id=veth-host-addr kind=foreground timeout=15
+ip addr replace 192.168.0.2/24 dev admh156d83bb
+# id=veth-host-up kind=foreground timeout=15
+ip link set admh156d83bb up
+# id=host-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.250/24 dev admh156d83bb
+# id=host-deny-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.251/24 dev admh156d83bb
+# id=host-unknown-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.252/24 dev admh156d83bb
+# id=ns-loopback kind=foreground timeout=15
+ip netns exec admission-p1-plan-ntp-offset-156d83 ip link set lo up
+# id=veth-guest-addr kind=foreground timeout=15
+ip netns exec admission-p1-plan-ntp-offset-156d83 ip addr replace 192.168.0.1/24 dev admg156d83bb
+# id=veth-guest-up kind=foreground timeout=15
+ip netns exec admission-p1-plan-ntp-offset-156d83 ip link set admg156d83bb up
+# id=ns-default-route kind=foreground timeout=15
+ip netns exec admission-p1-plan-ntp-offset-156d83 ip route replace default via 192.168.0.2 dev admg156d83bb
+# id=dnsmasq kind=background artifact=output/p1-fault-plans-pcap/p1-plan-ntp-offset/dnsmasq.log
+dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --address=/api.vendor.example/192.168.0.250 --address=/telemetry.thirdparty.example/192.168.0.251 '--address=/#/192.168.0.252' --log-queries --log-facility=- &
+# id=sink-ntp-ntp kind=background
+python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/ntp-ntp.log --mode offset --offset-s 31536000.0 &
+# id=sink-http-http kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/http-http.log &
+# id=sink-http-http-deny kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.251 --port 80 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/http-http-deny.log &
+# id=sink-http-http-unknown kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.252 --port 80 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/http-http-unknown.log &
+# id=sink-https-https kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/https-https.log --cert output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs/cert.pem --key output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs/key.pem &
+# id=sink-https-https-deny kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/https-https-deny.log --cert output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs/cert.pem --key output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs/key.pem &
+# id=sink-https-https-unknown kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log output/p1-fault-plans-pcap/p1-plan-ntp-offset/https-https-unknown.log --cert output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs/cert.pem --key output/p1-fault-plans-pcap/p1-plan-ntp-offset/certs/key.pem &
+# id=sink-ready kind=foreground timeout=25
+python3 -m src.shadownet.services wait-listen --addr 192.168.0.250:80 --addr 192.168.0.251:80 --addr 192.168.0.252:80 --addr 192.168.0.250:443 --addr 192.168.0.251:443 --addr 192.168.0.252:443
+# id=nft-table kind=foreground timeout=15
+nft add table inet admission_156d83bb
+# id=nft-forward-chain kind=foreground timeout=15
+nft 'add chain inet admission_156d83bb forward { type filter hook forward priority 0; policy accept; }'
+# id=nft-input-chain kind=foreground timeout=15
+nft 'add chain inet admission_156d83bb input { type filter hook input priority -10; policy accept; }'
+# id=nft-allow-dns kind=foreground timeout=15
+nft add rule inet admission_156d83bb input iifname admh156d83bb udp dport 53 counter accept comment '"allow-dns"'
+# id=nft-allow-allowed kind=foreground timeout=15
+nft add rule inet admission_156d83bb input iifname admh156d83bb ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '"allow-allowed"'
+# id=nft-allow-ntp kind=foreground timeout=15
+nft add rule inet admission_156d83bb input iifname admh156d83bb ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-ntp"'
+# id=nft-deny-denied kind=foreground timeout=15
+nft add rule inet admission_156d83bb input iifname admh156d83bb ip daddr 192.168.0.251/32 counter drop comment '"deny-denied"'
+# id=nft-deny-unknown kind=foreground timeout=15
+nft add rule inet admission_156d83bb input iifname admh156d83bb ip daddr 192.168.0.252/32 counter accept comment '"deny-unknown"'
+# id=nft-drop-in kind=foreground timeout=15
+nft add rule inet admission_156d83bb forward iifname admh156d83bb counter drop
+# id=nft-drop-out kind=foreground timeout=15
+nft add rule inet admission_156d83bb forward oifname admh156d83bb counter drop
+# id=capture kind=background artifact=output/p1-fault-plans-pcap/p1-plan-ntp-offset/tcpdump.log
+tcpdump -i admh156d83bb -U -s 0 -w output/p1-fault-plans-pcap/p1-plan-ntp-offset/capture.pcap 'ip or arp' &
+# id=probe-dns-1-api.vendor.example kind=foreground timeout=10
+ip netns exec admission-p1-plan-ntp-offset-156d83 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name api.vendor.example --timeout 3
+# id=probe-dns-2-telemetry.thirdparty kind=foreground timeout=10
+ip netns exec admission-p1-plan-ntp-offset-156d83 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name telemetry.thirdparty.example --timeout 3
+# id=fault-check kind=foreground timeout=12
+ip netns exec admission-p1-plan-ntp-offset-156d83 python3 -m src.shadownet.services fault-check --kind ntp-offset --server 192.168.0.250 --offset-s 31536000.0 --timeout 5
+# id=probe-sink-http-http kind=foreground timeout=10
+ip netns exec admission-p1-plan-ntp-offset-156d83 curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/
+# id=probe-sink-https-https kind=foreground timeout=10
+ip netns exec admission-p1-plan-ntp-offset-156d83 curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c 'nft delete table inet admission_156d83bb 2>/dev/null || true'
+# id=td-veth kind=foreground timeout=15
+sh -c 'ip link del admh156d83bb 2>/dev/null || true'
+# id=td-netns kind=foreground timeout=15
+sh -c 'ip netns del admission-p1-plan-ntp-offset-156d83 2>/dev/null || true'

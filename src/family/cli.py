@@ -76,6 +76,38 @@ def _cmd_eval(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_audit(args: argparse.Namespace) -> int:
+    report = eval_mod.build_integrity_report(args.features, args.labels)
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    if args.report:
+        report_path = Path(args.report)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(
+            eval_mod.render_integrity_report(report) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+    print(
+        json.dumps(
+            {
+                "out": str(out),
+                "firmware": report["corpus"]["firmware_count"],
+                "label_valid": report["labels"]["valid"],
+                "label_total": report["labels"]["total"],
+                "release_ready": report["labels"]["release_ready"],
+            },
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="python -m src.family")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -113,6 +145,13 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--out", default="materials/family/eval.json")
     e.add_argument("--report", default="materials/family-report.md")
     e.set_defaults(func=_cmd_eval)
+
+    a = sub.add_parser("audit", help="审计语料重复簇与标签来源/审批链")
+    a.add_argument("--features", default="materials/family/features")
+    a.add_argument("--labels", default="materials/family/labels.csv")
+    a.add_argument("--out", default="materials/family/integrity.json")
+    a.add_argument("--report", default="materials/family/integrity.md")
+    a.set_defaults(func=_cmd_audit)
     return ap
 
 

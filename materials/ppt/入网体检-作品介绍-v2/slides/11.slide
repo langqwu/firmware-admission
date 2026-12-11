@@ -4,29 +4,29 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>该通的通，该拦的拦，撤回不留痕</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>复杂场景不是流程图，是一组可复核的硬回执</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    策略不是白名单截图：下发后回放验证，撤回后环境归零
+    从控制面到设备源报文，每一层都有计划、抓包、计数或 manifest
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 30 }}>
     <Box style={{ width: 380, paddingRight: 34 }}>
-      <Text style={{ fontSize: 14, color: '#8C8577' }}>误杀 · 3 轮 × 3 个应放行端点</Text>
+      <Text style={{ fontSize: 14, color: '#8C8577' }}>覆盖 · 风险维度</Text>
       <Box style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 8 }}>
-        <Text style={{ fontSize: 108, fontWeight: 'bold', color: '#2F6F5E', fontFamily: 'Arial', lineHeight: 1 }}>0</Text>
-        <Text style={{ fontSize: 17, color: '#5E6B77', marginLeft: 10, marginBottom: 12 }}>／ 9 次</Text>
+        <Text style={{ fontSize: 108, fontWeight: 'bold', color: '#2F6F5E', fontFamily: 'Arial', lineHeight: 1 }}>7</Text>
+        <Text style={{ fontSize: 17, color: '#5E6B77', marginLeft: 10, marginBottom: 12 }}>／ 7 维</Text>
       </Box>
       <Text style={{ fontSize: 16, color: '#3D4A57', marginTop: 10, lineHeight: 1.65 }}>
-        应放行的全部放行，没有为了“安全”牺牲可用性
+        11 张场景卡；P0 回执 3/3；控制面 8/8 与 9/9
       </Text>
     </Box>
 
     <Box style={{ flex: 1, borderLeft: '1px solid #D9D3C7', paddingLeft: 34 }}>
       {[
-        { k: '漏放 · 应拦 3 次', v: '0', note: 'denied 端点全部超时，一次都没漏' },
-        { k: '放行规则 · 影子设备', v: '2 条', note: 'tcp 443 + udp 123，只放实测到的' },
-        { k: '撤回后残留', v: '0', note: '网卡、命名空间、策略表全部清空' },
-        { k: '端到端耗时', v: '14s', note: '模拟设备；影子设备 188 秒（含 120 秒观察窗）' },
+        { k: '入网 / 解析 / WAN', v: '8/8', note: '故障控制面 9/9；WAN 47→55→68 秒，恢复后扩张为 0' },
+        { k: '服务异常 / 私有协议', v: '82 B', note: 'DCS 设备源 TLS 帧；证书来源与 manifest 17/17' },
+        { k: '东西向 / 稳定性', v: '26/26', note: '两轮隔离检查通过；三台设备端点 Jaccard 1.0' },
+        { k: '防投毒 / 准入契约', v: '0/6', note: 'false-pass 0/6；clean 误隔离 0/2；MUD 黄金契约哈希通过' },
       ].map((row) => (
         <Box key={row.k} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingTop: 9, paddingBottom: 9, borderBottom: '1px solid #E4DED3' }}>
           <Text style={{ width: 200, fontSize: 15, color: '#5E6B77' }}>{row.k}</Text>
@@ -38,7 +38,7 @@
   </Box>
 
   <Text style={{ fontSize: 15, color: '#8C8577', marginTop: 24 }}>
-    全量测试通过：268 passed / 2 skipped；每一次回放与撤回都有日志与 nft 计数作证
+    11 张卡 · 7 维 · P0 3/3 · 571 passed / 3 skipped；证据全部落在可追溯产物
   </Text>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>

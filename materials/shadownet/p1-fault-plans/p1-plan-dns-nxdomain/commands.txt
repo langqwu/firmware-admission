@@ -1,0 +1,87 @@
+# run_id=p1-plan-dns-nxdomain
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p output/p1-fault-plans-pcap/p1-plan-dns-nxdomain
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs --hosts api.vendor.example,telemetry.thirdparty.example
+# id=netns-add kind=foreground timeout=15
+ip netns add admission-p1-plan-dns-nxdomain-2c6f0b
+# id=veth-add kind=foreground timeout=15
+ip link add admh2c6f0ba7 type veth peer name admg2c6f0ba7
+# id=veth-move kind=foreground timeout=15
+ip link set admg2c6f0ba7 netns admission-p1-plan-dns-nxdomain-2c6f0b
+# id=veth-host-addr kind=foreground timeout=15
+ip addr replace 192.168.0.2/24 dev admh2c6f0ba7
+# id=veth-host-up kind=foreground timeout=15
+ip link set admh2c6f0ba7 up
+# id=host-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.250/24 dev admh2c6f0ba7
+# id=host-deny-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.251/24 dev admh2c6f0ba7
+# id=host-unknown-sink-addr kind=foreground timeout=15
+ip addr replace 192.168.0.252/24 dev admh2c6f0ba7
+# id=ns-loopback kind=foreground timeout=15
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b ip link set lo up
+# id=veth-guest-addr kind=foreground timeout=15
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b ip addr replace 192.168.0.1/24 dev admg2c6f0ba7
+# id=veth-guest-up kind=foreground timeout=15
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b ip link set admg2c6f0ba7 up
+# id=ns-default-route kind=foreground timeout=15
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b ip route replace default via 192.168.0.2 dev admg2c6f0ba7
+# id=dns-fault kind=background
+python3 -m src.shadownet.services dns-fault --bind 192.168.0.2 --port 53 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/dns-fault.log --rule update.vendor.example=nxdomain &
+# id=sink-ntp-ntp kind=background
+python3 -m src.shadownet.services ntp --bind 192.168.0.250 --port 123 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/ntp-ntp.log &
+# id=sink-http-http kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.250 --port 80 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/http-http.log &
+# id=sink-http-http-deny kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.251 --port 80 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/http-http-deny.log &
+# id=sink-http-http-unknown kind=background
+python3 -m src.shadownet.services http --bind 192.168.0.252 --port 80 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/http-http-unknown.log &
+# id=sink-https-https kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.250 --port 443 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/https-https.log --cert output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs/cert.pem --key output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs/key.pem &
+# id=sink-https-https-deny kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.251 --port 443 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/https-https-deny.log --cert output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs/cert.pem --key output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs/key.pem &
+# id=sink-https-https-unknown kind=background
+python3 -m src.shadownet.services https --bind 192.168.0.252 --port 443 --log output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/https-https-unknown.log --cert output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs/cert.pem --key output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/certs/key.pem &
+# id=sink-ready kind=foreground timeout=25
+python3 -m src.shadownet.services wait-listen --addr 192.168.0.250:80 --addr 192.168.0.251:80 --addr 192.168.0.252:80 --addr 192.168.0.250:443 --addr 192.168.0.251:443 --addr 192.168.0.252:443
+# id=nft-table kind=foreground timeout=15
+nft add table inet admission_2c6f0ba7
+# id=nft-forward-chain kind=foreground timeout=15
+nft 'add chain inet admission_2c6f0ba7 forward { type filter hook forward priority 0; policy accept; }'
+# id=nft-input-chain kind=foreground timeout=15
+nft 'add chain inet admission_2c6f0ba7 input { type filter hook input priority -10; policy accept; }'
+# id=nft-allow-dns kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 input iifname admh2c6f0ba7 udp dport 53 counter accept comment '"allow-dns"'
+# id=nft-allow-allowed kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 input iifname admh2c6f0ba7 ip daddr 192.168.0.250/32 tcp dport '{ 80,443 }' counter accept comment '"allow-allowed"'
+# id=nft-allow-ntp kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 input iifname admh2c6f0ba7 ip daddr 192.168.0.250/32 udp dport 123 counter accept comment '"allow-ntp"'
+# id=nft-deny-denied kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 input iifname admh2c6f0ba7 ip daddr 192.168.0.251/32 counter drop comment '"deny-denied"'
+# id=nft-deny-unknown kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 input iifname admh2c6f0ba7 ip daddr 192.168.0.252/32 counter accept comment '"deny-unknown"'
+# id=nft-drop-in kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 forward iifname admh2c6f0ba7 counter drop
+# id=nft-drop-out kind=foreground timeout=15
+nft add rule inet admission_2c6f0ba7 forward oifname admh2c6f0ba7 counter drop
+# id=capture kind=background artifact=output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/tcpdump.log
+tcpdump -i admh2c6f0ba7 -U -s 0 -w output/p1-fault-plans-pcap/p1-plan-dns-nxdomain/capture.pcap 'ip or arp' &
+# id=fault-check kind=foreground timeout=12
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b python3 -m src.shadownet.services fault-check --kind dns-nxdomain --server 192.168.0.2 --name update.vendor.example --timeout 5
+# id=probe-sink-ntp-ntp kind=foreground timeout=10
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b python3 -m src.shadownet.services ntp-probe --server 192.168.0.250 --timeout 3
+# id=probe-sink-http-http kind=foreground timeout=10
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b curl -sS -f -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:80:192.168.0.250 http://api.vendor.example:80/
+# id=probe-sink-https-https kind=foreground timeout=10
+ip netns exec admission-p1-plan-dns-nxdomain-2c6f0b curl -sS -f -k -o /dev/null -w '%{http_code}' --max-time 5 --resolve api.vendor.example:443:192.168.0.250 https://api.vendor.example:443/
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c 'nft delete table inet admission_2c6f0ba7 2>/dev/null || true'
+# id=td-veth kind=foreground timeout=15
+sh -c 'ip link del admh2c6f0ba7 2>/dev/null || true'
+# id=td-netns kind=foreground timeout=15
+sh -c 'ip netns del admission-p1-plan-dns-nxdomain-2c6f0b 2>/dev/null || true'

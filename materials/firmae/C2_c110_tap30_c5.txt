@@ -1,0 +1,31 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on tap10_0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+2026-12-10 16:03:21.282196 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:22.306543 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:23.326251 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:24.350219 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:24.606215 IP6 fe80::f8ec:d2ff:fe11:8015 > ff02::2: ICMP6, router solicitation, length 16
+2026-12-10 16:03:26.385566 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:27.390221 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:28.418417 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:29.443039 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:30.462261 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:31.486198 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:33.522424 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:34.526237 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:35.550186 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:36.577778 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:37.598224 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:38.622235 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:40.657393 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:41.662227 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:42.686224 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:43.715446 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:44.734288 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:45.758405 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:47.853416 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+2026-12-10 16:03:48.862185 ARP, Request who-has 192.168.0.1 tell 192.168.0.2, length 28
+
+25 packets captured
+26 packets received by filter
+0 packets dropped by kernel

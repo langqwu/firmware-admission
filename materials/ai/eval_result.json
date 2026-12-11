@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T07:03:25.734763+00:00",
+  "generated_at": "2026-12-09T07:20:27.444804+00:00",
   "mode": "full",
   "model": "deepseek-v4.1-flash-1017",
   "prompt_version": "evidence-audit-v1",
@@ -56,19 +56,20 @@
     },
     "baseline": {
       "n": 90,
+      "classified_n": 87,
       "confusion": {
         "tp": 30,
-        "fp": 15,
-        "tn": 42,
+        "fp": 13,
+        "tn": 41,
         "fn": 3
       },
       "precision": {
         "numerator": 30,
-        "denominator": 45,
-        "value": 0.6666666666666666,
+        "denominator": 43,
+        "value": 0.6976744186046512,
         "ci95": [
-          0.5207048830990042,
-          0.7864112506566996
+          0.5489463582227039,
+          0.8139799986415182
         ],
         "ci95_method": "Wilson"
       },
@@ -83,10 +84,10 @@
         "ci95_method": "Wilson"
       },
       "f1": {
-        "value": 0.7692307692307692,
+        "value": 0.7894736842105263,
         "ci95": [
-          0.6478873239436619,
-          0.8631578947368421
+          0.6666666666666667,
+          0.8817204301075268
         ],
         "ci95_method": "paired bootstrap, 2000 resamples"
       },
@@ -136,11 +137,12 @@
     },
     "ai_raw": {
       "n": 90,
+      "classified_n": 77,
       "confusion": {
         "tp": 12,
         "fp": 7,
-        "tn": 50,
-        "fn": 21
+        "tn": 44,
+        "fn": 14
       },
       "precision": {
         "numerator": 12,
@@ -154,19 +156,19 @@
       },
       "recall": {
         "numerator": 12,
-        "denominator": 33,
-        "value": 0.36363636363636365,
+        "denominator": 26,
+        "value": 0.46153846153846156,
         "ci95": [
-          0.2218717823524236,
-          0.5338382169773361
+          0.2875585353039122,
+          0.6454206125314121
         ],
         "ci95_method": "Wilson"
       },
       "f1": {
-        "value": 0.46153846153846156,
+        "value": 0.5333333333333333,
         "ci95": [
-          0.2857142857142857,
-          0.6229508196721311
+          0.34146341463414637,
+          0.7027027027027026
         ],
         "ci95_method": "paired bootstrap, 2000 resamples"
       },
@@ -216,11 +218,12 @@
     },
     "rules_plus_ai": {
       "n": 90,
+      "classified_n": 80,
       "confusion": {
         "tp": 10,
         "fp": 7,
-        "tn": 50,
-        "fn": 23
+        "tn": 46,
+        "fn": 17
       },
       "precision": {
         "numerator": 10,
@@ -234,19 +237,19 @@
       },
       "recall": {
         "numerator": 10,
-        "denominator": 33,
-        "value": 0.30303030303030304,
+        "denominator": 27,
+        "value": 0.37037037037037035,
         "ci95": [
-          0.17375531424053606,
-          0.47338135145800575
+          0.21532512960965597,
+          0.5577076558789761
         ],
         "ci95_method": "Wilson"
       },
       "f1": {
-        "value": 0.39999999999999997,
+        "value": 0.45454545454545453,
         "ci95": [
-          0.21276595744680854,
-          0.5671641791044776
+          0.25,
+          0.6363636363636364
         ],
         "ci95_method": "paired bootstrap, 2000 resamples"
       },
@@ -294,6 +297,1724 @@
         "count": 7
       }
     },
+    "deployment": {
+      "n": 90,
+      "classified_n": 87,
+      "confusion": {
+        "tp": 16,
+        "fp": 8,
+        "tn": 46,
+        "fn": 17
+      },
+      "precision": {
+        "numerator": 16,
+        "denominator": 24,
+        "value": 0.6666666666666666,
+        "ci95": [
+          0.4670631683813174,
+          0.8202780967270225
+        ],
+        "ci95_method": "Wilson"
+      },
+      "recall": {
+        "numerator": 16,
+        "denominator": 33,
+        "value": 0.48484848484848486,
+        "ci95": [
+          0.32504042108133696,
+          0.6478162455108585
+        ],
+        "ci95_method": "Wilson"
+      },
+      "f1": {
+        "value": 0.5614035087719298,
+        "ci95": [
+          0.39215686274509803,
+          0.7142857142857142
+        ],
+        "ci95_method": "paired bootstrap, 2000 resamples"
+      },
+      "exact_accuracy": {
+        "numerator": 62,
+        "denominator": 90,
+        "value": 0.6888888888888889,
+        "ci95": [
+          0.5871717545902345,
+          0.7751414535299087
+        ],
+        "ci95_method": "Wilson"
+      },
+      "wrongly_deleted_evidence": {
+        "numerator": 17,
+        "denominator": 33,
+        "value": 0.5151515151515151,
+        "ci95": [
+          0.3521837544891414,
+          0.674959578918663
+        ],
+        "ci95_method": "Wilson",
+        "count": 17
+      },
+      "wrongly_retained_noise": {
+        "numerator": 8,
+        "denominator": 54,
+        "value": 0.14814814814814814,
+        "ci95": [
+          0.07703063137605341,
+          0.26600115283605885
+        ],
+        "ci95_method": "Wilson",
+        "count": 8
+      },
+      "uncertain": {
+        "numerator": 0,
+        "denominator": 90,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.04093562556432678
+        ],
+        "ci95_method": "Wilson",
+        "count": 0
+      }
+    },
+    "by_check": {
+      "CRED_DEFAULT_ADMIN_WEB": {
+        "n": 10,
+        "baseline": {
+          "n": 10,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 5,
+            "fp": 0,
+            "tn": 4,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "value": 0.9,
+            "ci95": [
+              0.5958499732047615,
+              0.9821237869049271
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 10,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8,
+            "ci95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.888888888888889,
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 9,
+            "denominator": 10,
+            "value": 0.9,
+            "ci95": [
+              0.5958499732047615,
+              0.9821237869049271
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2,
+            "ci95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 1,
+            "denominator": 10,
+            "value": 0.1,
+            "ci95": [
+              0.017876213095072896,
+              0.4041500267952385
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          }
+        },
+        "rules_plus_ai": {
+          "n": 10,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8,
+            "ci95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.888888888888889,
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "value": 0.8,
+            "ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2,
+            "ci95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "deployment": {
+          "n": 10,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1
+          },
+          "precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 5,
+            "value": 0.8,
+            "ci95": [
+              0.37553462976252533,
+              0.9637758913675698
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.888888888888889,
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "value": 0.8,
+            "ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 1,
+            "denominator": 5,
+            "value": 0.2,
+            "ci95": [
+              0.03622410863243014,
+              0.6244653702374747
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "CRED_DEFAULT_SERVICE_LOGIN": {
+        "n": 10,
+        "baseline": {
+          "n": 10,
+          "classified_n": 10,
+          "confusion": {
+            "tp": 5,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 10,
+            "denominator": 10,
+            "value": 1.0,
+            "ci95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 10,
+          "classified_n": 10,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 5
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 5,
+            "denominator": 10,
+            "value": 0.5,
+            "ci95": [
+              0.236593090512564,
+              0.7634069094874361
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson",
+            "count": 5
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "rules_plus_ai": {
+          "n": 10,
+          "classified_n": 10,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 5
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 5,
+            "denominator": 10,
+            "value": 0.5,
+            "ci95": [
+              0.236593090512564,
+              0.7634069094874361
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson",
+            "count": 5
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "deployment": {
+          "n": 10,
+          "classified_n": 10,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 5
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 5,
+            "denominator": 10,
+            "value": 0.5,
+            "ci95": [
+              0.236593090512564,
+              0.7634069094874361
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson",
+            "count": 5
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "CRED_HARDCODED_SECRET": {
+        "n": 10,
+        "baseline": {
+          "n": 10,
+          "classified_n": 8,
+          "confusion": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "value": 0.8,
+            "ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 10,
+          "classified_n": 8,
+          "confusion": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "value": 0.8,
+            "ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "rules_plus_ai": {
+          "n": 10,
+          "classified_n": 8,
+          "confusion": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "value": 0.8,
+            "ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "deployment": {
+          "n": 10,
+          "classified_n": 8,
+          "confusion": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 8,
+            "denominator": 10,
+            "value": 0.8,
+            "ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 10,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "EGRESS_FIXED_CLOUD_ENDPOINT": {
+        "n": 30,
+        "baseline": {
+          "n": 30,
+          "classified_n": 30,
+          "confusion": {
+            "tp": 3,
+            "fp": 12,
+            "tn": 13,
+            "fn": 2
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 15,
+            "value": 0.2,
+            "ci95": [
+              0.07047549346981563,
+              0.45185448715169363
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.3,
+            "ci95": [
+              0.0,
+              0.5517241379310345
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 16,
+            "denominator": 30,
+            "value": 0.5333333333333333,
+            "ci95": [
+              0.36142299619873297,
+              0.6976761109230025
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "wrongly_retained_noise": {
+            "numerator": 12,
+            "denominator": 25,
+            "value": 0.48,
+            "ci95": [
+              0.30031285954112974,
+              0.6650148304964322
+            ],
+            "ci95_method": "Wilson",
+            "count": 12
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 30,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 30,
+          "classified_n": 27,
+          "confusion": {
+            "tp": 5,
+            "fp": 7,
+            "tn": 15,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 5,
+            "denominator": 12,
+            "value": 0.4166666666666667,
+            "ci95": [
+              0.19326031365875665,
+              0.6804886874504503
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.5882352941176471,
+            "ci95": [
+              0.25,
+              0.8421052631578948
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 20,
+            "denominator": 30,
+            "value": 0.6666666666666666,
+            "ci95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 7,
+            "denominator": 25,
+            "value": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ],
+            "ci95_method": "Wilson",
+            "count": 7
+          },
+          "uncertain": {
+            "numerator": 3,
+            "denominator": 30,
+            "value": 0.1,
+            "ci95": [
+              0.03459988874733419,
+              0.25621082579184085
+            ],
+            "ci95_method": "Wilson",
+            "count": 3
+          }
+        },
+        "rules_plus_ai": {
+          "n": 30,
+          "classified_n": 29,
+          "confusion": {
+            "tp": 3,
+            "fp": 7,
+            "tn": 17,
+            "fn": 2
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 10,
+            "value": 0.3,
+            "ci95": [
+              0.10779126740630099,
+              0.6032218525388546
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.4,
+            "ci95": [
+              0.0,
+              0.7000000000000001
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 20,
+            "denominator": 30,
+            "value": 0.6666666666666666,
+            "ci95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "wrongly_retained_noise": {
+            "numerator": 7,
+            "denominator": 25,
+            "value": 0.28,
+            "ci95": [
+              0.14283853850956563,
+              0.47576605190361576
+            ],
+            "ci95_method": "Wilson",
+            "count": 7
+          },
+          "uncertain": {
+            "numerator": 1,
+            "denominator": 30,
+            "value": 0.03333333333333333,
+            "ci95": [
+              0.005908590381612455,
+              0.16670390991409173
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          }
+        },
+        "deployment": {
+          "n": 30,
+          "classified_n": 30,
+          "confusion": {
+            "tp": 3,
+            "fp": 8,
+            "tn": 17,
+            "fn": 2
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 11,
+            "value": 0.2727272727272727,
+            "ci95": [
+              0.09746059290024889,
+              0.5656453011761291
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.37499999999999994,
+            "ci95": [
+              0.0,
+              0.6666666666666666
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 20,
+            "denominator": 30,
+            "value": 0.6666666666666666,
+            "ci95": [
+              0.4878005164454384,
+              0.8076950191632386
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "wrongly_retained_noise": {
+            "numerator": 8,
+            "denominator": 25,
+            "value": 0.32,
+            "ci95": [
+              0.17205190306907978,
+              0.5158973072689775
+            ],
+            "ci95_method": "Wilson",
+            "count": 8
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 30,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "UNAUTH_MGMT_ENDPOINT": {
+        "n": 30,
+        "baseline": {
+          "n": 30,
+          "classified_n": 30,
+          "confusion": {
+            "tp": 14,
+            "fp": 1,
+            "tn": 14,
+            "fn": 1
+          },
+          "precision": {
+            "numerator": 14,
+            "denominator": 15,
+            "value": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621998,
+              0.9881331045067315
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 14,
+            "denominator": 15,
+            "value": 0.9333333333333333,
+            "ci95": [
+              0.7018347012621998,
+              0.9881331045067315
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.9333333333333333,
+            "ci95": [
+              0.8181818181818181,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 28,
+            "denominator": 30,
+            "value": 0.9333333333333333,
+            "ci95": [
+              0.7867654163738308,
+              0.9815229762087295
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 1,
+            "denominator": 15,
+            "value": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "wrongly_retained_noise": {
+            "numerator": 1,
+            "denominator": 15,
+            "value": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 30,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 30,
+          "classified_n": 23,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 8
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 8,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.32440756488388023
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 15,
+            "denominator": 30,
+            "value": 0.5,
+            "ci95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 8,
+            "denominator": 15,
+            "value": 0.5333333333333333,
+            "ci95": [
+              0.30116980025498397,
+              0.7519046463426261
+            ],
+            "ci95_method": "Wilson",
+            "count": 8
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.20388330103584862
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 7,
+            "denominator": 30,
+            "value": 0.23333333333333334,
+            "ci95": [
+              0.11792388144489496,
+              0.40928326158122164
+            ],
+            "ci95_method": "Wilson",
+            "count": 7
+          }
+        },
+        "rules_plus_ai": {
+          "n": 30,
+          "classified_n": 24,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 9
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 15,
+            "denominator": 30,
+            "value": 0.5,
+            "ci95": [
+              0.33154125640533766,
+              0.6684587435946623
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 9,
+            "denominator": 15,
+            "value": 0.6,
+            "ci95": [
+              0.357468301206246,
+              0.8017550385865841
+            ],
+            "ci95_method": "Wilson",
+            "count": 9
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.20388330103584862
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 6,
+            "denominator": 30,
+            "value": 0.2,
+            "ci95": [
+              0.0950510717728987,
+              0.3730569641314825
+            ],
+            "ci95_method": "Wilson",
+            "count": 6
+          }
+        },
+        "deployment": {
+          "n": 30,
+          "classified_n": 30,
+          "confusion": {
+            "tp": 6,
+            "fp": 0,
+            "tn": 15,
+            "fn": 9
+          },
+          "precision": {
+            "numerator": 6,
+            "denominator": 6,
+            "value": 1.0,
+            "ci95": [
+              0.6096657120978346,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 6,
+            "denominator": 15,
+            "value": 0.4,
+            "ci95": [
+              0.1982449614134158,
+              0.6425316987937539
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.5714285714285715,
+            "ci95": [
+              0.2857142857142857,
+              0.8
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 21,
+            "denominator": 30,
+            "value": 0.7,
+            "ci95": [
+              0.5212421254128504,
+              0.8333525173175619
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 9,
+            "denominator": 15,
+            "value": 0.6,
+            "ci95": [
+              0.357468301206246,
+              0.8017550385865841
+            ],
+            "ci95_method": "Wilson",
+            "count": 9
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.20388330103584862
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 30,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.11351339317396876
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      }
+    },
     "schema_valid": {
       "numerator": 90,
       "denominator": 90,
@@ -330,6 +2051,12 @@
       "discordant": 25,
       "p_value": 0.004077315330505371
     },
+    "mcnemar_deployment_accuracy": {
+      "baseline_only": 14,
+      "final_only": 5,
+      "discordant": 19,
+      "p_value": 0.063568115234375
+    },
     "latency": {
       "n": 90,
       "mean_ms": 6302.233333333334,
@@ -358,19 +2085,20 @@
     },
     "baseline": {
       "n": 66,
+      "classified_n": 64,
       "confusion": {
         "tp": 16,
-        "fp": 5,
-        "tn": 42,
+        "fp": 4,
+        "tn": 41,
         "fn": 3
       },
       "precision": {
         "numerator": 16,
-        "denominator": 21,
-        "value": 0.7619047619047619,
+        "denominator": 20,
+        "value": 0.8,
         "ci95": [
-          0.5490882631704924,
-          0.8937198697736354
+          0.5839825677481064,
+          0.919342337420202
         ],
         "ci95_method": "Wilson"
       },
@@ -385,10 +2113,10 @@
         "ci95_method": "Wilson"
       },
       "f1": {
-        "value": 0.8,
+        "value": 0.8205128205128205,
         "ci95": [
-          0.6341463414634146,
-          0.9230769230769231
+          0.6511627906976745,
+          0.9387755102040816
         ],
         "ci95_method": "paired bootstrap, 2000 resamples"
       },
@@ -438,11 +2166,12 @@
     },
     "ai_raw": {
       "n": 66,
+      "classified_n": 57,
       "confusion": {
         "tp": 8,
         "fp": 1,
-        "tn": 46,
-        "fn": 11
+        "tn": 41,
+        "fn": 7
       },
       "precision": {
         "numerator": 8,
@@ -456,19 +2185,19 @@
       },
       "recall": {
         "numerator": 8,
-        "denominator": 19,
-        "value": 0.42105263157894735,
+        "denominator": 15,
+        "value": 0.5333333333333333,
         "ci95": [
-          0.23141891282454238,
-          0.6372409646574496
+          0.30116980025498397,
+          0.7519046463426261
         ],
         "ci95_method": "Wilson"
       },
       "f1": {
-        "value": 0.5714285714285714,
+        "value": 0.6666666666666667,
         "ci95": [
-          0.32,
-          0.7692307692307693
+          0.4,
+          0.8571428571428571
         ],
         "ci95_method": "paired bootstrap, 2000 resamples"
       },
@@ -518,11 +2247,12 @@
     },
     "rules_plus_ai": {
       "n": 66,
+      "classified_n": 60,
       "confusion": {
         "tp": 6,
         "fp": 1,
-        "tn": 46,
-        "fn": 13
+        "tn": 43,
+        "fn": 10
       },
       "precision": {
         "numerator": 6,
@@ -536,19 +2266,19 @@
       },
       "recall": {
         "numerator": 6,
-        "denominator": 19,
-        "value": 0.3157894736842105,
+        "denominator": 16,
+        "value": 0.375,
         "ci95": [
-          0.1536437908779228,
-          0.5398959232467253
+          0.18481232558863633,
+          0.6135895945449727
         ],
         "ci95_method": "Wilson"
       },
       "f1": {
-        "value": 0.46153846153846156,
+        "value": 0.5217391304347825,
         "ci95": [
-          0.19047619047619047,
-          0.6818181818181818
+          0.23529411764705882,
+          0.7407407407407407
         ],
         "ci95_method": "paired bootstrap, 2000 resamples"
       },
@@ -596,6 +2326,1724 @@
         "count": 4
       }
     },
+    "deployment": {
+      "n": 66,
+      "classified_n": 64,
+      "confusion": {
+        "tp": 9,
+        "fp": 2,
+        "tn": 43,
+        "fn": 10
+      },
+      "precision": {
+        "numerator": 9,
+        "denominator": 11,
+        "value": 0.8181818181818182,
+        "ci95": [
+          0.523019438039156,
+          0.9486323102539149
+        ],
+        "ci95_method": "Wilson"
+      },
+      "recall": {
+        "numerator": 9,
+        "denominator": 19,
+        "value": 0.47368421052631576,
+        "ci95": [
+          0.2732980516117956,
+          0.6829219075488682
+        ],
+        "ci95_method": "Wilson"
+      },
+      "f1": {
+        "value": 0.6,
+        "ci95": [
+          0.35714285714285715,
+          0.7826086956521738
+        ],
+        "ci95_method": "paired bootstrap, 2000 resamples"
+      },
+      "exact_accuracy": {
+        "numerator": 52,
+        "denominator": 66,
+        "value": 0.7878787878787878,
+        "ci95": [
+          0.6748692879502294,
+          0.8692201489207618
+        ],
+        "ci95_method": "Wilson"
+      },
+      "wrongly_deleted_evidence": {
+        "numerator": 10,
+        "denominator": 19,
+        "value": 0.5263157894736842,
+        "ci95": [
+          0.3170780924511316,
+          0.7267019483882042
+        ],
+        "ci95_method": "Wilson",
+        "count": 10
+      },
+      "wrongly_retained_noise": {
+        "numerator": 2,
+        "denominator": 45,
+        "value": 0.044444444444444446,
+        "ci95": [
+          0.012274126706719846,
+          0.14827510769435623
+        ],
+        "ci95_method": "Wilson",
+        "count": 2
+      },
+      "uncertain": {
+        "numerator": 0,
+        "denominator": 66,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.05500255701354129
+        ],
+        "ci95_method": "Wilson",
+        "count": 0
+      }
+    },
+    "by_check": {
+      "CRED_DEFAULT_ADMIN_WEB": {
+        "n": 7,
+        "baseline": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 4,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.6576197724933469
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 4,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 7,
+            "denominator": 7,
+            "value": 1.0,
+            "ci95": [
+              0.6456695649333126,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.6576197724933469
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.14285714285714285,
+            "ci95": [
+              0.02567962434474355,
+              0.5131278292743189
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          }
+        },
+        "rules_plus_ai": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 4,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.6576197724933469
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "deployment": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 4,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 2,
+            "denominator": 2,
+            "value": 1.0,
+            "ci95": [
+              0.34238022750665303,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 2,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.6576197724933469
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "CRED_DEFAULT_SERVICE_LOGIN": {
+        "n": 9,
+        "baseline": {
+          "n": 9,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 9,
+            "denominator": 9,
+            "value": 1.0,
+            "ci95": [
+              0.7008549515804559,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 9,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 4
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.5555555555555556,
+            "ci95": [
+              0.26665129349549305,
+              0.8112214789023355
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson",
+            "count": 4
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "rules_plus_ai": {
+          "n": 9,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 4
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.5555555555555556,
+            "ci95": [
+              0.26665129349549305,
+              0.8112214789023355
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson",
+            "count": 4
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "deployment": {
+          "n": 9,
+          "classified_n": 9,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 4
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 5,
+            "denominator": 9,
+            "value": 0.5555555555555556,
+            "ci95": [
+              0.26665129349549305,
+              0.8112214789023355
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 4,
+            "denominator": 4,
+            "value": 1.0,
+            "ci95": [
+              0.5101091635454027,
+              1.0
+            ],
+            "ci95_method": "Wilson",
+            "count": 4
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.2991450484195441
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "CRED_HARDCODED_SECRET": {
+        "n": 7,
+        "baseline": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.7934506856227626
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.7934506856227626
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "rules_plus_ai": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.7934506856227626
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "deployment": {
+          "n": 7,
+          "classified_n": 6,
+          "confusion": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 1,
+            "denominator": 1,
+            "value": 1.0,
+            "ci95": [
+              0.20654931437723745,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 1,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.7934506856227626
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 7,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.35433043506668743
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "EGRESS_FIXED_CLOUD_ENDPOINT": {
+        "n": 21,
+        "baseline": {
+          "n": 21,
+          "classified_n": 21,
+          "confusion": {
+            "tp": 3,
+            "fp": 3,
+            "tn": 13,
+            "fn": 2
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 6,
+            "value": 0.5,
+            "ci95": [
+              0.1876163064826506,
+              0.8123836935173494
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.5454545454545454,
+            "ci95": [
+              0.0,
+              0.8333333333333334
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 16,
+            "denominator": 21,
+            "value": 0.7619047619047619,
+            "ci95": [
+              0.5490882631704924,
+              0.8937198697736354
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "wrongly_retained_noise": {
+            "numerator": 3,
+            "denominator": 16,
+            "value": 0.1875,
+            "ci95": [
+              0.06591599071428142,
+              0.4300888096197414
+            ],
+            "ci95_method": "Wilson",
+            "count": 3
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 21,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.154639018924847
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 21,
+          "classified_n": 18,
+          "confusion": {
+            "tp": 5,
+            "fp": 1,
+            "tn": 12,
+            "fn": 0
+          },
+          "precision": {
+            "numerator": 5,
+            "denominator": 6,
+            "value": 0.8333333333333334,
+            "ci95": [
+              0.43649717781352987,
+              0.9699466302516935
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 5,
+            "denominator": 5,
+            "value": 1.0,
+            "ci95": [
+              0.5655175352168251,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.9090909090909091,
+            "ci95": [
+              0.6666666666666666,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 17,
+            "denominator": 21,
+            "value": 0.8095238095238095,
+            "ci95": [
+              0.5999943530979508,
+              0.9233243494723822
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.43448246478317476
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "wrongly_retained_noise": {
+            "numerator": 1,
+            "denominator": 16,
+            "value": 0.0625,
+            "ci95": [
+              0.01111934476464252,
+              0.28328737570298945
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "uncertain": {
+            "numerator": 3,
+            "denominator": 21,
+            "value": 0.14285714285714285,
+            "ci95": [
+              0.04981012499725268,
+              0.34636060280620945
+            ],
+            "ci95_method": "Wilson",
+            "count": 3
+          }
+        },
+        "rules_plus_ai": {
+          "n": 21,
+          "classified_n": 20,
+          "confusion": {
+            "tp": 3,
+            "fp": 1,
+            "tn": 14,
+            "fn": 2
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75,
+            "ci95": [
+              0.30064184258240184,
+              0.9544127391902995
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.6666666666666665,
+            "ci95": [
+              0.0,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 17,
+            "denominator": 21,
+            "value": 0.8095238095238095,
+            "ci95": [
+              0.5999943530979508,
+              0.9233243494723822
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "wrongly_retained_noise": {
+            "numerator": 1,
+            "denominator": 16,
+            "value": 0.0625,
+            "ci95": [
+              0.01111934476464252,
+              0.28328737570298945
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "uncertain": {
+            "numerator": 1,
+            "denominator": 21,
+            "value": 0.047619047619047616,
+            "ci95": [
+              0.008455987809826399,
+              0.22669360074122563
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          }
+        },
+        "deployment": {
+          "n": 21,
+          "classified_n": 21,
+          "confusion": {
+            "tp": 3,
+            "fp": 2,
+            "tn": 14,
+            "fn": 2
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6,
+            "ci95": [
+              0.2307242812760128,
+              0.882379225767352
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.6,
+            "ci95": [
+              0.0,
+              0.888888888888889
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 17,
+            "denominator": 21,
+            "value": 0.8095238095238095,
+            "ci95": [
+              0.5999943530979508,
+              0.9233243494723822
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 2,
+            "denominator": 5,
+            "value": 0.4,
+            "ci95": [
+              0.11762077423264783,
+              0.769275718723987
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "wrongly_retained_noise": {
+            "numerator": 2,
+            "denominator": 16,
+            "value": 0.125,
+            "ci95": [
+              0.03497748774324047,
+              0.36022827265758695
+            ],
+            "ci95_method": "Wilson",
+            "count": 2
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 21,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.154639018924847
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      },
+      "UNAUTH_MGMT_ENDPOINT": {
+        "n": 22,
+        "baseline": {
+          "n": 22,
+          "classified_n": 22,
+          "confusion": {
+            "tp": 6,
+            "fp": 1,
+            "tn": 14,
+            "fn": 1
+          },
+          "precision": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 6,
+            "denominator": 7,
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.4868721707256811,
+              0.9743203756552565
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.8571428571428571,
+            "ci95": [
+              0.5714285714285715,
+              1.0
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 20,
+            "denominator": 22,
+            "value": 0.9090909090909091,
+            "ci95": [
+              0.7218505315839417,
+              0.9747045710090046
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 1,
+            "denominator": 7,
+            "value": 0.14285714285714285,
+            "ci95": [
+              0.02567962434474355,
+              0.5131278292743189
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "wrongly_retained_noise": {
+            "numerator": 1,
+            "denominator": 15,
+            "value": 0.06666666666666667,
+            "ci95": [
+              0.011866895493268553,
+              0.2981652987378003
+            ],
+            "ci95_method": "Wilson",
+            "count": 1
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 22,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.14865487460862087
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        },
+        "ai_raw": {
+          "n": 22,
+          "classified_n": 18,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 3
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 3,
+            "value": 0.0,
+            "ci95": [
+              5.551115123125783e-17,
+              0.5614970317550454
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 15,
+            "denominator": 22,
+            "value": 0.6818181818181818,
+            "ci95": [
+              0.47318597741042745,
+              0.8363940681864375
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 3,
+            "denominator": 7,
+            "value": 0.42857142857142855,
+            "ci95": [
+              0.15821985525146975,
+              0.7495416354723428
+            ],
+            "ci95_method": "Wilson",
+            "count": 3
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.20388330103584862
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 4,
+            "denominator": 22,
+            "value": 0.18181818181818182,
+            "ci95": [
+              0.07306884583422052,
+              0.38516607437126543
+            ],
+            "ci95_method": "Wilson",
+            "count": 4
+          }
+        },
+        "rules_plus_ai": {
+          "n": 22,
+          "classified_n": 19,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 4
+          },
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 4,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.4898908364545973
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": null,
+            "ci95": [
+              null,
+              null
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 15,
+            "denominator": 22,
+            "value": 0.6818181818181818,
+            "ci95": [
+              0.47318597741042745,
+              0.8363940681864375
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 4,
+            "denominator": 7,
+            "value": 0.5714285714285714,
+            "ci95": [
+              0.2504583645276572,
+              0.8417801447485302
+            ],
+            "ci95_method": "Wilson",
+            "count": 4
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.20388330103584862
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 3,
+            "denominator": 22,
+            "value": 0.13636363636363635,
+            "ci95": [
+              0.04749003714055253,
+              0.33334987166571717
+            ],
+            "ci95_method": "Wilson",
+            "count": 3
+          }
+        },
+        "deployment": {
+          "n": 22,
+          "classified_n": 22,
+          "confusion": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 15,
+            "fn": 4
+          },
+          "precision": {
+            "numerator": 3,
+            "denominator": 3,
+            "value": 1.0,
+            "ci95": [
+              0.4385029682449546,
+              1.0
+            ],
+            "ci95_method": "Wilson"
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 7,
+            "value": 0.42857142857142855,
+            "ci95": [
+              0.15821985525146975,
+              0.7495416354723428
+            ],
+            "ci95_method": "Wilson"
+          },
+          "f1": {
+            "value": 0.6,
+            "ci95": [
+              0.25,
+              0.9090909090909091
+            ],
+            "ci95_method": "paired bootstrap, 2000 resamples"
+          },
+          "exact_accuracy": {
+            "numerator": 18,
+            "denominator": 22,
+            "value": 0.8181818181818182,
+            "ci95": [
+              0.6148339256287345,
+              0.9269311541657794
+            ],
+            "ci95_method": "Wilson"
+          },
+          "wrongly_deleted_evidence": {
+            "numerator": 4,
+            "denominator": 7,
+            "value": 0.5714285714285714,
+            "ci95": [
+              0.2504583645276572,
+              0.8417801447485302
+            ],
+            "ci95_method": "Wilson",
+            "count": 4
+          },
+          "wrongly_retained_noise": {
+            "numerator": 0,
+            "denominator": 15,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.20388330103584862
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          },
+          "uncertain": {
+            "numerator": 0,
+            "denominator": 22,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.14865487460862087
+            ],
+            "ci95_method": "Wilson",
+            "count": 0
+          }
+        }
+      }
+    },
     "schema_valid": {
       "numerator": 66,
       "denominator": 66,
@@ -631,6 +4079,12 @@
       "final_only": 2,
       "discordant": 12,
       "p_value": 0.03857421875
+    },
+    "mcnemar_deployment_accuracy": {
+      "baseline_only": 7,
+      "final_only": 2,
+      "discordant": 9,
+      "p_value": 0.1796875
     },
     "latency": {
       "n": 66,

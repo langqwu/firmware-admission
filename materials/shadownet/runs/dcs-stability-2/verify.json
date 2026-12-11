@@ -1,0 +1,297 @@
+{
+  "schema": "shadownet.routed-verify/1",
+  "topology": "routed_vlan",
+  "status": "PASS",
+  "execution_ok": true,
+  "evidence_eligible": true,
+  "checks": {
+    "router_dns": true,
+    "allow_update": true,
+    "deny_cloud": true,
+    "deny_management": true,
+    "allow_east_west": true,
+    "allow_update_counter": true,
+    "deny_cloud_counter": true,
+    "deny_management_counter": true,
+    "allow_east_west_counter": true,
+    "residual_zero": true
+  },
+  "counters": {
+    "allow-established": {
+      "packets": 21,
+      "bytes": 4040
+    },
+    "allow-update": {
+      "packets": 1,
+      "bytes": 60
+    },
+    "deny-cloud": {
+      "packets": 3,
+      "bytes": 180
+    },
+    "deny-management": {
+      "packets": 2,
+      "bytes": 120
+    },
+    "allow-east-west": {
+      "packets": 1,
+      "bytes": 60
+    },
+    "deny-default": {
+      "packets": 0,
+      "bytes": 0
+    }
+  },
+  "replay": {
+    "skipped": true,
+    "reason": "firmae 模式无 netns，回放测不到设备行为"
+  },
+  "teardown_results": [
+    {
+      "id": "capture",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b07808",
+        "tcpdump",
+        "-i",
+        "admvlb07808",
+        "-U",
+        "-s",
+        "0",
+        "-w",
+        "materials/shadownet/pcap/dcs-stability-2/capture.pcap",
+        "ip or arp"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "sink-nvr-rtsp",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b07808",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.99.99.10",
+        "554"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "sink-management-ssh",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b07808",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.10.10.10",
+        "22"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "sink-https-cloud",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b07808",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.20",
+        "--port",
+        "443",
+        "--log",
+        "materials/shadownet/pcap/dcs-stability-2/https-cloud.log",
+        "--cert",
+        "materials/shadownet/pcap/dcs-stability-2/certs/cert.pem",
+        "--key",
+        "materials/shadownet/pcap/dcs-stability-2/certs/key.pem"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "sink-https-update",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b07808",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.10",
+        "--port",
+        "443",
+        "--log",
+        "materials/shadownet/pcap/dcs-stability-2/https-update.log",
+        "--cert",
+        "materials/shadownet/pcap/dcs-stability-2/certs/cert.pem",
+        "--key",
+        "materials/shadownet/pcap/dcs-stability-2/certs/key.pem"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "dnsmasq",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b07808",
+        "dnsmasq",
+        "--no-daemon",
+        "--conf-file=/dev/null",
+        "--listen-address=192.168.0.2",
+        "--bind-interfaces",
+        "--no-resolv",
+        "--no-hosts",
+        "--address=/api.vendor.example/10.99.0.10",
+        "--address=/telemetry.thirdparty.example/10.99.0.20",
+        "--log-queries",
+        "--log-facility=-"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-tap-restore",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns exec admr-b07808 ip link set tap2_0 netns 1 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-nft",
+      "argv": [
+        "sh",
+        "-c",
+        "(if ip netns list | grep -qx admr-b07808; then ip netns exec admr-b07808 nft delete table inet admission_b078081a 2>/dev/null; fi) || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-netns-probe",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admp-b07808 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-netns-router",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admr-b07808 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-netns-services",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del adms-b07808 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-netns-management",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admm-b07808 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-netns-nvr",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admn-b07808 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    },
+    {
+      "id": "td-residual-check",
+      "argv": [
+        "sh",
+        "-c",
+        "rc=0; ip netns list | grep -q \"^admp-b07808\" && rc=1; ip netns list | grep -q \"^admr-b07808\" && rc=1; ip netns list | grep -q \"^adms-b07808\" && rc=1; ip netns list | grep -q \"^admm-b07808\" && rc=1; ip netns list | grep -q \"^admn-b07808\" && rc=1; ip link show \"admbb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admvlb07808\" >/dev/null 2>&1 && rc=1; ip link show \"admvb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admsb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admxb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admmb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admwb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admnb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admqb078081\" >/dev/null 2>&1 && rc=1; ip link show \"admzb078081\" >/dev/null 2>&1 && rc=1; ip netns exec admr-b07808 nft list table inet admission_b078081a >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+      ],
+      "returncode": 0,
+      "stdout": "residual=0\n",
+      "stderr": "",
+      "timed_out": false,
+      "dry_run": false
+    }
+  ]
+}

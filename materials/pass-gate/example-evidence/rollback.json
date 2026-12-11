@@ -1,0 +1,9 @@
+{
+  "schema": "firmware-admission.security-run/1",
+  "mode": "rollback",
+  "command": "template rollback",
+  "status": "failed",
+  "observed": "Template fixture only: no temporary rule was installed or removed.",
+  "removed_rules": 0,
+  "invariant_restored": false
+}

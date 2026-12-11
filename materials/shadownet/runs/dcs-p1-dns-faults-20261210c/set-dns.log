@@ -1,0 +1,31 @@
+TOKEN_LEN=32
+*   Trying 192.168.0.20:80...
+* Connected to 192.168.0.20 (192.168.0.20) port 80 (#0)
+* Server auth using Basic with user 'admin'
+> POST /cgi/admin/network.cgi HTTP/1.1
+> Host: 192.168.0.20
+> Authorization: Basic YWRtaW46
+> User-Agent: curl/7.81.0
+> Accept: */*
+> TOKEN: 1@9022EDA461B85EDFE9C1F7A9DF23E487
+> Content-Type: application/x-www-form-urlencoded; charset=utf-8
+> X-Requested-With: XMLHttpRequest
+> Origin: http://192.168.0.20
+> Referer: http://192.168.0.20/setup.asp?menu=setup&page=network
+> Content-Length: 252
+> 
+} [252 bytes data]
+* Mark bundle as not supporting multiuse
+< HTTP/1.1 200 OK
+< Content-Type: text/plain
+< Connection: close
+< Expires: Mon, 01 Jul 1980 00:00:00 GMT
+< Cache-Control: no-cache, no-store, must-revalidate
+< Pragma: no-cache
+< Content-Length: 4
+< 
+{ [4 bytes data]
+* Closing connection 0
+OK
+
+HTTP:200

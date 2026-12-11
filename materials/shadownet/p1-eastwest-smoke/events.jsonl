@@ -1,0 +1,5 @@
+{"event": "p1.eastwest.control", "id": "rtsp-options-allowed", "observed": {"cseq": "1", "ok": true, "status_line": "RTSP/1.0 200 OK"}, "raw_ref": "eastwest.log", "status": "pass", "ts": "2026-12-10T12:59:18.220+00:00"}
+{"event": "p1.eastwest.control", "id": "rtsp-get-denied", "observed": {"ok": true, "status_line": "RTSP/1.0 405 Method Not Allowed"}, "raw_ref": "eastwest.log", "status": "pass", "ts": "2026-12-10T12:59:18.284+00:00"}
+{"event": "p1.eastwest.control", "id": "onvif-device-service-allowed", "observed": {"ok": true, "soap_response": true, "status_line": "HTTP/1.1 200 OK"}, "raw_ref": "eastwest.log", "status": "pass", "ts": "2026-12-10T12:59:18.363+00:00"}
+{"event": "p1.eastwest.control", "id": "onvif-wrong-path-denied", "observed": {"ok": true, "status_line": "HTTP/1.1 404 Not Found"}, "raw_ref": "eastwest.log", "status": "pass", "ts": "2026-12-10T12:59:18.427+00:00"}
+{"event": "p1.eastwest.control", "id": "mqtt-connect-publish-ping-allowed", "observed": {"connack": "20020000", "ok": true, "pingresp": "d000", "topic": "shadownet/control"}, "raw_ref": "eastwest.log", "status": "pass", "ts": "2026-12-10T12:59:18.489+00:00"}

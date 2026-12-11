@@ -1,0 +1,7 @@
+Dec 10 21:25:52 dnsmasq[1964]: started, version 2.91 cachesize 150
+Dec 10 21:25:52 dnsmasq[1964]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset no-nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 10 21:25:52 dnsmasq[1964]: warning: no upstream servers configured
+Dec 10 21:25:52 dnsmasq-dhcp[1964]: DHCP, IP range 192.168.0.100 -- 192.168.0.150, lease time 12h
+Dec 10 21:25:52 dnsmasq[1964]: cleared cache
+Dec 10 21:25:58 dnsmasq[1964]: query[A] update.vendor.example from 192.168.0.1
+Dec 10 21:25:58 dnsmasq[1964]: config update.vendor.example is 10.99.0.10

@@ -86,6 +86,11 @@ ingress:
 egress:
   default: allow
   allow:
+    - id: internal-nvr
+      host: 10.99.99.10
+      port: 554
+      scheme: http
+      reason: internal-nvr
     - id: cloud
       host: api.vendor.example
       port: 443

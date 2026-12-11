@@ -1,0 +1,16 @@
+{"ts": "2026-12-10T20:24:37.896+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:37.919+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:37.940+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:37.960+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:38.982+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:39.004+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:40.028+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:40.051+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:41.077+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:41.818+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:42.843+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:42.870+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:43.894+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:43.911+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:44.937+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T20:24:44.963+08:00", "event": "ntp", "peer": "192.168.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}

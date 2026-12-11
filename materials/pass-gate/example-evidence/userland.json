@@ -1,0 +1,5 @@
+{
+  "schema": "firmware-admission.userland-evidence/1",
+  "userland_reached": false,
+  "observed": "Template fixture only: no boot or shell access was performed."
+}

@@ -1,0 +1,162 @@
+{
+  "consensus": {
+    "approval_ref": null,
+    "approval_status": "not_requested",
+    "approved_expansion_endpoints": [],
+    "asn_fallback": false,
+    "firmware_id": "DIR-825E",
+    "granularity": "fqdn",
+    "lease_expires_at": "2026-12-11T06:51:10.397863+00:00",
+    "pending_expansion_endpoints": [],
+    "rollback_ref": "nft delete table inet admission_p0_06_dir825e",
+    "rule_format": "acl",
+    "rules": [],
+    "schema": "firmware-admission.policy-consensus/1",
+    "source_run_ids": [
+      "dir825e-reset-360-1",
+      "dir825e-reset-360-2",
+      "dir825e-reset-360-3"
+    ],
+    "stable_endpoints": [],
+    "transient_endpoints": []
+  },
+  "fingerprint": "b4f00e3dce587da479bba18d884cd5eee50d8a498d71c1ab39c0057adceb6d83",
+  "firmware_id": "DIR-825E",
+  "generated_at": "2026-12-10T14:51:10.397863+08:00",
+  "lease_expires_at": "2026-12-11T06:51:10.397863+00:00",
+  "lease_hours": 24,
+  "network_application": {
+    "reason": "策略共识生成不等于真实交换机或物理网络下发",
+    "status": "not_applied"
+  },
+  "observations": [
+    {
+      "destination": "239.255.255.250",
+      "destination_scope": "multicast",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "239.255.255.250:1900/udp",
+      "exclusion_reasons": [
+        "no-successful-response",
+        "non-global-destination:multicast"
+      ],
+      "packets": 48,
+      "port": 1900,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=7",
+      "response_seen": false,
+      "run_id": "dir825e-reset-360-1"
+    },
+    {
+      "destination": "239.255.255.250",
+      "destination_scope": "multicast",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "239.255.255.250:1900/udp",
+      "exclusion_reasons": [
+        "no-successful-response",
+        "non-global-destination:multicast"
+      ],
+      "packets": 48,
+      "port": 1900,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=7",
+      "response_seen": false,
+      "run_id": "dir825e-reset-360-2"
+    },
+    {
+      "destination": "239.255.255.250",
+      "destination_scope": "multicast",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "239.255.255.250:1900/udp",
+      "exclusion_reasons": [
+        "no-successful-response",
+        "non-global-destination:multicast"
+      ],
+      "packets": 48,
+      "port": 1900,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=7",
+      "response_seen": false,
+      "run_id": "dir825e-reset-360-3"
+    }
+  ],
+  "policy": {
+    "approval_ref": null,
+    "approval_status": "not_requested",
+    "asn_fallback": false,
+    "firmware_id": "DIR-825E",
+    "granularity": "fqdn",
+    "lease_expires_at": "2026-12-11T06:51:10.397863+00:00",
+    "rollback_ref": "nft delete table inet admission_p0_06_dir825e",
+    "rule_count": 0,
+    "rule_format": "acl",
+    "rules": [],
+    "source_run_ids": [
+      "dir825e-reset-360-1",
+      "dir825e-reset-360-2",
+      "dir825e-reset-360-3"
+    ]
+  },
+  "runs": [
+    {
+      "device_source": "192.168.0.1",
+      "eligible_policy_endpoints": [],
+      "flows_sha256": "849e609ac8c3d5fd15a4da0aa37e5e14493bee8da0d043010532a76da3e009c7",
+      "observed_endpoints": [
+        "239.255.255.250:1900/udp"
+      ],
+      "plan_sha256": "5326bc6e56b75060462b13c62a331b7b2156539a0dda4604161d869dd33d058e",
+      "run_dir": "materials/shadownet/runs/dir825e-reset-360-1",
+      "run_id": "dir825e-reset-360-1",
+      "run_json_sha256": "59b02195e561ab4584d7fad7fc00446021d490231aeb3a03da81af308e83ecac",
+      "verification_sha256": "8f6dc5565cfce0d48fcc0830f251755ba479a714878e59f225a0ec0c4074b3ee"
+    },
+    {
+      "device_source": "192.168.0.1",
+      "eligible_policy_endpoints": [],
+      "flows_sha256": "4d46dade438bfa952d4ee56c9e11b0145ced8a85ed2dbc546f710bbcee7d7bb9",
+      "observed_endpoints": [
+        "239.255.255.250:1900/udp"
+      ],
+      "plan_sha256": "0b7ada0eeaec514ed23ba0969ccbd918bdc2995e0ec11f2125a9ae88bcb6943f",
+      "run_dir": "materials/shadownet/runs/dir825e-reset-360-2",
+      "run_id": "dir825e-reset-360-2",
+      "run_json_sha256": "e31fdf54212bc24284d54c551ee73b315b9adcb8b5195602ca0ae5914a35eda9",
+      "verification_sha256": "b41bb76967abb2b7a6e28e3ee4080720794f47e62266eb1f06b777754af490d7"
+    },
+    {
+      "device_source": "192.168.0.1",
+      "eligible_policy_endpoints": [],
+      "flows_sha256": "deb287af653991b6783808dcbeb3c5f8e307deb40c8c9f3ba3d7617d8667aa88",
+      "observed_endpoints": [
+        "239.255.255.250:1900/udp"
+      ],
+      "plan_sha256": "d7be210a4d39c042da0a6b51546a1319425270c9c35fd8ed23706fc999a766f7",
+      "run_dir": "materials/shadownet/runs/dir825e-reset-360-3",
+      "run_id": "dir825e-reset-360-3",
+      "run_json_sha256": "67c3d8ef7de38df000cb87f0c0551b8498724a2549694756b76aac54548bfe2a",
+      "verification_sha256": "fe63d797ce0d29e58e24f8ac6fe02c8899ad9b8b93526f9971f7eab89c085fe6"
+    }
+  ],
+  "schema": "firmware-admission.policy-consensus-bundle/1",
+  "scope_policy": {
+    "approval_required_for_expansion": true,
+    "observation_only": "私有地址、广播、多播、无成功响应和无域名地址只记录，不自动进入外部 permit",
+    "policy_eligible": "设备源、已观察到成功响应、FQDN 或全球单播目的地址；测试基础设施地址始终排除"
+  },
+  "source_run_ids": [
+    "dir825e-reset-360-1",
+    "dir825e-reset-360-2",
+    "dir825e-reset-360-3"
+  ],
+  "stability": {
+    "endpoint_jaccard": 1.0,
+    "maximum_changed_rule_count": 0,
+    "maximum_new_endpoint_ratio": 0.0,
+    "minimum_pairwise_jaccard": 1.0,
+    "stable": true,
+    "threshold_sha256": "959b5ed9278fbe9b82b14faadc1f3ea034e21a5acb84f4f735833a4b21077e02"
+  }
+}

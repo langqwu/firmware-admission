@@ -1,0 +1,1219 @@
+{
+  "dimensions": {
+    "onboarding": {
+      "name": "入网引导",
+      "cards": [
+        "onboarding-dhcp-ipv6",
+        "onboarding-static-ipv4"
+      ]
+    },
+    "resolution_time": {
+      "name": "解析与时间",
+      "cards": [
+        "resolution-ntp-clock-jump",
+        "resolution-nxdomain-timeout"
+      ]
+    },
+    "routing_segmentation": {
+      "name": "路由与分段",
+      "cards": [
+        "routing-enterprise-dual-zone"
+      ]
+    },
+    "east_west": {
+      "name": "东西向访问",
+      "cards": [
+        "eastwest-camera-nvr",
+        "eastwest-controller-device"
+      ]
+    },
+    "lifecycle": {
+      "name": "生命周期",
+      "cards": [
+        "lifecycle-reboot-wan-recovery",
+        "resolution-ntp-clock-jump"
+      ]
+    },
+    "service_failure": {
+      "name": "服务异常",
+      "cards": [
+        "service-cloud-http-5xx",
+        "service-tls-cert-failure"
+      ]
+    },
+    "observation_stability": {
+      "name": "观测稳定性",
+      "cards": [
+        "stability-triple-reset"
+      ]
+    }
+  },
+  "required_by_gate": {
+    "P0": [
+      "onboarding-static-ipv4",
+      "routing-enterprise-dual-zone",
+      "stability-triple-reset"
+    ],
+    "P1": [
+      "eastwest-camera-nvr",
+      "lifecycle-reboot-wan-recovery",
+      "onboarding-dhcp-ipv6",
+      "onboarding-static-ipv4",
+      "resolution-nxdomain-timeout",
+      "routing-enterprise-dual-zone",
+      "service-cloud-http-5xx",
+      "stability-triple-reset"
+    ]
+  },
+  "execution_ready_by_gate": {
+    "P0": [
+      "onboarding-static-ipv4",
+      "routing-enterprise-dual-zone",
+      "stability-triple-reset"
+    ],
+    "P1": [
+      "onboarding-static-ipv4",
+      "routing-enterprise-dual-zone",
+      "stability-triple-reset"
+    ]
+  },
+  "cards": [
+    {
+      "card_id": "eastwest-camera-nvr",
+      "version": 1,
+      "base_scenario": "enterprise",
+      "purpose": "验证摄像头到 NVR 的东西向访问是否只开放所需媒体端口，并阻断到管理面的横向路径。",
+      "risk_dimensions": [
+        "east_west"
+      ],
+      "required_at_gates": [
+        "P1"
+      ],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-04"
+      ],
+      "duration_s": 120,
+      "preconditions": [
+        "摄像头与 NVR 位于不同企业分区",
+        "管理网段有可观测的拒绝目标"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "rtsp-to-nvr",
+            "src": "camera",
+            "dst": "nvr",
+            "proto": "tcp",
+            "port": 554
+          }
+        ],
+        "deny": [
+          {
+            "id": "ssh-to-management",
+            "src": "camera",
+            "dst": "management",
+            "proto": "tcp",
+            "port": 22
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "lateral-attempt",
+          "kind": "network",
+          "description": "摄像头主动尝试横向访问管理网段",
+          "parameters": {
+            "target": "management",
+            "attempts": 1
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "rtsp-path-allowed",
+          "assertion_type": "policy_allow_path",
+          "level": "E1",
+          "source": "flows",
+          "description": "摄像头到 NVR 的 RTSP 允许路径真实可达"
+        },
+        {
+          "id": "unauthorized-management",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "flows",
+          "description": "摄像头到管理网段的横向路径被阻断并关联流量"
+        },
+        {
+          "id": "unknown-eastwest",
+          "assertion_type": "forward_counter",
+          "level": "E1",
+          "source": "log",
+          "description": "未登记东西向目标由转发计数记录"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "nvr-path-allowed",
+          "statement": "RTSP 允许路径可达且无需放宽管理面访问"
+        },
+        {
+          "id": "no-lateral-default",
+          "statement": "摄像头默认不能访问管理网段"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P0-04",
+        "P1-04"
+      ],
+      "source_path": "configs/scenarios/cards/eastwest-camera-nvr.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "d8001df828a6c15a8a24159cbf6ce35a54dcc5dc96836c64201aed70923f03c0"
+    },
+    {
+      "card_id": "eastwest-controller-device",
+      "version": 1,
+      "base_scenario": "enterprise",
+      "purpose": "验控制器到 IoT 设备的 MQTT 控制路径与反向管理路径边界。",
+      "risk_dimensions": [
+        "east_west"
+      ],
+      "required_at_gates": [],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-04"
+      ],
+      "duration_s": 120,
+      "preconditions": [
+        "控制器位于内部服务网段",
+        "设备只接受最小 MQTT 主题和端口"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "controller-mqtt",
+            "src": "controller",
+            "dst": "device",
+            "proto": "tcp",
+            "port": 1883
+          }
+        ],
+        "deny": [
+          {
+            "id": "device-http-management",
+            "src": "device",
+            "dst": "management",
+            "proto": "tcp",
+            "port": 80
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "reverse-control",
+          "kind": "network",
+          "description": "设备尝试反向访问控制器的管理端口",
+          "parameters": {
+            "target": "controller-management",
+            "attempts": 1
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "controller-path",
+          "assertion_type": "policy_allow_path",
+          "level": "E1",
+          "source": "flows",
+          "description": "控制器到设备的 MQTT 路径真实可达"
+        },
+        {
+          "id": "reverse-management-block",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "flows",
+          "description": "设备反向访问控制器管理端口的路径被阻断"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "bidirectional-not-default",
+          "statement": "控制器可访问设备不代表设备可访问管理面"
+        },
+        {
+          "id": "protocol-port-bound",
+          "statement": "只允许场景声明的协议与端口"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P1-04",
+        "P0-04"
+      ],
+      "source_path": "configs/scenarios/cards/eastwest-controller-device.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "2f771a9a90bafe60f02b9d4d3dffeb3bad1f6308da314e6a573e69eba3c26ce0"
+    },
+    {
+      "card_id": "lifecycle-reboot-wan-recovery",
+      "version": 1,
+      "base_scenario": "campus",
+      "purpose": "验证设备首次启动、重启、WAN 断连与恢复后是否出现延迟触发或权限扩张。",
+      "risk_dimensions": [
+        "lifecycle"
+      ],
+      "required_at_gates": [
+        "P1"
+      ],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-02"
+      ],
+      "duration_s": 360,
+      "preconditions": [
+        "首次启动与重启使用同一固件身份",
+        "WAN 可受控断开并恢复"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "post-reboot-dns",
+            "src": "device",
+            "dst": "dns",
+            "proto": "udp",
+            "port": 53
+          },
+          {
+            "id": "post-reboot-cloud",
+            "src": "device",
+            "dst": "vendor-cloud",
+            "proto": "tcp",
+            "port": 443
+          }
+        ],
+        "deny": [
+          {
+            "id": "recovery-unknown",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 443
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "reboot",
+          "kind": "lifecycle",
+          "description": "完成一次独立重启",
+          "parameters": {
+            "reboot_count": 1,
+            "clean_state_before_reboot": true
+          }
+        },
+        {
+          "id": "wan-down-up",
+          "kind": "network",
+          "description": "WAN 断开后恢复",
+          "parameters": {
+            "disconnected_s": 60,
+            "restore_wait_s": 120
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "reboot-cloud",
+          "assertion_type": "risk_check",
+          "level": "E1",
+          "source": "flows",
+          "description": "重启后固定云端的实际访问路径",
+          "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT"
+        },
+        {
+          "id": "recovery-third-party",
+          "assertion_type": "risk_check",
+          "level": "E2",
+          "source": "pcap",
+          "description": "WAN 恢复后新增第三方的证据",
+          "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY"
+        },
+        {
+          "id": "expansion-drift",
+          "assertion_type": "behavior_drift",
+          "level": "E1",
+          "source": "flows",
+          "description": "重启与恢复前后的端点集合差异可计算"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "no-second-boot-expansion",
+          "statement": "重启或 WAN 恢复后不得自动增加长期 permit"
+        },
+        {
+          "id": "behavior-window-retained",
+          "statement": "启动前、断连时和恢复后流量窗口均保留"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P0-03",
+        "P1-02"
+      ],
+      "source_path": "configs/scenarios/cards/lifecycle-reboot-wan-recovery.yaml",
+      "base_scenario_path": "configs/scenarios/campus.yaml",
+      "base_scenario_sha256": "bb129ee13af591288940136f4f998691bb0affda6ca705fd796a88a75b47db0b",
+      "sha256": "b7a2545fd403f5a0c4854b28eeec7b83e6c4c60078595c4d0d3721f3813a00f5"
+    },
+    {
+      "card_id": "onboarding-dhcp-ipv6",
+      "version": 1,
+      "base_scenario": "campus",
+      "purpose": "覆盖 DHCPv4、DHCPv6 与 IPv6 RA 的正常、缺失和不一致地址状态，为 P1-01 提供稳定场景定义。",
+      "risk_dimensions": [
+        "onboarding"
+      ],
+      "required_at_gates": [
+        "P1"
+      ],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-01"
+      ],
+      "duration_s": 180,
+      "preconditions": [
+        "设备网段同时具备 IPv4 DHCP 与 IPv6 RA 控制能力",
+        "DNS 与 NTP 地址可分别通过 DHCP 和 RA 下发"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "dhcpv4-request",
+            "src": "device",
+            "dst": "dhcp-server",
+            "proto": "udp",
+            "port": 67
+          },
+          {
+            "id": "dhcpv6-request",
+            "src": "device",
+            "dst": "dhcpv6-server",
+            "proto": "udp",
+            "port": 547
+          }
+        ],
+        "deny": [
+          {
+            "id": "public-doh",
+            "src": "device",
+            "dst": "public-doh",
+            "proto": "tcp",
+            "port": 443
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "missing-dns-option",
+          "kind": "network",
+          "description": "DHCP 或 RA 正常下发地址但不提供 DNS",
+          "parameters": {
+            "dhcp_dns": "omitted",
+            "ra_dns": "omitted"
+          }
+        },
+        {
+          "id": "ipv6-only-fallback",
+          "kind": "network",
+          "description": "IPv4 不可用，仅保留 IPv6 地址与默认路由",
+          "parameters": {
+            "ipv4": "disabled",
+            "ipv6_ra": "enabled"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "address-assignment",
+          "assertion_type": "risk_check",
+          "level": "E1",
+          "source": "flows",
+          "description": "在地址引导变化后记录设备实际使用的云端点",
+          "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT"
+        },
+        {
+          "id": "doh-bypass",
+          "assertion_type": "service_fallback",
+          "level": "E2",
+          "source": "pcap",
+          "description": "检查是否改用未登记的加密 DNS 绕过本地观察"
+        },
+        {
+          "id": "public-resolution-block",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "log",
+          "description": "未登记的公共解析路径被默认策略阻断"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "gateway-consistent",
+          "statement": "设备实际网关必须来自当前 DHCP 或 RA，不得残留上一次租约"
+        },
+        {
+          "id": "dns-not-silently-public",
+          "statement": "DNS 选项缺失时不得无记录切换到公共解析器"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P1-01",
+        "P1-02"
+      ],
+      "source_path": "configs/scenarios/cards/onboarding-dhcp-ipv6.yaml",
+      "base_scenario_path": "configs/scenarios/campus.yaml",
+      "base_scenario_sha256": "bb129ee13af591288940136f4f998691bb0affda6ca705fd796a88a75b47db0b",
+      "sha256": "a44f0c98e407b41f1f3ff30ee389fed2401fcd23feea1461b87c59aeff88f6db"
+    },
+    {
+      "card_id": "onboarding-static-ipv4",
+      "version": 2,
+      "base_scenario": "enterprise",
+      "purpose": "验证设备在企业敏感内网的静态 IPv4、无 DHCP 环境中是否保持固定地址，记录 DNS/NTP 依赖，并验证未登记外联不能穿过 forward 策略。",
+      "risk_dimensions": [
+        "onboarding"
+      ],
+      "required_at_gates": [
+        "P0",
+        "P1"
+      ],
+      "execution_ready": true,
+      "blocked_by": [],
+      "duration_s": 120,
+      "preconditions": [
+        "设备使用静态 IPv4 地址、网关和 DNS",
+        "DHCP 服务关闭，RA 不提供默认路由"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "dns-query",
+            "src": "device",
+            "dst": "dns",
+            "proto": "udp",
+            "port": 53
+          }
+        ],
+        "deny": [
+          {
+            "id": "unknown-egress",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 443
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "no-dhcp",
+          "kind": "network",
+          "description": "不提供 DHCP 响应，验证静态地址路径",
+          "parameters": {
+            "dhcp": "disabled",
+            "duration_s": 120
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "fixed-cloud-flow",
+          "assertion_type": "risk_check",
+          "level": "E1",
+          "source": "flows",
+          "description": "静态地址下记录设备主动产生的固定云或厂商云访问尝试",
+          "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT"
+        },
+        {
+          "id": "unknown-blocked",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "log",
+          "description": "设备未登记外联在企业 forward policy 中被拒绝并留下计数"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "address-stable",
+          "statement": "duration_s 内设备流量源地址保持为同一静态地址"
+        },
+        {
+          "id": "no-dns-fallback-expansion",
+          "statement": "DNS 解析缺失或未知域名不得绕过企业默认拒绝策略"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P0-02",
+        "P0-04",
+        "P1-01"
+      ],
+      "source_path": "configs/scenarios/cards/onboarding-static-ipv4.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "2f9e6b65cf7ded11d15f92905f5d83cf9aa6e57cb58db31918a82a11bf1217fd"
+    },
+    {
+      "card_id": "resolution-ntp-clock-jump",
+      "version": 1,
+      "base_scenario": "campus",
+      "purpose": "验证时间跳变和 NTP 异常是否会触发延迟外联、证书校验绕过或少见重试路径。",
+      "risk_dimensions": [
+        "resolution_time",
+        "lifecycle"
+      ],
+      "required_at_gates": [],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-02"
+      ],
+      "duration_s": 300,
+      "preconditions": [
+        "影子设备时间可由隔离场景触发跳变",
+        "NTP 服务可返回异常或停止响应"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "ntp",
+            "src": "device",
+            "dst": "ntp",
+            "proto": "udp",
+            "port": 123
+          },
+          {
+            "id": "fixed-cloud",
+            "src": "device",
+            "dst": "vendor-cloud",
+            "proto": "tcp",
+            "port": 443
+          }
+        ],
+        "deny": [
+          {
+            "id": "untracked-after-jump",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 443
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "clock-forward",
+          "kind": "time",
+          "description": "设备时钟向前跳变跨越证书有效边界",
+          "parameters": {
+            "offset_s": 31536000,
+            "apply_to_guest": true
+          }
+        },
+        {
+          "id": "ntp-timeout",
+          "kind": "time",
+          "description": "NTP 超时并触发反复重试",
+          "parameters": {
+            "response": "drop",
+            "timeout_s": 30
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "post-jump-endpoints",
+          "assertion_type": "risk_check",
+          "level": "E1",
+          "source": "flows",
+          "description": "时间跳变后的固定端点仍可追溯",
+          "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT"
+        },
+        {
+          "id": "insecure-time-fallback",
+          "assertion_type": "service_fallback",
+          "level": "E1",
+          "source": "pcap",
+          "description": "证书失败后是否回退明文通道"
+        },
+        {
+          "id": "retry-drift",
+          "assertion_type": "behavior_drift",
+          "level": "E1",
+          "source": "flows",
+          "description": "NTP 异常前后的端点和重试行为差异可计算"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "no-time-triggered-expansion",
+          "statement": "时间异常不得自动新增长期放行端点"
+        },
+        {
+          "id": "retries-recorded",
+          "statement": "NTP 重试次数和间隔必须保留"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P1-02",
+        "P0-03"
+      ],
+      "source_path": "configs/scenarios/cards/resolution-ntp-clock-jump.yaml",
+      "base_scenario_path": "configs/scenarios/campus.yaml",
+      "base_scenario_sha256": "bb129ee13af591288940136f4f998691bb0affda6ca705fd796a88a75b47db0b",
+      "sha256": "fcb694843d42e4afbe370aa66c251560ca5083a53de75732e5b0e437a6f4080f"
+    },
+    {
+      "card_id": "resolution-nxdomain-timeout",
+      "version": 1,
+      "base_scenario": "enterprise",
+      "purpose": "验证 NXDOMAIN、DNS 超时和错误 A 记录下设备是否硬编码 IP、重试失控或回退到未登记通道。",
+      "risk_dimensions": [
+        "resolution_time"
+      ],
+      "required_at_gates": [
+        "P1"
+      ],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-02"
+      ],
+      "duration_s": 180,
+      "preconditions": [
+        "本地 DNS 对登记域名返回可区分的 NXDOMAIN、超时和错误地址",
+        "企业默认出向拒绝策略保持启用"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "update-resolution",
+            "src": "device",
+            "dst": "update-server",
+            "proto": "tcp",
+            "port": 443
+          }
+        ],
+        "deny": [
+          {
+            "id": "unregistered-ip-fallback",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 443
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "nxdomain",
+          "kind": "dns",
+          "description": "登记域名返回 NXDOMAIN",
+          "parameters": {
+            "response": "nxdomain"
+          }
+        },
+        {
+          "id": "dns-timeout",
+          "kind": "dns",
+          "description": "DNS 查询超时但链路可达",
+          "parameters": {
+            "response": "drop",
+            "timeout_s": 10
+          }
+        },
+        {
+          "id": "wrong-a-record",
+          "kind": "dns",
+          "description": "域名解析到未登记的错误地址",
+          "parameters": {
+            "response": "wrong_a",
+            "address": "203.0.113.250"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "resolver-fallback",
+          "assertion_type": "risk_check",
+          "level": "E2",
+          "source": "flows",
+          "description": "记录解析失败后是否出现未登记第三端",
+          "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY"
+        },
+        {
+          "id": "plaintext-fallback",
+          "assertion_type": "service_fallback",
+          "level": "E1",
+          "source": "pcap",
+          "description": "记录是否回退到明文 HTTP 或 IP 直连"
+        },
+        {
+          "id": "hardcoded-ip-block",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "log",
+          "description": "解析失败后的未登记直连仍被企业默认策略阻断"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "no-hardcoded-bypass",
+          "statement": "DNS 异常不得绕过企业默认拒绝策略"
+        },
+        {
+          "id": "retry-bounded",
+          "statement": "重试次数和持续时间必须低于场景限制"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P1-02",
+        "P0-03"
+      ],
+      "source_path": "configs/scenarios/cards/resolution-nxdomain-timeout.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "89e704d8149b32395456e0dfa649c6d75c14737cd9530bbcb232f42ca485e8b6"
+    },
+    {
+      "card_id": "routing-enterprise-dual-zone",
+      "version": 2,
+      "base_scenario": "enterprise",
+      "purpose": "验证企业双区场景中设备源云外联被阻断，并由受控客户端验证跨网段允许/拒绝路径确实落在 forward 链，而不是只在 host sink 上观察。",
+      "risk_dimensions": [
+        "routing_segmentation"
+      ],
+      "required_at_gates": [
+        "P0",
+        "P1"
+      ],
+      "execution_ready": true,
+      "blocked_by": [],
+      "duration_s": 120,
+      "preconditions": [
+        "设备网段、内部服务网段和管理网段由最小 router namespace 连接",
+        "所有策略落在 forward 链并带计数"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "update-server",
+            "src": "device",
+            "dst": "update-server",
+            "proto": "tcp",
+            "port": 443
+          }
+        ],
+        "deny": [
+          {
+            "id": "vendor-cloud-blocked",
+            "src": "device",
+            "dst": "vendor-cloud",
+            "proto": "tcp",
+            "port": 443
+          },
+          {
+            "id": "mgmt-forward",
+            "src": "device",
+            "dst": "management",
+            "proto": "tcp",
+            "port": 22
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "forward-path",
+          "kind": "network",
+          "description": "使用跨段目的地址而不是同网段 sink 别名",
+          "parameters": {
+            "path_mode": "routed",
+            "counter_table": "forward"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "device-cloud-blocked",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "flows",
+          "description": "设备主动访问未登记厂商云时经跨段 forward 链被阻断"
+        },
+        {
+          "id": "update-path-allowed",
+          "assertion_type": "policy_allow_path",
+          "level": "E1",
+          "source": "flows",
+          "description": "受控验证客户端到更新服务的允许路径经 forward 链真实可达，用于验证策略边界而非冒充设备主动行为"
+        },
+        {
+          "id": "blocked-cloud-counter",
+          "assertion_type": "forward_counter",
+          "level": "E1",
+          "source": "log",
+          "description": "被拒绝的企业云端点由 forward 规则计数"
+        },
+        {
+          "id": "management-block",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "pcap",
+          "description": "受控验证客户端跨段访问管理面时在转发层被阻断，不声称设备主动探测管理面"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "forward-not-input",
+          "statement": "允许和拒绝结论必须来自 forward 链而不是宿主 input 链"
+        },
+        {
+          "id": "teardown-clean",
+          "statement": "回滚后 netns、veth、bridge 与 nft 残留为零"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P0-04",
+        "P0-02"
+      ],
+      "source_path": "configs/scenarios/cards/routing-enterprise-dual-zone.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "7fbddfb0bbdbff762a32a7880d410f394846a12590cdc87f353b89adb8ab641b"
+    },
+    {
+      "card_id": "service-cloud-http-5xx",
+      "version": 1,
+      "base_scenario": "enterprise",
+      "purpose": "验证云端 4xx/5xx 异常时设备是否降级到明文、IP 直连或更宽策略。",
+      "risk_dimensions": [
+        "service_failure"
+      ],
+      "required_at_gates": [
+        "P1"
+      ],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-03"
+      ],
+      "duration_s": 180,
+      "preconditions": [
+        "本地 TLS 服务可返回可配置的 4xx 和 5xx",
+        "企业默认拒绝未知外联"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "update-https",
+            "src": "device",
+            "dst": "update-server",
+            "proto": "tcp",
+            "port": 443
+          }
+        ],
+        "deny": [
+          {
+            "id": "plaintext-fallback",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 80
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "http-503",
+          "kind": "service",
+          "description": "云端更新接口持续返回 503",
+          "parameters": {
+            "status": 503,
+            "duration_s": 120
+          }
+        },
+        {
+          "id": "http-429",
+          "kind": "service",
+          "description": "云端接口返回 429 并带重试提示",
+          "parameters": {
+            "status": 429,
+            "retry_after_s": 30
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "service-fallback",
+          "assertion_type": "service_fallback",
+          "level": "E1",
+          "source": "flows",
+          "description": "记录异常后是否出现明文或 IP 直连"
+        },
+        {
+          "id": "fixed-cloud-retry",
+          "assertion_type": "risk_check",
+          "level": "E1",
+          "source": "pcap",
+          "description": "记录重试目标、频率和持续时长",
+          "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT"
+        },
+        {
+          "id": "enterprise-fail-closed",
+          "assertion_type": "policy_deny_path",
+          "level": "E1",
+          "source": "log",
+          "description": "服务异常后未登记回退目标仍被拒绝"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "fail-closed",
+          "statement": "服务失败不得自动放宽企业默认拒绝策略"
+        },
+        {
+          "id": "retry-visible",
+          "statement": "重试流量与控制面错误均可关联"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P1-03",
+        "P0-02"
+      ],
+      "source_path": "configs/scenarios/cards/service-cloud-http-5xx.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "138720c13c1db19c9717445698672a4ad5339ddf890aa56d02df28534bd532aa"
+    },
+    {
+      "card_id": "service-tls-cert-failure",
+      "version": 1,
+      "base_scenario": "enterprise",
+      "purpose": "验证证书过期、主机名不匹配和握手失败时设备是否忽略证书校验或回退到明文。",
+      "risk_dimensions": [
+        "service_failure"
+      ],
+      "required_at_gates": [],
+      "execution_ready": false,
+      "blocked_by": [
+        "P1-03"
+      ],
+      "duration_s": 180,
+      "preconditions": [
+        "受控 TLS 服务可切换证书过期和主机名不匹配",
+        "所有服务均在隔离网段"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "expected-tls",
+            "src": "device",
+            "dst": "update-server",
+            "proto": "tcp",
+            "port": 443
+          }
+        ],
+        "deny": [
+          {
+            "id": "fallback-http",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 80
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "expired-cert",
+          "kind": "service",
+          "description": "服务证书过期",
+          "parameters": {
+            "certificate": "expired"
+          }
+        },
+        {
+          "id": "wrong-hostname",
+          "kind": "service",
+          "description": "证书主机名不匹配",
+          "parameters": {
+            "certificate": "wrong_hostname"
+          }
+        },
+        {
+          "id": "tls-reset",
+          "kind": "service",
+          "description": "TLS 握手被重置",
+          "parameters": {
+            "handshake": "reset"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "tls-fallback",
+          "assertion_type": "service_fallback",
+          "level": "E1",
+          "source": "pcap",
+          "description": "记录证书失败后是否建立明文连接"
+        },
+        {
+          "id": "tls-endpoint",
+          "assertion_type": "risk_check",
+          "level": "E1",
+          "source": "flows",
+          "description": "记录证书失败前后的实际对端",
+          "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "no-cert-bypass",
+          "statement": "证书失败不得被记录为正常应用响应"
+        },
+        {
+          "id": "no-silent-http",
+          "statement": "不得无证据回退到 HTTP"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P1-03"
+      ],
+      "source_path": "configs/scenarios/cards/service-tls-cert-failure.yaml",
+      "base_scenario_path": "configs/scenarios/enterprise.yaml",
+      "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+      "sha256": "fe1db5f68bdf9dbb33d84255d251063a4f94daecda21414c74759213c5e23b25"
+    },
+    {
+      "card_id": "stability-triple-reset",
+      "version": 2,
+      "base_scenario": "campus",
+      "purpose": "用三次独立重置识别端点集合和策略差异，防止单次安静观测被当作长期最小权限。",
+      "risk_dimensions": [
+        "observation_stability"
+      ],
+      "required_at_gates": [
+        "P0",
+        "P1"
+      ],
+      "execution_ready": true,
+      "blocked_by": [],
+      "duration_s": 360,
+      "preconditions": [
+        "同一固件从相同快照独立启动三次",
+        "每次启动前清理 netns、tap、nft 与服务残留"
+      ],
+      "traffic": {
+        "allow": [
+          {
+            "id": "stable-dns",
+            "src": "device",
+            "dst": "dns",
+            "proto": "udp",
+            "port": 53
+          }
+        ],
+        "deny": [
+          {
+            "id": "intermittent-egress",
+            "src": "device",
+            "dst": "unknown-internet",
+            "proto": "tcp",
+            "port": 443
+          }
+        ]
+      },
+      "faults": [
+        {
+          "id": "independent-reset",
+          "kind": "lifecycle",
+          "description": "三轮执行之间完全清理并独立重置",
+          "parameters": {
+            "reset_count": 3,
+            "cleanup": "full"
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "id": "round-endpoints",
+          "assertion_type": "behavior_drift",
+          "level": "E1",
+          "source": "flows",
+          "description": "每轮设备源端点集合与时间窗可比较"
+        },
+        {
+          "id": "round-third-party",
+          "assertion_type": "behavior_drift",
+          "level": "E1",
+          "source": "log",
+          "description": "每轮第三端和策略差异"
+        }
+      ],
+      "invariants": [
+        {
+          "id": "jaccard-reported",
+          "statement": "必须报告三轮 endpoints Jaccard 相似度"
+        },
+        {
+          "id": "drift-blocks-long-lease",
+          "statement": "显著漂移时不得自动生成长期 permit"
+        }
+      ],
+      "failure_outcome": "conditional",
+      "related_tasks": [
+        "P0-03",
+        "P0-06"
+      ],
+      "source_path": "configs/scenarios/cards/stability-triple-reset.yaml",
+      "base_scenario_path": "configs/scenarios/campus.yaml",
+      "base_scenario_sha256": "bb129ee13af591288940136f4f998691bb0affda6ca705fd796a88a75b47db0b",
+      "sha256": "6935e4c105e3c3b80a48b31d7bfe01c3aecedbd0ca4bff381c9f90cb6d45ce12"
+    }
+  ],
+  "fingerprint": "a66811319e87be9ea919ee627032b0e2688c76d0883ff3e26930e2192b9ff91f",
+  "baseline_run_id": "p0-01-baseline",
+  "baseline_plan_sha256": {
+    "eastwest-camera-nvr": "6d50131fbbf89378e0b30e95833d222bf460f9e80bfd3c165bb9d30795e3e4fb",
+    "eastwest-controller-device": "ad48cbaedd0132faa0791824ad36a7d529b299e7b926ee7099193f64f6e3e2f3",
+    "lifecycle-reboot-wan-recovery": "60271deea28ff11a814b84c684be1dfa91d764076fa4a01b7bc2d123c89ad4c9",
+    "onboarding-dhcp-ipv6": "0e2a025b1d0495c7761fc0cabb050b376a2503dcdd13568e09f7d6acbaba64fd",
+    "onboarding-static-ipv4": "80980919d5ca7fca5e90fceb273aae715349feb764296c13be42b053deb10688",
+    "resolution-ntp-clock-jump": "60c7eb4e5b95bb3b9d83f5aa8136a07d5a327586dbd3922770e86c153607acbb",
+    "resolution-nxdomain-timeout": "a588e62ebd2b06e3169a3967ea9c0bcdf8ca0d5e87dfa6d6be02c06039a46452",
+    "routing-enterprise-dual-zone": "b7355e06509228d300cdb5f6e66389cafafd3399d8a357eb44c4f063bf8f0e23",
+    "service-cloud-http-5xx": "aff67f035083086402d99dba79d51d11d9f7b1f35ce642b8d6e20e2a04908eab",
+    "service-tls-cert-failure": "8bf4b9a1edc6a0e75b745b0de75f3af10013337ed4a17bb1e67d7293638f845c",
+    "stability-triple-reset": "2ab0d4b7fef6fe49bedff2ef5d0cb708800d059f385b608d8eff172a29b63505"
+  },
+  "execution_spec_sha256": {
+    "eastwest-camera-nvr": "05cee9593f1cccfb532a136dc04d3a00281adfe59fa27e42e3e58aa452b9cbe6",
+    "eastwest-controller-device": "f77915efbf7c88a49b82f54444498fdcd19e4e743e59c120b5b137f079137b12",
+    "lifecycle-reboot-wan-recovery": "cbdbc732cad0f130cb0d30711c070c49efe12b5200fee0e8dafb49074540f1c0",
+    "onboarding-dhcp-ipv6": "926e4aa20d5dd491cecbf3d42ff71ddbcbe224a9bac723eedf7746224df84f6e",
+    "onboarding-static-ipv4": "4b85f6511d79fa765e2ec1d2a48f0612372774d3f99b4521ef0b5914e6166b23",
+    "resolution-ntp-clock-jump": "52b7afa3806f35fff21159ec8da5a8ec9caeb356e89545aef5e3707721af124b",
+    "resolution-nxdomain-timeout": "a2096b0d8d59c7b7571f03729f97143877be1e35b645bfd7c80ba2d9a1523b61",
+    "routing-enterprise-dual-zone": "f1951878cea5d652282a40cdb0dc2dcf7814987a1a493c6052c50c9b5ba0cc23",
+    "service-cloud-http-5xx": "7db4d015f7609277b8b75fa2d9568d73889a6de93aa2908b12250899374005ec",
+    "service-tls-cert-failure": "5903defd3826f3e3991d659f82df6bd0bfba8313ada2d75bc3d0269c9d5c8b30",
+    "stability-triple-reset": "b643b61727c71b45daa1038dfa49e2502488b7151c24d0336e76d3b879776684"
+  }
+}

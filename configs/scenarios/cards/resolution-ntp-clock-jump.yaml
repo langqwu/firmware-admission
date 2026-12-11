@@ -1,0 +1,72 @@
+card_id: resolution-ntp-clock-jump
+version: 1
+base_scenario: campus
+purpose: 验证时间跳变和 NTP 异常是否会触发延迟外联、证书校验绕过或少见重试路径。
+risk_dimensions:
+  - resolution_time
+  - lifecycle
+required_at_gates: []
+execution_ready: false
+blocked_by:
+  - P1-02
+duration_s: 300
+preconditions:
+  - 影子设备时间可由隔离场景触发跳变
+  - NTP 服务可返回异常或停止响应
+traffic:
+  allow:
+    - id: ntp
+      src: device
+      dst: ntp
+      proto: udp
+      port: 123
+    - id: fixed-cloud
+      src: device
+      dst: vendor-cloud
+      proto: tcp
+      port: 443
+  deny:
+    - id: untracked-after-jump
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 443
+faults:
+  - id: clock-forward
+    kind: time
+    description: 设备时钟向前跳变跨越证书有效边界
+    parameters:
+      offset_s: 31536000
+      apply_to_guest: true
+  - id: ntp-timeout
+    kind: time
+    description: NTP 超时并触发反复重试
+    parameters:
+      response: drop
+      timeout_s: 30
+assertions:
+  - id: post-jump-endpoints
+    assertion_type: risk_check
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    level: E1
+    source: flows
+    description: 时间跳变后的固定端点仍可追溯
+  - id: insecure-time-fallback
+    assertion_type: service_fallback
+    level: E1
+    source: pcap
+    description: 证书失败后是否回退明文通道
+  - id: retry-drift
+    assertion_type: behavior_drift
+    level: E1
+    source: flows
+    description: NTP 异常前后的端点和重试行为差异可计算
+invariants:
+  - id: no-time-triggered-expansion
+    statement: 时间异常不得自动新增长期放行端点
+  - id: retries-recorded
+    statement: NTP 重试次数和间隔必须保留
+failure_outcome: conditional
+related_tasks:
+  - P1-02
+  - P0-03

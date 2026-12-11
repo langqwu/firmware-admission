@@ -1,0 +1,220 @@
+{
+  "generated_at": "2026-12-09T15:35:21+08:00",
+  "seed": 20261209,
+  "target_total_pairs": 15,
+  "max_pairs_per_check": 5,
+  "inputs": {
+    "eval_set": "materials/ai/eval_set.jsonl",
+    "source_manifest": "materials/ai/eval_skipped.json",
+    "eval_set_sha256": "63047955e359d4d60e15da61c9feb5569d27a02bf9a38ce297660d09dc793fe8",
+    "source_manifest_sha256": "2e3e7d8dadd7ce3ec31d0471a17f8e446ec5de2746a83f1fe2f3362d5855292c"
+  },
+  "exclusions": {
+    "evidence_ids": 90,
+    "raw_refs": 71,
+    "snippets": 66
+  },
+  "source_candidate_counts": {
+    "CRED_DEFAULT_ADMIN_WEB": 5,
+    "CRED_DEFAULT_SERVICE_LOGIN": 39,
+    "CRED_HARDCODED_SECRET": 8,
+    "EGRESS_FIXED_CLOUD_ENDPOINT": 22,
+    "UNAUTH_MGMT_ENDPOINT": 108
+  },
+  "selected_pair_counts": {
+    "CRED_DEFAULT_SERVICE_LOGIN": 5,
+    "EGRESS_FIXED_CLOUD_ENDPOINT": 5,
+    "UNAUTH_MGMT_ENDPOINT": 5
+  },
+  "shortages": [
+    {
+      "check_code": "CRED_DEFAULT_ADMIN_WEB",
+      "selected_pairs": 0,
+      "balanced_target_pairs": 3,
+      "reason": "旧集 evidence_id/raw_ref 已覆盖全部来源 candidate"
+    },
+    {
+      "check_code": "CRED_HARDCODED_SECRET",
+      "selected_pairs": 0,
+      "balanced_target_pairs": 3,
+      "reason": "旧集 evidence_id/raw_ref 已覆盖全部来源 candidate"
+    }
+  ],
+  "rootfs_provenance": {
+    "A1": {
+      "declared_rootfs": "/home/rmua/t12/a1/_extracted/_US_O4V3.0_si_V1.0.0.19(6074)_EN_TDE01_HighPower.bin.extracted/squashfs-root",
+      "local_rootfs": "C:\\Users\\user\\AppData\\Local\\Temp\\codex-s3r-c1-20261209\\roots\\A1",
+      "archive": "data/firmware/US_O4V3.0_si_V1.0.0.19(6074)_EN_TDE01_HighPower.zip",
+      "archive_sha256": "ef9391592bc71051f4a8175d127932d9d6c6345a04770ad2552b38e4eaf191bc"
+    },
+    "A3": {
+      "declared_rootfs": "/home/rmua/t12/ac15/_extracted/_US_AC15V1.0BR_V15.03.05.18_multi_TD01.bin.extracted/squashfs-root",
+      "local_rootfs": "C:\\Users\\user\\AppData\\Local\\Temp\\codex-s3r-c1-20261209\\roots\\A3",
+      "archive": "data/firmware/US_AC15V1.0BR_V15.03.05.18_multi_TD01.zip",
+      "archive_sha256": "15a7c2addb27c8d8525a4bddeb86b3d34fd8e310faf07f178fbbe9207c99cc85"
+    },
+    "A3-19": {
+      "declared_rootfs": "/home/rmua/t12/a3_19/_US_AC15V1.0BR_V15.03.05.19_multi_TD01.extracted/_US_AC15V1.0BR_V15.03.05.19_multi_TD01.bin.extracted/squashfs-root",
+      "local_rootfs": "C:\\Users\\user\\AppData\\Local\\Temp\\codex-s3r-c1-20261209\\roots\\A3-19",
+      "archive": "data/firmware/US_AC15V1.0BR_V15.03.05.19_multi_TD01.zip",
+      "archive_sha256": "dc271c52f6b5d42913539503d0c791c7904ce5821d4d5d8b88577547aad4558c"
+    },
+    "C4": {
+      "declared_rootfs": "/home/rmua/t12/regen_evidence/C4/_Tapo_C310v1_en_1.3.11_Build_231117_Rel.38282n_up_boot-signed_1701154467813.extracted/_Tapo_C310v1_en_1.3.11_Build_231117_Rel.38282n_up_boot-signed_1701154467813.bin.extracted/squashfs-root",
+      "local_rootfs": "C:\\Users\\user\\AppData\\Local\\Temp\\codex-s3r-c1-20261209\\roots\\C4-root",
+      "archive": "data/firmware/Tapo_C310v1_en_1.3.11_Build_231117_Rel.38282n_up_boot-signed_1701154467813.bin",
+      "archive_sha256": "62125493448bd03771a02da7db0137d9d63da291bcdbd49d8a4726f8a0accdaf"
+    },
+    "OPENWRT": {
+      "declared_rootfs": "/mnt/e/dsh_talking/firmware-admission/data/firmware/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.extracted/_openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin.extracted/squashfs-root",
+      "local_rootfs": "C:\\Users\\user\\AppData\\Local\\Temp\\codex-s3r-c1-20261209\\roots\\OPENWRT",
+      "archive": "data/firmware/openwrt-23.05.5-ramips-mt7621-xiaomi_mi-router-4a-gigabit-squashfs-sysupgrade.bin",
+      "archive_sha256": "c7c0146c21e5bee27e13db604cf025e7de9fae96fae9ff2fa49c3e435bfe28ae"
+    }
+  },
+  "pairs": [
+    {
+      "pair_id": "C1-02-03",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0007",
+      "candidate_raw_ref": "webroot_ro/default.cfg:315",
+      "control_raw_ref": "webroot_ro/default.cfg:316"
+    },
+    {
+      "pair_id": "C1-02-05",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0009",
+      "candidate_raw_ref": "webroot_ro/default.cfg:328",
+      "control_raw_ref": "webroot_ro/default.cfg:329"
+    },
+    {
+      "pair_id": "C1-05-03",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "firmware_id": "OPENWRT",
+      "source_evidence_id": "E-OPENWRT-0005",
+      "candidate_raw_ref": "etc/opkg/customfeeds.conf:3",
+      "control_raw_ref": "etc/opkg/customfeeds.conf:2"
+    },
+    {
+      "pair_id": "C1-01-04",
+      "check_code": "UNAUTH_MGMT_ENDPOINT",
+      "firmware_id": "A1",
+      "source_evidence_id": "E-A1-0011",
+      "candidate_raw_ref": "bin/httpd@0x75c10",
+      "control_raw_ref": "bin/httpd@0x75c20"
+    },
+    {
+      "pair_id": "C1-05-01",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "firmware_id": "OPENWRT",
+      "source_evidence_id": "E-OPENWRT-0002",
+      "candidate_raw_ref": "etc/config/firewall:31",
+      "control_raw_ref": "etc/config/firewall:32"
+    },
+    {
+      "pair_id": "C1-02-01",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0003",
+      "candidate_raw_ref": "etc_ro/passwd:2",
+      "control_raw_ref": "etc_ro/passwd:3"
+    },
+    {
+      "pair_id": "C1-01-03",
+      "check_code": "UNAUTH_MGMT_ENDPOINT",
+      "firmware_id": "OPENWRT",
+      "source_evidence_id": "E-OPENWRT-0008",
+      "candidate_raw_ref": "etc/config/uhttpd:58",
+      "control_raw_ref": "etc/config/uhttpd:57"
+    },
+    {
+      "pair_id": "C1-01-02",
+      "check_code": "UNAUTH_MGMT_ENDPOINT",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0016",
+      "candidate_raw_ref": "bin/httpd@0xd4250",
+      "control_raw_ref": "bin/httpd@0xd4268"
+    },
+    {
+      "pair_id": "C1-01-01",
+      "check_code": "UNAUTH_MGMT_ENDPOINT",
+      "firmware_id": "A1",
+      "source_evidence_id": "E-A1-0010",
+      "candidate_raw_ref": "bin/httpd@0x75bf4",
+      "control_raw_ref": "bin/httpd@0x75c04"
+    },
+    {
+      "pair_id": "C1-05-02",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "firmware_id": "OPENWRT",
+      "source_evidence_id": "E-OPENWRT-0004",
+      "candidate_raw_ref": "etc/device_info:2",
+      "control_raw_ref": "etc/device_info:3"
+    },
+    {
+      "pair_id": "C1-02-04",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0008",
+      "candidate_raw_ref": "webroot_ro/default.cfg:323",
+      "control_raw_ref": "webroot_ro/default.cfg:324"
+    },
+    {
+      "pair_id": "C1-02-02",
+      "check_code": "CRED_DEFAULT_SERVICE_LOGIN",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0005",
+      "candidate_raw_ref": "etc_ro/passwd:4",
+      "control_raw_ref": "etc_ro/passwd:5"
+    },
+    {
+      "pair_id": "C1-05-04",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "firmware_id": "OPENWRT",
+      "source_evidence_id": "E-OPENWRT-0006",
+      "candidate_raw_ref": "etc/opkg/distfeeds.conf:1",
+      "control_raw_ref": "etc/opkg/distfeeds.conf:2"
+    },
+    {
+      "pair_id": "C1-05-05",
+      "check_code": "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "firmware_id": "OPENWRT",
+      "source_evidence_id": "E-OPENWRT-0007",
+      "candidate_raw_ref": "etc/protocols:3",
+      "control_raw_ref": "etc/protocols:4"
+    },
+    {
+      "pair_id": "C1-01-05",
+      "check_code": "UNAUTH_MGMT_ENDPOINT",
+      "firmware_id": "A3",
+      "source_evidence_id": "E-A3-0018",
+      "candidate_raw_ref": "bin/httpd@0xd4b6c",
+      "control_raw_ref": "bin/httpd@0xd4b7c"
+    }
+  ],
+  "validation": {
+    "n": 30,
+    "roles": {
+      "candidate": 15,
+      "control": 15
+    },
+    "by_check": {
+      "CRED_DEFAULT_SERVICE_LOGIN": 10,
+      "EGRESS_FIXED_CLOUD_ENDPOINT": 10,
+      "UNAUTH_MGMT_ENDPOINT": 10
+    },
+    "internal_snippet_unique": true,
+    "old_snippet_overlap": 0,
+    "forbidden_fields": []
+  },
+  "manifest": {
+    "path": "materials/ai/s3r/eval_manifest.sha256",
+    "covered_files": 25,
+    "verification": {
+      "ok": true,
+      "files": 25
+    }
+  }
+}

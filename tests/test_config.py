@@ -85,6 +85,15 @@ def test_shipped_configs_validate() -> None:
     assert len(codes) == 9
     assert {check["category"] for check in baseline["checks"]} == {"CRED", "UNAUTH", "EGRESS"}
     assert baseline["meta"]["provisional"] is True
+    non_blocking = {
+        check["code"]
+        for check in baseline["checks"]
+        if check["pass_blocking"] is False
+    }
+    assert non_blocking == {
+        "EGRESS_FIXED_CLOUD_ENDPOINT",
+        "EGRESS_UNREGISTERED_THIRD_PARTY",
+    }
 
 
 def test_load_yaml_rejects_missing_file() -> None:
@@ -114,6 +123,7 @@ def test_load_yaml_rejects_non_mapping_root(tmp_path: Path) -> None:
         (lambda d: d["checks"][0].update(severity="Severe"), "weight_mapping"),
         (lambda d: d["checks"][1].update(code="CRED_DEFAULT_ADMIN_WEB"), "重复"),
         (lambda d: d["checks"][0].pop("source"), "缺少字段"),
+        (lambda d: d["checks"][0].update(pass_blocking="yes"), "pass_blocking"),
         (lambda d: d.update(checks=[]), "非空 list"),
         (lambda d: d["verdict_thresholds"].update(pass_max=0.7), "pass_max"),
         (lambda d: d["verdict_thresholds"].update(conditional_max=0.2), "pass_max"),

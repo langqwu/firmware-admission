@@ -15,7 +15,7 @@
       { layer: '应用', svc: 'ECS + FastAPI', desc: '任务状态机：排队、重试、审批、留痕', state: '通过后迁移' },
       { layer: '数据', svc: 'RDS for MySQL 8.0 · DCS Redis · OBS', desc: '固件与证据、队列与状态、抓包与报告', state: '通过后迁移' },
       { layer: '算力', svc: '隔离 Worker（QEMU / netns / nftables）', desc: '影子设备、影子网络、抓包与策略回放', state: '已实现' },
-      { layer: '模型', svc: 'ModelArts Studio（MaaS）', desc: '证据语义复核与报告解释', state: '通过后接入' },
+      { layer: '模型', svc: 'ModelArts Studio（MaaS）', desc: 'E3 语义复核已完成真实调用；云上编排待落地', state: '已做真实调用' },
       { layer: '研发', svc: 'CodeArts 码道 + Repo', desc: '需求、编码、构建、门禁、提交留痕', state: '已使用' },
     ].map((row) => (
       <Box key={row.layer} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 10, paddingBottom: 10, borderBottom: '1px solid #E4DED3' }}>

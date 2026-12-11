@@ -1,0 +1,31 @@
+evidence_id,label,notes,annotator,labeled_at
+S3R-0001,reject,注释来源说明；未包含任何固定服务端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0002,uncertain,存在 Web 路径 /ate.htm；片段不足以确认其是否为管理路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0003,support,FTP 配置显式给出默认口令 admin,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0004,support,Samba guest 配置显式给出默认口令 guest,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0005,support,固件包源显式固定到 downloads.openwrt.org,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0006,reject,被注释的占位示例 URL；不是启用中的固件端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0007,reject,仅为 firewall 配置节标题；没有外联端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0008,reject,FTP 远端访问字段为空；没有口令或登录指标,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0009,support,存在明确的 /goform 管理路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0010,reject,开发者工单链接属于帮助引用；不是运行期固定端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0011,support,admin 账号含非空口令哈希及 /bin/sh 登录 shell,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0012,support,显式声明 /cgi-bin/luci 的 CGI 管理前缀,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0013,reject,仅为 L2TP 功能开关；没有登录凭据指标,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0014,support,support 账号含非空口令哈希及 /bin/sh 登录 shell,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0015,reject,仅为 base64 编码的 admin 字符串；没有管理路由指标,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0016,support,存在明确的 /cgi-bin 日志下载路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0017,support,存在明确的 /cgi-bin 日志下载路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0018,support,存在明确的 /goform 管理路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0019,reject,厂商首页 URL；不属于云服务或厂商运行端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0020,support,存在明确的 /goform 管理路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0021,uncertain,A/B 分歧；usb.samba.user=admin 指向 Samba 登录配置但片段仅有用户名；缺少口令、哈希或登录状态,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0022,support,Samba 配置显式给出默认口令 admin,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0023,support,user 账号含非空口令哈希及 /bin/sh 登录 shell,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0024,reject,仅为注释符；没有固定服务端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0025,reject,仅为泛化注释并提到 CGI 前缀；没有具体管理路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0026,reject,仅为设备产品名元数据；没有外联端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0027,support,固件包源显式固定到 downloads.openwrt.org,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0028,reject,协议分配说明链接属于帮助引用；不是运行期固定端点,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0029,support,存在明确的 /goform 管理路由,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00
+S3R-0030,support,nobody 账号含非空口令哈希及 /bin/sh 登录 shell,AI-A+AI-B+human-review,2026-12-09T15:52:08+08:00

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "E-RT-A2-E1-001",
+    "firmware_id": "A2",
+    "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+    "level": "E1",
+    "confidence": 0.9,
+    "raw_ref": "materials/shadownet/runs/dcs-routing-enterprise-card-c5/flows.jsonl#flow=3",
+    "detail": "host=signal.auto.mydlink.com https://signal.auto.mydlink.com:443 class=unknown signals=dns,tcp via=dns-correlation rule=unregistered-third-party flows=28"
+  },
+  {
+    "id": "E-RT-A2-E2-002",
+    "firmware_id": "A2",
+    "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
+    "level": "E2",
+    "confidence": 0.7,
+    "raw_ref": "materials/shadownet/runs/dcs-routing-enterprise-card-c5/flows.jsonl#flow=7",
+    "detail": "host=ntp1.dlink.com udp://ntp1.dlink.com:123 class=unknown signals=dns,udp via=dns-correlation rule=unregistered-third-party-udp flows=36"
+  }
+]

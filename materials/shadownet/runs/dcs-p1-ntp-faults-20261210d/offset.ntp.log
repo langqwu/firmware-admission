@@ -1,0 +1,16 @@
+{"ts": "2026-12-10T22:21:20.342+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:20.384+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:20.419+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:20.457+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:21.501+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:21.536+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:22.624+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:22.662+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:23.737+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:23.773+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:24.810+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:24.844+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:25.877+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:25.914+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:26.949+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}
+{"ts": "2026-12-10T22:21:26.985+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "offset", "offset_s": 120.0, "offset_from_request": true, "dropped": false}

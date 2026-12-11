@@ -8,6 +8,11 @@ login_paths:
   - /login
   - /login.html
 
+digest_auth_paths:
+  - /jsonrpc
+digest_auth_method: POST
+digest_auth_body: "{}"
+
 management_paths:
   - /
   - /login

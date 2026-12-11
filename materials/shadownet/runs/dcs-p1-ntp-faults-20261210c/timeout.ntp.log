@@ -1,0 +1,2 @@
+{"ts": "2026-12-10T22:15:38.451+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "timeout", "offset_s": 0.0, "offset_from_request": true, "dropped": true}
+{"ts": "2026-12-10T22:15:53.499+08:00", "event": "ntp", "peer": "192.168.0.20", "mode": 3, "fault_mode": "timeout", "offset_s": 0.0, "offset_from_request": true, "dropped": true}

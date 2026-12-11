@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import threading
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import src.probe_runner as probe_runner
 from src.probe_runner import (
     NegativeProbeConfig,
     analyze_egress,
@@ -61,6 +64,60 @@ class _LoginFailureHandler(_ErrorPageHandler):
         self.wfile.write(body)
 
 
+class _DigestHandler(_ErrorPageHandler):
+    expected_password = "admin"
+
+    def _challenge(self) -> None:
+        self.send_response(401)
+        self.send_header(
+            "anweb-authenticate", 'Digest qop="auth", realm="domain", nonce="12345"'
+        )
+        self.send_header("Set-Cookie", "device-session-id=test-session")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def _authorized(self) -> bool:
+        header = self.headers.get("Authorization", "")
+        if not header.startswith("Digest "):
+            return False
+        params = dict(re.findall(r'(\w+)\s*=\s*"?([^",\s]+)"?', header))
+        username = params.get("username", "")
+        realm = params.get("realm", "")
+        nonce = params.get("nonce", "")
+        uri = params.get("uri", "")
+        response = params.get("response", "")
+        qop = params.get("qop", "")
+        nc = params.get("nc", "")
+        cnonce = params.get("cnonce", "")
+        ha1 = hashlib.md5(
+            f"{username}:{realm}:{self.expected_password}".encode(),
+            usedforsecurity=False,
+        ).hexdigest()
+        ha2 = hashlib.md5(
+            f"{self.command}:{uri}".encode(), usedforsecurity=False
+        ).hexdigest()
+        expected = hashlib.md5(
+            f"{ha1}:{nonce}:{nc}:{cnonce}:{qop}:{ha2}".encode(),
+            usedforsecurity=False,
+        ).hexdigest()
+        return username == "admin" and response == expected
+
+    def do_GET(self) -> None:
+        if self.path == "/jsonrpc":
+            if not self._authorized():
+                self._challenge()
+                return
+            self.send_response(200)
+            self.send_header("Content-Length", "2")
+            self.end_headers()
+            self.wfile.write(b"{}")
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        self.do_GET()
+
+
 def _server(handler):
     server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -78,6 +135,37 @@ def _config(port: int) -> NegativeProbeConfig:
         disclosure_paths=("/config.xml",),
         service_ports=(("probe", port),),
     )
+
+
+def test_http_probe_retries_one_transient_connection_reset(monkeypatch) -> None:
+    class Response:
+        status = 200
+        headers = {}
+
+        def read(self, limit):
+            assert limit == 256_000
+            return b"ok"
+
+    class Opener:
+        calls = 0
+
+        def open(self, request, timeout):
+            assert request.full_url == "http://probe.invalid/"
+            assert timeout == 1.0
+            self.calls += 1
+            if self.calls == 1:
+                raise ConnectionResetError("transient reset")
+            return Response()
+
+    opener = Opener()
+    monkeypatch.setattr(
+        probe_runner.urllib.request,
+        "build_opener",
+        lambda _handler: opener,
+    )
+    result = probe_runner._request("http://probe.invalid/", timeout_s=1.0)
+    assert result.status == 200
+    assert opener.calls == 2
 
 
 def test_http_error_template_produces_auditable_clear(tmp_path: Path) -> None:
@@ -117,7 +205,64 @@ def test_missing_login_form_is_not_tested_not_clear(tmp_path: Path) -> None:
         item for item in result.outcomes if item.check_code == "CRED_DEFAULT_ADMIN_WEB"
     )
     assert credential.status == "not_tested"
-    assert "未发现可提交口令的登录表单" in credential.reason
+    assert "未发现口令表单或 Digest challenge" in credential.reason
+
+
+def test_digest_default_credential_is_found(tmp_path: Path) -> None:
+    server = _server(_DigestHandler)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        config = replace(
+            _config(server.server_port),
+            digest_auth_paths=("/jsonrpc",),
+            default_credentials=(("admin", "admin"),),
+        )
+        result = run_http_probes(
+            base,
+            config,
+            tmp_path,
+            base_dir=tmp_path,
+            command="python -m src.probe_runner all",
+        )
+    finally:
+        server.shutdown()
+
+    outcome = next(
+        item for item in result.outcomes if item.check_code == "CRED_DEFAULT_ADMIN_WEB"
+    )
+    evidence = next(
+        item for item in result.evidence if item.check_code == "CRED_DEFAULT_ADMIN_WEB"
+    )
+    assert outcome.status == "found"
+    assert evidence.level.value == "E1"
+    assert "#digest=/jsonrpc" in evidence.raw_ref
+
+
+def test_digest_rejected_defaults_are_clear(tmp_path: Path) -> None:
+    handler = type("RejectingDigestHandler", (_DigestHandler,), {"expected_password": "x"})
+    server = _server(handler)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+        config = replace(
+            _config(server.server_port),
+            digest_auth_paths=("/jsonrpc",),
+            default_credentials=(("admin", "admin"),),
+        )
+        result = run_http_probes(
+            base,
+            config,
+            tmp_path,
+            base_dir=tmp_path,
+            command="python -m src.probe_runner all",
+        )
+    finally:
+        server.shutdown()
+
+    outcome = next(
+        item for item in result.outcomes if item.check_code == "CRED_DEFAULT_ADMIN_WEB"
+    )
+    assert outcome.status == "clear"
+    assert (tmp_path / outcome.raw_ref).is_file()
 
 
 def test_command_marker_is_found_and_creates_e1(tmp_path: Path) -> None:

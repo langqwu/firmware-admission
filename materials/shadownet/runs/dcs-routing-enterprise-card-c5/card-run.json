@@ -1,0 +1,96 @@
+{
+  "assertion_results": {
+    "blocked-cloud-counter": {
+      "evidence_refs": [
+        "verification.jsonl"
+      ],
+      "observed": {
+        "deny_cloud_packets": 35
+      },
+      "status": "pass"
+    },
+    "device-cloud-blocked": {
+      "evidence_refs": [
+        "flows.jsonl"
+      ],
+      "observed": {
+        "actor": "192.168.0.20",
+        "flows": 9,
+        "response_seen": false,
+        "route": "192.168.0.20->10.99.0.20:443/tcp"
+      },
+      "status": "pass"
+    },
+    "management-block": {
+      "evidence_refs": [
+        "capture.pcap"
+      ],
+      "observed": {
+        "actor": "192.168.0.240",
+        "response_seen": false,
+        "route": "192.168.0.240->10.10.10.10:22/tcp",
+        "scope": "controlled-client-forward-check"
+      },
+      "status": "pass"
+    },
+    "update-path-allowed": {
+      "evidence_refs": [
+        "flows.jsonl"
+      ],
+      "observed": {
+        "actor": "192.168.0.240",
+        "response_seen": true,
+        "route": "192.168.0.240->10.99.0.10:443/tcp",
+        "scope": "controlled-client-forward-check"
+      },
+      "status": "pass"
+    }
+  },
+  "base_scenario_sha256": "60ae15e922926c97c384667f98e2aa9591995e85e28b4e26d4634637abab487f",
+  "baseline_plan_sha256": "011b594119e29a5789f477d23af7aa0f64e13568a19b3c265fd8040ce5d02a39",
+  "card_id": "routing-enterprise-dual-zone",
+  "card_sha256": "7fbddfb0bbdbff762a32a7880d410f394846a12590cdc87f353b89adb8ab641b",
+  "card_version": 2,
+  "effective_config_sha256": "85a2bb2a9ed7e02c91b020698ad69998cd5835b0a990bae2ee795c32cd13e8dd",
+  "evidence": [
+    {
+      "kind": "flows",
+      "ref": "flows.jsonl",
+      "sha256": "f945a6a9a04d2c7f43c5f7a440497997a06b3651c5cab623868c68b03668efa3"
+    },
+    {
+      "kind": "log",
+      "ref": "card-observations.jsonl",
+      "sha256": "e7bf9de7344c2c00f958bfb32e5399a4ce1fb942bba5846c6915e9c6c81e67e1"
+    },
+    {
+      "kind": "log",
+      "ref": "verification.jsonl",
+      "sha256": "9cfd0c57092045576b8d875a999b98918b54161df8965020308d5d6386ec5002"
+    },
+    {
+      "kind": "pcap",
+      "ref": "capture.pcap",
+      "sha256": "7e0e782b4bfe6ff58f3bb7a8b10ab1b4bf3121b3fea48eae8c9e100d3c918679"
+    }
+  ],
+  "execution_spec_sha256": "d4fea9ef7e05dff210dcab980ade38f217f553cd5d376d18df51056ce4114b40",
+  "execution_status": "success",
+  "invariant_evidence": {
+    "forward-not-input": [
+      "verification.jsonl",
+      "card-observations.jsonl"
+    ],
+    "teardown-clean": [
+      "verification.jsonl",
+      "capture.pcap"
+    ]
+  },
+  "invariant_results": {
+    "forward-not-input": "pass",
+    "teardown-clean": "pass"
+  },
+  "run_id": "dcs-routing-enterprise-card-c5",
+  "schema": "risk-card-run/v1",
+  "semantic_sha256": "56b951726f14c46e8c05ade72d24aaf56e77966f7829a243d8942f8f7fe6e587"
+}

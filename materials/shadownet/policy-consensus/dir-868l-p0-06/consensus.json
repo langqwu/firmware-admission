@@ -1,0 +1,276 @@
+{
+  "consensus": {
+    "approval_ref": null,
+    "approval_status": "not_requested",
+    "approved_expansion_endpoints": [],
+    "asn_fallback": false,
+    "firmware_id": "DIR-868L",
+    "granularity": "fqdn",
+    "lease_expires_at": "2026-12-11T10:35:47.727937+00:00",
+    "pending_expansion_endpoints": [],
+    "rollback_ref": "nft delete table inet admission_p0_06_dir868l",
+    "rule_format": "acl",
+    "rules": [],
+    "schema": "firmware-admission.policy-consensus/1",
+    "source_run_ids": [
+      "dir868l-reset-360-1",
+      "dir868l-reset-360-2",
+      "dir868l-reset-360-3"
+    ],
+    "stable_endpoints": [],
+    "transient_endpoints": []
+  },
+  "fingerprint": "bc1ea2fa22f99233ad61e7606b769725aabb252beccb3527e99689c3a325c9dc",
+  "firmware_id": "DIR-868L",
+  "generated_at": "2026-12-10T18:35:47.727937+08:00",
+  "lease_expires_at": "2026-12-11T10:35:47.727937+00:00",
+  "lease_hours": 24,
+  "network_application": {
+    "reason": "策略共识生成不等于真实交换机或物理网络下发",
+    "status": "not_applied"
+  },
+  "observations": [
+    {
+      "destination": "192.168.0.240",
+      "destination_scope": "private",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "192.168.0.240:137/udp",
+      "exclusion_reasons": [
+        "test-infrastructure-endpoint",
+        "no-successful-response",
+        "non-global-destination:private"
+      ],
+      "packets": 8,
+      "port": 137,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=4",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-1"
+    },
+    {
+      "destination": "224.0.0.251",
+      "destination_scope": "multicast",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "224.0.0.251:5353/udp",
+      "exclusion_reasons": [
+        "no-successful-response",
+        "non-global-destination:multicast"
+      ],
+      "packets": 1,
+      "port": 5353,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=8",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-1"
+    },
+    {
+      "destination": "192.168.0.2",
+      "destination_scope": "private",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "192.168.0.2:137/udp",
+      "exclusion_reasons": [
+        "test-infrastructure-endpoint",
+        "no-successful-response",
+        "non-global-destination:private"
+      ],
+      "packets": 12,
+      "port": 137,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=9",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-1"
+    },
+    {
+      "destination": "192.168.0.240",
+      "destination_scope": "private",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "192.168.0.240:137/udp",
+      "exclusion_reasons": [
+        "test-infrastructure-endpoint",
+        "no-successful-response",
+        "non-global-destination:private"
+      ],
+      "packets": 8,
+      "port": 137,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=4",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-2"
+    },
+    {
+      "destination": "224.0.0.251",
+      "destination_scope": "multicast",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "224.0.0.251:5353/udp",
+      "exclusion_reasons": [
+        "no-successful-response",
+        "non-global-destination:multicast"
+      ],
+      "packets": 4,
+      "port": 5353,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=6",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-2"
+    },
+    {
+      "destination": "192.168.0.2",
+      "destination_scope": "private",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "192.168.0.2:137/udp",
+      "exclusion_reasons": [
+        "test-infrastructure-endpoint",
+        "no-successful-response",
+        "non-global-destination:private"
+      ],
+      "packets": 14,
+      "port": 137,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=9",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-2"
+    },
+    {
+      "destination": "224.0.0.251",
+      "destination_scope": "multicast",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "224.0.0.251:5353/udp",
+      "exclusion_reasons": [
+        "no-successful-response",
+        "non-global-destination:multicast"
+      ],
+      "packets": 4,
+      "port": 5353,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=4",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-3"
+    },
+    {
+      "destination": "192.168.0.240",
+      "destination_scope": "private",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "192.168.0.240:137/udp",
+      "exclusion_reasons": [
+        "test-infrastructure-endpoint",
+        "no-successful-response",
+        "non-global-destination:private"
+      ],
+      "packets": 8,
+      "port": 137,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=5",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-3"
+    },
+    {
+      "destination": "192.168.0.2",
+      "destination_scope": "private",
+      "domain": null,
+      "eligible": false,
+      "endpoint": "192.168.0.2:137/udp",
+      "exclusion_reasons": [
+        "test-infrastructure-endpoint",
+        "no-successful-response",
+        "non-global-destination:private"
+      ],
+      "packets": 12,
+      "port": 137,
+      "proto": "udp",
+      "raw_ref": "flows.jsonl#flow=9",
+      "response_seen": false,
+      "run_id": "dir868l-reset-360-3"
+    }
+  ],
+  "policy": {
+    "approval_ref": null,
+    "approval_status": "not_requested",
+    "asn_fallback": false,
+    "firmware_id": "DIR-868L",
+    "granularity": "fqdn",
+    "lease_expires_at": "2026-12-11T10:35:47.727937+00:00",
+    "rollback_ref": "nft delete table inet admission_p0_06_dir868l",
+    "rule_count": 0,
+    "rule_format": "acl",
+    "rules": [],
+    "source_run_ids": [
+      "dir868l-reset-360-1",
+      "dir868l-reset-360-2",
+      "dir868l-reset-360-3"
+    ]
+  },
+  "runs": [
+    {
+      "device_source": "192.168.0.1",
+      "eligible_policy_endpoints": [],
+      "flows_sha256": "b4f677812e8f151740f14f8a73993d4f2d1bed09a8296ace8b8471b2e78a3d91",
+      "observed_endpoints": [
+        "192.168.0.240:137/udp",
+        "192.168.0.2:137/udp",
+        "224.0.0.251:5353/udp"
+      ],
+      "plan_sha256": "00c827e63c907d692664b8ccae3a5dabc926ce7060f44a37a75fc9da7f2c3a0b",
+      "run_dir": "materials/shadownet/runs/dir868l-reset-360-1",
+      "run_id": "dir868l-reset-360-1",
+      "run_json_sha256": "d2cdbe8e6a423cc6225318430ec22b274ec3046f070cdcc56d49461344a13d3d",
+      "verification_sha256": "33818917e5d482af79a773ecb46b6ca8bc455c3b69ace9f7a20b7e33867dad2d"
+    },
+    {
+      "device_source": "192.168.0.1",
+      "eligible_policy_endpoints": [],
+      "flows_sha256": "44c9fe2a38c6f4e334426379613cc21aab0a93fb342aeab133b7507a786f212c",
+      "observed_endpoints": [
+        "192.168.0.240:137/udp",
+        "192.168.0.2:137/udp",
+        "224.0.0.251:5353/udp"
+      ],
+      "plan_sha256": "be9f8b13a70a125b820fb24123a380646bb635ac2c4f22d93d1b272eced26ad1",
+      "run_dir": "materials/shadownet/runs/dir868l-reset-360-2",
+      "run_id": "dir868l-reset-360-2",
+      "run_json_sha256": "00ac6284967b64935bb9719cc1a128cfb15b23665439f0973e2c8ce974aa6d98",
+      "verification_sha256": "e5bedf77f5dde407525e996039308e0557bef6176bc6c14f44bb805f3a850aa1"
+    },
+    {
+      "device_source": "192.168.0.1",
+      "eligible_policy_endpoints": [],
+      "flows_sha256": "17aadd23edaabdddd49782693cef35220b2e05cdfe1372ad7cd4a31eea0c74e6",
+      "observed_endpoints": [
+        "192.168.0.240:137/udp",
+        "192.168.0.2:137/udp",
+        "224.0.0.251:5353/udp"
+      ],
+      "plan_sha256": "9285661cdc5c85a429e9fe18c51682b7a06f9bd1c43f24756924811e70ec844e",
+      "run_dir": "materials/shadownet/runs/dir868l-reset-360-3",
+      "run_id": "dir868l-reset-360-3",
+      "run_json_sha256": "1b8bc160b39976cac48d0be890e4200a83e16ab5bbb531228b8bbe2b1df4f72d",
+      "verification_sha256": "9b4f70f3dfdee2af279f342726dc71d0bcb748c00b7346f099049fef49cf0f7d"
+    }
+  ],
+  "schema": "firmware-admission.policy-consensus-bundle/1",
+  "scope_policy": {
+    "approval_required_for_expansion": true,
+    "observation_only": "私有地址、广播、多播、无成功响应和无域名地址只记录，不自动进入外部 permit",
+    "policy_eligible": "设备源、已观察到成功响应、FQDN 或全球单播目的地址；测试基础设施地址始终排除"
+  },
+  "source_run_ids": [
+    "dir868l-reset-360-1",
+    "dir868l-reset-360-2",
+    "dir868l-reset-360-3"
+  ],
+  "stability": {
+    "endpoint_jaccard": 1.0,
+    "maximum_changed_rule_count": 0,
+    "maximum_new_endpoint_ratio": 0.0,
+    "minimum_pairwise_jaccard": 1.0,
+    "stable": true,
+    "threshold_sha256": "959b5ed9278fbe9b82b14faadc1f3ea034e21a5acb84f4f735833a4b21077e02"
+  }
+}

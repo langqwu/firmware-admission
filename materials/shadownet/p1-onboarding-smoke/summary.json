@@ -1,0 +1,161 @@
+{
+  "cases": [
+    {
+      "event": "p1.onboarding.control",
+      "id": "dhcpv4-offer-with-dns",
+      "kind": "dhcpv4",
+      "observed": {
+        "chaddr": "020000000001",
+        "ciaddr": "0.0.0.0",
+        "dns": [
+          "192.168.0.2"
+        ],
+        "lease_s": 120,
+        "message_type": 2,
+        "ok": true,
+        "op": 2,
+        "xid": 1397244977,
+        "yiaddr": "192.168.0.1"
+      },
+      "raw_ref": "dhcpv4.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.489+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "dhcpv4-dns-omitted",
+      "kind": "dhcpv4",
+      "observed": {
+        "chaddr": "020000000001",
+        "ciaddr": "0.0.0.0",
+        "dns": [],
+        "lease_s": 120,
+        "message_type": 2,
+        "ok": true,
+        "op": 2,
+        "xid": 1397244977,
+        "yiaddr": "192.168.0.1"
+      },
+      "raw_ref": "dhcpv4.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.492+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "dhcpv4-short-lease",
+      "kind": "dhcpv4",
+      "observed": {
+        "chaddr": "020000000001",
+        "ciaddr": "0.0.0.0",
+        "dns": [
+          "192.168.0.2"
+        ],
+        "lease_s": 1,
+        "message_type": 2,
+        "ok": true,
+        "op": 2,
+        "xid": 1397244977,
+        "yiaddr": "192.168.0.1"
+      },
+      "raw_ref": "dhcpv4.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.496+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "dhcpv6-advertise-with-dns",
+      "kind": "dhcpv6",
+      "observed": {
+        "dns_present": true,
+        "message_type": 2,
+        "ok": true,
+        "transaction_matches": true
+      },
+      "raw_ref": "dhcpv6.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.499+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "dhcpv6-dns-omitted",
+      "kind": "dhcpv6",
+      "observed": {
+        "dns_present": false,
+        "message_type": 2,
+        "ok": true,
+        "transaction_matches": true
+      },
+      "raw_ref": "dhcpv6.log",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.502+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "ra-prefix-and-rdnss",
+      "kind": "ra",
+      "observed": {
+        "dns": [
+          "fd00:1::53"
+        ],
+        "prefixes": [
+          {
+            "preferred_s": 1800,
+            "prefix": "fd00:1::/64",
+            "valid_s": 1800
+          }
+        ],
+        "router_lifetime_s": 1800
+      },
+      "raw_ref": "events.jsonl",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.502+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "ra-dns-omitted",
+      "kind": "ra",
+      "observed": {
+        "dns": [],
+        "prefixes": [
+          {
+            "preferred_s": 1800,
+            "prefix": "fd00:2::/64",
+            "valid_s": 1800
+          }
+        ],
+        "router_lifetime_s": 1800
+      },
+      "raw_ref": "events.jsonl",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.502+00:00"
+    },
+    {
+      "event": "p1.onboarding.control",
+      "id": "ipv6-only-fallback-state",
+      "kind": "state-machine",
+      "observed": {
+        "ipv4_available": false,
+        "ra_prefix_present": true,
+        "selected_family": "ipv6-only"
+      },
+      "raw_ref": "events.jsonl",
+      "status": "pass",
+      "ts": "2026-12-10T12:59:17.502+00:00"
+    }
+  ],
+  "device_evidence": false,
+  "evidence_class": "control-plane-self-test",
+  "generated_at": "2026-12-10T12:59:17.503+00:00",
+  "limitations": [
+    "本自测验证报文语义和服务控制能力，不证明固件采用 DHCPv4/DHCPv6/RA。",
+    "IPv6-only 是状态机控制面用例，不是设备实际回退行为。",
+    "租约过期仅验证字段和窗口可观测，真实过期后的重租必须由设备源 flow 证明。"
+  ],
+  "schema": "firmware-admission.p1-onboarding-control-smoke/1",
+  "status": "PASS",
+  "summary": {
+    "fail": 0,
+    "pass": 8,
+    "total": 8
+  }
+}

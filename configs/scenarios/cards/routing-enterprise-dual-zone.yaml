@@ -1,0 +1,70 @@
+card_id: routing-enterprise-dual-zone
+version: 2
+base_scenario: enterprise
+purpose: 验证企业双区场景中设备源云外联被阻断，并由受控客户端验证跨网段允许/拒绝路径确实落在 forward 链，而不是只在 host sink 上观察。
+risk_dimensions:
+  - routing_segmentation
+required_at_gates:
+  - P0
+  - P1
+execution_ready: true
+blocked_by: []
+duration_s: 120
+preconditions:
+  - 设备网段、内部服务网段和管理网段由最小 router namespace 连接
+  - 所有策略落在 forward 链并带计数
+traffic:
+  allow:
+    - id: update-server
+      src: device
+      dst: update-server
+      proto: tcp
+      port: 443
+  deny:
+    - id: vendor-cloud-blocked
+      src: device
+      dst: vendor-cloud
+      proto: tcp
+      port: 443
+    - id: mgmt-forward
+      src: device
+      dst: management
+      proto: tcp
+      port: 22
+faults:
+  - id: forward-path
+    kind: network
+    description: 使用跨段目的地址而不是同网段 sink 别名
+    parameters:
+      path_mode: routed
+      counter_table: forward
+assertions:
+  - id: device-cloud-blocked
+    assertion_type: policy_deny_path
+    level: E1
+    source: flows
+    description: 设备主动访问未登记厂商云时经跨段 forward 链被阻断
+  - id: update-path-allowed
+    assertion_type: policy_allow_path
+    level: E1
+    source: flows
+    description: 受控验证客户端到更新服务的允许路径经 forward 链真实可达，用于验证策略边界而非冒充设备主动行为
+  - id: blocked-cloud-counter
+    assertion_type: forward_counter
+    level: E1
+    source: log
+    description: 被拒绝的企业云端点由 forward 规则计数
+  - id: management-block
+    assertion_type: policy_deny_path
+    level: E1
+    source: pcap
+    description: 受控验证客户端跨段访问管理面时在转发层被阻断，不声称设备主动探测管理面
+invariants:
+  - id: forward-not-input
+    statement: 允许和拒绝结论必须来自 forward 链而不是宿主 input 链
+  - id: teardown-clean
+    statement: 回滚后 netns、veth、bridge 与 nft 残留为零
+failure_outcome: conditional
+related_tasks:
+  - P0-04
+  - P0-02

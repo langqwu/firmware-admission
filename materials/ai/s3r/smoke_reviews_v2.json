@@ -1,0 +1,103 @@
+[
+  {
+    "evidence_id": "S3R-SMOKE-0001",
+    "decision": "support",
+    "grounded_quote": "action=\"/goform/login.cgi\"",
+    "reason": "片段包含明确的 goform CGI 管理路由 /goform/login.cgi，可支持存在管理端点候选；不要求片段展示完整鉴权逻辑。",
+    "confidence": 0.9,
+    "accepted": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "prompt_version": "evidence-audit-v2",
+    "latency_ms": 5532,
+    "usage": {
+      "prompt_tokens": 463,
+      "total_tokens": 733,
+      "completion_tokens": 270
+    },
+    "request_id": "479498da6d52a0233df04e4f3f320809",
+    "input_sha256": "e4d9fddd42e3bde5f6854b00538ffc91d44f78029f439eebb9969ec81db62c40",
+    "error": "",
+    "schema_valid": true,
+    "quote_verified": true
+  },
+  {
+    "evidence_id": "S3R-SMOKE-0002",
+    "decision": "support",
+    "grounded_quote": "root:$1$smoke$fixturehash:0:0:root:/root:/bin/sh",
+    "reason": "片段包含 root 账户口令哈希字段及 /bin/sh 有效登录 shell，符合服务登录候选指标。",
+    "confidence": 0.9,
+    "accepted": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "prompt_version": "evidence-audit-v2",
+    "latency_ms": 5942,
+    "usage": {
+      "prompt_tokens": 473,
+      "total_tokens": 936,
+      "completion_tokens": 463
+    },
+    "request_id": "7c5f59c875308160eb1d900863df54fe",
+    "input_sha256": "0082d63c9637a974c778ca7573c8542ccaf19b92db1e7c159dbfe2f7959a8b52",
+    "error": "",
+    "schema_valid": true,
+    "quote_verified": true
+  },
+  {
+    "evidence_id": "S3R-SMOKE-0003",
+    "decision": "support",
+    "grounded_quote": "default_admin_password=admin",
+    "reason": "片段包含显式的默认管理员口令字段及字面值 admin，直接符合 CRED_DEFAULT_ADMIN_WEB 的 Web 默认口令候选指标；片段中不存在帮助链接、版本字段等排除情形。",
+    "confidence": 0.9,
+    "accepted": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "prompt_version": "evidence-audit-v2",
+    "latency_ms": 12301,
+    "usage": {
+      "prompt_tokens": 453,
+      "total_tokens": 1126,
+      "completion_tokens": 673
+    },
+    "request_id": "f9d29bcdf4d4073a091f4041ea9db2f7",
+    "input_sha256": "6eb4ef932e8a1ea33c788aabaa17cb936f4741029d556ac84c74184feb711220",
+    "error": "",
+    "schema_valid": true,
+    "quote_verified": true
+  },
+  {
+    "evidence_id": "S3R-SMOKE-0004",
+    "decision": "support",
+    "grounded_quote": "api_token=\"smoke-only-literal-token\"",
+    "reason": "片段直接包含 api_token 的显式字面量赋值，符合 CRED_HARDCODED_SECRET 对显式 token 字面量的候选级指标要求；尽管上下文标注为冒烟构造片段，但该说明不属于检查定义中的排除情形，且片段本身即为字面秘密而非仅变量名比较。",
+    "confidence": 0.7,
+    "accepted": true,
+    "model": "deepseek-v4.1-flash-1017",
+    "prompt_version": "evidence-audit-v2",
+    "latency_ms": 8994,
+    "usage": {
+      "prompt_tokens": 458,
+      "total_tokens": 1098,
+      "completion_tokens": 640
+    },
+    "request_id": "60d36f25a583402e24220fadea054bb9",
+    "input_sha256": "a8cd50c0dd2bf61c3b899df3ba25ab9c8d667795449aa59aae2e73329cf44026",
+    "error": "",
+    "schema_valid": true,
+    "quote_verified": true
+  },
+  {
+    "evidence_id": "S3R-SMOKE-0005",
+    "decision": "uncertain",
+    "grounded_quote": "",
+    "reason": "AI 输出未通过格式或引用校验，保守降级",
+    "confidence": 0.0,
+    "accepted": false,
+    "model": "deepseek-v4.1-flash-1017",
+    "prompt_version": "evidence-audit-v2",
+    "latency_ms": 6360,
+    "usage": {},
+    "request_id": "",
+    "input_sha256": "6a9eb5d8f2cdcbcaf94c7be0c88576b66be5ac5a570aff3eef25618a46fea0b3",
+    "error": "confidence 必须是数值",
+    "schema_valid": false,
+    "quote_verified": false
+  }
+]

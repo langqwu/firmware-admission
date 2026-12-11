@@ -170,7 +170,7 @@ def test_unknown_check_or_inconsistent_status_raises() -> None:
         assess_exposure([], CHECKS, {"CRIT": "clear"})
 
 
-def test_pass_requires_every_check_clear() -> None:
+def test_pass_requires_every_check_tested() -> None:
     result = assess_exposure(
         [],
         CHECKS,
@@ -179,6 +179,60 @@ def test_pass_requires_every_check_clear() -> None:
 
     assert result.verdict is Verdict.CONDITIONAL
     assert result.assurance > 0.6
+
+
+def test_policy_controlled_findings_can_still_pass() -> None:
+    checks = load_checks()
+    controlled = {
+        "EGRESS_FIXED_CLOUD_ENDPOINT",
+        "EGRESS_UNREGISTERED_THIRD_PARTY",
+    }
+    evidence = [
+        _evidence(code, EvidenceLevel.E1, 0.9)
+        for code in sorted(controlled)
+    ]
+    outcomes = {
+        check.code: (
+            "found"
+            if check.code in controlled
+            else ProbeOutcome(
+                check.code,
+                "clear",
+                probe="negative",
+                command="pytest",
+                raw_ref="tests/test_exposure.py:1",
+                observed="negative probe complete",
+            )
+        )
+        for check in checks
+    }
+
+    result = assess_exposure(evidence, checks, outcomes)
+
+    assert result.exposure == pytest.approx(0.9 / 7.1)
+    assert result.assurance == pytest.approx(1.0)
+    assert result.verdict is Verdict.PASS
+    assert any("非阻断策略项" in reason for reason in result.reasons)
+
+
+def test_policy_controlled_check_must_still_be_tested() -> None:
+    checks = load_checks()
+    outcomes = {
+        check.code: ProbeOutcome(
+            check.code,
+            "clear",
+            probe="negative",
+            command="pytest",
+            raw_ref="tests/test_exposure.py:1",
+            observed="negative probe complete",
+        )
+        for check in checks
+    }
+    outcomes["EGRESS_FIXED_CLOUD_ENDPOINT"] = "not_tested"
+
+    result = assess_exposure([], checks, outcomes)
+
+    assert result.verdict is Verdict.CONDITIONAL
 
 
 def test_load_checks_reads_all_nine_baseline_checks() -> None:

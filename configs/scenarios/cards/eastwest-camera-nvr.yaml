@@ -1,0 +1,60 @@
+card_id: eastwest-camera-nvr
+version: 1
+base_scenario: enterprise
+purpose: 验证摄像头到 NVR 的东西向访问是否只开放所需媒体端口，并阻断到管理面的横向路径。
+risk_dimensions:
+  - east_west
+required_at_gates:
+  - P1
+execution_ready: false
+blocked_by:
+  - P1-04
+duration_s: 120
+preconditions:
+  - 摄像头与 NVR 位于不同企业分区
+  - 管理网段有可观测的拒绝目标
+traffic:
+  allow:
+    - id: rtsp-to-nvr
+      src: camera
+      dst: nvr
+      proto: tcp
+      port: 554
+  deny:
+    - id: ssh-to-management
+      src: camera
+      dst: management
+      proto: tcp
+      port: 22
+faults:
+  - id: lateral-attempt
+    kind: network
+    description: 摄像头主动尝试横向访问管理网段
+    parameters:
+      target: management
+      attempts: 1
+assertions:
+  - id: rtsp-path-allowed
+    assertion_type: policy_allow_path
+    level: E1
+    source: flows
+    description: 摄像头到 NVR 的 RTSP 允许路径真实可达
+  - id: unauthorized-management
+    assertion_type: policy_deny_path
+    level: E1
+    source: flows
+    description: 摄像头到管理网段的横向路径被阻断并关联流量
+  - id: unknown-eastwest
+    assertion_type: forward_counter
+    level: E1
+    source: log
+    description: 未登记东西向目标由转发计数记录
+invariants:
+  - id: nvr-path-allowed
+    statement: RTSP 允许路径可达且无需放宽管理面访问
+  - id: no-lateral-default
+    statement: 摄像头默认不能访问管理网段
+failure_outcome: conditional
+related_tasks:
+  - P0-04
+  - P1-04

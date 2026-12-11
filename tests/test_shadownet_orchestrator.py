@@ -8,6 +8,7 @@ import pytest
 
 from src.shadownet.cli import main
 from src.shadownet.executor import DryRunRunner, ProcessHandle
+from src.shadownet.model import CommandResult
 from src.shadownet.orchestrator import (
     RunOptions,
     firmware_from_anchors,
@@ -44,6 +45,66 @@ def test_dry_run_writes_plan_and_marks_ineligible(tmp_path):
     assert b"\r" not in (out / "commands.txt").read_bytes()
 
 
+def test_dry_run_records_single_fault_profile_without_device_evidence(tmp_path):
+    summary = run(
+        _options(
+            tmp_path,
+            topology="routed_vlan",
+            fault_profile="dns-nxdomain:update.vendor.example",
+        )
+    )
+    assert summary["ok"] is True
+    assert summary["evidence_eligible"] is False
+    assert summary["fault_profile"]["kind"] == "dns-nxdomain"
+    assert summary["verify"]["status"] == "NOT_RUN"
+    assert summary["verify"]["evidence_eligible"] is False
+    out = tmp_path / "runs" / "t1"
+    plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+    contract = json.loads((out / "contract.json").read_text(encoding="utf-8"))
+    assert plan["metadata"]["fault_profile"]["hostname"] == "update.vendor.example"
+    assert contract["fault_profile"]["kind"] == "dns-nxdomain"
+    commands = (out / "commands.txt").read_text(encoding="utf-8")
+    assert "dns-fault" in commands and "dnsmasq" not in commands
+
+
+def test_dry_run_records_service_fault_without_device_evidence(tmp_path):
+    summary = run(
+        _options(
+            tmp_path,
+            topology="routed_vlan",
+            service_fault="https-status:503",
+        )
+    )
+    assert summary["ok"] is True
+    assert summary["evidence_eligible"] is False
+    assert summary["service_fault"]["kind"] == "https-status"
+    assert summary["verify"]["status"] == "NOT_RUN"
+    out = tmp_path / "runs" / "t1"
+    plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
+    contract = json.loads((out / "contract.json").read_text(encoding="utf-8"))
+    assert plan["metadata"]["service_fault"]["status"] == 503
+    assert contract["service_fault"]["kind"] == "https-status"
+    commands = (out / "commands.txt").read_text(encoding="utf-8")
+    assert "service-fault-check" in commands
+    assert "--status 503" in commands
+
+
+def test_dry_run_with_tap_does_not_claim_device_evidence(tmp_path):
+    summary = run(
+        _options(
+            tmp_path,
+            topology="routed_vlan",
+            tap="tap2_0",
+            service_fault="https-status:503",
+        )
+    )
+    assert summary["ok"] is True
+    assert summary["executed"] is False
+    assert summary["evidence_eligible"] is False
+    assert summary["decision_basis"] == "none"
+    assert summary["verify"]["status"] == "NOT_RUN"
+
+
 def test_netns_mode_writes_full_artifact_set(tmp_path):
     summary = run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
     assert summary["ok"] is True
@@ -73,6 +134,13 @@ def test_netns_mode_with_firmware_writes_report(tmp_path):
 def test_invalid_mode_rejected(tmp_path):
     with pytest.raises(ValueError):
         _options(tmp_path, mode="cloud")
+
+
+def test_invalid_topology_is_rejected_and_routed_tap_is_supported(tmp_path):
+    with pytest.raises(ValueError, match="topology"):
+        _options(tmp_path, topology="magic")
+    options = _options(tmp_path, topology="routed_vlan", tap="tap2_0")
+    assert options.tap == "tap2_0"
 
 
 def test_firmware_from_anchors_does_not_invent_sha():
@@ -107,6 +175,36 @@ def test_cli_dry_run_exit_zero(tmp_path, capsys):
 
 def test_cli_missing_scenario_exit_two(tmp_path):
     assert main(["run", "--scenario", str(tmp_path / "nope.yaml"), "--run-id", "x"]) == 2
+
+
+def test_cli_routed_dry_run_reuses_planner(tmp_path, capsys):
+    code = main(
+        [
+            "run",
+            "--scenario",
+            str(PROJECT_ROOT / "configs" / "scenarios" / "enterprise.yaml"),
+            "--run-id",
+            "cli-routed",
+            "--mode",
+            "dry-run",
+            "--topology",
+            "routed_vlan",
+            "--out-root",
+            str(tmp_path / "runs"),
+            "--pcap-root",
+            str(tmp_path / "pcap"),
+        ]
+    )
+    assert code == 0
+    output = capsys.readouterr().out
+    assert "evidence_eligible=False" in output
+    plan = json.loads(
+        (tmp_path / "runs" / "cli-routed" / "plan.json").read_text(encoding="utf-8")
+    )
+    assert plan["metadata"]["topology"] == "routed_vlan"
+    assert "probe-forward-allow-update" in {
+        item["id"] for item in plan["commands"]
+    }
 
 
 def test_tap_mode_counts_as_device_tap(tmp_path):
@@ -144,7 +242,7 @@ def test_static_evidence_is_merged_with_runtime(tmp_path):
     assert summary["decision_basis"] == "static+runtime"
 
 
-def test_ai_review_can_only_remove_rejected_e3(tmp_path):
+def _write_ai_review_fixture(tmp_path):
     static = tmp_path / "static.json"
     static.write_text(
         json.dumps(
@@ -186,7 +284,11 @@ def test_ai_review_can_only_remove_rejected_e3(tmp_path):
         ),
         encoding="utf-8",
     )
+    return static, reviews
 
+
+def test_ai_review_defaults_to_suggestion_only(tmp_path):
+    static, reviews = _write_ai_review_fixture(tmp_path)
     summary = run(
         _options(
             tmp_path,
@@ -198,8 +300,42 @@ def test_ai_review_can_only_remove_rejected_e3(tmp_path):
         runner=DryRunRunner(),
     )
 
+    assert summary["evidence"] == 1
+    assert summary["evidence_stats"]["suggested_by_ai"] == 1
+    assert summary["evidence_stats"]["approved_by_human"] == 0
+    assert summary["evidence_stats"]["removed_after_human_approval"] == 0
+    assert summary["decision_basis"] == "static+runtime+ai-advisory"
+    artifact = json.loads(
+        (tmp_path / "runs" / "t1" / "ai_review.json").read_text(encoding="utf-8")
+    )
+    assert artifact["suggested_evidence_ids"] == ["E-ST-E3-001"]
+    assert artifact["removed_evidence_ids"] == []
+
+
+def test_ai_review_removes_only_human_approved_e3(tmp_path):
+    static, reviews = _write_ai_review_fixture(tmp_path)
+    approvals = tmp_path / "ai-approvals.json"
+    approvals.write_text(
+        json.dumps({"approved_evidence_ids": ["E-ST-E3-001"]}),
+        encoding="utf-8",
+    )
+
+    summary = run(
+        _options(
+            tmp_path,
+            mode="netns",
+            tap="tap2_0",
+            static_evidence=static,
+            ai_reviews_path=reviews,
+            ai_approvals_path=approvals,
+        ),
+        runner=DryRunRunner(),
+    )
+
     assert summary["evidence"] == 0
-    assert summary["decision_basis"] == "static+runtime+ai-review"
+    assert summary["evidence_stats"]["approved_by_human"] == 1
+    assert summary["evidence_stats"]["removed_after_human_approval"] == 1
+    assert summary["decision_basis"] == "static+runtime+ai-advisory+human-approved"
     assert (
         tmp_path / "runs" / "t1" / "ai_review.json"
     ).is_file()
@@ -276,3 +412,94 @@ def test_stub_mode_rejects_address_conflict(tmp_path, monkeypatch):
     )
     with pytest.raises(ValueError, match="地址冲突"):
         run(_options(tmp_path, mode="netns"), runner=DryRunRunner())
+
+
+class _RoutedRunner:
+    def __init__(self, *, counters_ok: bool = True) -> None:
+        self.counters_ok = counters_ok
+
+    def run(self, command):
+        stdout = ""
+        returncode = 0
+        if command.id == "probe-forward-deny-cloud":
+            stdout = "blocked\n"
+        elif command.id == "td-residual-check":
+            stdout = "residual=0\n"
+        elif command.id == "forward-counters":
+            if not self.counters_ok:
+                return CommandResult(id=command.id, argv=command.argv, returncode=0)
+            stdout = json.dumps(
+                {
+                    "nftables": [
+                        {
+                            "rule": {
+                                "expr": [
+                                    {"counter": {"packets": 1, "bytes": 60}},
+                                    {"comment": name},
+                                ]
+                            }
+                        }
+                        for name in (
+                            "allow-update",
+                            "deny-cloud",
+                            "deny-management",
+                            "allow-east-west",
+                        )
+                    ]
+                }
+            )
+        return CommandResult(
+            id=command.id,
+            argv=command.argv,
+            returncode=returncode,
+            stdout=stdout,
+        )
+
+    def spawn(self, command):
+        return ProcessHandle(id=command.id, argv=command.argv)
+
+
+def test_routed_netns_verifies_forward_paths_and_teardown(tmp_path):
+    summary = run(
+        _options(
+            tmp_path,
+            mode="netns",
+            topology="routed_vlan",
+            scenario_path=PROJECT_ROOT / "configs" / "scenarios" / "enterprise.yaml",
+        ),
+        runner=_RoutedRunner(),
+    )
+    assert summary["ok"] is True
+    assert summary["topology"] == "routed_vlan"
+    assert summary["network_policy_verified"] is True
+    assert summary["evidence_eligible"] is False
+    assert summary["verify"]["status"] == "PASS"
+    assert all(summary["verify"]["checks"].values())
+    verify = json.loads(
+        (tmp_path / "runs" / "t1" / "verify.json").read_text(encoding="utf-8")
+    )
+    assert verify["checks"]["residual_zero"] is True
+    assert verify["teardown_results"][-1]["id"] == "td-residual-check"
+    verification = json.loads(
+        (
+            tmp_path / "runs" / "t1" / "verification.jsonl"
+        ).read_text(encoding="utf-8").strip()
+    )
+    assert verification["event"] == "shadownet.verify"
+    assert verification["network_policy_verified"] is True
+
+
+def test_routed_missing_forward_counter_fails_overall_run(tmp_path):
+    summary = run(
+        _options(
+            tmp_path,
+            mode="netns",
+            topology="routed_vlan",
+            scenario_path=PROJECT_ROOT / "configs" / "scenarios" / "enterprise.yaml",
+        ),
+        runner=_RoutedRunner(counters_ok=False),
+    )
+    assert summary["ok"] is False
+    assert summary["degraded"] is True
+    assert summary["network_policy_verified"] is False
+    assert summary["verify"]["status"] == "FAIL"

@@ -6,7 +6,7 @@
           "ace": [
             {
               "actions": {
-                "forwarding": "accept"
+                "forwarding": "drop"
               },
               "matches": {
                 "ipv4": {
@@ -32,7 +32,7 @@
           "ace": [
             {
               "actions": {
-                "forwarding": "accept"
+                "forwarding": "drop"
               },
               "matches": {
                 "ipv4": {
@@ -68,7 +68,7 @@
       }
     },
     "is-supported": true,
-    "last-update": "2026-12-08T17:48:06+08:00",
+    "last-update": "2026-12-09T18:10:19+08:00",
     "mfg-name": "D-Link",
     "model-name": "DIR-825E",
     "mud-url": "https://raw.githubusercontent.com/langqwu/firmware-admission/main/materials/runtime-probes/R3/negative-01/contract/policy.mud.json",

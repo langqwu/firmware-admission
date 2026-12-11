@@ -1,0 +1,54 @@
+card_id: eastwest-controller-device
+version: 1
+base_scenario: enterprise
+purpose: 验控制器到 IoT 设备的 MQTT 控制路径与反向管理路径边界。
+risk_dimensions:
+  - east_west
+required_at_gates: []
+execution_ready: false
+blocked_by:
+  - P1-04
+duration_s: 120
+preconditions:
+  - 控制器位于内部服务网段
+  - 设备只接受最小 MQTT 主题和端口
+traffic:
+  allow:
+    - id: controller-mqtt
+      src: controller
+      dst: device
+      proto: tcp
+      port: 1883
+  deny:
+    - id: device-http-management
+      src: device
+      dst: management
+      proto: tcp
+      port: 80
+faults:
+  - id: reverse-control
+    kind: network
+    description: 设备尝试反向访问控制器的管理端口
+    parameters:
+      target: controller-management
+      attempts: 1
+assertions:
+  - id: controller-path
+    assertion_type: policy_allow_path
+    level: E1
+    source: flows
+    description: 控制器到设备的 MQTT 路径真实可达
+  - id: reverse-management-block
+    assertion_type: policy_deny_path
+    level: E1
+    source: flows
+    description: 设备反向访问控制器管理端口的路径被阻断
+invariants:
+  - id: bidirectional-not-default
+    statement: 控制器可访问设备不代表设备可访问管理面
+  - id: protocol-port-bound
+    statement: 只允许场景声明的协议与端口
+failure_outcome: conditional
+related_tasks:
+  - P1-04
+  - P0-04

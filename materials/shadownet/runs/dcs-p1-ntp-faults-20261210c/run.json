@@ -1,0 +1,304 @@
+{
+  "schema": "firmware-admission.dcs-ntp-fault-window/1",
+  "status": "PARTIAL",
+  "evidence_class": "FirmAE-device-source",
+  "device_evidence": true,
+  "device": {
+    "source_ip": "192.168.0.20",
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "controlled_services": {
+    "dns": "192.168.0.2:53/udp",
+    "ntp": "192.168.0.2:123/udp"
+  },
+  "emulator_diagnostic": {
+    "cpu_model": "FirmAE default",
+    "serial_log": "qemu.serial.log",
+    "derived_log": "ntpclient-diagnostic.log",
+    "ntpclient_crash_signal": 4,
+    "ntpclient_crash_headers": 115,
+    "clock_update_observed": false,
+    "reason": "固件内 ntpclient 在收到受控 NTP 响应后触发 signal 4，未进入可观测的时钟设置成功路径"
+  },
+  "phases": {
+    "sync-pre": {
+      "device_time": {
+        "before": {
+          "timestamp": "2019-04-11T16:05:08",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "sync-pre.before.asp"
+        },
+        "after": {
+          "timestamp": "2019-04-11T16:05:39",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "sync-pre.after.asp"
+        },
+        "observed_delta_s": 31.0
+      },
+      "ntp": {
+        "requests": 22,
+        "responses": 22,
+        "dropped": 0,
+        "raw_ref": "sync-pre.ntp.log"
+      },
+      "flows": {
+        "source_packets": 129,
+        "initiations": 129,
+        "endpoints": [
+          "192.168.0.2:123/udp",
+          "192.168.0.2:443/tcp",
+          "192.168.0.2:53/udp",
+          "224.0.0.251:5353/udp",
+          "239.255.255.250:1900/udp",
+          "255.255.255.255:62976/udp"
+        ],
+        "external_endpoints": [],
+        "protocols": [
+          "tcp",
+          "udp"
+        ],
+        "ports": [
+          53,
+          123,
+          443,
+          1900,
+          5353,
+          62976
+        ],
+        "endpoint_packet_counts": {
+          "192.168.0.2:123/udp": 22,
+          "192.168.0.2:443/tcp": 4,
+          "192.168.0.2:53/udp": 37,
+          "224.0.0.251:5353/udp": 29,
+          "239.255.255.250:1900/udp": 36,
+          "255.255.255.255:62976/udp": 1
+        },
+        "raw_ref": "sync-pre.tcpdump.txt"
+      }
+    },
+    "offset": {
+      "device_time": {
+        "before": {
+          "timestamp": "2019-04-11T16:05:39",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "offset.before.asp"
+        },
+        "after": {
+          "timestamp": "2019-04-11T16:06:10",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "offset.after.asp"
+        },
+        "observed_delta_s": 31.0
+      },
+      "ntp": {
+        "requests": 16,
+        "responses": 16,
+        "dropped": 0,
+        "raw_ref": "offset.ntp.log"
+      },
+      "flows": {
+        "source_packets": 53,
+        "initiations": 53,
+        "endpoints": [
+          "192.168.0.2:123/udp",
+          "192.168.0.2:443/tcp",
+          "192.168.0.2:53/udp",
+          "224.0.0.251:5353/udp",
+          "255.255.255.255:62976/udp"
+        ],
+        "external_endpoints": [],
+        "protocols": [
+          "tcp",
+          "udp"
+        ],
+        "ports": [
+          53,
+          123,
+          443,
+          5353,
+          62976
+        ],
+        "endpoint_packet_counts": {
+          "192.168.0.2:123/udp": 16,
+          "192.168.0.2:443/tcp": 4,
+          "192.168.0.2:53/udp": 28,
+          "224.0.0.251:5353/udp": 4,
+          "255.255.255.255:62976/udp": 1
+        },
+        "raw_ref": "offset.tcpdump.txt"
+      }
+    },
+    "timeout": {
+      "device_time": {
+        "before": {
+          "timestamp": "2019-04-11T16:06:10",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "timeout.before.asp"
+        },
+        "after": {
+          "timestamp": "2019-04-11T16:06:41",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "timeout.after.asp"
+        },
+        "observed_delta_s": 31.0
+      },
+      "ntp": {
+        "requests": 2,
+        "responses": 0,
+        "dropped": 2,
+        "raw_ref": "timeout.ntp.log"
+      },
+      "flows": {
+        "source_packets": 25,
+        "initiations": 25,
+        "endpoints": [
+          "192.168.0.2:123/udp",
+          "192.168.0.2:443/tcp",
+          "192.168.0.2:53/udp",
+          "224.0.0.251:5353/udp",
+          "239.255.255.250:1900/udp",
+          "255.255.255.255:62976/udp"
+        ],
+        "external_endpoints": [],
+        "protocols": [
+          "tcp",
+          "udp"
+        ],
+        "ports": [
+          53,
+          123,
+          443,
+          1900,
+          5353,
+          62976
+        ],
+        "endpoint_packet_counts": {
+          "192.168.0.2:123/udp": 2,
+          "192.168.0.2:443/tcp": 4,
+          "192.168.0.2:53/udp": 7,
+          "224.0.0.251:5353/udp": 7,
+          "239.255.255.250:1900/udp": 4,
+          "255.255.255.255:62976/udp": 1
+        },
+        "raw_ref": "timeout.tcpdump.txt"
+      }
+    },
+    "recovery": {
+      "device_time": {
+        "before": {
+          "timestamp": "2019-04-11T16:06:41",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "recovery.before.asp"
+        },
+        "after": {
+          "timestamp": "2019-04-11T16:07:12",
+          "ntp_server": "ntp1.dlink.com",
+          "time_sync_type": "1",
+          "raw_ref": "recovery.after.asp"
+        },
+        "observed_delta_s": 31.0
+      },
+      "ntp": {
+        "requests": 18,
+        "responses": 18,
+        "dropped": 0,
+        "raw_ref": "recovery.ntp.log"
+      },
+      "flows": {
+        "source_packets": 66,
+        "initiations": 66,
+        "endpoints": [
+          "192.168.0.2:123/udp",
+          "192.168.0.2:443/tcp",
+          "192.168.0.2:53/udp",
+          "224.0.0.251:5353/udp",
+          "239.255.255.250:1900/udp",
+          "255.255.255.255:62976/udp"
+        ],
+        "external_endpoints": [],
+        "protocols": [
+          "tcp",
+          "udp"
+        ],
+        "ports": [
+          53,
+          123,
+          443,
+          1900,
+          5353,
+          62976
+        ],
+        "endpoint_packet_counts": {
+          "192.168.0.2:123/udp": 18,
+          "192.168.0.2:443/tcp": 4,
+          "192.168.0.2:53/udp": 31,
+          "224.0.0.251:5353/udp": 4,
+          "239.255.255.250:1900/udp": 8,
+          "255.255.255.255:62976/udp": 1
+        },
+        "raw_ref": "recovery.tcpdump.txt"
+      }
+    }
+  },
+  "time_fault_checks": {
+    "offset_seconds_requested": 120.0,
+    "offset_observed_s": 31.0,
+    "offset_applied": false,
+    "timeout_tracking_s": 31.0,
+    "timeout_device_clock_continued": true,
+    "recovery_tracking_s": 31.0,
+    "recovery_device_clock_continued": true,
+    "recovery_ntp_response_observed": true,
+    "tolerance_s": 15.0
+  },
+  "comparison": {
+    "new_endpoints_after_recovery": [],
+    "new_external_endpoints_after_recovery": [],
+    "new_protocols_after_recovery": [],
+    "new_ports_after_recovery": [],
+    "policy_candidates_before": [
+      "permit 192.168.0.2:123/udp",
+      "permit 192.168.0.2:443/tcp",
+      "permit 192.168.0.2:53/udp",
+      "permit 224.0.0.251:5353/udp",
+      "permit 239.255.255.250:1900/udp",
+      "permit 255.255.255.255:62976/udp"
+    ],
+    "policy_candidates_after": [
+      "permit 192.168.0.2:123/udp",
+      "permit 192.168.0.2:443/tcp",
+      "permit 192.168.0.2:53/udp",
+      "permit 224.0.0.251:5353/udp",
+      "permit 239.255.255.250:1900/udp",
+      "permit 255.255.255.255:62976/udp"
+    ],
+    "policy_candidates_added": [],
+    "no_endpoint_expansion": true,
+    "no_external_expansion": true,
+    "no_protocol_expansion": true,
+    "no_port_expansion": true,
+    "no_policy_expansion": true
+  },
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 影子设备，不代表物理设备、真实厂商 NTP 或生产网络。",
+    "offset 模式以设备请求的 transmit 时间戳为基准，用于隔离仿真环境的时钟基线差异；该模式只证明设备对受控时间扰动的反应。",
+    "设备请求、服务响应和静默超时均有 pcap/JSONL 证据；但固件内 ntpclient 在 FirmAE 下触发 signal 4，因此没有取得系统时钟被偏移或恢复的结论。",
+    "PASS 只表示本次四阶段窗口观察到偏移、超时、恢复响应且恢复后端点集合未扩张，不证明长期稳定性。"
+  ],
+  "cleanup": {
+    "qemu_started_by_script": false,
+    "qemu_exited": true,
+    "kept_running": false,
+    "image_restored_sha256": "13b74812bfa5c5c12c86b38c02c5c90845be9ef587855fb0cf71e30bf515e96e"
+  }
+}

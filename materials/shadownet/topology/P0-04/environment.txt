@@ -1,0 +1,17 @@
+执行环境
+========
+
+日期：2026-12-10
+宿主：Windows + WSL2
+发行版内核：Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+身份：uid=0(root) gid=0(root)
+CapEff：000001ffffffffff
+iproute2：5.15.0
+nftables：1.0.2
+tcpdump：4.99.1
+WSL Python：3.10.12
+
+执行前 netns 数量：0
+执行方式：PowerShell 调用 WSL，随后由 run_plan_in_wsl.py 在 WSL 内执行全部命令。
+网络范围：仅本机隔离 netns、veth、VLAN-aware bridge 与 nft table。
+未连接校园网、园区网、企业生产网或物理设备。

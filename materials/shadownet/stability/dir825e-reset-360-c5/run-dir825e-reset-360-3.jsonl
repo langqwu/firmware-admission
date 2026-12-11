@@ -1,0 +1,1 @@
+{"endpoints": ["239.255.255.250:1900/udp"], "key_services": [{"name": "forward:allow_update", "reachable": true}, {"name": "forward:allow_east_west", "reachable": true}, {"name": "forward:allow_update_counter", "reachable": true}, {"name": "forward:allow_east_west_counter", "reachable": true}], "run_id": "dir825e-reset-360-3", "schema": "firmware-admission.stability-run/1"}

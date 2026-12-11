@@ -1,0 +1,6 @@
+{"ts": "2026-12-10T19:29:08.696+08:00", "event": "ntp", "peer": "127.0.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T19:29:08.698+08:00", "event": "ntp", "peer": "127.0.0.1", "mode": 3, "fault_mode": "offset", "offset_s": 31536000.0, "dropped": false}
+{"ts": "2026-12-10T19:29:08.700+08:00", "event": "ntp", "peer": "127.0.0.1", "mode": 3, "fault_mode": "timeout", "offset_s": 0.0, "dropped": true}
+{"ts": "2026-12-10T19:32:10.842+08:00", "event": "ntp", "peer": "127.0.0.1", "mode": 3, "fault_mode": "sync", "offset_s": 0.0, "dropped": false}
+{"ts": "2026-12-10T19:32:10.844+08:00", "event": "ntp", "peer": "127.0.0.1", "mode": 3, "fault_mode": "offset", "offset_s": 31536000.0, "dropped": false}
+{"ts": "2026-12-10T19:32:10.847+08:00", "event": "ntp", "peer": "127.0.0.1", "mode": 3, "fault_mode": "timeout", "offset_s": 0.0, "dropped": true}

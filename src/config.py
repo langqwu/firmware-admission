@@ -86,6 +86,11 @@ def validate_baseline(data: dict[str, Any]) -> None:
                 f"checks[{index}].weight 与 weight_mapping[{severity!r}] 不一致: "
                 f"{weight} != {expected}"
             )
+        pass_blocking = item.get("pass_blocking", True)
+        if not isinstance(pass_blocking, bool):
+            raise ValueError(
+                f"checks[{index}].pass_blocking 必须是 bool"
+            )
 
     thresholds = _require_mapping(root.get("verdict_thresholds"), "verdict_thresholds")
     pass_max = _require_number(thresholds.get("pass_max"), "verdict_thresholds.pass_max")

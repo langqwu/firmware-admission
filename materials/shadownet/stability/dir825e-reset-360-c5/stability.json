@@ -1,0 +1,126 @@
+{
+  "analysis_schema": "firmware-admission.stability-report/1",
+  "checks": {
+    "all_round_jaccard": true,
+    "key_services": true,
+    "minimum_pairwise_jaccard": true,
+    "minimum_runs": true,
+    "new_endpoint_ratio": true,
+    "policy_change": true,
+    "policy_jaccard": true
+  },
+  "endpoint_common": [
+    "239.255.255.250:1900/udp"
+  ],
+  "endpoint_jaccard": 1.0,
+  "endpoint_sets": [
+    [
+      "239.255.255.250:1900/udp"
+    ],
+    [
+      "239.255.255.250:1900/udp"
+    ],
+    [
+      "239.255.255.250:1900/udp"
+    ]
+  ],
+  "endpoint_union": [
+    "239.255.255.250:1900/udp"
+  ],
+  "firmware_id": null,
+  "key_services": [
+    {
+      "name": "forward:allow_east_west",
+      "stable": true
+    },
+    {
+      "name": "forward:allow_east_west_counter",
+      "stable": true
+    },
+    {
+      "name": "forward:allow_update",
+      "stable": true
+    },
+    {
+      "name": "forward:allow_update_counter",
+      "stable": true
+    }
+  ],
+  "long_lease_allowed": true,
+  "maximum_changed_rule_count": 0,
+  "maximum_new_endpoint_ratio": 0.0,
+  "minimum_pairwise_jaccard": 1.0,
+  "minimum_policy_jaccard": 1.0,
+  "pairwise_jaccard": [
+    {
+      "jaccard": 1.0,
+      "left": "dir825e-reset-360-1",
+      "right": "dir825e-reset-360-2"
+    },
+    {
+      "jaccard": 1.0,
+      "left": "dir825e-reset-360-1",
+      "right": "dir825e-reset-360-3"
+    },
+    {
+      "jaccard": 1.0,
+      "left": "dir825e-reset-360-2",
+      "right": "dir825e-reset-360-3"
+    }
+  ],
+  "policy_pairwise": [
+    {
+      "added": [],
+      "changed": 0,
+      "jaccard": 1.0,
+      "left": "dir825e-reset-360-1",
+      "removed": [],
+      "right": "dir825e-reset-360-2"
+    },
+    {
+      "added": [],
+      "changed": 0,
+      "jaccard": 1.0,
+      "left": "dir825e-reset-360-1",
+      "removed": [],
+      "right": "dir825e-reset-360-3"
+    },
+    {
+      "added": [],
+      "changed": 0,
+      "jaccard": 1.0,
+      "left": "dir825e-reset-360-2",
+      "removed": [],
+      "right": "dir825e-reset-360-3"
+    }
+  ],
+  "policy_rule_sets": [
+    [],
+    [],
+    []
+  ],
+  "raw_refs": [
+    "run-dir825e-reset-360-1.jsonl",
+    "run-dir825e-reset-360-2.jsonl",
+    "run-dir825e-reset-360-3.jsonl"
+  ],
+  "reason_codes": [],
+  "run_ids": [
+    "dir825e-reset-360-1",
+    "dir825e-reset-360-2",
+    "dir825e-reset-360-3"
+  ],
+  "schema": "firmware-admission.stability-evidence/1",
+  "stable": true,
+  "thresholds": {
+    "maximum_changed_rule_count": 0,
+    "maximum_lease_hours_without_approval": 24,
+    "maximum_new_endpoint_ratio": 0.15,
+    "minimum_all_round_jaccard": 0.85,
+    "minimum_policy_jaccard": 0.85,
+    "minimum_runs": 3,
+    "path": "configs/shadownet/stability.yaml",
+    "registered_at": "2026-12-10T00:00:00+08:00",
+    "sha256": "959b5ed9278fbe9b82b14faadc1f3ea034e21a5acb84f4f735833a4b21077e02"
+  }
+}

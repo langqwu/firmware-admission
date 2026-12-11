@@ -1,0 +1,12 @@
+{
+  "firmware_id": "C4",
+  "granularity": "fqdn",
+  "rule_format": "acl",
+  "rules": [],
+  "asn_fallback": false,
+  "rollback_ref": "nft delete table inet admission_63cf0984",
+  "lease_expires_at": null,
+  "source_run_ids": [],
+  "approval_status": "not_requested",
+  "approval_ref": null
+}

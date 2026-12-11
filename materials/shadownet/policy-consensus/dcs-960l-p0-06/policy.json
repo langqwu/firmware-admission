@@ -1,0 +1,17 @@
+{
+  "approval_ref": null,
+  "approval_status": "not_requested",
+  "asn_fallback": false,
+  "firmware_id": "DCS-960L",
+  "granularity": "fqdn",
+  "lease_expires_at": "2026-12-11T06:23:50.198520+00:00",
+  "rollback_ref": "nft delete table inet admission_p0_06_dcs960l",
+  "rule_count": 0,
+  "rule_format": "acl",
+  "rules": [],
+  "source_run_ids": [
+    "dcs-reset-360-1",
+    "dcs-reset-360-2",
+    "dcs-reset-360-3"
+  ]
+}

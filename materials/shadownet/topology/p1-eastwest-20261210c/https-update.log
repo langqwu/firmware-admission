@@ -1,0 +1,4 @@
+{"ts": "2026-12-10T21:25:38.210+08:00", "event": "sni", "service": "https", "sni": "update.vendor.example"}
+{"ts": "2026-12-10T21:25:38.217+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "update.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}
+{"ts": "2026-12-10T21:25:58.805+08:00", "event": "sni", "service": "https", "sni": "update.vendor.example"}
+{"ts": "2026-12-10T21:25:58.812+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "update.vendor.example", "peer": "192.168.0.1", "status": 200, "ua": "curl/7.81.0"}

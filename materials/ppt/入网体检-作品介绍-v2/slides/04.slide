@@ -4,7 +4,7 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>现有准入方案，都要等设备先上线</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>多数现有准入方案，都要等设备先上线</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
     新设备到手那一刻，恰恰是最需要结论、又最拿不到结论的时候
   </Text>
@@ -40,6 +40,10 @@
       于是判断点只能前移：<span style={{ color: '#E9C3A6' }}>在设备上电之前，就把它跑起来看一遍</span>
     </Text>
   </Box>
+
+  <Text style={{ fontSize: 12, color: '#8C8577', marginTop: 12 }}>
+    公开二手证据：Minani 2024 · Popescu 2021 · NIST SP 800-213
+  </Text>
 
   <Box style={{ position: 'absolute', left: 60, right: 60, bottom: 26, flexDirection: 'row', justifyContent: 'space-between' }}>
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>背景与价值</Text>

@@ -4,9 +4,9 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>一台厂商固件影子设备，判为拒绝</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>DCS 单台影子设备：从行为形成拒绝建议</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    D-Link DCS-960L · 固件 1.07.102 · 影子设备跑完后采集 120 秒
+    D-Link DCS-960L · 固件 1.07.102 · FirmAE/QEMU 影子设备采集 120 秒 · 非物理设备
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 26 }}>
@@ -15,7 +15,7 @@
         <Text style={{ fontSize: 92, fontWeight: 'bold', color: '#B4562F', fontFamily: 'Arial', lineHeight: 1 }}>7</Text>
         <Text style={{ fontSize: 17, color: '#5E6B77', marginLeft: 10, marginBottom: 10 }}>条证据</Text>
       </Box>
-      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 12 }}>判定：拒绝</Text>
+      <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 12 }}>准入建议：拒绝</Text>
       <Text style={{ fontSize: 15, color: '#5E6B77', marginTop: 8, lineHeight: 1.7 }}>
         敞口 0.932 / 保障度 0.341 / 置信度 0.900<br />
         红线：默认口令 admin（空密码）可登录

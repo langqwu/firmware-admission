@@ -17,6 +17,8 @@ __pycache__/
 .env.*
 *.env
 !.env.example
+**/certs/key.pem
+**/certs/key.der
 
 # 文档生成流水线中间产物
 output/

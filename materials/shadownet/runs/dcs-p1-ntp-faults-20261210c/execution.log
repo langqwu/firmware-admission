@@ -1,0 +1,12 @@
+started_at=2026-12-10T22:14:25+08:00
+tap=tap2_0
+initial_host=192.168.0.20
+phase_seconds=20
+offset_seconds=120
+keep_running=1
+image_path=/home/rmua/t12/FirmAE/scratch/2/image.raw
+image_backup=
+observed_host=192.168.0.20
+configured_host=192.168.0.20
+tap_addrs=6: tap2_0    inet 192.168.0.2/24 scope global tap2_0\       valid_lft forever preferred_lft forever;
+finished_at=2026-12-10T22:16:37+08:00

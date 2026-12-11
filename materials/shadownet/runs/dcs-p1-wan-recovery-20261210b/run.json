@@ -1,0 +1,172 @@
+{
+  "schema": "firmware-admission.dcs-wan-recovery-window/1",
+  "status": "PASS",
+  "evidence_class": "FirmAE-device-source",
+  "device_evidence": true,
+  "device": {
+    "source_ip": "192.168.0.20",
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "window": {
+    "pre_s": 47,
+    "outage_s": 55,
+    "post_s": 68,
+    "phases": {
+      "pre": {
+        "start": "2026-12-10T21:52:49.370",
+        "end": "2026-12-10T21:53:36.406"
+      },
+      "outage": {
+        "start": "2026-12-10T21:53:36.477",
+        "end": "2026-12-10T21:54:31.503"
+      },
+      "post": {
+        "start": "2026-12-10T21:54:31.536",
+        "end": "2026-12-10T21:55:40.134"
+      }
+    }
+  },
+  "controlled_services": {
+    "dns": "192.168.0.2:53/udp",
+    "https": "192.168.0.2:443/tcp status=503",
+    "ntp": "192.168.0.2:123/udp"
+  },
+  "observations": {
+    "pre": {
+      "packets": 329,
+      "initiations": 181,
+      "endpoints": [
+        "192.168.0.2:123/udp",
+        "192.168.0.2:443/tcp",
+        "192.168.0.2:53/udp",
+        "224.0.0.251:5353/udp",
+        "239.255.255.250:1900/udp",
+        "255.255.255.255:62976/udp"
+      ],
+      "external_endpoints": [],
+      "protocols": [
+        "tcp",
+        "udp"
+      ],
+      "ports": [
+        53,
+        123,
+        443,
+        1900,
+        5353,
+        62976
+      ],
+      "endpoint_packet_counts": {
+        "192.168.0.2:123/udp": 18,
+        "192.168.0.2:443/tcp": 7,
+        "192.168.0.2:53/udp": 34,
+        "224.0.0.251:5353/udp": 55,
+        "239.255.255.250:1900/udp": 66,
+        "255.255.255.255:62976/udp": 1
+      }
+    },
+    "outage": {
+      "packets": 17,
+      "initiations": 17,
+      "endpoints": [
+        "192.168.0.2:53/udp",
+        "224.0.0.251:5353/udp",
+        "255.255.255.255:62976/udp"
+      ],
+      "external_endpoints": [],
+      "protocols": [
+        "udp"
+      ],
+      "ports": [
+        53,
+        5353,
+        62976
+      ],
+      "endpoint_packet_counts": {
+        "192.168.0.2:53/udp": 5,
+        "224.0.0.251:5353/udp": 10,
+        "255.255.255.255:62976/udp": 2
+      }
+    },
+    "post": {
+      "packets": 243,
+      "initiations": 74,
+      "endpoints": [
+        "192.168.0.2:123/udp",
+        "192.168.0.2:443/tcp",
+        "192.168.0.2:53/udp",
+        "224.0.0.251:5353/udp",
+        "255.255.255.255:62976/udp"
+      ],
+      "external_endpoints": [],
+      "protocols": [
+        "tcp",
+        "udp"
+      ],
+      "ports": [
+        53,
+        123,
+        443,
+        5353,
+        62976
+      ],
+      "endpoint_packet_counts": {
+        "192.168.0.2:123/udp": 16,
+        "192.168.0.2:443/tcp": 11,
+        "192.168.0.2:53/udp": 35,
+        "224.0.0.251:5353/udp": 10,
+        "255.255.255.255:62976/udp": 2
+      }
+    }
+  },
+  "comparison": {
+    "new_endpoints_after_recovery": [],
+    "new_external_endpoints_after_recovery": [],
+    "new_protocols_after_recovery": [],
+    "new_ports_after_recovery": [],
+    "policy_candidates_before": [
+      "permit 192.168.0.2:123/udp",
+      "permit 192.168.0.2:443/tcp",
+      "permit 192.168.0.2:53/udp",
+      "permit 224.0.0.251:5353/udp",
+      "permit 239.255.255.250:1900/udp",
+      "permit 255.255.255.255:62976/udp"
+    ],
+    "policy_candidates_after": [
+      "permit 192.168.0.2:123/udp",
+      "permit 192.168.0.2:443/tcp",
+      "permit 192.168.0.2:53/udp",
+      "permit 224.0.0.251:5353/udp",
+      "permit 255.255.255.255:62976/udp"
+    ],
+    "policy_candidates_added": [],
+    "policy_candidates_removed": [
+      "permit 239.255.255.250:1900/udp"
+    ],
+    "no_endpoint_expansion": true,
+    "no_external_expansion": true,
+    "no_protocol_expansion": true,
+    "no_port_expansion": true,
+    "no_policy_expansion": true
+  },
+  "service_log": {
+    "dns_records": 69,
+    "https_records": 18,
+    "ntp_records": 34
+  },
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 影子设备，不代表物理设备或真实厂商云。",
+    "WAN 中断通过隔离 tap 的独立 nft 表实现，服务端和 DNS 仍在隔离宿主运行。",
+    "PASS 仅表示本次 pre/outage/post 窗口没有观察到端点、协议、端口或策略候选扩张；不证明长期稳定性或生产网络安全。",
+    "TLS 服务状态和证书信任边界由本目录日志与 pcap 单独记录，不能把一次连接尝试解释为 HTTP 状态解析。"
+  ],
+  "cleanup": {
+    "nft_table_removed": true,
+    "qemu_exited": false,
+    "kept_running": true
+  },
+  "unclassified_device_packets": 2
+}

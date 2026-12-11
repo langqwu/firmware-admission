@@ -1,0 +1,43 @@
+{
+  "schema": "firmware-admission.dcs-service-fault-window/1",
+  "status": "PASS",
+  "evidence_class": "FirmAE-device-source",
+  "device_evidence": true,
+  "fault_kind": "reset",
+  "requested_http_status": null,
+  "observation": "tls-or-service-connection-observed",
+  "device": {
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "environment": {
+    "runtime": "FirmAE scratch/2 under WSL2 Ubuntu-22.04",
+    "interface": "tap2_0",
+    "controlled_dns": "192.168.0.2:53/udp",
+    "controlled_https": "192.168.0.2:443/tcp"
+  },
+  "observed": {
+    "device_443_connections": 15,
+    "service_requests": 0,
+    "http_status_observed": false,
+    "device_443_payload_packets": 5,
+    "server_443_payload_packets": 0,
+    "device_443_7_byte_payloads": 0,
+    "service_request_peers": [],
+    "fallback_http_targets": [],
+    "device_direct_targets": [
+      "192.168.0.2:443",
+      "192.168.0.2:53"
+    ]
+  },
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 窗口，不代表物理设备。",
+    "服务证书为受控自签证书；设备拒绝证书时，443 TCP 尝试仍可观测，但不能证明设备解析了 HTTP 状态码。"
+  ],
+  "cleanup": {
+    "qemu_exited": false,
+    "kept_running": true
+  }
+}

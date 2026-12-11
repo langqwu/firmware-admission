@@ -1,0 +1,6 @@
+# S3R-C5 独立配置；默认配置 configs/ai_review.yaml 仍固定为 evidence-audit-v1。
+model: deepseek-v4.1-flash-1017
+base_url: https://api.modelarts-maas.com/openai/v1
+prompt_version: evidence-audit-v2
+timeout_s: 30
+max_retries: 1

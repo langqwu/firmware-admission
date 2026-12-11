@@ -1,0 +1,20 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "dcs-onboarding-enterprise-c5",
+  "scenario": "enterprise",
+  "evidence_eligible": true,
+  "degraded": false,
+  "topology": "routed_vlan",
+  "artifacts": {
+    "flows": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/flows_summary.json",
+    "evidence": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/evidence.json",
+    "decision": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/decision.json",
+    "policy": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/policy.json",
+    "report": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/report.md",
+    "verification": "materials/shadownet/runs/dcs-onboarding-enterprise-c5/verification.jsonl"
+  },
+  "verdict": "conditional",
+  "network_policy_verified": true,
+  "out_dir": "materials/shadownet/runs/dcs-onboarding-enterprise-c5"
+}

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 from src.family import eval as ev
@@ -64,3 +65,52 @@ def test_labels_reject_bad_rows(tmp_path: Path) -> None:
     except ValueError:
         return
     raise AssertionError("缺失 family_id 应抛 ValueError")
+
+
+def test_integrity_audit_detects_duplicate_and_missing_provenance(
+    tmp_path: Path,
+) -> None:
+    fws = [
+        _fw("A1", "FamA", "same-firmware"),
+        _fw("A2", "FamA", "same-firmware"),
+        _fw("B1", "FamB", "different"),
+    ]
+    fws[0]["sha256"] = fws[1]["sha256"] = "firmware-archive-sha"
+    fdir = _dump(tmp_path, fws)
+    labels = tmp_path / "labels.csv"
+    labels.write_text("id,family_id\nA1,FamA\nA2,FamA\nB1,FamB\n", encoding="utf-8")
+    report = ev.build_integrity_report(
+        fdir,
+        labels,
+        now=datetime(2026, 12, 10, tzinfo=timezone.utc),
+    )
+    assert report["corpus"]["exact_duplicate_clusters"] == [["A1", "A2"]]
+    assert report["labels"]["valid"] == 0
+    assert report["labels"]["release_ready"] is False
+    assert "label_source" in report["labels"]["invalid_rows"][0]["errors"][0]
+    markdown = ev.render_integrity_report(report)
+    assert "发布级标签就绪：否" in markdown
+
+
+def test_integrity_audit_accepts_complete_approval_chain(tmp_path: Path) -> None:
+    fws = [_fw("A1", "FamA", "one"), _fw("B1", "FamB", "two")]
+    fdir = _dump(tmp_path, fws)
+    digest = "a" * 64
+    labels = tmp_path / "labels.csv"
+    labels.write_text(
+        "id,family_id,label_source,source_version,labeled_at,reviewer,"
+        "approval_status,approval_sha256\n"
+        f"A1,FamA,vendor-manual,v1,2026-12-09T10:00:00+08:00,reviewer-a,"
+        f"approved,{digest}\n"
+        f"B1,FamB,vendor-manual,v1,2026-12-09T10:01:00+08:00,reviewer-b,"
+        f"approved,{digest}\n",
+        encoding="utf-8",
+    )
+    report = ev.build_integrity_report(
+        fdir,
+        labels,
+        now=datetime(2026, 12, 10, tzinfo=timezone.utc),
+    )
+    assert report["labels"]["invalid"] == 0
+    assert report["labels"]["approval_complete"] == 2
+    assert report["labels"]["release_ready"] is True

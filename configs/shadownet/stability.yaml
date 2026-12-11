@@ -1,0 +1,19 @@
+schema: firmware-admission.stability-thresholds/1
+version: 1
+provisional: true
+registered_at: "2026-12-10T00:00:00+08:00"
+description: >
+  P0-03 三次独立重置的预注册阈值。该文件必须在真实受控运行前冻结；
+  生成报告时会写入文件 SHA-256，后续不得在看到失败结果后静默调低。
+minimum_runs: 3
+endpoint:
+  minimum_all_round_jaccard: 0.85
+  maximum_new_endpoint_ratio: 0.15
+policy:
+  maximum_changed_rule_count: 0
+  minimum_jaccard: 0.85
+key_services:
+  require_all_reachable: true
+lease:
+  maximum_hours_without_approval: 24
+  expansion_requires_manual_approval: true

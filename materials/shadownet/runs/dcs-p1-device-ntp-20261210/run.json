@@ -1,0 +1,74 @@
+{
+  "schema": "shadownet.device-source-observation/1",
+  "run_id": "dcs-p1-device-ntp-20261210",
+  "date": "2026-12-10",
+  "device": {
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "environment": {
+    "runtime": "FirmAE Firmae scratch/2 under WSL 2 Ubuntu 22.04",
+    "device_ip": "192.168.0.1",
+    "host_ip": "192.168.0.2",
+    "interface": "tap2_0",
+    "isolation": "single-device QEMU tap; no physical device, production network, or real switch"
+  },
+  "trigger": {
+    "kind": "controlled NTP configuration",
+    "management_url": "http://192.168.0.1/cgi/admin/wdatetime.cgi",
+    "request_fields": {
+      "TimeZone": "1",
+      "DayLightSaving": "0",
+      "Protocol": "1",
+      "NTPServerIP": "192.168.0.2"
+    },
+    "token_binding": "one-time token from time_data.asp with the same request token",
+    "settings_before": {
+      "TimeSyncType": "1",
+      "NTPServer": "ntp1.dlink.com"
+    },
+    "settings_after_readback": {
+      "TimeSyncType": "1",
+      "NTPServer": "192.168.0.2"
+    },
+    "client_reported_timeout": true,
+    "delayed_http_200_observed_in_pcap": true
+  },
+  "observation": {
+    "evidence_class": "E1",
+    "device_evidence": true,
+    "device_source": "192.168.0.1",
+    "controlled_destination": "192.168.0.2:123/udp",
+    "protocol": "NTPv3 client request with NTPv4 server response",
+    "device_ntp_client_requests": 16,
+    "controlled_server_responses": 16,
+    "first_request_at": "2026-12-10T20:24:37.896+08:00",
+    "last_request_at": "2026-12-10T20:24:44.963+08:00",
+    "observation_window_seconds": 7.067,
+    "config_to_first_request_seconds": 0.268,
+    "pcap_packets": 133,
+    "pcap_packets_dropped": 0
+  },
+  "acceptance": {
+    "device_initiated_service_request": true,
+    "p1_02_normal_ntp_device_source": "partial",
+    "p1_02_ntp_fault_behavior": "TODO(measure)",
+    "p1_03_ai_fail_open_evidence": "TODO(measure)",
+    "p1_03_complete": false,
+    "reason": "This run proves device-originated NTP traffic under a controlled setting. It does not exercise a DNS/WAN anomaly, a cloud 4xx/5xx/TLS failure, fail-open negotiation, physical hardware, or a real switch."
+  },
+  "artifacts": {
+    "pcap": "materials/shadownet/runs/dcs-p1-device-ntp-20261210/tap2_0.pcap",
+    "ntp_log": "materials/shadownet/runs/dcs-p1-device-ntp-20261210/ntp.log",
+    "observations": "materials/shadownet/runs/dcs-p1-device-ntp-20261210/observations.json",
+    "readme": "materials/shadownet/runs/dcs-p1-device-ntp-20261210/README.md",
+    "manifest": "materials/shadownet/runs/dcs-p1-device-ntp-20261210/manifest.sha256"
+  },
+  "cleanup": {
+    "qemu_exited": true,
+    "tap_residual": 0,
+    "netns_residual": 0
+  }
+}

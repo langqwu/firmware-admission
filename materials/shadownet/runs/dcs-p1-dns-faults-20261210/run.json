@@ -1,0 +1,32 @@
+{
+  "schema": "firmware-admission.dcs-dns-fault-window/1",
+  "status": "FAIL",
+  "evidence_class": "control-plane-only",
+  "device_evidence": false,
+  "failure_reason": "四个故障窗口均未捕获设备源 DNS 流量；本次不得作为设备证据。",
+  "device": {
+    "vendor": "D-Link",
+    "model": "DCS-960L",
+    "firmware": "1.07.102",
+    "firmware_sha256": "7cf0fbc9ba0071677fe3cf0b5e7c951e28c1709fed4c946951dd896ff48d9130"
+  },
+  "environment": {
+    "runtime": "FirmAE scratch/2 under WSL2 Ubuntu-22.04",
+    "interface": "tap2_0",
+    "controlled_dns": "192.168.0.2:53/udp"
+  },
+  "requested_cases": [
+    "dns-nxdomain",
+    "dns-wrong-a",
+    "dns-rebind",
+    "dns-timeout"
+  ],
+  "limitations": [
+    "仅覆盖当前 DCS-960L FirmAE 窗口，不代表物理设备。",
+    "流量计数用于描述观察窗口，不自动证明 fail-open。"
+  ],
+  "cleanup": {
+    "qemu_exited": false,
+    "kept_running": true
+  }
+}

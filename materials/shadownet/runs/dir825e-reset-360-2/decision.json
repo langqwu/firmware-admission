@@ -1,0 +1,10 @@
+{
+  "firmware_id": "C4",
+  "verdict": "conditional",
+  "confidence": 0.0,
+  "exposure": 1.0,
+  "reasons": [
+    "证据不足：加权保障度 assurance=0.000 < 0.60，未测项或弱证据占比较高，不能直接放行"
+  ],
+  "evidence_ids": []
+}

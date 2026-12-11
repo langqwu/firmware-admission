@@ -1,0 +1,6 @@
+Dec 10 14:38:04 dnsmasq[4953]: started, version 2.91 cachesize 150
+Dec 10 14:38:04 dnsmasq[4953]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset no-nftset auth DNSSEC loop-detect inotify dumpfile
+Dec 10 14:38:04 dnsmasq[4953]: warning: no upstream servers configured
+Dec 10 14:38:04 dnsmasq[4953]: cleared cache
+Dec 10 14:38:10 dnsmasq[4953]: query[A] api.vendor.example from 192.168.0.240
+Dec 10 14:38:10 dnsmasq[4953]: config api.vendor.example is 10.99.0.10

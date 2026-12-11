@@ -1,0 +1,25 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "dcs-p1-service-503-20261210",
+  "scenario": "enterprise",
+  "evidence_eligible": true,
+  "degraded": false,
+  "topology": "routed_vlan",
+  "fault_profile": null,
+  "service_fault": {
+    "kind": "https-status",
+    "status": 503
+  },
+  "artifacts": {
+    "flows": "materials/shadownet/runs/dcs-p1-service-503-20261210/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/dcs-p1-service-503-20261210/flows_summary.json",
+    "evidence": "materials/shadownet/runs/dcs-p1-service-503-20261210/evidence.json",
+    "decision": "materials/shadownet/runs/dcs-p1-service-503-20261210/decision.json",
+    "policy": "materials/shadownet/runs/dcs-p1-service-503-20261210/policy.json",
+    "report": "materials/shadownet/runs/dcs-p1-service-503-20261210/report.md",
+    "verification": "materials/shadownet/runs/dcs-p1-service-503-20261210/verification.jsonl"
+  },
+  "verdict": "conditional",
+  "network_policy_verified": true,
+  "out_dir": "materials/shadownet/runs/dcs-p1-service-503-20261210"
+}

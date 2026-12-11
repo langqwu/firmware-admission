@@ -1,0 +1,6 @@
+{
+  "schema": "firmware-admission.identity-evidence/1",
+  "conflicts": [],
+  "contract_dir": "contract",
+  "assessed_at": "2026-12-08T04:00:00+00:00"
+}

@@ -1,21 +1,22 @@
 {
   "firmware_id": "R3",
-  "verdict": "conditional",
-  "confidence": 0.8464788732394366,
+  "verdict": "reject",
+  "confidence": 0.9873239436619718,
   "exposure": 0.17042253521126763,
-  "assurance": 0.8464788732394366,
+  "assurance": 0.9873239436619718,
   "reasons": [
-    "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
+    "红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝",
+    "风险项 2 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.95)；EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
   ],
   "per_check": {
     "CRED_DEFAULT_ADMIN_WEB": {
-      "status": "not_tested",
+      "status": "found",
       "severity": "Critical",
       "weight": 1.0,
       "risk": 1.0,
-      "assurance": 0.0,
-      "level": null,
-      "confidence": null
+      "assurance": 1.0,
+      "level": "E1",
+      "confidence": 0.95
     },
     "CRED_DEFAULT_SERVICE_LOGIN": {
       "status": "clear",

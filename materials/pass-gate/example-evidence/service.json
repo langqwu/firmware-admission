@@ -1,0 +1,9 @@
+{
+  "schema": "firmware-admission.service-probe/1",
+  "name": "example-web",
+  "host": "192.0.2.10",
+  "port": 443,
+  "protocol": "tcp",
+  "reachable": false,
+  "observed": "Template fixture only: no service probe was performed."
+}

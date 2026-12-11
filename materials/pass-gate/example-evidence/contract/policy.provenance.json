@@ -1,0 +1,50 @@
+{
+  "approval_status": "pending",
+  "artifacts": {
+    "device_certificate_sha256": null,
+    "mud_canonical_sha256": "f2ff9430e2fd2ae531b13b6349b255e5a284b5b226c1aaa279a4917e5e242444",
+    "mud_sha256": "f2ff9430e2fd2ae531b13b6349b255e5a284b5b226c1aaa279a4917e5e242444",
+    "mud_source": "canonical-json",
+    "mud_url": "https://raw.githubusercontent.com/langqwu/firmware-admission/main/materials/contracts/dcs-runtime/policy.mud.json",
+    "policy_acl_sha256": "9a0e25c60cbe3a468f844d6c0414a7eff7f23374cea39164fb6014053ea35a33",
+    "policy_intent_sha256": "96d172f71a27fa901dbb57056d564431067e297226200fbdaf9bf7aa5977b431",
+    "signature_sha256": null,
+    "trust_anchor_sha256": null
+  },
+  "device_binding": {
+    "certificate_chain_verified": false,
+    "method": "none",
+    "mudsigner_subject": "",
+    "requested": false,
+    "verified": false
+  },
+  "lifecycle": {
+    "cache_validity_hours": 48,
+    "fresh": true,
+    "last_update": "2026-12-08T04:00:00+00:00",
+    "policy_expansion_allowed": true,
+    "reason": "MUD 仍在缓存有效期",
+    "refresh_due": false,
+    "status": "fresh",
+    "valid_until": "2026-12-10T04:00:00+00:00"
+  },
+  "may_expand_permissions": false,
+  "origin": "observed-recommendation",
+  "reasons": [
+    "项目观测推荐策略即使人工批准也只用于准入决策，MUD 仍保持推荐性质，不能自动扩张权限",
+    "未提供 MUD CMS 签名",
+    "未提供可信设备证书",
+    "approval_status 不是 approved"
+  ],
+  "schema": "admission.policy-provenance/1",
+  "signature": {
+    "content_type": "",
+    "key_usage_digital_signature": false,
+    "reason": "未提供 MUD CMS 签名",
+    "signer_binding_verified": false,
+    "signer_issuer": "",
+    "signer_subject": "",
+    "trust_anchor_verified": false,
+    "verified": false
+  }
+}

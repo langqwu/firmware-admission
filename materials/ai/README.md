@@ -65,11 +65,12 @@ python -m src.ai_review review \
 但不含 API Key、原文片段、引用正文或理由正文。
 
 2026-12-09 的 S3 结果见 `materials/ai/eval_result.md`：90 条唯一请求共观察 4 次
-初始严格校验失败并单独重试，最终 90/90 通过 Schema；规则+AI F1 未优于规则基线，
-材料中不得表述为“AI 已证明有效”。当前 env 未提供可核验单价，金额只能记为
-`TODO(verify)`，token 用量按实际调用记录统计。
+初始严格校验失败并单独重试，最终 90/90 通过 Schema，89/90 引用逐字可验证。
+按实际部署口径（`uncertain` 保留规则 E3），规则+AI F1 为 0.561，低于规则基线
+0.789；三分类记录 F1 为 0.455。材料中不得表述为“AI 已证明有效”。当前 env
+未提供可核验单价，金额只能记为 `TODO(verify)`，token 用量按实际调用记录统计。
 
-影子流水线消费预计算复核结果：
+影子流水线消费预计算复核结果；默认只生成删除建议，不改变证据：
 
 ```bash
 python -m src.shadownet run \
@@ -83,5 +84,58 @@ python -m src.shadownet run \
   --outcomes materials/runtime-probes/R3/negative-01/outcomes.json
 ```
 
-AI 的 `reject` 只删除对应 E3；删除后若没有证据，状态回落 `not_tested`。
-`outcomes.json` 只有 9 项全部为结构化 `clear` 时才可能得到 pass。
+人工复核建议后，把批准删除的 evidence ID 写入仓库内批准文件：
+
+```json
+{"approved_evidence_ids": ["E-A1-0002"]}
+```
+
+再次运行时显式增加：
+
+```text
+--ai-approvals materials/ai/reviews-approved.json
+```
+
+只有同时满足“AI 明确 reject、引用逐字验证、人工批准文件列出”时才删除 E3；
+其余结果一律保留。`ai_review.json` 分开记录 `suggested_evidence_ids`、
+`approved_evidence_ids` 和 `removed_evidence_ids`。删除后若没有证据，状态回落
+`not_tested`。`outcomes.json` 只有 9 项全部为结构化 `clear` 时才可能得到 pass。
+
+## S3R-C5 两阶段复验
+
+`configs/ai_review.yaml` 仍固定为 `evidence-audit-v1`；
+`configs/ai_review_v2.yaml` 仅供受控复验。正式流程必须先生成并锁定预测，
+再读取 `labels_final.csv`：
+
+```powershell
+.\.venv\Scripts\python.exe -m src.ai_eval --predict-only `
+  --eval-set materials\ai\s3r\eval_set.jsonl `
+  --manifest materials\ai\s3r\eval_skipped.json `
+  --output materials\ai\s3r\predictions_v2.jsonl `
+  --reviews materials\ai\s3r\reviews_v2.json `
+  --trace materials\ai\s3r\review_trace_v2.jsonl `
+  --cache materials\ai\s3r\maas_cache_v2.jsonl `
+  --calls materials\ai\s3r\maas_calls_v2.jsonl `
+  --lock materials\ai\s3r\prediction_lock_v2.json `
+  --config configs\ai_review_v2.yaml `
+  --env-file "C:\Users\user\.config\firmware-admisson\maas.env"
+```
+
+`--predict-only` 不接受 labels 参数，且拒绝覆盖已有锁产物。预测完成后先核对
+`prediction_lock_v2.json` 内的预测、复核、trace、cache 哈希，再运行：
+
+```powershell
+.\.venv\Scripts\python.exe -m src.ai_eval --evaluate-locked `
+  --eval-set materials\ai\s3r\eval_set.jsonl `
+  --labels materials\ai\s3r\labels_final.csv `
+  --manifest materials\ai\s3r\eval_skipped.json `
+  --output materials\ai\s3r\predictions_v2.jsonl `
+  --reviews materials\ai\s3r\reviews_v2.json `
+  --trace materials\ai\s3r\review_trace_v2.jsonl `
+  --lock materials\ai\s3r\prediction_lock_v2.json `
+  --result materials\ai\s3r\eval_result_v2.json `
+  --report materials\ai\s3r\eval_result_v2.md
+```
+
+2026-12-09 的 C5 结果未通过成功门槛，详见
+`materials/ai/s3r/eval_result_v2.md`；不得在同一冻结集合上继续调参后重报。

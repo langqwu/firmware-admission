@@ -1,0 +1,63 @@
+{
+  "schema": "shadownet.run/2",
+  "run_id": "p1-service-plan-tls-reset",
+  "mode": "dry-run",
+  "topology": "routed_vlan",
+  "executed": false,
+  "scenario": "enterprise",
+  "profile": "enterprise_intranet",
+  "fault_profile": null,
+  "service_fault": {
+    "kind": "tls-reset",
+    "status": null
+  },
+  "evidence_eligible": false,
+  "decision_basis": "none",
+  "plan_commands": 81,
+  "scenario_facts": {
+    "egress_default": "deny",
+    "ingress_default": "deny",
+    "ingress_rules": 1,
+    "egress_allow": 2,
+    "egress_deny": 2,
+    "assurance_min": 0.7,
+    "required_checks": [
+      "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "EGRESS_PLAINTEXT_CHANNEL",
+      "UNAUTH_MGMT_ENDPOINT"
+    ],
+    "unknown_sink_action": "drop"
+  },
+  "policy_table": "admission_b959c28c",
+  "network_policy_verified": false,
+  "ok": true,
+  "degraded": false,
+  "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
+  "observations": [],
+  "verify": {
+    "schema": "shadownet.routed-verify/1",
+    "topology": "routed_vlan",
+    "fault_profile": null,
+    "service_fault": {
+      "kind": "tls-reset",
+      "status": null
+    },
+    "status": "NOT_RUN",
+    "execution_ok": true,
+    "evidence_eligible": false,
+    "checks": {
+      "router_dns": false,
+      "allow_update": false,
+      "deny_cloud": false,
+      "deny_management": false,
+      "allow_east_west": false,
+      "allow_update_counter": false,
+      "deny_cloud_counter": false,
+      "deny_management_counter": false,
+      "allow_east_west_counter": false,
+      "residual_zero": false,
+      "service_fault_observed": false
+    },
+    "counters": {}
+  }
+}

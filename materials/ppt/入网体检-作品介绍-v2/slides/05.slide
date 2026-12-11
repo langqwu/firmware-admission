@@ -4,18 +4,18 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>把固件跑成设备，在假网络里看它访问谁</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>把固件放进可控复杂网络，而不是只看一次联网</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    整条链路跑在一台隔离主机上：不进真机、不接真实互联网、不装任何探针
+    隔离主机 + 最小拓扑；覆盖入网、解析、时间、故障、东西向与服务异常
   </Text>
 
   <Box style={{ flexDirection: 'row', marginTop: 20 }}>
     <Box style={{ width: 396, paddingRight: 24 }}>
       {[
-        { k: '可观测', v: 'DNS / HTTPS / NTP 全部接到自家假服务，设备的每一个去向都能被接住，不漏一条' },
-        { k: '可判定', v: '证据分 E1 实测 / E2 单点 / E3 静态；仿真起不来就强制降级，不拿推断冒充实测' },
-        { k: '可回放', v: '每条结论指向具体会话编号；策略下发后回放验证，撤回后环境归零' },
-        { k: '可复现', v: '命令、参数、产物全部落盘，同一固件重跑结论一致' },
+        { k: '可观测', v: 'DHCP、DNS、NTP、WAN、TLS 与东西向路径均可控，每个去向都有抓包或回执' },
+        { k: '可判定', v: 'E1 完整请求－响应、E2 单点、E3 静态；仿真不足时按真实深度降级' },
+        { k: '可回放', v: '每条结论绑定 probe、command、raw_ref、observed；策略可回放、可撤回' },
+        { k: '可复现', v: '场景卡、manifest 与三轮重置共同约束，同一证据集可复算' },
       ].map((item) => (
         <Box key={item.k} style={{ marginBottom: 15 }}>
           <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#17334D' }}>{item.k}</Text>

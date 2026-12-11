@@ -1,0 +1,200 @@
+[    0.084546] pci 0000:00:12.0: reg 0x30: [mem 0x00000000-0x0000ffff pref]
+[    0.084950] vgaarb: device added: PCI:0000:00:12.0,decodes=io+mem,owns=none,locks=none
+[    0.085326] pci 0000:00:13.0: [8086:100e] type 00 class 0x020000
+[    0.085513] pci 0000:00:13.0: reg 0x10: [mem 0x00000000-0x0001ffff]
+[    0.085638] pci 0000:00:13.0: reg 0x14: [io  0x0000-0x003f]
+[    0.085806] pci 0000:00:13.0: reg 0x30: [mem 0x00000000-0x0007ffff pref]
+[    0.086073] pci 0000:00:14.0: [8086:100e] type 00 class 0x020000
+[    0.086196] pci 0000:00:14.0: reg 0x10: [mem 0x00000000-0x0001ffff]
+[    0.086316] pci 0000:00:14.0: reg 0x14: [io  0x0000-0x003f]
+[    0.086464] pci 0000:00:14.0: reg 0x30: [mem 0x00000000-0x0007ffff pref]
+[    0.086706] pci 0000:00:15.0: [8086:100e] type 00 class 0x020000
+[    0.086828] pci 0000:00:15.0: reg 0x10: [mem 0x00000000-0x0001ffff]
+[    0.086955] pci 0000:00:15.0: reg 0x14: [io  0x0000-0x003f]
+[    0.087073] pci 0000:00:15.0: reg 0x30: [mem 0x00000000-0x0007ffff pref]
+[    0.087292] pci 0000:00:16.0: [8086:100e] type 00 class 0x020000
+[    0.087417] pci 0000:00:16.0: reg 0x10: [mem 0x00000000-0x0001ffff]
+[    0.087538] pci 0000:00:16.0: reg 0x14: [io  0x0000-0x003f]
+[    0.087656] pci 0000:00:16.0: reg 0x30: [mem 0x00000000-0x0007ffff pref]
+[    0.088036] pci_bus 0000:00: busn_res: [bus 00-ff] end is updated to 00
+[    0.089057] pci 0000:00:12.0: BAR 0: assigned [mem 0x10000000-0x11ffffff pref]
+[    0.089434] pci 0000:00:13.0: BAR 6: assigned [mem 0x12000000-0x1207ffff pref]
+[    0.089630] pci 0000:00:14.0: BAR 6: assigned [mem 0x12080000-0x120fffff pref]
+[    0.089790] pci 0000:00:15.0: BAR 6: assigned [mem 0x12100000-0x1217ffff pref]
+[    0.089932] pci 0000:00:16.0: BAR 6: assigned [mem 0x12180000-0x121fffff pref]
+[    0.090072] pci 0000:00:13.0: BAR 0: assigned [mem 0x12200000-0x1221ffff]
+[    0.090205] pci 0000:00:14.0: BAR 0: assigned [mem 0x12220000-0x1223ffff]
+[    0.090335] pci 0000:00:15.0: BAR 0: assigned [mem 0x12240000-0x1225ffff]
+[    0.090514] pci 0000:00:16.0: BAR 0: assigned [mem 0x12260000-0x1227ffff]
+[    0.090656] pci 0000:00:12.0: BAR 6: assigned [mem 0x12280000-0x1228ffff pref]
+[    0.090791] pci 0000:00:12.0: BAR 1: assigned [mem 0x12290000-0x12290fff]
+[    0.090963] pci 0000:00:13.0: BAR 1: assigned [io  0x1040-0x107f]
+[    0.091141] pci 0000:00:14.0: BAR 1: assigned [io  0x1080-0x10bf]
+[    0.091260] pci 0000:00:15.0: BAR 1: assigned [io  0x10c0-0x10ff]
+[    0.091389] pci 0000:00:16.0: BAR 1: assigned [io  0x1400-0x143f]
+[    0.091511] pci 0000:00:0a.2: BAR 4: assigned [io  0x1440-0x145f]
+[    0.091629] pci 0000:00:0a.1: BAR 4: assigned [io  0x1460-0x146f]
+[    0.099384] cfg80211: Calling CRDA to update world regulatory domain
+[    0.100918] Switched to clocksource MIPS
+[    0.108926] NET: Registered protocol family 2
+[    0.114623] TCP established hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.114894] TCP bind hash table entries: 2048 (order: 1, 8192 bytes)
+[    0.115103] TCP: Hash tables configured (established 2048 bind 2048)
+[    0.115535] UDP hash table entries: 256 (order: 0, 4096 bytes)
+[    0.115744] UDP-Lite hash table entries: 256 (order: 0, 4096 bytes)
+[    0.117051] NET: Registered protocol family 1
+[    0.117733] PCI: Enabling device 0000:00:0a.2 (0000 -> 0001)
+[    0.118520] PCI: CLS 0 bytes, default 16
+[    0.126528] futex hash table entries: 256 (order: -1, 3072 bytes)
+[    0.131291] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.131688] jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+[    0.132208] romfs: ROMFS MTD (C) 2007 Red Hat, Inc.
+[    0.139712] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 251)
+[    0.140014] io scheduler noop registered
+[    0.140197] io scheduler cfq registered (default)
+[    0.140411] firmadyne: devfs: 1, execute: 1, procfs: 1, syscall: 1
+[    0.141415] firmadyne: Cannot register character device: gpio, 0xfc, 0x0!
+[    0.142460] firmadyne: Cannot register character device: watchdog, 0xa, 0x82!
+[    0.142709] firmadyne: Cannot register character device: wdt, 0xfd, 0x0!
+[    0.178197] PCI: Enabling device 0000:00:12.0 (0000 -> 0002)
+[    0.179291] cirrusfb 0000:00:12.0: Cirrus Logic chipset on PCI bus, RAM (4096 kB) at 0x10000000
+[    0.460449] Console: switching to colour frame buffer device 80x30
+[    0.476038] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.479540] console [ttyS0] disabled
+[    0.502443] serial8250.0: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.503453] console [ttyS0] enabled
+[    0.503453] console [ttyS0] enabled
+[    0.503791] bootconsole [uart0] disabled
+[    0.503791] bootconsole [uart0] disabled
+[    0.525484] serial8250.0: ttyS1 at I/O 0x2f8 (irq = 3, base_baud = 115200) is a 16550A
+[    0.547821] serial8250.0: ttyS2 at MMIO 0x1f000900 (irq = 20, base_baud = 230400) is a 16550A
+[    0.563169] brd: module loaded
+[    0.567751] loop: module loaded
+[    0.568539] ata_piix 0000:00:0a.1: version 2.13
+[    0.568860] PCI: Enabling device 0000:00:0a.1 (0000 -> 0001)
+[    0.575230] scsi host0: ata_piix
+[    0.576069] scsi host1: ata_piix
+[    0.576475] ata1: PATA max UDMA/33 cmd 0x1f0 ctl 0x3f6 bmdma 0x1460 irq 14
+[    0.576646] ata2: PATA max UDMA/33 cmd 0x170 ctl 0x376 bmdma 0x1468 irq 15
+[    0.579042] [nandsim] warning: read_byte: unexpected data output cycle, state is STATE_READY return 0x0
+[    0.579296] [nandsim] warning: read_byte: unexpected data output cycle, state is STATE_READY return 0x0
+[    0.579479] [nandsim] warning: read_byte: unexpected data output cycle, state is STATE_READY return 0x0
+[    0.579655] [nandsim] warning: read_byte: unexpected data output cycle, state is STATE_READY return 0x0
+[    0.579831] [nandsim] warning: read_byte: unexpected data output cycle, state is STATE_READY return 0x0
+[    0.580007] [nandsim] warning: read_byte: unexpected data output cycle, state is STATE_READY return 0x0
+[    0.580492] nand: device found, Manufacturer ID: 0x98, Chip ID: 0x39
+[    0.580642] nand: Toshiba NAND 128MiB 1,8V 8-bit
+[    0.580768] nand: 128 MiB, SLC, erase size: 16 KiB, page size: 512, OOB size: 16
+[    0.581804] flash size: 128 MiB
+[    0.581889] page size: 512 bytes
+[    0.581957] OOB area size: 16 bytes
+[    0.582031] sector size: 16 KiB
+[    0.582097] pages number: 262144
+[    0.582164] pages per sector: 32
+[    0.582231] bus width: 8
+[    0.582285] bits in sector size: 14
+[    0.582357] bits in page size: 9
+[    0.582436] bits in OOB size: 4
+[    0.582505] flash size with OOB: 135168 KiB
+[    0.582589] page address bytes: 4
+[    0.582659] sector address bytes: 3
+[    0.582732] options: 0x42
+[    0.589336] Scanning device for bad blocks
+[    0.641780] Creating 11 MTD partitions on "NAND 128MiB 1,8V 8-bit":
+[    0.642165] 0x000000000000-0x000000100000 : "NAND simulator partition 0"
+[    0.644351] 0x000000100000-0x000000200000 : "NAND simulator partition 1"
+[    0.645192] 0x000000200000-0x000000300000 : "NAND simulator partition 2"
+[    0.645729] 0x000000300000-0x000000400000 : "NAND simulator partition 3"
+[    0.646272] 0x000000400000-0x000000500000 : "NAND simulator partition 4"
+[    0.646763] 0x000000500000-0x000000600000 : "NAND simulator partition 5"
+[    0.647345] 0x000000600000-0x000000700000 : "NAND simulator partition 6"
+[    0.647882] 0x000000700000-0x000000800000 : "NAND simulator partition 7"
+[    0.648395] 0x000000800000-0x000000900000 : "NAND simulator partition 8"
+[    0.648961] 0x000000900000-0x000000a00000 : "NAND simulator partition 9"
+[    0.649642] 0x000000a00000-0x000008000000 : "NAND simulator partition 10"
+[    0.652793] tun: Universal TUN/TAP device driver, 1.6
+[    0.652956] tun: (C) 1999-2004 Max Krasnyansky <maxk@qualcomm.com>
+[    0.653671] pcnet32: pcnet32.c:v1.35 21.Apr.2008 tsbogend@alpha.franken.de
+[    0.654026] e1000: Intel(R) PRO/1000 Network Driver - version 7.3.21-k8-NAPI
+[    0.654178] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.654433] PCI: Enabling device 0000:00:13.0 (0000 -> 0003)
+[    0.943176] ata2.01: NODEV after polling detection
+[    0.944477] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    0.946100] ata2.00: configured for UDMA/33
+[    0.947078] ata1.01: NODEV after polling detection
+[    0.947599] ata1.00: ATA-7: QEMU HARDDISK, 2.5+, max UDMA/100
+[    0.947730] ata1.00: 2097152 sectors, multi 16: LBA48 
+[    0.949256] ata1.00: configured for UDMA/33
+[    0.955634] scsi 0:0:0:0: Direct-Access     ATA      QEMU HARDDISK    2.5+ PQ: 0 ANSI: 5
+[    0.959677] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    0.962729] sd 0:0:0:0: [sda] 2097152 512-byte logical blocks: (1.07 GB/1.00 GiB)
+[    0.965386] sd 0:0:0:0: [sda] Write Protect is off
+[    0.965532] sd 0:0:0:0: [sda] Mode Sense: 00 3a 00 00
+[    0.966008] sd 0:0:0:0: [sda] Write cache: enabled, read cache: enabled, doesn't support DPO or FUA
+[    0.969536] spurious 8259A interrupt: IRQ7.
+[    0.969960]  sda: sda1
+[    0.972598] sd 0:0:0:0: [sda] Attached SCSI disk
+[    0.998877] e1000 0000:00:13.0 eth0: (PCI:33MHz:32-bit) 52:54:00:12:34:56
+[    0.999254] e1000 0000:00:13.0 eth0: Intel(R) PRO/1000 Network Connection
+[    0.999462] PCI: Enabling device 0000:00:14.0 (0000 -> 0003)
+[    1.331508] e1000 0000:00:14.0 eth1: (PCI:33MHz:32-bit) 52:54:00:12:34:57
+[    1.331731] e1000 0000:00:14.0 eth1: Intel(R) PRO/1000 Network Connection
+[    1.331917] PCI: Enabling device 0000:00:15.0 (0000 -> 0003)
+[    1.650671] e1000 0000:00:15.0 eth2: (PCI:33MHz:32-bit) 52:54:00:12:34:58
+[    1.650948] e1000 0000:00:15.0 eth2: Intel(R) PRO/1000 Network Connection
+[    1.651145] PCI: Enabling device 0000:00:16.0 (0000 -> 0003)
+[    1.956209] e1000 0000:00:16.0 eth3: (PCI:33MHz:32-bit) 52:54:00:12:34:59
+[    1.956402] e1000 0000:00:16.0 eth3: Intel(R) PRO/1000 Network Connection
+[    1.956662] e1000e: Intel(R) PRO/1000 Network Driver - 2.3.2-k
+[    1.956780] e1000e: Copyright(c) 1999 - 2014 Intel Corporation.
+[    1.957609] PPP generic driver version 2.4.2
+[    1.958353] PPP Deflate Compression module registered
+[    1.958756] PPP MPPE Compression module registered
+[    1.958887] NET: Registered protocol family 24
+[    1.959119] ehci_hcd: USB 2.0 'Enhanced' Host Controller (EHCI) Driver
+[    1.959326] ehci-pci: EHCI PCI platform driver
+[    1.959569] ohci_hcd: USB 1.1 'Open' Host Controller (OHCI) Driver
+[    1.959728] ohci-pci: OHCI PCI platform driver
+[    1.959945] uhci_hcd: USB Universal Host Controller Interface driver
+[    1.960821] uhci_hcd 0000:00:0a.2: UHCI Host Controller
+[    1.961424] uhci_hcd 0000:00:0a.2: new USB bus registered, assigned bus number 1
+[    1.962136] uhci_hcd 0000:00:0a.2: irq 11, io base 0x00001440
+[    1.967292] hub 1-0:1.0: USB hub found
+[    1.967751] hub 1-0:1.0: 2 ports detected
+[    1.970804] usbcore: registered new interface driver usb-storage
+[    1.971478] mousedev: PS/2 mouse device common for all mice
+[    1.973553] rtc_cmos rtc_cmos: rtc core: registered rtc_cmos as rtc0
+[    1.974232] rtc_cmos rtc_cmos: alarms up to one day, 242 bytes nvram
+[    1.974922] i2c /dev entries driver
+[    1.975548] piix4_smbus 0000:00:0a.3: SMBus Host Controller at 0x1100, revision 0
+[    1.976702] sdhci: Secure Digital Host Controller Interface driver
+[    1.977084] sdhci: Copyright(c) Pierre Ossman
+[    1.977702] hidraw: raw HID events driver (C) Jiri Kosina
+[    1.979034] usbcore: registered new interface driver usbhid
+[    1.979164] usbhid: USB HID core driver
+[    1.979543] Netfilter messages via NETLINK v0.30.
+[    1.980088] nf_conntrack version 0.5.0 (3924 buckets, 15696 max)
+[    1.981224] ctnetlink v0.93: registering with nfnetlink.
+[    1.982393] ipip: IPv4 over IPv4 tunneling driver
+[    1.985893] ip_tables: (C) 2000-2006 Netfilter Core Team
+[    1.988447] arp_tables: (C) 2002 David S. Miller
+[    1.990045] Initializing XFRM netlink socket
+[    1.990668] NET: Registered protocol family 10
+[    1.996231] ip6_tables: (C) 2000-2006 Netfilter Core Team
+[    1.997703] sit: IPv6 over IPv4 tunneling driver
+[    1.999915] NET: Registered protocol family 17
+[    2.000365] bridge: automatic filtering via arp/ip/ip6tables has been deprecated. Update your scripts to load br_netfilter if you need this.
+[    2.000775] Bridge firewalling registered
+[    2.000990] Ebtables v2.0 registered
+[    2.002082] 8021q: 802.1Q VLAN Support v1.8
+[    2.004672] rtc_cmos rtc_cmos: setting system clock to 2026-12-09 10:19:47 UTC (1796811587)
+[    2.025658] VFS: Mounted root (ext2 filesystem) on device 8:1.
+[    2.026958] Freeing YAMON memory: 956k freed
+[    2.059165] Freeing unused kernel memory: 228K (80817000 - 80850000)
+[    2.073251] Starting init: /sbin/init exists but couldn't execute it (error -8)
+[    2.075422] firmadyne: do_execve: /firmadyne/console
+[    2.075633] OFFSETS: offset of pid: 0x198 offset of comm: 0x278
+[    2.078451] Starting init: /bin/sh exists but couldn't execute it (error -8)
+[    2.078717] Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/init.txt for guidance.
+[    2.079161] ---[ end Kernel panic - not syncing: No working init found.  Try passing init= option to kernel. See Linux Documentation/init.txt for guidance.
+[   29.405262] random: nonblocking pool is initialized

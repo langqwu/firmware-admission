@@ -4,30 +4,30 @@
     <Text style={{ fontSize: 14, color: '#5E6B77' }}>入网体检 · 作品介绍</Text>
   </Box>
   <Box style={{ height: 1, background: '#D9D3C7', marginTop: 12 }} />
-  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>三件别人做不到的事</Text>
+  <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#16212C', marginTop: 22 }}>三项硬差异：准入前判、复杂场景敢判、结果可复算</Text>
   <Text style={{ fontSize: 17, color: '#5E6B77', marginTop: 8 }}>
-    固件扫描、NAC、微隔离各管一段，拼不出“上线前 + 有证据 + 可撤回”
+    交付的是结论、理由和放行规则，不是把漏洞清单换个界面
   </Text>
 
   <Box style={{ marginTop: 24 }}>
     {[
       {
-        t: '证据分三级，仿真失败必须降级',
-        d: '实测记 E1、只看到解析记 E2、只翻到线索记 E3；没有运行证据就如实说明证据强度',
-        c: '别家：规则命中即出结论，静态线索和实测混在一起',
-        n: '3', u: '级', color: '#17334D',
+        t: '证据分级，结论不混级',
+        d: 'E1 完整请求－响应、E2 单点、E3 静态；仿真不足自动降级',
+        c: '效果：DCS 7/7 证据可定位',
+        n: '3', u: '级证据', color: '#17334D',
       },
       {
-        t: '同一固件，两套场景两份契约',
-        d: '校园访客网默认宽松、企业内网默认收敛；当前样例 verdict 均为 conditional，但未登记域名处置和放行规则不同',
-        c: '别家：一套统一标准判所有接入环境，场景差异靠人工解释',
-        n: '12', u: '/ 17 维不同', color: '#B4562F',
+        t: '复杂场景可判，不靠 happy path',
+        d: '7 维 11 卡，覆盖入网、解析与时间、WAN、服务异常与东西向',
+        c: '效果：P0 回执 3/3，东西向 26/26',
+        n: '7', u: '/ 7 个维度', color: '#B4562F',
       },
       {
-        t: '设备不带域名，也能认回来',
-        d: '实测 DCS 的 TLS 报文没有 SNI 扩展；用“刚解析过这个 IP”的 DNS 应答补上域名归属',
-        c: '别家：SNI 缺失就放弃归属，只留一条没有域名的连接记录',
-        n: '35', u: '条归因', color: '#2F6F5E',
+        t: '三轮共识与身份守卫',
+        d: '端点、策略和身份多源交叉；出现漂移时阻止自动长期 permit',
+        c: '效果：Jaccard 1.0，投毒 false-pass 0/6',
+        n: '1.0', u: '稳定性', color: '#2F6F5E',
       },
     ].map((row) => (
       <Box key={row.t} style={{ flexDirection: 'row', alignItems: 'center', paddingTop: 16, paddingBottom: 16, borderBottom: '1px solid #E4DED3' }}>

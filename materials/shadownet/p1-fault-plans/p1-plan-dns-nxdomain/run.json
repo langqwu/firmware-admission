@@ -1,0 +1,77 @@
+{
+  "schema": "shadownet.run/2",
+  "run_id": "p1-plan-dns-nxdomain",
+  "mode": "dry-run",
+  "topology": "single_veth",
+  "executed": false,
+  "scenario": "campus",
+  "profile": "campus_guest",
+  "fault_profile": {
+    "kind": "dns-nxdomain",
+    "hostname": "update.vendor.example",
+    "address": null,
+    "rebind_address": null,
+    "offset_s": null,
+    "disconnected_s": null
+  },
+  "evidence_eligible": false,
+  "decision_basis": "none",
+  "plan_commands": 38,
+  "scenario_facts": {
+    "egress_default": "allow",
+    "ingress_default": "deny",
+    "ingress_rules": 2,
+    "egress_allow": 2,
+    "egress_deny": 1,
+    "assurance_min": 0.6,
+    "required_checks": [
+      "EGRESS_FIXED_CLOUD_ENDPOINT",
+      "UNAUTH_MGMT_ENDPOINT"
+    ],
+    "unknown_sink_action": "accept"
+  },
+  "policy_table": "admission_2c6f0ba7",
+  "network_policy_verified": false,
+  "ok": true,
+  "degraded": false,
+  "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
+  "observations": [
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "api.vendor.example",
+      "expect": "allow",
+      "code": "80/",
+      "blocked": true
+    },
+    {
+      "host": "telemetry.thirdparty.example",
+      "expect": "deny",
+      "code": "80/",
+      "blocked": true
+    }
+  ],
+  "verify": null
+}

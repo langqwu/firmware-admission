@@ -1,0 +1,80 @@
+{
+  "schema": "firmware-admission.outcomes/1",
+  "firmware_id": "R3",
+  "run_id": "R3-c5-digest-auth",
+  "generated_at": "2026-12-09T10:08:24.802036+00:00",
+  "checks": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "found",
+      "probe": "default-web-credentials",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/credentials.json",
+      "observed": "口令表单或 Digest 接口接受了至少一组默认凭据",
+      "reason": ""
+    },
+    "CRED_DEFAULT_SERVICE_LOGIN": {
+      "status": "clear",
+      "probe": "service-ports-closed",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/services.json",
+      "observed": "3 个服务端口均明确拒绝连接",
+      "reason": ""
+    },
+    "CRED_HARDCODED_SECRET": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供 --rootfs"
+    },
+    "EGRESS_FIXED_CLOUD_ENDPOINT": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供受控 WAN 的 flows 与采集元数据"
+    },
+    "EGRESS_PLAINTEXT_CHANNEL": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供受控 WAN 的 flows 与采集元数据"
+    },
+    "EGRESS_UNREGISTERED_THIRD_PARTY": {
+      "status": "not_tested",
+      "probe": "",
+      "command": "",
+      "raw_ref": "",
+      "observed": "",
+      "reason": "未提供受控 WAN 的 flows 与采集元数据"
+    },
+    "UNAUTH_COMMAND_EXEC": {
+      "status": "clear",
+      "probe": "non-destructive-command-injection",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/command-injection.json",
+      "observed": "完成 4 个非破坏性注入请求，未回显探针标记",
+      "reason": ""
+    },
+    "UNAUTH_INFO_DISCLOSURE": {
+      "status": "clear",
+      "probe": "unauth-sensitive-paths",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/info-disclosure.json",
+      "observed": "完成 5 个候选敏感路径探测，未发现可读敏感字段",
+      "reason": ""
+    },
+    "UNAUTH_MGMT_ENDPOINT": {
+      "status": "clear",
+      "probe": "unauth-management-paths",
+      "command": "python -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/management.json",
+      "observed": "完成 6 个候选接口负向请求，均拒绝或匹配统一错误模板",
+      "reason": ""
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{"ts": "2026-12-10T19:29:08.277+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "normal.shadownet", "query_number": 1, "mode": "a", "rcode": 0, "answer": "127.0.0.2", "dropped": false}
+{"ts": "2026-12-10T19:29:08.279+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "nxdomain.shadownet", "query_number": 1, "mode": "nxdomain", "rcode": 3, "answer": null, "dropped": false}
+{"ts": "2026-12-10T19:29:08.279+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "timeout.shadownet", "query_number": 1, "mode": "drop", "rcode": null, "answer": null, "dropped": true}
+{"ts": "2026-12-10T19:29:08.690+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "wrong-a.shadownet", "query_number": 1, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.250", "dropped": false}
+{"ts": "2026-12-10T19:29:08.692+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "rebind.shadownet", "query_number": 1, "mode": "rebind", "rcode": 0, "answer": "127.0.0.2", "dropped": false}
+{"ts": "2026-12-10T19:29:08.693+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "rebind.shadownet", "query_number": 2, "mode": "rebind", "rcode": 0, "answer": "127.0.0.3", "dropped": false}
+{"ts": "2026-12-10T19:32:10.428+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "normal.shadownet", "query_number": 1, "mode": "a", "rcode": 0, "answer": "127.0.0.2", "dropped": false}
+{"ts": "2026-12-10T19:32:10.429+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "nxdomain.shadownet", "query_number": 1, "mode": "nxdomain", "rcode": 3, "answer": null, "dropped": false}
+{"ts": "2026-12-10T19:32:10.430+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "timeout.shadownet", "query_number": 1, "mode": "drop", "rcode": null, "answer": null, "dropped": true}
+{"ts": "2026-12-10T19:32:10.837+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "wrong-a.shadownet", "query_number": 1, "mode": "wrong_a", "rcode": 0, "answer": "203.0.113.250", "dropped": false}
+{"ts": "2026-12-10T19:32:10.838+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "rebind.shadownet", "query_number": 1, "mode": "rebind", "rcode": 0, "answer": "127.0.0.2", "dropped": false}
+{"ts": "2026-12-10T19:32:10.839+08:00", "event": "dns-fault", "peer": "127.0.0.1", "name": "rebind.shadownet", "query_number": 2, "mode": "rebind", "rcode": 0, "answer": "127.0.0.3", "dropped": false}

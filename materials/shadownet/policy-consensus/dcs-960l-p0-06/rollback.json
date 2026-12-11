@@ -1,0 +1,14 @@
+{
+  "commands": [],
+  "execution_status": "not_tested",
+  "note": "当前产物未下发到网络；执行回滚前必须用当时活动策略重新生成具体命令。",
+  "policy_fingerprint": "4f5ada93693f65bf06f0294693fefdba6ba3ab41c77c9024eb3e5814f578fef0",
+  "reference": "nft delete table inet admission_p0_06_dcs960l",
+  "rules_to_remove": [],
+  "schema": "firmware-admission.policy-rollback-plan/1",
+  "source_run_ids": [
+    "dcs-reset-360-1",
+    "dcs-reset-360-2",
+    "dcs-reset-360-3"
+  ]
+}

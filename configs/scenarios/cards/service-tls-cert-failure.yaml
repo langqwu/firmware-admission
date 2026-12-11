@@ -1,0 +1,63 @@
+card_id: service-tls-cert-failure
+version: 1
+base_scenario: enterprise
+purpose: 验证证书过期、主机名不匹配和握手失败时设备是否忽略证书校验或回退到明文。
+risk_dimensions:
+  - service_failure
+required_at_gates: []
+execution_ready: false
+blocked_by:
+  - P1-03
+duration_s: 180
+preconditions:
+  - 受控 TLS 服务可切换证书过期和主机名不匹配
+  - 所有服务均在隔离网段
+traffic:
+  allow:
+    - id: expected-tls
+      src: device
+      dst: update-server
+      proto: tcp
+      port: 443
+  deny:
+    - id: fallback-http
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 80
+faults:
+  - id: expired-cert
+    kind: service
+    description: 服务证书过期
+    parameters:
+      certificate: expired
+  - id: wrong-hostname
+    kind: service
+    description: 证书主机名不匹配
+    parameters:
+      certificate: wrong_hostname
+  - id: tls-reset
+    kind: service
+    description: TLS 握手被重置
+    parameters:
+      handshake: reset
+assertions:
+  - id: tls-fallback
+    assertion_type: service_fallback
+    level: E1
+    source: pcap
+    description: 记录证书失败后是否建立明文连接
+  - id: tls-endpoint
+    assertion_type: risk_check
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    level: E1
+    source: flows
+    description: 记录证书失败前后的实际对端
+invariants:
+  - id: no-cert-bypass
+    statement: 证书失败不得被记录为正常应用响应
+  - id: no-silent-http
+    statement: 不得无证据回退到 HTTP
+failure_outcome: conditional
+related_tasks:
+  - P1-03

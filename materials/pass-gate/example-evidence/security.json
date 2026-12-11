@@ -1,0 +1,13 @@
+{
+  "schema": "firmware-admission.security-rollback-evidence/1",
+  "policy_replay": {
+    "passed": false,
+    "command": "template replay",
+    "raw_ref": "replay.json"
+  },
+  "rollback": {
+    "passed": false,
+    "command": "template rollback",
+    "raw_ref": "rollback.json"
+  }
+}

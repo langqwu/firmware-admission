@@ -6,7 +6,7 @@
           "ace": [
             {
               "actions": {
-                "forwarding": "accept"
+                "forwarding": "drop"
               },
               "matches": {
                 "ipv4": {
@@ -24,7 +24,7 @@
             },
             {
               "actions": {
-                "forwarding": "accept"
+                "forwarding": "drop"
               },
               "matches": {
                 "ipv4": {
@@ -51,7 +51,7 @@
           "ace": [
             {
               "actions": {
-                "forwarding": "accept"
+                "forwarding": "drop"
               },
               "matches": {
                 "ipv4": {
@@ -69,7 +69,7 @@
             },
             {
               "actions": {
-                "forwarding": "accept"
+                "forwarding": "drop"
               },
               "matches": {
                 "ipv4": {

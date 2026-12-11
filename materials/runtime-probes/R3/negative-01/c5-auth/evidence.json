@@ -1,0 +1,14 @@
+{
+  "firmware_id": "R3",
+  "evidence": [
+    {
+      "id": "E-PROBE-CRED_DEFAULT_ADMIN_WEB-001",
+      "firmware_id": "runtime",
+      "check_code": "CRED_DEFAULT_ADMIN_WEB",
+      "level": "E1",
+      "confidence": 0.95,
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/credentials.json#digest=/jsonrpc",
+      "detail": "默认凭据 admin:admin 通过 Digest 获得 HTTP 200"
+    }
+  ]
+}

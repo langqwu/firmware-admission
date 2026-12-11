@@ -2,15 +2,15 @@
   "schema": "firmware-admission.outcomes/1",
   "firmware_id": "R3",
   "run_id": "R3-negative-01",
-  "generated_at": "2026-12-08T17:50:49+08:00",
+  "generated_at": "2026-12-09T10:08:24+00:00",
   "checks": {
     "CRED_DEFAULT_ADMIN_WEB": {
-      "status": "not_tested",
-      "probe": "",
-      "command": "",
-      "raw_ref": "",
-      "observed": "",
-      "reason": "完成 3 个入口探测，但未发现可提交口令的登录表单；不能把“未出现表单”记为默认口令 clear"
+      "status": "found",
+      "probe": "default-web-credentials",
+      "command": ".\\venv\\Scripts\\python.exe -m src.probe_runner all --firmware-id R3 --run-id R3-c5-digest-auth --out-dir materials/runtime-probes/R3/negative-01/c5-auth --base-url http://localhost:18080 --config configs/probes/negative.yaml",
+      "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/credentials.json",
+      "observed": "POST /jsonrpc 的未认证请求返回 401；admin:admin 通过 Digest 获得 HTTP 200；错误口令仍返回 401",
+      "reason": ""
     },
     "CRED_DEFAULT_SERVICE_LOGIN": {
       "status": "clear",

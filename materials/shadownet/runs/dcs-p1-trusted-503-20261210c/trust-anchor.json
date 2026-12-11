@@ -1,0 +1,25 @@
+{
+  "schema": "firmware-admission.controlled-trust-anchor-provenance/1",
+  "scope": "FirmAE DCS-960L scratch/2 only",
+  "not_vendor_trust": true,
+  "controlled_ca_sha256": "75f81853884dab5156f6f046049e1da8123e3822b2548ec11cfbf9cf96ff462d",
+  "server_certificate_sha256": "e8d7afdfbab943e348362c08a05faddb0719fa2a287e35e8b0aea67bcaae0535",
+  "server_san": [
+    "DNS:signal.auto.mydlink.com"
+  ],
+  "install_paths": [
+    "/etc/ca-bundle.crt",
+    "/etc/ssl/certs/ca-bundle.crt",
+    "/mydlink/pub.crt"
+  ],
+  "image_provenance": {
+    "original_image_sha256": "c2ef03907707964dc64a19f50666b33c0a2e911b48a70c53d3628d31d25cda50",
+    "image_sha256_before_boot_after_anchor_install": "17ac03c29d5a63850195f32b20a797e729f4d246e3084806c4d4ce04816be962",
+    "image_sha256_after_run_snapshot": "2de5493f8581208887283f5c85126ac840568f29f9d676f0da8cc180aec5876e"
+  },
+  "rollback": "FirmAE image restored from original_image_sha256 after the experiment; no physical device or production trust store was changed.",
+  "limitations": [
+    "The controlled CA replacement is an emulation fixture, not evidence that the vendor device trusts this CA.",
+    "No HTTP request reached the controlled service in this run; HTTP status handling remains unproven."
+  ]
+}

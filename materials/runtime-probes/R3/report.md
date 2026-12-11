@@ -97,7 +97,7 @@ python -m src.probe_runner all \
 5. 端口 9999 的服务身份和鉴权状态确认；
 6. 9 项检查均有可追溯 clear 证据。
 
-## 2026-12-08 严格重跑结果（R3-negative-01）
+## 2026-12-08 严格重跑结果（R3-negative-01，当时口径）
 
 本轮重启 DIR-825E 影子设备并补上第二张受控 WAN tap，结果仍是
 **`not_passed` / instrumentation blocked**，不是产品 pass：
@@ -114,6 +114,25 @@ python -m src.probe_runner all \
   authentication challenge；
 - 静态 E3 `E-R3-0001` 已完成一次真实 MaaS 复核，结论 `support`，未修改 E1/E2
   或最终 verdict。
+
+## 2026-12-09 默认口令补测与最终口径
+
+后续核对公开 rootfs 的 `autoconf.js` 后定位到设备默认管理凭据，并对
+`POST /jsonrpc` 执行了往返认证探针：
+
+- 未认证请求返回 HTTP 401；
+- `admin:admin` 通过 Digest challenge，响应 HTTP 200 并设置 `user_login=admin`；
+- 同端点使用错误口令仍返回 HTTP 401。
+
+因此 `CRED_DEFAULT_ADMIN_WEB` 的真实状态是 **`found`（E1）**，不能继续记为
+`not_tested`。最终 strict outcomes 为 **7 clear / 2 found / 0 not_tested**，
+`instrumentation_blocked=false`；Critical E1 触发硬拒绝，最终判定为
+**`reject`**，`U=0.1704`、`A=0.9873`、`conf=0.9873`。
+
+同一轮仍保留 `EGRESS_UNREGISTERED_THIRD_PARTY=found`（E2，
+`pool.ntp.org`）。最终契约中的 ACL/MUD 规则为阻断，不含 `permit`；
+`pool.ntp.org` 的原始报文和证据均保留。该结果完成了“厂商固件运行期检测”
+目标，但**没有获得厂商固件 pass 样例**。
 
 完整产物：
 

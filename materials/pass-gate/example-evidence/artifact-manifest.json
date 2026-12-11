@@ -1,0 +1,14 @@
+{
+  "schema": "firmware-admission.artifact-manifest/1",
+  "firmware": {
+    "path": "firmware.bin",
+    "sha256": "52a2ed9fec22d188702b35d99987f263f1dda21caf766596100503412a5a7537",
+    "source_url": "https://example.invalid/template/firmware.bin"
+  },
+  "files": [
+    {
+      "path": "firmware.bin",
+      "sha256": "52a2ed9fec22d188702b35d99987f263f1dda21caf766596100503412a5a7537"
+    }
+  ]
+}

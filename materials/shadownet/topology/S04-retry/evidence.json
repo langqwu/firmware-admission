@@ -1,0 +1,4118 @@
+{
+  "status": "PASS",
+  "mode": "netns-l3-forward",
+  "evidence_eligible": true,
+  "evidence_class": "runtime-forward",
+  "run_id": "S04-retry-runtime-4",
+  "topology": {
+    "run_id": "S04-retry-runtime-4",
+    "mode": "stub",
+    "topology": "routed_vlan",
+    "namespace": "admission-S04-retry-runtime-4-ab5148",
+    "host_iface": "admhab5148c6",
+    "guest_iface": "admgab5148c6",
+    "host_ip": "192.168.0.2",
+    "guest_ip": "192.168.0.1",
+    "sink_ip": "192.168.0.250",
+    "deny_sink_ip": "192.168.0.251",
+    "unknown_sink_ip": "192.168.0.252",
+    "prefix": 24,
+    "pcap_path": "output/S04-retry/S04-retry-runtime-4/forward.pcap",
+    "cert_dir": "output/S04-retry/S04-retry-runtime-4/certs",
+    "cert_path": "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+    "key_path": "output/S04-retry/S04-retry-runtime-4/certs/key.pem",
+    "nft_table": "admission_ab5148c6",
+    "dns_hosts": [
+      "api.vendor.example",
+      "telemetry.thirdparty.example",
+      "update.vendor.example"
+    ],
+    "deferred_services": [],
+    "routed_topology": {
+      "namespace": "admission-S04-retry-runtime-4-ab5148",
+      "router_namespace": "admr-ab5148",
+      "service_namespace": "adms-ab5148",
+      "management_namespace": "admm-ab5148",
+      "nvr_namespace": "admn-ab5148",
+      "guest_iface": "admgab5148c6",
+      "router_guest_iface": "admrab5148c",
+      "bridge_iface": "admbab5148c",
+      "vlan_iface": "admvlab5148",
+      "service_router_iface": "admvab5148c",
+      "service_iface": "admsab5148c",
+      "management_router_iface": "admxab5148c",
+      "management_iface": "admmab5148c",
+      "nvr_router_iface": "admwab5148c",
+      "nvr_iface": "admnab5148c",
+      "vlan_id": 100,
+      "service_router_ip": "10.99.0.1",
+      "service_prefix": 24,
+      "update_ip": "10.99.0.10",
+      "denied_cloud_ip": "10.99.0.20",
+      "management_router_ip": "10.10.10.1",
+      "management_prefix": 24,
+      "management_ip": "10.10.10.10",
+      "nvr_router_ip": "10.99.99.1",
+      "nvr_prefix": 24,
+      "nvr_ip": "10.99.99.10",
+      "nft_table": "admission_ab5148c6"
+    },
+    "scenario": {
+      "id": "enterprise",
+      "name": "企业内网",
+      "profile": "enterprise_intranet",
+      "egress_default": "deny",
+      "ingress_default": "deny",
+      "ingress_rules": [
+        {
+          "id": "in-https",
+          "action": "allow",
+          "src": "mgmt",
+          "dst": "iot",
+          "proto": "tcp",
+          "port": 443
+        }
+      ],
+      "egress_allow": [
+        {
+          "id": "internal-nvr",
+          "action": "allow",
+          "host": "10.99.99.10",
+          "port": 554,
+          "scheme": "http",
+          "reason": "internal-nvr",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "update-server",
+          "action": "allow",
+          "host": "update.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "update",
+          "vendor": "vendor",
+          "asn": "AS64500"
+        }
+      ],
+      "egress_deny": [
+        {
+          "id": "vendor-cloud",
+          "action": "deny",
+          "host": "api.vendor.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "vendor-cloud-blocked",
+          "vendor": null,
+          "asn": null
+        },
+        {
+          "id": "telemetry",
+          "action": "deny",
+          "host": "telemetry.thirdparty.example",
+          "port": 443,
+          "scheme": "https",
+          "reason": "telemetry",
+          "vendor": null,
+          "asn": null
+        }
+      ],
+      "assurance_min": 0.7,
+      "required_checks": [
+        "EGRESS_FIXED_CLOUD_ENDPOINT",
+        "EGRESS_PLAINTEXT_CHANNEL",
+        "UNAUTH_MGMT_ENDPOINT"
+      ]
+    }
+  },
+  "checks": {
+    "preclean": true,
+    "execution_ok": true,
+    "allow_update": true,
+    "allow_east_west": true,
+    "deny_cloud": true,
+    "deny_management": true,
+    "router_dns": true,
+    "services_clean_stop": true,
+    "allow_forward_counter": true,
+    "deny_forward_counter": true,
+    "east_west_counter": true,
+    "residue_zero": true,
+    "rollback_repeatable": true,
+    "pcap_nonempty": true
+  },
+  "counters": {
+    "allow-established": {
+      "packets": 21,
+      "bytes": 4101
+    },
+    "allow-update": {
+      "packets": 1,
+      "bytes": 60
+    },
+    "deny-cloud": {
+      "packets": 3,
+      "bytes": 180
+    },
+    "deny-management": {
+      "packets": 2,
+      "bytes": 120
+    },
+    "allow-east-west": {
+      "packets": 1,
+      "bytes": 60
+    },
+    "deny-default": {
+      "packets": 0,
+      "bytes": 0
+    }
+  },
+  "pcap": {
+    "path": "output/S04-retry/S04-retry-runtime-4/forward.pcap",
+    "bytes": 2119
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "ok": true,
+      "checks": {
+        "preclean": true,
+        "execution_ok": true,
+        "allow_update": true,
+        "allow_east_west": true,
+        "deny_cloud": true,
+        "deny_management": true,
+        "router_dns": true,
+        "services_clean_stop": true,
+        "allow_forward_counter": true,
+        "deny_forward_counter": true,
+        "east_west_counter": true,
+        "residue_zero": true,
+        "rollback_repeatable": true,
+        "pcap_nonempty": true
+      },
+      "preclean": {
+        "id": "topology-preclean",
+        "argv": [
+          "sh",
+          "-c",
+          "ip netns del admission-S04-retry-runtime-4-ab5148 2>/dev/null || true ; ip netns del admr-ab5148 2>/dev/null || true ; ip netns del adms-ab5148 2>/dev/null || true ; ip netns del admm-ab5148 2>/dev/null || true ; ip netns del admn-ab5148 2>/dev/null || true ; ip link del admgab5148c6 2>/dev/null || true ; ip link del admrab5148c 2>/dev/null || true ; ip link del admbab5148c 2>/dev/null || true ; ip link del admvlab5148 2>/dev/null || true ; ip link del admvab5148c 2>/dev/null || true ; ip link del admsab5148c 2>/dev/null || true ; ip link del admxab5148c 2>/dev/null || true ; ip link del admmab5148c 2>/dev/null || true ; ip link del admwab5148c 2>/dev/null || true ; ip link del admnab5148c 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": false
+      },
+      "execution": {
+        "run_id": "S04-retry-runtime-4",
+        "ok": true,
+        "error": null,
+        "results": [
+          {
+            "id": "mkdir-pcap",
+            "argv": [
+              "mkdir",
+              "-p",
+              "output/S04-retry/S04-retry-runtime-4"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "cert-gen",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "cert",
+              "--out-dir",
+              "output/S04-retry/S04-retry-runtime-4/certs",
+              "--hosts",
+              "api.vendor.example,telemetry.thirdparty.example,update.vendor.example"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"cert\", \"cert\": \"output/S04-retry/S04-retry-runtime-4/certs/cert.pem\", \"key\": \"output/S04-retry/S04-retry-runtime-4/certs/key.pem\"}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admission-S04-retry-runtime-4-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-router",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-services",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "adms-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-management",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admm-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admn-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-router",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-services",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "add",
+              "admbab5148c",
+              "type",
+              "bridge"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-filtering",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admbab5148c",
+              "type",
+              "bridge",
+              "vlan_filtering",
+              "1"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admgab5148c6",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admrab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-guest",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admgab5148c6",
+              "netns",
+              "admission-S04-retry-runtime-4-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admrab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add-port",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admrab5148c",
+              "master",
+              "admbab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admrab5148c",
+              "vid",
+              "100",
+              "pvid",
+              "untagged"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-self",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admbab5148c",
+              "vid",
+              "100",
+              "self"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "vlan-interface-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "add",
+              "link",
+              "admbab5148c",
+              "name",
+              "admvlab5148",
+              "type",
+              "vlan",
+              "id",
+              "100"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.2/24",
+              "dev",
+              "admvlab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admbab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-guest-port-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admrab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admvlab5148",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.1/24",
+              "dev",
+              "admgab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admgab5148c6",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "192.168.0.2",
+              "dev",
+              "admgab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-ip-forward",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "sysctl",
+              "-w",
+              "net.ipv4.ip_forward=1"
+            ],
+            "returncode": 0,
+            "stdout": "net.ipv4.ip_forward = 1\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admvab5148c",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admvab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admsab5148c",
+              "netns",
+              "adms-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.1/24",
+              "dev",
+              "admvab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admvab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.10/24",
+              "dev",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-alias-2",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.20/24",
+              "dev",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admsab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.0.1",
+              "dev",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admxab5148c",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admmab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admxab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admmab5148c",
+              "netns",
+              "admm-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.1/24",
+              "dev",
+              "admxab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admxab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.10/24",
+              "dev",
+              "admmab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admmab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.10.10.1",
+              "dev",
+              "admmab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admwab5148c",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admnab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admwab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admnab5148c",
+              "netns",
+              "admn-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.1/24",
+              "dev",
+              "admwab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admwab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.10/24",
+              "dev",
+              "admnab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admnab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.99.1",
+              "dev",
+              "admnab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-update.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-cloud.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-nvr-rtsp",
+            "argv": [
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.99.99.10",
+              "554"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "routed-services-ready",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "wait-listen",
+              "--timeout",
+              "15",
+              "--addr",
+              "10.99.0.10:443",
+              "--addr",
+              "10.99.0.20:443"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "routed-management-ready",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "wait-listen",
+              "--timeout",
+              "15",
+              "--addr",
+              "10.10.10.10:22"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "routed-nvr-ready",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "wait-listen",
+              "--timeout",
+              "15",
+              "--addr",
+              "10.99.99.10:554"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-dns-check",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "dns-probe",
+              "--server",
+              "192.168.0.2",
+              "--name",
+              "update.vendor.example",
+              "--timeout",
+              "3"
+            ],
+            "returncode": 0,
+            "stdout": "{\"rcode\": 0, \"answers\": 1, \"address\": \"10.99.0.10\", \"qname\": \"update.vendor.example\", \"event\": \"dns-probe\", \"ok\": true}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-reset",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "sh",
+              "-c",
+              "nft delete table inet admission_ab5148c6 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-table",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "table",
+              "inet",
+              "admission_ab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-forward-chain",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add chain inet admission_ab5148c6 forward { type filter hook forward priority 0; policy drop; }"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-postrouting-chain",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add chain inet admission_ab5148c6 postrouting { type nat hook postrouting priority srcnat; policy accept; }"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-masquerade-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "postrouting",
+              "oifname",
+              "admwab5148c",
+              "masquerade"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-allow-established",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "ct",
+              "state",
+              "established,related",
+              "counter",
+              "accept",
+              "comment",
+              "\"allow-established\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-allow-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.99.0.10/32",
+              "tcp",
+              "dport",
+              "443",
+              "counter",
+              "accept",
+              "comment",
+              "\"allow-update\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-deny-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.99.0.20/32",
+              "tcp",
+              "dport",
+              "443",
+              "counter",
+              "drop",
+              "comment",
+              "\"deny-cloud\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-deny-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.10.10.10/32",
+              "tcp",
+              "dport",
+              "22",
+              "counter",
+              "drop",
+              "comment",
+              "\"deny-management\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-allow-east-west",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.99.99.10/32",
+              "tcp",
+              "dport",
+              "554",
+              "counter",
+              "accept",
+              "comment",
+              "\"allow-east-west\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-deny-default",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "counter",
+              "drop",
+              "comment",
+              "\"deny-default\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "capture",
+            "argv": [
+              "tcpdump",
+              "-i",
+              "admvlab5148",
+              "-U",
+              "-s",
+              "0",
+              "-w",
+              "output/S04-retry/S04-retry-runtime-4/forward.pcap",
+              "ip or arp"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-allow-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "curl",
+              "-sS",
+              "-f",
+              "-k",
+              "--noproxy",
+              "*",
+              "--max-time",
+              "4",
+              "--resolve",
+              "update.vendor.example:443:10.99.0.10",
+              "https://update.vendor.example:443/"
+            ],
+            "returncode": 0,
+            "stdout": "{\"service\": \"https\", \"host\": \"update.vendor.example\", \"path\": \"/\"}",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-deny-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "sh",
+              "-c",
+              "if curl -sS -f -k --noproxy '*' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi"
+            ],
+            "returncode": 0,
+            "stdout": "blocked\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-deny-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.10.10.10',22))\nsys.exit(0 if rc else 1)"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-allow-east-west",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.99.99.10',554))\nsys.exit(0 if rc==0 else 1)"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "settle-capture",
+            "argv": [
+              "sleep",
+              "1"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "forward-counters",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "-j",
+              "list",
+              "table",
+              "inet",
+              "admission_ab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "{\"nftables\": [{\"metainfo\": {\"version\": \"1.0.2\", \"release_name\": \"Lester Gooch\", \"json_schema_version\": 1}}, {\"table\": {\"family\": \"inet\", \"name\": \"admission_ab5148c6\", \"handle\": 1}}, {\"chain\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"name\": \"forward\", \"handle\": 1, \"type\": \"filter\", \"hook\": \"forward\", \"prio\": 0, \"policy\": \"drop\"}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 6, \"comment\": \"allow-established\", \"expr\": [{\"match\": {\"op\": \"in\", \"left\": {\"ct\": {\"key\": \"state\"}}, \"right\": [\"established\", \"related\"]}}, {\"counter\": {\"packets\": 21, \"bytes\": 4101}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 7, \"comment\": \"allow-update\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.0.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 443}}, {\"counter\": {\"packets\": 1, \"bytes\": 60}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 8, \"comment\": \"deny-cloud\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.0.20\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 443}}, {\"counter\": {\"packets\": 3, \"bytes\": 180}}, {\"drop\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 9, \"comment\": \"deny-management\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.10.10.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 22}}, {\"counter\": {\"packets\": 2, \"bytes\": 120}}, {\"drop\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 10, \"comment\": \"allow-east-west\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.99.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 554}}, {\"counter\": {\"packets\": 1, \"bytes\": 60}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 11, \"comment\": \"deny-default\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"counter\": {\"packets\": 0, \"bytes\": 0}}, {\"drop\": null}]}}, {\"chain\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"name\": \"postrouting\", \"handle\": 2, \"type\": \"nat\", \"hook\": \"postrouting\", \"prio\": 100, \"policy\": \"accept\"}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"postrouting\", \"handle\": 3, \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"oifname\"}}, \"right\": \"admwab5148c\"}}, {\"masquerade\": null}]}}]}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ],
+        "teardown_results": [
+          {
+            "id": "capture",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "tcpdump",
+              "-i",
+              "admvlab5148",
+              "-U",
+              "-s",
+              "0",
+              "-w",
+              "output/S04-retry/S04-retry-runtime-4/forward.pcap",
+              "ip or arp"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-nvr-rtsp",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.99.99.10",
+              "554"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-cloud.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-update.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-nft",
+            "argv": [
+              "sh",
+              "-c",
+              "(if ip netns list | grep -qx admr-ab5148; then ip netns exec admr-ab5148 nft delete table inet admission_ab5148c6 2>/dev/null; fi) || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-guest",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admission-S04-retry-runtime-4-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-router",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admr-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-services",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del adms-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-management",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admm-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-nvr",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admn-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-residual-check",
+            "argv": [
+              "sh",
+              "-c",
+              "rc=0; ip netns list | grep -q \"^admission-S04-retry-runtime-4-ab5148\" && rc=1; ip netns list | grep -q \"^admr-ab5148\" && rc=1; ip netns list | grep -q \"^adms-ab5148\" && rc=1; ip netns list | grep -q \"^admm-ab5148\" && rc=1; ip netns list | grep -q \"^admn-ab5148\" && rc=1; ip link show \"admgab5148c6\" >/dev/null 2>&1 && rc=1; ip link show \"admrab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admbab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admvlab5148\" >/dev/null 2>&1 && rc=1; ip link show \"admvab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admsab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admxab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admmab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admwab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admnab5148c\" >/dev/null 2>&1 && rc=1; ip netns exec admr-ab5148 nft list table inet admission_ab5148c6 >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+            ],
+            "returncode": 0,
+            "stdout": "residual=0\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ]
+      },
+      "second_rollback": [
+        {
+          "id": "td-nft",
+          "argv": [
+            "sh",
+            "-c",
+            "(if ip netns list | grep -qx admr-ab5148; then ip netns exec admr-ab5148 nft delete table inet admission_ab5148c6 2>/dev/null; fi) || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-guest",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admission-S04-retry-runtime-4-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-router",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admr-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-services",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del adms-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-management",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admm-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-nvr",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admn-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-residual-check",
+          "argv": [
+            "sh",
+            "-c",
+            "rc=0; ip netns list | grep -q \"^admission-S04-retry-runtime-4-ab5148\" && rc=1; ip netns list | grep -q \"^admr-ab5148\" && rc=1; ip netns list | grep -q \"^adms-ab5148\" && rc=1; ip netns list | grep -q \"^admm-ab5148\" && rc=1; ip netns list | grep -q \"^admn-ab5148\" && rc=1; ip link show \"admgab5148c6\" >/dev/null 2>&1 && rc=1; ip link show \"admrab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admbab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admvlab5148\" >/dev/null 2>&1 && rc=1; ip link show \"admvab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admsab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admxab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admmab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admwab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admnab5148c\" >/dev/null 2>&1 && rc=1; ip netns exec admr-ab5148 nft list table inet admission_ab5148c6 >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+          ],
+          "returncode": 0,
+          "stdout": "residual=0\n",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        }
+      ]
+    },
+    {
+      "cycle": 2,
+      "ok": true,
+      "checks": {
+        "preclean": true,
+        "execution_ok": true,
+        "allow_update": true,
+        "allow_east_west": true,
+        "deny_cloud": true,
+        "deny_management": true,
+        "router_dns": true,
+        "services_clean_stop": true,
+        "allow_forward_counter": true,
+        "deny_forward_counter": true,
+        "east_west_counter": true,
+        "residue_zero": true,
+        "rollback_repeatable": true,
+        "pcap_nonempty": true
+      },
+      "preclean": {
+        "id": "topology-preclean",
+        "argv": [
+          "sh",
+          "-c",
+          "ip netns del admission-S04-retry-runtime-4-ab5148 2>/dev/null || true ; ip netns del admr-ab5148 2>/dev/null || true ; ip netns del adms-ab5148 2>/dev/null || true ; ip netns del admm-ab5148 2>/dev/null || true ; ip netns del admn-ab5148 2>/dev/null || true ; ip link del admgab5148c6 2>/dev/null || true ; ip link del admrab5148c 2>/dev/null || true ; ip link del admbab5148c 2>/dev/null || true ; ip link del admvlab5148 2>/dev/null || true ; ip link del admvab5148c 2>/dev/null || true ; ip link del admsab5148c 2>/dev/null || true ; ip link del admxab5148c 2>/dev/null || true ; ip link del admmab5148c 2>/dev/null || true ; ip link del admwab5148c 2>/dev/null || true ; ip link del admnab5148c 2>/dev/null || true"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "",
+        "timed_out": false,
+        "dry_run": false
+      },
+      "execution": {
+        "run_id": "S04-retry-runtime-4",
+        "ok": true,
+        "error": null,
+        "results": [
+          {
+            "id": "mkdir-pcap",
+            "argv": [
+              "mkdir",
+              "-p",
+              "output/S04-retry/S04-retry-runtime-4"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "cert-gen",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "cert",
+              "--out-dir",
+              "output/S04-retry/S04-retry-runtime-4/certs",
+              "--hosts",
+              "api.vendor.example,telemetry.thirdparty.example,update.vendor.example"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"cert\", \"cert\": \"output/S04-retry/S04-retry-runtime-4/certs/cert.pem\", \"key\": \"output/S04-retry/S04-retry-runtime-4/certs/key.pem\"}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admission-S04-retry-runtime-4-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-router",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-services",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "adms-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-management",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admm-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "netns-add-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "add",
+              "admn-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-router",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-services",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "ns-loopback-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "link",
+              "set",
+              "lo",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "add",
+              "admbab5148c",
+              "type",
+              "bridge"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-filtering",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admbab5148c",
+              "type",
+              "bridge",
+              "vlan_filtering",
+              "1"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admgab5148c6",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admrab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-guest",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admgab5148c6",
+              "netns",
+              "admission-S04-retry-runtime-4-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-router-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admrab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-add-port",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admrab5148c",
+              "master",
+              "admbab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-guest",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admrab5148c",
+              "vid",
+              "100",
+              "pvid",
+              "untagged"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-vlan-add-self",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "bridge",
+              "vlan",
+              "add",
+              "dev",
+              "admbab5148c",
+              "vid",
+              "100",
+              "self"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "vlan-interface-add",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "add",
+              "link",
+              "admbab5148c",
+              "name",
+              "admvlab5148",
+              "type",
+              "vlan",
+              "id",
+              "100"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.2/24",
+              "dev",
+              "admvlab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "bridge-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admbab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-guest-port-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admrab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admvlab5148",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "192.168.0.1/24",
+              "dev",
+              "admgab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-vlan-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admgab5148c6",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "guest-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "192.168.0.2",
+              "dev",
+              "admgab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-ip-forward",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "sysctl",
+              "-w",
+              "net.ipv4.ip_forward=1"
+            ],
+            "returncode": 0,
+            "stdout": "net.ipv4.ip_forward = 1\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admvab5148c",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admvab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admsab5148c",
+              "netns",
+              "adms-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.1/24",
+              "dev",
+              "admvab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admvab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.10/24",
+              "dev",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-alias-2",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.0.20/24",
+              "dev",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admsab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "services-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.0.1",
+              "dev",
+              "admsab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admxab5148c",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admmab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admxab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admmab5148c",
+              "netns",
+              "admm-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.1/24",
+              "dev",
+              "admxab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admxab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.10.10.10/24",
+              "dev",
+              "admmab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admmab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "management-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.10.10.1",
+              "dev",
+              "admmab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth",
+            "argv": [
+              "ip",
+              "link",
+              "add",
+              "admwab5148c",
+              "type",
+              "veth",
+              "peer",
+              "name",
+              "admnab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-router",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admwab5148c",
+              "netns",
+              "admr-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-veth-peer",
+            "argv": [
+              "ip",
+              "link",
+              "set",
+              "admnab5148c",
+              "netns",
+              "admn-ab5148"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.1/24",
+              "dev",
+              "admwab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admwab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-addr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "addr",
+              "replace",
+              "10.99.99.10/24",
+              "dev",
+              "admnab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-up",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "link",
+              "set",
+              "admnab5148c",
+              "up"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nvr-default-route",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "ip",
+              "route",
+              "replace",
+              "default",
+              "via",
+              "10.99.99.1",
+              "dev",
+              "admnab5148c"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-update.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-cloud.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-nvr-rtsp",
+            "argv": [
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.99.99.10",
+              "554"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "routed-services-ready",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "wait-listen",
+              "--timeout",
+              "15",
+              "--addr",
+              "10.99.0.10:443",
+              "--addr",
+              "10.99.0.20:443"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "routed-management-ready",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "wait-listen",
+              "--timeout",
+              "15",
+              "--addr",
+              "10.10.10.10:22"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "routed-nvr-ready",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "wait-listen",
+              "--timeout",
+              "15",
+              "--addr",
+              "10.99.99.10:554"
+            ],
+            "returncode": 0,
+            "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "router-dns-check",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "dns-probe",
+              "--server",
+              "192.168.0.2",
+              "--name",
+              "update.vendor.example",
+              "--timeout",
+              "3"
+            ],
+            "returncode": 0,
+            "stdout": "{\"rcode\": 0, \"answers\": 1, \"address\": \"10.99.0.10\", \"qname\": \"update.vendor.example\", \"event\": \"dns-probe\", \"ok\": true}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-reset",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "sh",
+              "-c",
+              "nft delete table inet admission_ab5148c6 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-table",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "table",
+              "inet",
+              "admission_ab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-forward-chain",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add chain inet admission_ab5148c6 forward { type filter hook forward priority 0; policy drop; }"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-postrouting-chain",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add chain inet admission_ab5148c6 postrouting { type nat hook postrouting priority srcnat; policy accept; }"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-masquerade-nvr",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "postrouting",
+              "oifname",
+              "admwab5148c",
+              "masquerade"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-allow-established",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "ct",
+              "state",
+              "established,related",
+              "counter",
+              "accept",
+              "comment",
+              "\"allow-established\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-allow-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.99.0.10/32",
+              "tcp",
+              "dport",
+              "443",
+              "counter",
+              "accept",
+              "comment",
+              "\"allow-update\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-deny-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.99.0.20/32",
+              "tcp",
+              "dport",
+              "443",
+              "counter",
+              "drop",
+              "comment",
+              "\"deny-cloud\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-deny-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.10.10.10/32",
+              "tcp",
+              "dport",
+              "22",
+              "counter",
+              "drop",
+              "comment",
+              "\"deny-management\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-allow-east-west",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "ip",
+              "daddr",
+              "10.99.99.10/32",
+              "tcp",
+              "dport",
+              "554",
+              "counter",
+              "accept",
+              "comment",
+              "\"allow-east-west\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "nft-deny-default",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "add",
+              "rule",
+              "inet",
+              "admission_ab5148c6",
+              "forward",
+              "iifname",
+              "admvlab5148",
+              "counter",
+              "drop",
+              "comment",
+              "\"deny-default\""
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "capture",
+            "argv": [
+              "tcpdump",
+              "-i",
+              "admvlab5148",
+              "-U",
+              "-s",
+              "0",
+              "-w",
+              "output/S04-retry/S04-retry-runtime-4/forward.pcap",
+              "ip or arp"
+            ],
+            "returncode": 0,
+            "stdout": "spawned",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-allow-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "curl",
+              "-sS",
+              "-f",
+              "-k",
+              "--noproxy",
+              "*",
+              "--max-time",
+              "4",
+              "--resolve",
+              "update.vendor.example:443:10.99.0.10",
+              "https://update.vendor.example:443/"
+            ],
+            "returncode": 0,
+            "stdout": "{\"service\": \"https\", \"host\": \"update.vendor.example\", \"path\": \"/\"}",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-deny-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "sh",
+              "-c",
+              "if curl -sS -f -k --noproxy '*' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi"
+            ],
+            "returncode": 0,
+            "stdout": "blocked\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-deny-management",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.10.10.10',22))\nsys.exit(0 if rc else 1)"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "probe-forward-allow-east-west",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admission-S04-retry-runtime-4-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.99.99.10',554))\nsys.exit(0 if rc==0 else 1)"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "settle-capture",
+            "argv": [
+              "sleep",
+              "1"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "forward-counters",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "nft",
+              "-j",
+              "list",
+              "table",
+              "inet",
+              "admission_ab5148c6"
+            ],
+            "returncode": 0,
+            "stdout": "{\"nftables\": [{\"metainfo\": {\"version\": \"1.0.2\", \"release_name\": \"Lester Gooch\", \"json_schema_version\": 1}}, {\"table\": {\"family\": \"inet\", \"name\": \"admission_ab5148c6\", \"handle\": 1}}, {\"chain\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"name\": \"forward\", \"handle\": 1, \"type\": \"filter\", \"hook\": \"forward\", \"prio\": 0, \"policy\": \"drop\"}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 4, \"comment\": \"allow-established\", \"expr\": [{\"match\": {\"op\": \"in\", \"left\": {\"ct\": {\"key\": \"state\"}}, \"right\": [\"established\", \"related\"]}}, {\"counter\": {\"packets\": 21, \"bytes\": 4101}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 5, \"comment\": \"allow-update\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.0.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 443}}, {\"counter\": {\"packets\": 1, \"bytes\": 60}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 6, \"comment\": \"deny-cloud\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.0.20\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 443}}, {\"counter\": {\"packets\": 3, \"bytes\": 180}}, {\"drop\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 7, \"comment\": \"deny-management\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.10.10.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 22}}, {\"counter\": {\"packets\": 2, \"bytes\": 120}}, {\"drop\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 8, \"comment\": \"allow-east-west\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.99.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 554}}, {\"counter\": {\"packets\": 1, \"bytes\": 60}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"forward\", \"handle\": 9, \"comment\": \"deny-default\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlab5148\"}}, {\"counter\": {\"packets\": 0, \"bytes\": 0}}, {\"drop\": null}]}}, {\"chain\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"name\": \"postrouting\", \"handle\": 2, \"type\": \"nat\", \"hook\": \"postrouting\", \"prio\": 100, \"policy\": \"accept\"}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_ab5148c6\", \"chain\": \"postrouting\", \"handle\": 3, \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"oifname\"}}, \"right\": \"admwab5148c\"}}, {\"masquerade\": null}]}}]}\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ],
+        "teardown_results": [
+          {
+            "id": "capture",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "tcpdump",
+              "-i",
+              "admvlab5148",
+              "-U",
+              "-s",
+              "0",
+              "-w",
+              "output/S04-retry/S04-retry-runtime-4/forward.pcap",
+              "ip or arp"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-nvr-rtsp",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admn-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.99.99.10",
+              "554"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-management-ssh",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admm-ab5148",
+              "python3",
+              "-c",
+              "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+              "10.10.10.10",
+              "22"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-cloud",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.20",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-cloud.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "sink-https-update",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "adms-ab5148",
+              "python3",
+              "-m",
+              "src.shadownet.services",
+              "https",
+              "--bind",
+              "10.99.0.10",
+              "--port",
+              "443",
+              "--log",
+              "output/S04-retry/S04-retry-runtime-4/https-update.log",
+              "--cert",
+              "output/S04-retry/S04-retry-runtime-4/certs/cert.pem",
+              "--key",
+              "output/S04-retry/S04-retry-runtime-4/certs/key.pem"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "dnsmasq",
+            "argv": [
+              "ip",
+              "netns",
+              "exec",
+              "admr-ab5148",
+              "dnsmasq",
+              "--no-daemon",
+              "--conf-file=/dev/null",
+              "--listen-address=192.168.0.2",
+              "--listen-address=192.168.0.2",
+              "--bind-interfaces",
+              "--no-resolv",
+              "--no-hosts",
+              "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+              "--dhcp-option=3,192.168.0.2",
+              "--address=/update.vendor.example/10.99.0.10",
+              "--address=/api.vendor.example/10.99.0.20",
+              "--log-queries",
+              "--log-facility=-"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-nft",
+            "argv": [
+              "sh",
+              "-c",
+              "(if ip netns list | grep -qx admr-ab5148; then ip netns exec admr-ab5148 nft delete table inet admission_ab5148c6 2>/dev/null; fi) || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-guest",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admission-S04-retry-runtime-4-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-router",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admr-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-services",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del adms-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-management",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admm-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-netns-nvr",
+            "argv": [
+              "sh",
+              "-c",
+              "ip netns del admn-ab5148 2>/dev/null || true"
+            ],
+            "returncode": 0,
+            "stdout": "",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          },
+          {
+            "id": "td-residual-check",
+            "argv": [
+              "sh",
+              "-c",
+              "rc=0; ip netns list | grep -q \"^admission-S04-retry-runtime-4-ab5148\" && rc=1; ip netns list | grep -q \"^admr-ab5148\" && rc=1; ip netns list | grep -q \"^adms-ab5148\" && rc=1; ip netns list | grep -q \"^admm-ab5148\" && rc=1; ip netns list | grep -q \"^admn-ab5148\" && rc=1; ip link show \"admgab5148c6\" >/dev/null 2>&1 && rc=1; ip link show \"admrab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admbab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admvlab5148\" >/dev/null 2>&1 && rc=1; ip link show \"admvab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admsab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admxab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admmab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admwab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admnab5148c\" >/dev/null 2>&1 && rc=1; ip netns exec admr-ab5148 nft list table inet admission_ab5148c6 >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+            ],
+            "returncode": 0,
+            "stdout": "residual=0\n",
+            "stderr": "",
+            "timed_out": false,
+            "dry_run": false
+          }
+        ]
+      },
+      "second_rollback": [
+        {
+          "id": "td-nft",
+          "argv": [
+            "sh",
+            "-c",
+            "(if ip netns list | grep -qx admr-ab5148; then ip netns exec admr-ab5148 nft delete table inet admission_ab5148c6 2>/dev/null; fi) || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-guest",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admission-S04-retry-runtime-4-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-router",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admr-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-services",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del adms-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-management",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admm-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-netns-nvr",
+          "argv": [
+            "sh",
+            "-c",
+            "ip netns del admn-ab5148 2>/dev/null || true"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        },
+        {
+          "id": "td-residual-check",
+          "argv": [
+            "sh",
+            "-c",
+            "rc=0; ip netns list | grep -q \"^admission-S04-retry-runtime-4-ab5148\" && rc=1; ip netns list | grep -q \"^admr-ab5148\" && rc=1; ip netns list | grep -q \"^adms-ab5148\" && rc=1; ip netns list | grep -q \"^admm-ab5148\" && rc=1; ip netns list | grep -q \"^admn-ab5148\" && rc=1; ip link show \"admgab5148c6\" >/dev/null 2>&1 && rc=1; ip link show \"admrab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admbab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admvlab5148\" >/dev/null 2>&1 && rc=1; ip link show \"admvab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admsab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admxab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admmab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admwab5148c\" >/dev/null 2>&1 && rc=1; ip link show \"admnab5148c\" >/dev/null 2>&1 && rc=1; ip netns exec admr-ab5148 nft list table inet admission_ab5148c6 >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+          ],
+          "returncode": 0,
+          "stdout": "residual=0\n",
+          "stderr": "",
+          "timed_out": false,
+          "dry_run": false
+        }
+      ]
+    }
+  ]
+}

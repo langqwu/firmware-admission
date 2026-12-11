@@ -1,0 +1,199 @@
+# run_id=s04-routed
+
+# commands
+# id=mkdir-pcap kind=foreground timeout=15
+mkdir -p output/S04-retry/s04-routed
+# id=cert-gen kind=foreground timeout=60
+python3 -m src.shadownet.services cert --out-dir output/S04-retry/s04-routed/certs --hosts api.vendor.example,telemetry.thirdparty.example,update.vendor.example
+# id=netns-add-guest kind=foreground timeout=15
+ip netns add admission-s04-routed-b1fc47
+# id=netns-add-router kind=foreground timeout=15
+ip netns add admr-b1fc47
+# id=netns-add-services kind=foreground timeout=15
+ip netns add adms-b1fc47
+# id=netns-add-management kind=foreground timeout=15
+ip netns add admm-b1fc47
+# id=netns-add-nvr kind=foreground timeout=15
+ip netns add admn-b1fc47
+# id=ns-loopback-guest kind=foreground timeout=15
+ip netns exec admission-s04-routed-b1fc47 ip link set lo up
+# id=ns-loopback-router kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set lo up
+# id=ns-loopback-services kind=foreground timeout=15
+ip netns exec adms-b1fc47 ip link set lo up
+# id=ns-loopback-management kind=foreground timeout=15
+ip netns exec admm-b1fc47 ip link set lo up
+# id=ns-loopback-nvr kind=foreground timeout=15
+ip netns exec admn-b1fc47 ip link set lo up
+# id=bridge-add kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link add admbb1fc47c type bridge
+# id=bridge-vlan-filtering kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admbb1fc47c type bridge vlan_filtering 1
+# id=guest-router-veth kind=foreground timeout=15
+ip link add admgb1fc47cf type veth peer name admrb1fc47c
+# id=guest-router-veth-guest kind=foreground timeout=15
+ip link set admgb1fc47cf netns admission-s04-routed-b1fc47
+# id=guest-router-veth-router kind=foreground timeout=15
+ip link set admrb1fc47c netns admr-b1fc47
+# id=bridge-add-port kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admrb1fc47c master admbb1fc47c
+# id=bridge-vlan-add-guest kind=foreground timeout=15
+ip netns exec admr-b1fc47 bridge vlan add dev admrb1fc47c vid 100 pvid untagged
+# id=bridge-vlan-add-self kind=foreground timeout=15
+ip netns exec admr-b1fc47 bridge vlan add dev admbb1fc47c vid 100 self
+# id=vlan-interface-add kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link add link admbb1fc47c name admvlb1fc47 type vlan id 100
+# id=router-vlan-addr kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip addr replace 192.168.0.2/24 dev admvlb1fc47
+# id=bridge-up kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admbb1fc47c up
+# id=router-guest-port-up kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admrb1fc47c up
+# id=router-vlan-up kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admvlb1fc47 up
+# id=guest-vlan-addr kind=foreground timeout=15
+ip netns exec admission-s04-routed-b1fc47 ip addr replace 192.168.0.1/24 dev admgb1fc47cf
+# id=guest-vlan-up kind=foreground timeout=15
+ip netns exec admission-s04-routed-b1fc47 ip link set admgb1fc47cf up
+# id=guest-default-route kind=foreground timeout=15
+ip netns exec admission-s04-routed-b1fc47 ip route replace default via 192.168.0.2 dev admgb1fc47cf
+# id=router-ip-forward kind=foreground timeout=15
+ip netns exec admr-b1fc47 sysctl -w net.ipv4.ip_forward=1
+# id=router-services-veth kind=foreground timeout=15
+ip link add admvb1fc47c type veth peer name admsb1fc47c
+# id=router-services-veth-router kind=foreground timeout=15
+ip link set admvb1fc47c netns admr-b1fc47
+# id=router-services-veth-peer kind=foreground timeout=15
+ip link set admsb1fc47c netns adms-b1fc47
+# id=router-services-addr kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip addr replace 10.99.0.1/24 dev admvb1fc47c
+# id=router-services-up kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admvb1fc47c up
+# id=services-addr kind=foreground timeout=15
+ip netns exec adms-b1fc47 ip addr replace 10.99.0.10/24 dev admsb1fc47c
+# id=services-alias-2 kind=foreground timeout=15
+ip netns exec adms-b1fc47 ip addr replace 10.99.0.20/24 dev admsb1fc47c
+# id=services-up kind=foreground timeout=15
+ip netns exec adms-b1fc47 ip link set admsb1fc47c up
+# id=services-default-route kind=foreground timeout=15
+ip netns exec adms-b1fc47 ip route replace default via 10.99.0.1 dev admsb1fc47c
+# id=router-management-veth kind=foreground timeout=15
+ip link add admxb1fc47c type veth peer name admmb1fc47c
+# id=router-management-veth-router kind=foreground timeout=15
+ip link set admxb1fc47c netns admr-b1fc47
+# id=router-management-veth-peer kind=foreground timeout=15
+ip link set admmb1fc47c netns admm-b1fc47
+# id=router-management-addr kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip addr replace 10.10.10.1/24 dev admxb1fc47c
+# id=router-management-up kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admxb1fc47c up
+# id=management-addr kind=foreground timeout=15
+ip netns exec admm-b1fc47 ip addr replace 10.10.10.10/24 dev admmb1fc47c
+# id=management-up kind=foreground timeout=15
+ip netns exec admm-b1fc47 ip link set admmb1fc47c up
+# id=management-default-route kind=foreground timeout=15
+ip netns exec admm-b1fc47 ip route replace default via 10.10.10.1 dev admmb1fc47c
+# id=router-nvr-veth kind=foreground timeout=15
+ip link add admwb1fc47c type veth peer name admnb1fc47c
+# id=router-nvr-veth-router kind=foreground timeout=15
+ip link set admwb1fc47c netns admr-b1fc47
+# id=router-nvr-veth-peer kind=foreground timeout=15
+ip link set admnb1fc47c netns admn-b1fc47
+# id=router-nvr-addr kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip addr replace 10.99.99.1/24 dev admwb1fc47c
+# id=router-nvr-up kind=foreground timeout=15
+ip netns exec admr-b1fc47 ip link set admwb1fc47c up
+# id=nvr-addr kind=foreground timeout=15
+ip netns exec admn-b1fc47 ip addr replace 10.99.99.10/24 dev admnb1fc47c
+# id=nvr-up kind=foreground timeout=15
+ip netns exec admn-b1fc47 ip link set admnb1fc47c up
+# id=nvr-default-route kind=foreground timeout=15
+ip netns exec admn-b1fc47 ip route replace default via 10.99.99.1 dev admnb1fc47c
+# id=dnsmasq kind=background artifact=output/S04-retry/s04-routed/dnsmasq.log
+ip netns exec admr-b1fc47 dnsmasq --no-daemon --conf-file=/dev/null --listen-address=192.168.0.2 --listen-address=192.168.0.2 --bind-interfaces --no-resolv --no-hosts --dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h --dhcp-option=3,192.168.0.2 --address=/update.vendor.example/10.99.0.10 --address=/api.vendor.example/10.99.0.20 --log-queries --log-facility=- &
+# id=sink-https-update kind=background
+ip netns exec adms-b1fc47 python3 -m src.shadownet.services https --bind 10.99.0.10 --port 443 --log output/S04-retry/s04-routed/https-update.log --cert output/S04-retry/s04-routed/certs/cert.pem --key output/S04-retry/s04-routed/certs/key.pem &
+# id=sink-https-cloud kind=background
+ip netns exec adms-b1fc47 python3 -m src.shadownet.services https --bind 10.99.0.20 --port 443 --log output/S04-retry/s04-routed/https-cloud.log --cert output/S04-retry/s04-routed/certs/cert.pem --key output/S04-retry/s04-routed/certs/key.pem &
+# id=sink-management-ssh kind=background
+ip netns exec admm-b1fc47 python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.10.10.10 22 &
+# id=sink-nvr-rtsp kind=background
+ip netns exec admn-b1fc47 python3 -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)
+s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+s.bind((sys.argv[1],int(sys.argv[2])))
+s.listen(16)
+while True:
+ c,_=s.accept(); c.close()' 10.99.99.10 554 &
+# id=routed-services-ready kind=foreground timeout=20
+ip netns exec adms-b1fc47 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.0.10:443 --addr 10.99.0.20:443
+# id=routed-management-ready kind=foreground timeout=20
+ip netns exec admm-b1fc47 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.10.10.10:22
+# id=routed-nvr-ready kind=foreground timeout=20
+ip netns exec admn-b1fc47 python3 -m src.shadownet.services wait-listen --timeout 15 --addr 10.99.99.10:554
+# id=router-dns-check kind=foreground timeout=10
+ip netns exec admission-s04-routed-b1fc47 python3 -m src.shadownet.services dns-probe --server 192.168.0.2 --name update.vendor.example --timeout 3
+# id=nft-reset kind=foreground timeout=15
+ip netns exec admr-b1fc47 sh -c 'nft delete table inet admission_b1fc47cf 2>/dev/null || true'
+# id=nft-table kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add table inet admission_b1fc47cf
+# id=nft-forward-chain kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft 'add chain inet admission_b1fc47cf forward { type filter hook forward priority 0; policy drop; }'
+# id=nft-postrouting-chain kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft 'add chain inet admission_b1fc47cf postrouting { type nat hook postrouting priority srcnat; policy accept; }'
+# id=nft-masquerade-nvr kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf postrouting oifname admwb1fc47c masquerade
+# id=nft-allow-established kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf forward ct state established,related counter accept comment '"allow-established"'
+# id=nft-allow-update kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf forward iifname admvlb1fc47 ip daddr 10.99.0.10/32 tcp dport 443 counter accept comment '"allow-update"'
+# id=nft-deny-cloud kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf forward iifname admvlb1fc47 ip daddr 10.99.0.20/32 tcp dport 443 counter drop comment '"deny-cloud"'
+# id=nft-deny-management kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf forward iifname admvlb1fc47 ip daddr 10.10.10.10/32 tcp dport 22 counter drop comment '"deny-management"'
+# id=nft-allow-east-west kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf forward iifname admvlb1fc47 ip daddr 10.99.99.10/32 tcp dport 554 counter accept comment '"allow-east-west"'
+# id=nft-deny-default kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft add rule inet admission_b1fc47cf forward iifname admvlb1fc47 counter drop comment '"deny-default"'
+# id=capture kind=background artifact=output/S04-retry/s04-routed/tcpdump.log
+ip netns exec admr-b1fc47 tcpdump -i admvlb1fc47 -U -s 0 -w output/S04-retry/s04-routed/capture.pcap 'ip or arp' &
+# id=probe-forward-allow-update kind=foreground timeout=10
+ip netns exec admission-s04-routed-b1fc47 curl -sS -f -k --noproxy '*' --max-time 4 --resolve update.vendor.example:443:10.99.0.10 https://update.vendor.example:443/
+# id=probe-forward-deny-cloud kind=foreground timeout=10
+ip netns exec admission-s04-routed-b1fc47 sh -c 'if curl -sS -f -k --noproxy '"'"'*'"'"' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi'
+# id=probe-forward-deny-management kind=foreground timeout=10
+ip netns exec admission-s04-routed-b1fc47 python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.10.10.10'"'"',22))
+sys.exit(0 if rc else 1)'
+# id=probe-forward-allow-east-west kind=foreground timeout=10
+ip netns exec admission-s04-routed-b1fc47 python3 -c 'import socket,sys
+s=socket.socket(); s.settimeout(2)
+rc=s.connect_ex(('"'"'10.99.99.10'"'"',554))
+sys.exit(0 if rc==0 else 1)'
+# id=settle-capture kind=foreground timeout=5
+sleep 1
+# id=forward-counters kind=foreground timeout=15
+ip netns exec admr-b1fc47 nft -j list table inet admission_b1fc47cf
+
+# teardown (LIFO)
+# id=td-nft kind=foreground timeout=15
+sh -c '(if ip netns list | grep -qx admr-b1fc47; then ip netns exec admr-b1fc47 nft delete table inet admission_b1fc47cf 2>/dev/null; fi) || true'
+# id=td-netns-guest kind=foreground timeout=15
+sh -c 'ip netns del admission-s04-routed-b1fc47 2>/dev/null || true'
+# id=td-netns-router kind=foreground timeout=15
+sh -c 'ip netns del admr-b1fc47 2>/dev/null || true'
+# id=td-netns-services kind=foreground timeout=15
+sh -c 'ip netns del adms-b1fc47 2>/dev/null || true'
+# id=td-netns-management kind=foreground timeout=15
+sh -c 'ip netns del admm-b1fc47 2>/dev/null || true'
+# id=td-netns-nvr kind=foreground timeout=15
+sh -c 'ip netns del admn-b1fc47 2>/dev/null || true'
+# id=td-residual-check kind=foreground timeout=15
+sh -c 'rc=0; ip netns list | grep -q "^admission-s04-routed-b1fc47" && rc=1; ip netns list | grep -q "^admr-b1fc47" && rc=1; ip netns list | grep -q "^adms-b1fc47" && rc=1; ip netns list | grep -q "^admm-b1fc47" && rc=1; ip netns list | grep -q "^admn-b1fc47" && rc=1; ip link show "admgb1fc47cf" >/dev/null 2>&1 && rc=1; ip link show "admrb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admbb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admvlb1fc47" >/dev/null 2>&1 && rc=1; ip link show "admvb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admsb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admxb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admmb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admwb1fc47c" >/dev/null 2>&1 && rc=1; ip link show "admnb1fc47c" >/dev/null 2>&1 && rc=1; ip netns exec admr-b1fc47 nft list table inet admission_b1fc47cf >/dev/null 2>&1 && rc=1; if [ "$rc" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0'

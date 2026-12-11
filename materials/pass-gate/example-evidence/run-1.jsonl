@@ -1,0 +1,1 @@
+{"schema":"firmware-admission.stability-run/1","run_id":"run-1","endpoints":["example.invalid:443"],"key_services":[{"name":"example-web","reachable":false}]}

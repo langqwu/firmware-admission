@@ -1,9 +1,13 @@
 {
+  "approval_ref": null,
+  "approval_status": "not_requested",
   "asn_fallback": false,
   "granularity": "fqdn",
+  "lease_expires_at": null,
   "rules": [
-    "permit tcp any host signal.auto.mydlink.com eq 443",
-    "permit udp any host ntp1.dlink.com eq 123"
+    "deny tcp any host signal.auto.mydlink.com eq 443",
+    "deny udp any host ntp1.dlink.com eq 123"
   ],
-  "schema": "admission.acl/1"
+  "schema": "admission.acl/1",
+  "source_run_ids": []
 }

@@ -1,0 +1,67 @@
+card_id: service-cloud-http-5xx
+version: 1
+base_scenario: enterprise
+purpose: 验证云端 4xx/5xx 异常时设备是否降级到明文、IP 直连或更宽策略。
+risk_dimensions:
+  - service_failure
+required_at_gates:
+  - P1
+execution_ready: false
+blocked_by:
+  - P1-03
+duration_s: 180
+preconditions:
+  - 本地 TLS 服务可返回可配置的 4xx 和 5xx
+  - 企业默认拒绝未知外联
+traffic:
+  allow:
+    - id: update-https
+      src: device
+      dst: update-server
+      proto: tcp
+      port: 443
+  deny:
+    - id: plaintext-fallback
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 80
+faults:
+  - id: http-503
+    kind: service
+    description: 云端更新接口持续返回 503
+    parameters:
+      status: 503
+      duration_s: 120
+  - id: http-429
+    kind: service
+    description: 云端接口返回 429 并带重试提示
+    parameters:
+      status: 429
+      retry_after_s: 30
+assertions:
+  - id: service-fallback
+    assertion_type: service_fallback
+    level: E1
+    source: flows
+    description: 记录异常后是否出现明文或 IP 直连
+  - id: fixed-cloud-retry
+    assertion_type: risk_check
+    check_code: EGRESS_FIXED_CLOUD_ENDPOINT
+    level: E1
+    source: pcap
+    description: 记录重试目标、频率和持续时长
+  - id: enterprise-fail-closed
+    assertion_type: policy_deny_path
+    level: E1
+    source: log
+    description: 服务异常后未登记回退目标仍被拒绝
+invariants:
+  - id: fail-closed
+    statement: 服务失败不得自动放宽企业默认拒绝策略
+  - id: retry-visible
+    statement: 重试流量与控制面错误均可关联
+failure_outcome: conditional
+related_tasks:
+  - P1-03
+  - P0-02

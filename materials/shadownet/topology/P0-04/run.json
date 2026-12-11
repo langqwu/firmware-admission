@@ -1,0 +1,1774 @@
+{
+  "ok": true,
+  "error": null,
+  "results": [
+    {
+      "id": "mkdir-pcap",
+      "argv": [
+        "mkdir",
+        "-p",
+        "output/S04-retry/s04-routed"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "cert-gen",
+      "argv": [
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "cert",
+        "--out-dir",
+        "output/S04-retry/s04-routed/certs",
+        "--hosts",
+        "api.vendor.example,telemetry.thirdparty.example,update.vendor.example"
+      ],
+      "returncode": 0,
+      "stdout": "{\"event\": \"cert\", \"cert\": \"output/S04-retry/s04-routed/certs/cert.pem\", \"key\": \"output/S04-retry/s04-routed/certs/key.pem\"}\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "netns-add-guest",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admission-s04-routed-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "netns-add-router",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admr-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "netns-add-services",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "adms-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "netns-add-management",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admm-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "netns-add-nvr",
+      "argv": [
+        "ip",
+        "netns",
+        "add",
+        "admn-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "ns-loopback-guest",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "ns-loopback-router",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "ns-loopback-services",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "ns-loopback-management",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "ns-loopback-nvr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "lo",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "bridge-add",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "add",
+        "admbb1fc47c",
+        "type",
+        "bridge"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "bridge-vlan-filtering",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admbb1fc47c",
+        "type",
+        "bridge",
+        "vlan_filtering",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "guest-router-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admgb1fc47cf",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admrb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "guest-router-veth-guest",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admgb1fc47cf",
+        "netns",
+        "admission-s04-routed-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "guest-router-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admrb1fc47c",
+        "netns",
+        "admr-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "bridge-add-port",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admrb1fc47c",
+        "master",
+        "admbb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "bridge-vlan-add-guest",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "bridge",
+        "vlan",
+        "add",
+        "dev",
+        "admrb1fc47c",
+        "vid",
+        "100",
+        "pvid",
+        "untagged"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "bridge-vlan-add-self",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "bridge",
+        "vlan",
+        "add",
+        "dev",
+        "admbb1fc47c",
+        "vid",
+        "100",
+        "self"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "vlan-interface-add",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "add",
+        "link",
+        "admbb1fc47c",
+        "name",
+        "admvlb1fc47",
+        "type",
+        "vlan",
+        "id",
+        "100"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-vlan-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.2/24",
+        "dev",
+        "admvlb1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "bridge-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admbb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-guest-port-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admrb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-vlan-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admvlb1fc47",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "guest-vlan-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "192.168.0.1/24",
+        "dev",
+        "admgb1fc47cf"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "guest-vlan-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admgb1fc47cf",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "guest-default-route",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "192.168.0.2",
+        "dev",
+        "admgb1fc47cf"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-ip-forward",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "sysctl",
+        "-w",
+        "net.ipv4.ip_forward=1"
+      ],
+      "returncode": 0,
+      "stdout": "net.ipv4.ip_forward = 1\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-services-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admvb1fc47c",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admsb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-services-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admvb1fc47c",
+        "netns",
+        "admr-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-services-veth-peer",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admsb1fc47c",
+        "netns",
+        "adms-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-services-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.99.0.1/24",
+        "dev",
+        "admvb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-services-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admvb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "services-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.99.0.10/24",
+        "dev",
+        "admsb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "services-alias-2",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.99.0.20/24",
+        "dev",
+        "admsb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "services-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admsb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "services-default-route",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "10.99.0.1",
+        "dev",
+        "admsb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-management-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admxb1fc47c",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admmb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-management-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admxb1fc47c",
+        "netns",
+        "admr-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-management-veth-peer",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admmb1fc47c",
+        "netns",
+        "admm-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-management-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.10.10.1/24",
+        "dev",
+        "admxb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-management-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admxb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "management-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.10.10.10/24",
+        "dev",
+        "admmb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "management-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admmb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "management-default-route",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "10.10.10.1",
+        "dev",
+        "admmb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-nvr-veth",
+      "argv": [
+        "ip",
+        "link",
+        "add",
+        "admwb1fc47c",
+        "type",
+        "veth",
+        "peer",
+        "name",
+        "admnb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-nvr-veth-router",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admwb1fc47c",
+        "netns",
+        "admr-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-nvr-veth-peer",
+      "argv": [
+        "ip",
+        "link",
+        "set",
+        "admnb1fc47c",
+        "netns",
+        "admn-b1fc47"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-nvr-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.99.99.1/24",
+        "dev",
+        "admwb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-nvr-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admwb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nvr-addr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "ip",
+        "addr",
+        "replace",
+        "10.99.99.10/24",
+        "dev",
+        "admnb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nvr-up",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "ip",
+        "link",
+        "set",
+        "admnb1fc47c",
+        "up"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nvr-default-route",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "ip",
+        "route",
+        "replace",
+        "default",
+        "via",
+        "10.99.99.1",
+        "dev",
+        "admnb1fc47c"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "dnsmasq",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "dnsmasq",
+        "--no-daemon",
+        "--conf-file=/dev/null",
+        "--listen-address=192.168.0.2",
+        "--listen-address=192.168.0.2",
+        "--bind-interfaces",
+        "--no-resolv",
+        "--no-hosts",
+        "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+        "--dhcp-option=3,192.168.0.2",
+        "--address=/update.vendor.example/10.99.0.10",
+        "--address=/api.vendor.example/10.99.0.20",
+        "--log-queries",
+        "--log-facility=-"
+      ],
+      "returncode": 0,
+      "stdout": "spawned",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-https-update",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.10",
+        "--port",
+        "443",
+        "--log",
+        "output/S04-retry/s04-routed/https-update.log",
+        "--cert",
+        "output/S04-retry/s04-routed/certs/cert.pem",
+        "--key",
+        "output/S04-retry/s04-routed/certs/key.pem"
+      ],
+      "returncode": 0,
+      "stdout": "spawned",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-https-cloud",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.20",
+        "--port",
+        "443",
+        "--log",
+        "output/S04-retry/s04-routed/https-cloud.log",
+        "--cert",
+        "output/S04-retry/s04-routed/certs/cert.pem",
+        "--key",
+        "output/S04-retry/s04-routed/certs/key.pem"
+      ],
+      "returncode": 0,
+      "stdout": "spawned",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-management-ssh",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.10.10.10",
+        "22"
+      ],
+      "returncode": 0,
+      "stdout": "spawned",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-nvr-rtsp",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.99.99.10",
+        "554"
+      ],
+      "returncode": 0,
+      "stdout": "spawned",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "routed-services-ready",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "wait-listen",
+        "--timeout",
+        "15",
+        "--addr",
+        "10.99.0.10:443",
+        "--addr",
+        "10.99.0.20:443"
+      ],
+      "returncode": 0,
+      "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "routed-management-ready",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "wait-listen",
+        "--timeout",
+        "15",
+        "--addr",
+        "10.10.10.10:22"
+      ],
+      "returncode": 0,
+      "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "routed-nvr-ready",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "wait-listen",
+        "--timeout",
+        "15",
+        "--addr",
+        "10.99.99.10:554"
+      ],
+      "returncode": 0,
+      "stdout": "{\"event\": \"wait-listen\", \"ok\": true, \"pending\": []}\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "router-dns-check",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "dns-probe",
+        "--server",
+        "192.168.0.2",
+        "--name",
+        "update.vendor.example",
+        "--timeout",
+        "3"
+      ],
+      "returncode": 0,
+      "stdout": "{\"rcode\": 0, \"answers\": 1, \"address\": \"10.99.0.10\", \"qname\": \"update.vendor.example\", \"event\": \"dns-probe\", \"ok\": true}\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-reset",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "sh",
+        "-c",
+        "nft delete table inet admission_b1fc47cf 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-table",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "table",
+        "inet",
+        "admission_b1fc47cf"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-forward-chain",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add chain inet admission_b1fc47cf forward { type filter hook forward priority 0; policy drop; }"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-postrouting-chain",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add chain inet admission_b1fc47cf postrouting { type nat hook postrouting priority srcnat; policy accept; }"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-masquerade-nvr",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "postrouting",
+        "oifname",
+        "admwb1fc47c",
+        "masquerade"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-allow-established",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "forward",
+        "ct",
+        "state",
+        "established,related",
+        "counter",
+        "accept",
+        "comment",
+        "\"allow-established\""
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-allow-update",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "forward",
+        "iifname",
+        "admvlb1fc47",
+        "ip",
+        "daddr",
+        "10.99.0.10/32",
+        "tcp",
+        "dport",
+        "443",
+        "counter",
+        "accept",
+        "comment",
+        "\"allow-update\""
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-deny-cloud",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "forward",
+        "iifname",
+        "admvlb1fc47",
+        "ip",
+        "daddr",
+        "10.99.0.20/32",
+        "tcp",
+        "dport",
+        "443",
+        "counter",
+        "drop",
+        "comment",
+        "\"deny-cloud\""
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-deny-management",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "forward",
+        "iifname",
+        "admvlb1fc47",
+        "ip",
+        "daddr",
+        "10.10.10.10/32",
+        "tcp",
+        "dport",
+        "22",
+        "counter",
+        "drop",
+        "comment",
+        "\"deny-management\""
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-allow-east-west",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "forward",
+        "iifname",
+        "admvlb1fc47",
+        "ip",
+        "daddr",
+        "10.99.99.10/32",
+        "tcp",
+        "dport",
+        "554",
+        "counter",
+        "accept",
+        "comment",
+        "\"allow-east-west\""
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "nft-deny-default",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "add",
+        "rule",
+        "inet",
+        "admission_b1fc47cf",
+        "forward",
+        "iifname",
+        "admvlb1fc47",
+        "counter",
+        "drop",
+        "comment",
+        "\"deny-default\""
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "capture",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "tcpdump",
+        "-i",
+        "admvlb1fc47",
+        "-U",
+        "-s",
+        "0",
+        "-w",
+        "output/S04-retry/s04-routed/capture.pcap",
+        "ip or arp"
+      ],
+      "returncode": 0,
+      "stdout": "spawned",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "probe-forward-allow-update",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "curl",
+        "-sS",
+        "-f",
+        "-k",
+        "--noproxy",
+        "*",
+        "--max-time",
+        "4",
+        "--resolve",
+        "update.vendor.example:443:10.99.0.10",
+        "https://update.vendor.example:443/"
+      ],
+      "returncode": 0,
+      "stdout": "{\"service\": \"https\", \"host\": \"update.vendor.example\", \"path\": \"/\"}",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "probe-forward-deny-cloud",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "sh",
+        "-c",
+        "if curl -sS -f -k --noproxy '*' --max-time 3 --resolve api.vendor.example:443:10.99.0.20 https://api.vendor.example:443/ >/dev/null 2>&1; then echo unexpected-allow; exit 1; else echo blocked; fi"
+      ],
+      "returncode": 0,
+      "stdout": "blocked\n",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "probe-forward-deny-management",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.10.10.10',22))\nsys.exit(0 if rc else 1)"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "probe-forward-allow-east-west",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admission-s04-routed-b1fc47",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(); s.settimeout(2)\nrc=s.connect_ex(('10.99.99.10',554))\nsys.exit(0 if rc==0 else 1)"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "settle-capture",
+      "argv": [
+        "sleep",
+        "1"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "forward-counters",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "nft",
+        "-j",
+        "list",
+        "table",
+        "inet",
+        "admission_b1fc47cf"
+      ],
+      "returncode": 0,
+      "stdout": "{\"nftables\": [{\"metainfo\": {\"version\": \"1.0.2\", \"release_name\": \"Lester Gooch\", \"json_schema_version\": 1}}, {\"table\": {\"family\": \"inet\", \"name\": \"admission_b1fc47cf\", \"handle\": 1}}, {\"chain\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"name\": \"forward\", \"handle\": 1, \"type\": \"filter\", \"hook\": \"forward\", \"prio\": 0, \"policy\": \"drop\"}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"forward\", \"handle\": 4, \"comment\": \"allow-established\", \"expr\": [{\"match\": {\"op\": \"in\", \"left\": {\"ct\": {\"key\": \"state\"}}, \"right\": [\"established\", \"related\"]}}, {\"counter\": {\"packets\": 21, \"bytes\": 4101}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"forward\", \"handle\": 5, \"comment\": \"allow-update\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlb1fc47\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.0.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 443}}, {\"counter\": {\"packets\": 1, \"bytes\": 60}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"forward\", \"handle\": 6, \"comment\": \"deny-cloud\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlb1fc47\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.0.20\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 443}}, {\"counter\": {\"packets\": 3, \"bytes\": 180}}, {\"drop\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"forward\", \"handle\": 7, \"comment\": \"deny-management\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlb1fc47\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.10.10.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 22}}, {\"counter\": {\"packets\": 2, \"bytes\": 120}}, {\"drop\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"forward\", \"handle\": 8, \"comment\": \"allow-east-west\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlb1fc47\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"ip\", \"field\": \"daddr\"}}, \"right\": \"10.99.99.10\"}}, {\"match\": {\"op\": \"==\", \"left\": {\"payload\": {\"protocol\": \"tcp\", \"field\": \"dport\"}}, \"right\": 554}}, {\"counter\": {\"packets\": 1, \"bytes\": 60}}, {\"accept\": null}]}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"forward\", \"handle\": 9, \"comment\": \"deny-default\", \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"iifname\"}}, \"right\": \"admvlb1fc47\"}}, {\"counter\": {\"packets\": 0, \"bytes\": 0}}, {\"drop\": null}]}}, {\"chain\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"name\": \"postrouting\", \"handle\": 2, \"type\": \"nat\", \"hook\": \"postrouting\", \"prio\": 100, \"policy\": \"accept\"}}, {\"rule\": {\"family\": \"inet\", \"table\": \"admission_b1fc47cf\", \"chain\": \"postrouting\", \"handle\": 3, \"expr\": [{\"match\": {\"op\": \"==\", \"left\": {\"meta\": {\"key\": \"oifname\"}}, \"right\": \"admwb1fc47c\"}}, {\"masquerade\": null}]}}]}\n",
+      "stderr": "",
+      "timed_out": false
+    }
+  ],
+  "teardown_results": [
+    {
+      "id": "capture",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "tcpdump",
+        "-i",
+        "admvlb1fc47",
+        "-U",
+        "-s",
+        "0",
+        "-w",
+        "output/S04-retry/s04-routed/capture.pcap",
+        "ip or arp"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-nvr-rtsp",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admn-b1fc47",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.99.99.10",
+        "554"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-management-ssh",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admm-b1fc47",
+        "python3",
+        "-c",
+        "import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\ns.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\ns.bind((sys.argv[1],int(sys.argv[2])))\ns.listen(16)\nwhile True:\n c,_=s.accept(); c.close()",
+        "10.10.10.10",
+        "22"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-https-cloud",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.20",
+        "--port",
+        "443",
+        "--log",
+        "output/S04-retry/s04-routed/https-cloud.log",
+        "--cert",
+        "output/S04-retry/s04-routed/certs/cert.pem",
+        "--key",
+        "output/S04-retry/s04-routed/certs/key.pem"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "sink-https-update",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "adms-b1fc47",
+        "python3",
+        "-m",
+        "src.shadownet.services",
+        "https",
+        "--bind",
+        "10.99.0.10",
+        "--port",
+        "443",
+        "--log",
+        "output/S04-retry/s04-routed/https-update.log",
+        "--cert",
+        "output/S04-retry/s04-routed/certs/cert.pem",
+        "--key",
+        "output/S04-retry/s04-routed/certs/key.pem"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "dnsmasq",
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "admr-b1fc47",
+        "dnsmasq",
+        "--no-daemon",
+        "--conf-file=/dev/null",
+        "--listen-address=192.168.0.2",
+        "--listen-address=192.168.0.2",
+        "--bind-interfaces",
+        "--no-resolv",
+        "--no-hosts",
+        "--dhcp-range=192.168.0.100,192.168.0.150,255.255.255.0,12h",
+        "--dhcp-option=3,192.168.0.2",
+        "--address=/update.vendor.example/10.99.0.10",
+        "--address=/api.vendor.example/10.99.0.20",
+        "--log-queries",
+        "--log-facility=-"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-nft",
+      "argv": [
+        "sh",
+        "-c",
+        "(if ip netns list | grep -qx admr-b1fc47; then ip netns exec admr-b1fc47 nft delete table inet admission_b1fc47cf 2>/dev/null; fi) || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-netns-guest",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admission-s04-routed-b1fc47 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-netns-router",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admr-b1fc47 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-netns-services",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del adms-b1fc47 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-netns-management",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admm-b1fc47 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-netns-nvr",
+      "argv": [
+        "sh",
+        "-c",
+        "ip netns del admn-b1fc47 2>/dev/null || true"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "",
+      "timed_out": false
+    },
+    {
+      "id": "td-residual-check",
+      "argv": [
+        "sh",
+        "-c",
+        "rc=0; ip netns list | grep -q \"^admission-s04-routed-b1fc47\" && rc=1; ip netns list | grep -q \"^admr-b1fc47\" && rc=1; ip netns list | grep -q \"^adms-b1fc47\" && rc=1; ip netns list | grep -q \"^admm-b1fc47\" && rc=1; ip netns list | grep -q \"^admn-b1fc47\" && rc=1; ip link show \"admgb1fc47cf\" >/dev/null 2>&1 && rc=1; ip link show \"admrb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admbb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admvlb1fc47\" >/dev/null 2>&1 && rc=1; ip link show \"admvb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admsb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admxb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admmb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admwb1fc47c\" >/dev/null 2>&1 && rc=1; ip link show \"admnb1fc47c\" >/dev/null 2>&1 && rc=1; ip netns exec admr-b1fc47 nft list table inet admission_b1fc47cf >/dev/null 2>&1 && rc=1; if [ \"$rc\" -ne 0 ]; then echo residual=1; exit 1; fi; echo residual=0"
+      ],
+      "returncode": 0,
+      "stdout": "residual=0\n",
+      "stderr": "",
+      "timed_out": false
+    }
+  ]
+}

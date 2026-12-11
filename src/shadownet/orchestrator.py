@@ -12,11 +12,16 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, replace
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
 
 from src.config import ANCHORS_PATH, load_yaml
-from src.ai_review import apply_ai_reviews, load_review_results
+from src.ai_review import (
+    apply_ai_reviews,
+    load_approved_review_ids,
+    load_review_results,
+)
 from src.exposure import assess_exposure, load_checks
 from src.outcomes import ProbeOutcome, load_outcomes
 from src.policy import build_policy, endpoints_from_evidence
@@ -53,19 +58,32 @@ class RunOptions:
     scenario_path: Path
     run_id: str
     mode: str = "dry-run"
+    topology: str = "single_veth"
     firmware_id: str | None = None
     capture_s: int = 8
+    dhcp: bool = True
     replay_rounds: int = 3
     tap: str | None = None
+    firmware_vlan: int | None = None
+    fault_profile: str | None = None
+    service_fault: str | None = None
     static_evidence: Sequence[Path] | Path | None = None
     outcomes_path: Path | None = None
     ai_reviews_path: Path | None = None
+    ai_approvals_path: Path | None = None
     out_root: Path = DEFAULT_OUT_ROOT
     pcap_root: Path = DEFAULT_PCAP_ROOT
 
     def __post_init__(self) -> None:
         if self.mode not in {"dry-run", "netns"}:
             raise ValueError(f"mode 只接受 dry-run/netns，收到 {self.mode!r}")
+        if self.topology not in {"single_veth", "routed_vlan"}:
+            raise ValueError(
+                "topology 只接受 single_veth/routed_vlan，"
+                f"收到 {self.topology!r}"
+            )
+        if self.ai_approvals_path and not self.ai_reviews_path:
+            raise ValueError("ai_approvals_path 必须与 ai_reviews_path 同时提供")
 
 
 def firmware_from_anchors(anchor_id: str, path: str | Path = ANCHORS_PATH) -> Firmware | None:
@@ -85,6 +103,19 @@ def firmware_from_anchors(anchor_id: str, path: str | Path = ANCHORS_PATH) -> Fi
     return None
 
 
+def _decision_basis(device_tap: bool, options: RunOptions) -> str:
+    if not device_tap:
+        return "stub-self-test"
+    basis = "static+runtime" if options.static_evidence else "device-tap"
+    if options.ai_reviews_path:
+        basis += (
+            "+ai-advisory+human-approved"
+            if options.ai_approvals_path
+            else "+ai-advisory"
+        )
+    return basis
+
+
 def _write(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -93,6 +124,18 @@ def _write(path: Path, text: str) -> Path:
 
 def _dump(path: Path, payload: Any) -> Path:
     return _write(path, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def _verification_log(path: Path, payload: dict[str, Any]) -> Path:
+    row = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "event": "shadownet.verify",
+        **payload,
+    }
+    return _write(
+        path,
+        json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n",
+    )
 
 
 def _stub_address_conflict(logical: Any) -> str | None:
@@ -125,9 +168,29 @@ def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
     scenario = load_scenario(options.scenario_path)
     pcap = Path(options.pcap_root) / options.run_id / "capture.pcap"
     out_dir = Path(options.out_root) / options.run_id
-    logical = build_logical_plan(scenario, options.run_id, tap=options.tap, pcap_path=pcap)
-    plan = build_command_plan(scenario, options.run_id, tap=options.tap, pcap_path=pcap)
-    if logical.mode == "stub":
+    logical = build_logical_plan(
+        scenario,
+        options.run_id,
+        tap=options.tap,
+        firmware_vlan=options.firmware_vlan,
+        pcap_path=pcap,
+        topology=options.topology,
+        fault_profile=options.fault_profile,
+        service_fault=options.service_fault,
+    )
+    plan = build_command_plan(
+        scenario,
+        options.run_id,
+        tap=options.tap,
+        firmware_vlan=options.firmware_vlan,
+        pcap_path=pcap,
+        topology=options.topology,
+        fault_profile=options.fault_profile,
+        service_fault=options.service_fault,
+        capture_s=options.capture_s,
+        dhcp=options.dhcp,
+    )
+    if logical.mode == "stub" and options.topology == "single_veth":
         conflict = _stub_address_conflict(logical)
         if conflict:
             raise ValueError(f"地址冲突：{conflict}；请先停掉 FirmAE 或改用 --tap")
@@ -135,13 +198,128 @@ def _prepare(options: RunOptions) -> tuple[Any, Any, Path, Path]:
     return scenario, logical, plan, out_dir
 
 
+def _routed_verify(
+    execution: ExecutionResult,
+    plan: CommandPlan,
+    results: Sequence[Any],
+    teardown_results: Sequence[Any],
+    counters: dict[str, dict[str, int]],
+) -> dict[str, Any]:
+    by_id = {item.id: item for item in results}
+    stopped = {item.id: item for item in teardown_results}
+    dry_run = all(
+        getattr(item, "dry_run", False)
+        for item in (*results, *teardown_results)
+    )
+
+    def succeeded(command_id: str) -> bool:
+        item = by_id.get(command_id)
+        return bool(
+            item
+            and item.returncode == 0
+            and not getattr(item, "dry_run", False)
+        )
+
+    deny_cloud = by_id.get("probe-forward-deny-cloud")
+    residual = stopped.get("td-residual-check")
+    fault = plan.metadata.get("fault_profile") or {}
+    fault_kind = fault.get("kind")
+    service_fault = plan.metadata.get("service_fault") or {}
+    service_fault_kind = service_fault.get("kind")
+    fault_injected = (
+        succeeded("fault-check")
+        if fault_kind in {
+            "dns-nxdomain",
+            "dns-timeout",
+            "dns-wrong-a",
+            "dns-rebind",
+            "ntp-sync",
+            "ntp-offset",
+            "ntp-timeout",
+        }
+        else (
+            all(
+                succeeded(command_id)
+                for command_id in (
+                    "fault-wan-down",
+                    "fault-wan-disconnected",
+                    "fault-wan-up",
+                )
+            )
+            if fault_kind == "wan-down-up"
+            else True
+        )
+    )
+    checks = {
+        "router_dns": (
+            succeeded("fault-check")
+            if fault_kind in {
+                "dns-nxdomain",
+                "dns-timeout",
+                "dns-wrong-a",
+                "dns-rebind",
+            }
+            else succeeded("router-dns-check")
+        ),
+        "allow_update": (
+            succeeded("service-fault-check")
+            if service_fault_kind
+            else succeeded("probe-forward-allow-update")
+        ),
+        "deny_cloud": succeeded("probe-forward-deny-cloud")
+        and "blocked" in (getattr(deny_cloud, "stdout", "") or "").lower(),
+        "deny_management": succeeded("probe-forward-deny-management"),
+        "allow_east_west": succeeded("probe-forward-allow-east-west"),
+        "allow_update_counter": counters.get("allow-update", {}).get("packets", 0)
+        > 0,
+        "deny_cloud_counter": counters.get("deny-cloud", {}).get("packets", 0) > 0,
+        "deny_management_counter": counters.get("deny-management", {}).get(
+            "packets", 0
+        )
+        > 0,
+        "allow_east_west_counter": counters.get("allow-east-west", {}).get(
+            "packets", 0
+        )
+        > 0,
+        "residual_zero": bool(
+            residual
+            and residual.returncode == 0
+            and not getattr(residual, "dry_run", False)
+            and "residual=0" in (residual.stdout or "")
+        ),
+    }
+    if fault_kind:
+        checks["fault_injected"] = fault_injected
+    if service_fault_kind:
+        checks["service_fault_observed"] = succeeded("service-fault-check")
+    verified = execution.ok and not dry_run and all(checks.values())
+    status = "PASS" if verified else ("NOT_RUN" if dry_run else "FAIL")
+    return {
+        "schema": "shadownet.routed-verify/1",
+        "topology": plan.metadata.get("topology"),
+        "fault_profile": fault or None,
+        "service_fault": service_fault or None,
+        "status": status,
+        "execution_ok": execution.ok,
+        "evidence_eligible": verified,
+        "checks": checks,
+        "counters": counters,
+    }
+
+
 def _execute(
     plan: CommandPlan, runner: Runner, options: RunOptions, logical: Any
-) -> tuple[ExecutionResult, list[dict[str, Any]], dict[str, dict[str, int]]]:
+) -> tuple[
+    ExecutionResult,
+    list[dict[str, Any]],
+    dict[str, dict[str, int]],
+    dict[str, Any] | None,
+]:
     """按顺序执行；后台进程登记到清理栈，无论成败都回滚。"""
     stack = TeardownStack(plan.teardown)
     results: list[Any] = []
     handles: list[Any] = []
+    teardown_results: list[Any] = []
     ok, error = True, None
     failures: list[str] = []
     try:
@@ -170,9 +348,18 @@ def _execute(
                 failures.append(
                     f"{command.id}(rc={result.returncode}{', ' + tail if tail else ''})"
                 )
+        for handle in handles:
+            if (
+                isinstance(handle, ProcessHandle)
+                and not handle.dry_run
+                and handle.process is not None
+                and not handle.alive()
+            ):
+                code = handle.process.returncode if handle.process is not None else None
+                failures.append(f"{handle.id}(后台进程已退出, rc={code})")
         if failures:
             ok, error = False, "执行失败: " + "；".join(failures[:3])
-        if ok:
+        if ok and logical.topology != "routed_vlan":
             time.sleep(options.capture_s)
             if logical.namespace is None:
                 # firmae 模式没有 netns，回放只能从宿主发，测不到设备行为 → 不做
@@ -182,16 +369,48 @@ def _execute(
         else:
             observations, counters = [], {}
     finally:
-        for item in stack.run_all(runner):
+        teardown_results = stack.run_all(runner)
+        for item in teardown_results:
             if getattr(item, "returncode", 0) != 0:
                 ok = False
                 msg = f"清理失败: {item.id}(rc={item.returncode})"
                 error = f"{error}；{msg}" if error else msg
-    return (
-        ExecutionResult(run_id=plan.run_id, ok=ok, results=tuple(results), error=error),
-        observations,
-        counters,
+    execution = ExecutionResult(
+        run_id=plan.run_id,
+        ok=ok,
+        results=tuple(results),
+        teardown_results=tuple(teardown_results),
+        error=error,
     )
+    verify = None
+    if logical.topology == "routed_vlan":
+        counter_result = next(
+            (item for item in results if item.id == "forward-counters"),
+            None,
+        )
+        if counter_result is not None and counter_result.returncode == 0:
+            try:
+                counters = parse_nft_counters(counter_result.stdout)
+            except (TypeError, ValueError, KeyError):
+                counters = {}
+        verify = _routed_verify(
+            execution,
+            plan,
+            results,
+            teardown_results,
+            counters,
+        )
+        if verify["status"] == "FAIL":
+            execution = replace(
+                execution,
+                ok=False,
+                error=(
+                    f"{error}；routed_vlan 验证未通过"
+                    if error
+                    else "routed_vlan 验证未通过"
+                ),
+            )
+    return execution, observations, counters, verify
 
 
 def _replay(
@@ -245,13 +464,24 @@ def _collect(
     evidence = static_evidence + runtime_evidence
     if options.ai_reviews_path:
         reviews = load_review_results(options.ai_reviews_path)
-        evidence, removed = apply_ai_reviews(evidence, reviews)
+        approved = (
+            load_approved_review_ids(options.ai_approvals_path)
+            if options.ai_approvals_path
+            else []
+        )
+        evidence, removed, suggested = apply_ai_reviews(
+            evidence,
+            reviews,
+            approved_rejections=approved,
+        )
         artifacts["ai_review"] = str(
             _dump(
                 out_dir / "ai_review.json",
                 {
                     "reviews": len(reviews),
                     "accepted": sum(item.accepted for item in reviews),
+                    "suggested_evidence_ids": suggested,
+                    "approved_evidence_ids": approved,
                     "removed_evidence_ids": removed,
                 },
             )
@@ -260,7 +490,9 @@ def _collect(
         **evidence_stats,
         "static": sum(item in evidence for item in static_evidence),
         "runtime": sum(item in evidence for item in runtime_evidence),
-        "removed_by_ai": (
+        "suggested_by_ai": len(suggested) if options.ai_reviews_path else 0,
+        "approved_by_human": len(approved) if options.ai_reviews_path else 0,
+        "removed_after_human_approval": (
             len(static_evidence) + len(runtime_evidence) - len(evidence)
         ),
     }
@@ -287,7 +519,7 @@ def _collect(
                 outcome_map[code] = ProbeOutcome(
                     code,
                     "not_tested",
-                    reason=f"AI 过滤后保留证据为 0：{outcome.raw_ref}",
+                    reason=f"AI 建议且经人工批准过滤后保留证据为 0：{outcome.raw_ref}",
                 )
         document = replace(document, checks=outcome_map)
         artifacts["outcomes"] = str(_dump(out_dir / "outcomes.json", document.to_dict()))
@@ -373,6 +605,10 @@ def _policy_payload(policy: Any) -> dict[str, Any]:
         "rules": list(policy.rules),
         "asn_fallback": policy.asn_fallback,
         "rollback_ref": policy.rollback_ref,
+        "lease_expires_at": policy.lease_expires_at,
+        "source_run_ids": list(policy.source_run_ids),
+        "approval_status": policy.approval_status,
+        "approval_ref": policy.approval_ref,
     }
 
 
@@ -390,17 +626,18 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
         "schema": "shadownet.run/2",
         "run_id": options.run_id,
         "mode": options.mode,
+        "topology": options.topology,
         "executed": options.mode == "netns",
         "scenario": scenario.meta.id,
         "profile": scenario.meta.profile,
-        "evidence_eligible": device_tap,
-        "decision_basis": (
-            "static+runtime+ai-review"
-            if (device_tap and options.static_evidence and options.ai_reviews_path)
-            else "static+runtime"
-            if (device_tap and options.static_evidence)
-            else ("device-tap" if device_tap else "stub-self-test")
+        "fault_profile": (
+            logical.fault_profile.to_dict() if logical.fault_profile else None
         ),
+        "service_fault": (
+            logical.service_fault.to_dict() if logical.service_fault else None
+        ),
+        "evidence_eligible": device_tap,
+        "decision_basis": _decision_basis(device_tap, options),
         "plan_commands": len(plan.commands),
         "scenario_facts": {
             "egress_default": scenario.egress_default,
@@ -415,13 +652,14 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
             ),
         },
         "policy_table": logical.nft_table,
+        "network_policy_verified": False,
     }
 
     if options.mode == "dry-run":
         from src.shadownet.executor import DryRunRunner
 
         # dry-run 不抓包，没必要等采集窗口
-        result, observations, counters = _execute(
+        result, observations, counters, verify = _execute(
             plan, DryRunRunner(), replace(options, capture_s=0), logical
         )
         summary.update(
@@ -429,15 +667,19 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
                 "ok": result.ok,
                 "degraded": not result.ok,
                 "note": "dry-run 只验证计划可执行，不产生 E1/E2 证据",
+                # 即使指定了 --tap，dry-run 也没有执行设备窗口；不能仅凭计划
+                # 中的 tap 名称把计划写成设备证据。
+                "evidence_eligible": False,
                 "decision_basis": "none",
                 "observations": observations,
+                "verify": verify,
             }
         )
         _dump(out_dir / "run.json", summary)
         _dump(out_dir / "contract.json", _contract(summary, out_dir))
         return summary
 
-    result, observations, counters = _execute(
+    result, observations, counters, verify = _execute(
         plan, runner or SubprocessRunner(), options, logical
     )
     if observations:
@@ -446,6 +688,11 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
         replay = {"skipped": True, "reason": "前置步骤失败，未回放"}
     elif logical.namespace is None:
         replay = {"skipped": True, "reason": "firmae 模式无 netns，回放测不到设备行为"}
+    elif options.topology == "routed_vlan":
+        replay = {
+            "skipped": True,
+            "reason": "routed_vlan 使用 forward 探针，不执行 stub input 回放",
+        }
     else:
         replay = {"skipped": True, "reason": "回放未产生观测"}
     summary.update(
@@ -457,10 +704,38 @@ def run(options: RunOptions, runner: Runner | None = None) -> dict[str, Any]:
             "replay": replay,
             "observations": observations,
             "nft_counters": counters,
+            "network_policy_verified": bool(
+                verify and verify.get("evidence_eligible")
+            ),
+            "verify": verify,
         }
     )
     summary.update(_collect(options, logical, out_dir, pcap, device_tap=device_tap))
-    _dump(out_dir / "verify.json", {"replay": replay, "counters": counters})
+    verification_payload = {
+        "run_id": options.run_id,
+        "scenario": scenario.meta.id,
+        "topology": options.topology,
+        "fault_profile": summary.get("fault_profile"),
+        "service_fault": summary.get("service_fault"),
+        "device_tap": device_tap,
+        "device_source": logical.guest_ip,
+        "ok": summary["ok"],
+        "network_policy_verified": summary["network_policy_verified"],
+        "checks": (verify or {}).get("checks", {}),
+        "counters": counters,
+    }
+    summary["artifacts"]["verification"] = str(
+        _verification_log(out_dir / "verification.jsonl", verification_payload)
+    )
+    if verify is None:
+        _dump(out_dir / "verify.json", {"replay": replay, "counters": counters})
+    else:
+        _dump(
+            out_dir / "verify.json",
+            {**verify, "replay": replay, "teardown_results": [
+                item.to_dict() for item in result.teardown_results
+            ]},
+        )
     _dump(out_dir / "run.json", summary)
     _dump(out_dir / "contract.json", _contract(summary, out_dir))
     return summary
@@ -474,8 +749,12 @@ def _contract(summary: dict[str, Any], out_dir: Path) -> dict[str, Any]:
         "scenario": summary["scenario"],
         "evidence_eligible": summary["evidence_eligible"],
         "degraded": summary.get("degraded", False),
+        "topology": summary.get("topology"),
+        "fault_profile": summary.get("fault_profile"),
+        "service_fault": summary.get("service_fault"),
         "artifacts": summary.get("artifacts", {}),
         "verdict": summary.get("decision", {}).get("verdict"),
+        "network_policy_verified": summary.get("network_policy_verified", False),
         "out_dir": str(out_dir),
     }
 

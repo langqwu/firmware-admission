@@ -1,0 +1,19 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "dir868l-reset-360-1",
+  "scenario": "campus",
+  "evidence_eligible": true,
+  "degraded": false,
+  "topology": "routed_vlan",
+  "artifacts": {
+    "flows": "materials/shadownet/runs/dir868l-reset-360-1/flows.jsonl",
+    "flows_summary": "materials/shadownet/runs/dir868l-reset-360-1/flows_summary.json",
+    "evidence": "materials/shadownet/runs/dir868l-reset-360-1/evidence.json",
+    "decision": "materials/shadownet/runs/dir868l-reset-360-1/decision.json",
+    "policy": "materials/shadownet/runs/dir868l-reset-360-1/policy.json",
+    "verification": "materials/shadownet/runs/dir868l-reset-360-1/verification.jsonl"
+  },
+  "verdict": "conditional",
+  "network_policy_verified": true,
+  "out_dir": "materials/shadownet/runs/dir868l-reset-360-1"
+}

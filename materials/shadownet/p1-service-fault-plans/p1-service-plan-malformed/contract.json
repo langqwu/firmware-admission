@@ -1,0 +1,17 @@
+{
+  "schema": "shadownet.contract/1",
+  "run_id": "p1-service-plan-malformed",
+  "scenario": "enterprise",
+  "evidence_eligible": false,
+  "degraded": false,
+  "topology": "single_veth",
+  "fault_profile": null,
+  "service_fault": {
+    "kind": "http-malformed",
+    "status": null
+  },
+  "artifacts": {},
+  "verdict": null,
+  "network_policy_verified": false,
+  "out_dir": "materials\\shadownet\\p1-service-fault-plans\\p1-service-plan-malformed"
+}

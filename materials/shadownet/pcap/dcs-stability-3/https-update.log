@@ -1,0 +1,2 @@
+{"ts": "2026-12-10T13:59:37.258+08:00", "event": "sni", "service": "https", "sni": "api.vendor.example"}
+{"ts": "2026-12-10T13:59:37.265+08:00", "event": "request", "service": "https", "method": "GET", "path": "/", "host": "api.vendor.example", "peer": "192.168.0.240", "status": 200, "ua": "curl/7.81.0"}

@@ -1,0 +1,5 @@
+started_at=2026-12-10T21:14:44+08:00
+device_host=192.168.0.20
+configured_host=192.168.0.20
+tap_addrs=37: tap2_0    inet 192.168.0.2/24 scope global tap2_0\       valid_lft forever preferred_lft forever;
+finished_at=2026-12-10T21:16:35+08:00

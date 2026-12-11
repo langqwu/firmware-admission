@@ -1,18 +1,20 @@
 {
   "approval_status": "pending",
-  "contract_id": "ADM-ACB6B3DD35B7",
+  "contract_id": "ADM-E6A44D89DA62",
   "decision": {
-    "confidence": 0.8464788732394366,
+    "confidence": 0.9873239436619718,
     "evidence_ids": [
+      "E-PROBE-CRED_DEFAULT_ADMIN_WEB-001",
       "E-PROBE-EGRESS_UNREGISTERED_THIRD_PARTY-001"
     ],
     "exposure": 0.17042253521126763,
     "reasons": [
-      "风险项 1 个：EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
+      "红线：CRED_DEFAULT_ADMIN_WEB（Critical）为 E1 确认风险，直接拒绝",
+      "风险项 2 个：CRED_DEFAULT_ADMIN_WEB(E1,c=0.95)；EGRESS_UNREGISTERED_THIRD_PARTY(E2,c=0.70)"
     ],
-    "verdict": "conditional"
+    "verdict": "reject"
   },
-  "expires_at": "2026-12-09T17:48:06+08:00",
+  "expires_at": "2026-12-10T18:10:19+08:00",
   "firmware": {
     "id": "R3",
     "model": "DIR-825E",
@@ -21,7 +23,7 @@
     "vendor": "D-Link",
     "version": "3.0.3"
   },
-  "generated_at": "2026-12-08T17:48:06+08:00",
+  "generated_at": "2026-12-09T18:10:19+08:00",
   "policy": {
     "asn_fallback": false,
     "granularity": "fqdn",

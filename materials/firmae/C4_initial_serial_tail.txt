@@ -1,0 +1,240 @@
+[  340.424730] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  340.425121] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  340.675942] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[cet_wtd_func]-1131: cet is missing, reboot now.
+[  342.240687] firmadyne: sys_reboot[PID: 3843 (wtd)]: magic1:fee1dead, magic2:28121969, cmd:1234567
+[  342.240883] firmadyne: sys_reboot: removed CAP_SYS_BOOT, starting init...
+[relayd_wtd_func]-139: relayd is missing, restar now.
+[default_wtd_func]-1031: reset process cloud-iot.
+[  342.312594] firmadyne: sys_socket[PID: 3851 (relayd)]: family:2, type:1, protocol:0
+[  342.313050] firmadyne: sys_setsockopt[PID: 3851 (relayd)]: fd:7, level:1, optname:9
+[  342.313323] firmadyne: sys_setsockopt[PID: 3851 (relayd)]: fd:7, level:1, optname:2
+[  342.313516] firmadyne: inet_bind[PID: 3851 (relayd)]: proto:SOCK_STREAM, port:921
+[2026-12-09 10:34:42][41;37m[ERROR][0m[relayd]relayd.c:177(relay_context_init_event) : failed when binding to addr[127.0.0.1:921]
+[2026-12-09 10:34:42][41;37m[ERROR][0m[relayd]relayd.c:380(relay_context_init) : init event error.
+[2026-12-09 10:34:42][41;37m[ERROR][0m[relayd]relayd.c:734(main) : failed when initiating relay ctx error.
+[2026-12-09 10:34:42][41;37m[ERROR][0m[relayd]session.c:362(session_free_all) : free all session.
+killall: cloud-iot: no process killed
+/sbin/uci: Entry not found (cloud_config.upgrade_status.state=0)
+uci: Entry not found (cloud_config)
+[cloud_service_wtd_func]-254: cloud-service is missing, restart now.
+[2026-12-09 10:34:42][41;37m[ERROR][0m[cloudiot]iot_base.c:225(run_once)-- program is already running
+
+[default_wtd_func]-1083: reset process nvid.
+[2026-12-09 10:34:42][40;31m[ERROR][0m[cloud-service] run_once(89): cloud_service already running
+
+[2026-12-09 10:34:42][40;31m[ERROR][0m[cloud-service] main(422): cloud_log can only run once.
+
+[default_wtd_func]-1083: reset process uhttpd.
+[2026-12-09 10:34:42] nvid.c:main:150 - nvid started
+[2026-12-09 10:34:42] nvid.c:main:162 - process is running...
+[default_wtd_func]-1083: reset process tp_manage.
+[  342.540100] firmadyne: sys_socket[PID: 3875 (tp_manage)]: family:1, type:1, protocol:0
+[  342.684843] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+/usr/sbin/iptables
+[  343.098481] firmadyne: sys_socket[PID: 3878 (iptables)]: family:2, type:3, protocol:255
+[  343.099071] firmadyne: sys_socket[PID: 3878 (iptables)]: family:2, type:3, protocol:255
+[  343.099336] firmadyne: sys_socket[PID: 3878 (iptables)]: family:2, type:3, protocol:255
+[  343.104664] firmadyne: sys_socket[PID: 3878 (iptables)]: family:2, type:3, protocol:255
+[  343.110197] firmadyne: sys_socket[PID: 3878 (iptables)]: family:2, type:3, protocol:255
+[  343.114338] firmadyne: sys_socket[PID: 3878 (iptables)]: family:2, type:3, protocol:255
+Bad argument `flush'
+Try `iptables -h' or 'iptables --help' for more information.
+[  343.129826] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.130485] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.130850] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.136075] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.140809] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.147381] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.151309] firmadyne: sys_socket[PID: 3888 (iptables)]: family:2, type:3, protocol:255
+[  343.153827] firmadyne: sys_setsockopt[PID: 3888 (iptables)]: fd:3, level:0, optname:64
+[  343.154257] firmadyne: sys_setsockopt[PID: 3888 (iptables)]: fd:3, level:0, optname:65
+[  343.163470] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.164198] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.164797] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.169660] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.174929] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.180494] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.185110] firmadyne: sys_socket[PID: 3898 (iptables)]: family:2, type:3, protocol:255
+[  343.187745] firmadyne: sys_setsockopt[PID: 3898 (iptables)]: fd:3, level:0, optname:64
+[  343.188182] firmadyne: sys_setsockopt[PID: 3898 (iptables)]: fd:3, level:0, optname:65
+[  344.526721] firmadyne: sys_socket[PID: 3909 (ubus)]: family:1, type:1, protocol:0
+Command failed: Unknown error
+[default_wtd_func]-1083: reset process dsd.
+[  344.577286] firmadyne: sys_socket[PID: 3912 (dsd)]: family:1, type:1, protocol:0
+[  344.577690] firmadyne: sys_setsockopt[PID: 3912 (dsd)]: fd:3, level:1, optname:2
+[  344.690010] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[  345.426381] firmadyne: sys_socket[PID: 411 (validate_token)]: family:1, type:1, protocol:0
+[2026-12-09 10:34:45][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[  345.431601] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  345.432706] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  345.433116] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  346.693683] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+/usr/sbin/iptables
+[  348.200760] firmadyne: sys_socket[PID: 3919 (iptables)]: family:2, type:3, protocol:255
+[  348.201444] firmadyne: sys_socket[PID: 3919 (iptables)]: family:2, type:3, protocol:255
+[  348.201877] firmadyne: sys_socket[PID: 3919 (iptables)]: family:2, type:3, protocol:255
+[  348.206458] firmadyne: sys_socket[PID: 3919 (iptables)]: family:2, type:3, protocol:255
+[  348.211593] firmadyne: sys_socket[PID: 3919 (iptables)]: family:2, type:3, protocol:255
+[  348.214805] firmadyne: sys_socket[PID: 3919 (iptables)]: family:2, type:3, protocol:255
+Bad argument `flush'
+Try `iptables -h' or 'iptables --help' for more information.
+[  348.227725] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.228086] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.228271] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.231792] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.236546] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.241326] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.245810] firmadyne: sys_socket[PID: 3929 (iptables)]: family:2, type:3, protocol:255
+[  348.246407] firmadyne: sys_setsockopt[PID: 3929 (iptables)]: fd:3, level:0, optname:64
+[  348.246632] firmadyne: sys_setsockopt[PID: 3929 (iptables)]: fd:3, level:0, optname:65
+[  348.252358] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.252948] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.253237] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.258121] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.264759] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.268358] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.272167] firmadyne: sys_socket[PID: 3939 (iptables)]: family:2, type:3, protocol:255
+[  348.274234] firmadyne: sys_setsockopt[PID: 3939 (iptables)]: fd:3, level:0, optname:64
+[  348.274752] firmadyne: sys_setsockopt[PID: 3939 (iptables)]: fd:3, level:0, optname:65
+[  348.697092] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[cet_wtd_func]-1131: cet is missing, reboot now.
+[  349.560061] firmadyne: sys_reboot[PID: 3950 (wtd)]: magic1:fee1dead, magic2:28121969, cmd:1234567
+[  349.560275] firmadyne: sys_reboot: removed CAP_SYS_BOOT, starting init...
+[relayd_wtd_func]-139: relayd is missing, restar now.
+[default_wtd_func]-1031: reset process cloud-iot.
+[  349.630752] firmadyne: sys_socket[PID: 3959 (relayd)]: family:2, type:1, protocol:0
+[  349.631073] firmadyne: sys_setsockopt[PID: 3959 (relayd)]: fd:7, level:1, optname:9
+[  349.631271] firmadyne: sys_setsockopt[PID: 3959 (relayd)]: fd:7, level:1, optname:2
+[  349.631448] firmadyne: inet_bind[PID: 3959 (relayd)]: proto:SOCK_STREAM, port:921
+[2026-12-09 10:34:49][41;37m[ERROR][0m[relayd]relayd.c:177(relay_context_init_event) : failed when binding to addr[127.0.0.1:921]
+[2026-12-09 10:34:49][41;37m[ERROR][0m[relayd]relayd.c:380(relay_context_init) : init event error.
+[2026-12-09 10:34:49][41;37m[ERROR][0m[relayd]relayd.c:734(main) : failed when initiating relay ctx error.
+[2026-12-09 10:34:49][41;37m[ERROR][0m[relayd]session.c:362(session_free_all) : free all session.
+killall: cloud-iot: no process killed
+/sbin/uci: Entry not found (cloud_config.upgrade_status.state=0)
+uci: Entry not found (cloud_config)
+[cloud_service_wtd_func]-254: cloud-service is missing, restart now.
+[2026-12-09 10:34:49][41;37m[ERROR][0m[cloudiot]iot_base.c:225(run_once)-- program is already running
+
+[default_wtd_func]-1083: reset process nvid.
+[default_wtd_func]-1083: reset process uhttpd.
+[2026-12-09 10:34:49][40;31m[ERROR][0m[cloud-service] run_once(89): cloud_service already running
+
+[2026-12-09 10:34:49][40;31m[ERROR][0m[cloud-service] main(422): cloud_log can only run once.
+
+[2026-12-09 10:34:49] nvid.c:main:150 - nvid started
+[2026-12-09 10:34:49] nvid.c:main:162 - process is running...
+[default_wtd_func]-1083: reset process tp_manage.
+[  349.833138] firmadyne: sys_socket[PID: 3982 (tp_manage)]: family:1, type:1, protocol:0
+[  350.434479] firmadyne: sys_socket[PID: 411 (validate_token)]: family:1, type:1, protocol:0
+[2026-12-09 10:34:50][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[  350.440404] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  350.440950] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  350.441311] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  350.700371] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[  351.832787] firmadyne: sys_socket[PID: 3991 (ubus)]: family:1, type:1, protocol:0
+Command failed: Unknown error
+[default_wtd_func]-1083: reset process dsd.
+[  351.887886] firmadyne: sys_socket[PID: 3995 (dsd)]: family:1, type:1, protocol:0
+[  351.888204] firmadyne: sys_setsockopt[PID: 3995 (dsd)]: fd:3, level:1, optname:2
+[  352.705063] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+/usr/sbin/iptables
+[  353.299934] firmadyne: sys_socket[PID: 4002 (iptables)]: family:2, type:3, protocol:255
+[  353.300991] firmadyne: sys_socket[PID: 4002 (iptables)]: family:2, type:3, protocol:255
+[  353.301624] firmadyne: sys_socket[PID: 4002 (iptables)]: family:2, type:3, protocol:255
+[  353.307629] firmadyne: sys_socket[PID: 4002 (iptables)]: family:2, type:3, protocol:255
+[  353.316233] firmadyne: sys_socket[PID: 4002 (iptables)]: family:2, type:3, protocol:255
+[  353.323267] firmadyne: sys_socket[PID: 4002 (iptables)]: family:2, type:3, protocol:255
+Bad argument `flush'
+Try `iptables -h' or 'iptables --help' for more information.
+[  353.348373] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.349526] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.350508] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.358501] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.365724] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.370797] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.378875] firmadyne: sys_socket[PID: 4012 (iptables)]: family:2, type:3, protocol:255
+[  353.382844] firmadyne: sys_setsockopt[PID: 4012 (iptables)]: fd:3, level:0, optname:64
+[  353.383257] firmadyne: sys_setsockopt[PID: 4012 (iptables)]: fd:3, level:0, optname:65
+[  353.390358] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.390905] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.391177] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.396534] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.401106] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.406277] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.413518] firmadyne: sys_socket[PID: 4022 (iptables)]: family:2, type:3, protocol:255
+[  353.414120] firmadyne: sys_setsockopt[PID: 4022 (iptables)]: fd:3, level:0, optname:64
+[  353.414379] firmadyne: sys_setsockopt[PID: 4022 (iptables)]: fd:3, level:0, optname:65
+[  354.711157] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[  355.442574] firmadyne: sys_socket[PID: 411 (validate_token)]: family:1, type:1, protocol:0
+[2026-12-09 10:34:55][41;37m[ERROR][0m[cloudiot]ubus.c:304(get_validate_token)-- mqtt not establish, get validate deviceToken failed.
+
+[  355.447135] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  355.447494] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  355.447784] firmadyne: sys_socket[PID: 411 (validate_token)]: family:2, type:2, protocol:17
+[  356.715803] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[cet_wtd_func]-1131: cet is missing, reboot now.
+[  356.877007] firmadyne: sys_reboot[PID: 4033 (wtd)]: magic1:fee1dead, magic2:28121969, cmd:1234567
+[  356.877247] firmadyne: sys_reboot: removed CAP_SYS_BOOT, starting init...
+[relayd_wtd_func]-139: relayd is missing, restar now.
+[default_wtd_func]-1031: reset process cloud-iot.
+[  356.953331] firmadyne: sys_socket[PID: 4042 (relayd)]: family:2, type:1, protocol:0
+[  356.953754] firmadyne: sys_setsockopt[PID: 4042 (relayd)]: fd:7, level:1, optname:9
+[  356.953975] firmadyne: sys_setsockopt[PID: 4042 (relayd)]: fd:7, level:1, optname:2
+[  356.954174] firmadyne: inet_bind[PID: 4042 (relayd)]: proto:SOCK_STREAM, port:921
+killall: cloud-iot: no process killed
+[2026-12-09 10:34:56][41;37m[ERROR][0m[relayd]relayd.c:177(relay_context_init_event) : failed when binding to addr[127.0.0.1:921]
+[2026-12-09 10:34:56][41;37m[ERROR][0m[relayd]relayd.c:380(relay_context_init) : init event error.
+[2026-12-09 10:34:56][41;37m[ERROR][0m[relayd]relayd.c:734(main) : failed when initiating relay ctx error.
+[2026-12-09 10:34:56][41;37m[ERROR][0m[relayd]session.c:362(session_free_all) : free all session.
+/sbin/uci: Entry not found (cloud_config.upgrade_status.state=0)
+uci: Entry not found (cloud_config)
+[cloud_service_wtd_func]-254: cloud-service is missing, restart now.
+[2026-12-09 10:34:56][41;37m[ERROR][0m[cloudiot]iot_base.c:225(run_once)-- program is already running
+
+[default_wtd_func]-1083: reset process nvid.
+[default_wtd_func]-1083: reset process uhttpd.
+[2026-12-09 10:34:57][40;31m[ERROR][0m[cloud-service] run_once(89): cloud_service already running
+
+[2026-12-09 10:34:57][40;31m[ERROR][0m[cloud-service] main(422): cloud_log can only run once.
+
+[2026-12-09 10:34:57] nvid.c:main:150 - nvid started
+[2026-12-09 10:34:57] nvid.c:main:162 - process is running...
+[default_wtd_func]-1083: reset process tp_manage.
+[  357.154489] firmadyne: sys_socket[PID: 4065 (tp_manage)]: family:1, type:1, protocol:0
+/usr/sbin/iptables
+[  358.427929] firmadyne: sys_socket[PID: 4068 (iptables)]: family:2, type:3, protocol:255
+[  358.428363] firmadyne: sys_socket[PID: 4068 (iptables)]: family:2, type:3, protocol:255
+[  358.428579] firmadyne: sys_socket[PID: 4068 (iptables)]: family:2, type:3, protocol:255
+[  358.432062] firmadyne: sys_socket[PID: 4068 (iptables)]: family:2, type:3, protocol:255
+[  358.438389] firmadyne: sys_socket[PID: 4068 (iptables)]: family:2, type:3, protocol:255
+[  358.442619] firmadyne: sys_socket[PID: 4068 (iptables)]: family:2, type:3, protocol:255
+Bad argument `flush'
+Try `iptables -h' or 'iptables --help' for more information.
+[  358.454707] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.455954] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.456417] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.461260] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.465917] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.469355] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.473704] firmadyne: sys_socket[PID: 4078 (iptables)]: family:2, type:3, protocol:255
+[  358.476160] firmadyne: sys_setsockopt[PID: 4078 (iptables)]: fd:3, level:0, optname:64
+[  358.476677] firmadyne: sys_setsockopt[PID: 4078 (iptables)]: fd:3, level:0, optname:65
+[  358.483090] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.483583] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.483927] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.487730] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.492285] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.496642] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.500436] firmadyne: sys_socket[PID: 4088 (iptables)]: family:2, type:3, protocol:255
+[  358.502270] firmadyne: sys_setsockopt[PID: 4088 (iptables)]: fd:3, level:0, optname:64
+[  358.502667] firmadyne: sys_setsockopt[PID: 4088 (iptables)]: fd:3, level:0, optname:65
+[  358.718917] firmadyne: sys_socket[PID: 412 (alarm_xtoken)]: family:1, type:1, protocol:0
+[  359.144864] firmadyne: sys_socket[PID: 4099 (ubus)]: family:1, type:1, protocol:0
+Command failed: Unknown error
+[default_wtd_func]-1083: reset process dsd.
+[  359.197549] firmadyne: sys_socket[PID: 4102 (dsd)]: family:1, type:1, protocol:0
+[  359.197858] firmadyne: sys_setsockopt[PID: 4102 (dsd)]: fd:3, level:1, optname:2

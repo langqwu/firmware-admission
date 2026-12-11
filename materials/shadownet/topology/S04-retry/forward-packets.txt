@@ -1,0 +1,19 @@
+reading from file /mnt/e/dsh_talking/firmware-admission/output/S04-retry/S04-retry-runtime-4/forward.pcap, link-type EN10MB (Ethernet), snapshot length 262144
+12:50:18.779988 IP 192.168.0.1.54022 > 10.99.0.10.443: Flags [.], ack 965307688, win 69, options [nop,nop,TS val 844800650 ecr 3959257686], length 0
+12:50:18.780023 IP 10.99.0.10.443 > 192.168.0.1.54022: Flags [P.], seq 1:540, ack 0, win 64, options [nop,nop,TS val 3959257730 ecr 844800650], length 539
+12:50:18.780066 IP 192.168.0.1.54022 > 10.99.0.10.443: Flags [.], ack 540, win 72, options [nop,nop,TS val 844800650 ecr 3959257730], length 0
+12:50:18.780308 IP 192.168.0.1.54022 > 10.99.0.10.443: Flags [P.], seq 0:24, ack 540, win 72, options [nop,nop,TS val 844800650 ecr 3959257730], length 24
+12:50:18.780367 IP 192.168.0.1.54022 > 10.99.0.10.443: Flags [F.], seq 24, ack 540, win 72, options [nop,nop,TS val 844800650 ecr 3959257730], length 0
+12:50:18.780502 IP 10.99.0.10.443 > 192.168.0.1.54022: Flags [F.], seq 540, ack 25, win 64, options [nop,nop,TS val 3959257730 ecr 844800650], length 0
+12:50:18.780535 IP 192.168.0.1.54022 > 10.99.0.10.443: Flags [.], ack 541, win 72, options [nop,nop,TS val 844800650 ecr 3959257730], length 0
+12:50:18.789973 IP 192.168.0.1.33300 > 10.99.0.20.443: Flags [S], seq 139335879, win 64240, options [mss 1460,sackOK,TS val 2055679662 ecr 0,nop,wscale 10], length 0
+12:50:19.812022 IP 192.168.0.1.33300 > 10.99.0.20.443: Flags [S], seq 139335879, win 64240, options [mss 1460,sackOK,TS val 2055680684 ecr 0,nop,wscale 10], length 0
+12:50:20.836018 IP 192.168.0.1.33300 > 10.99.0.20.443: Flags [S], seq 139335879, win 64240, options [mss 1460,sackOK,TS val 2055681708 ecr 0,nop,wscale 10], length 0
+12:50:21.817415 IP 192.168.0.1.55942 > 10.10.10.10.22: Flags [S], seq 1826131088, win 64240, options [mss 1460,sackOK,TS val 2147510702 ecr 0,nop,wscale 10], length 0
+12:50:22.820019 IP 192.168.0.1.55942 > 10.10.10.10.22: Flags [S], seq 1826131088, win 64240, options [mss 1460,sackOK,TS val 2147511705 ecr 0,nop,wscale 10], length 0
+12:50:23.857999 IP 192.168.0.1.38732 > 10.99.99.10.554: Flags [S], seq 3964159245, win 64240, options [mss 1460,sackOK,TS val 3555474040 ecr 0,nop,wscale 10], length 0
+12:50:23.858073 IP 10.99.99.10.554 > 192.168.0.1.38732: Flags [S.], seq 2129026558, ack 3964159246, win 65160, options [mss 1460,sackOK,TS val 2031433920 ecr 3555474040,nop,wscale 10], length 0
+12:50:23.858137 IP 192.168.0.1.38732 > 10.99.99.10.554: Flags [.], ack 1, win 63, options [nop,nop,TS val 3555474040 ecr 2031433920], length 0
+12:50:23.858366 IP 10.99.99.10.554 > 192.168.0.1.38732: Flags [F.], seq 1, ack 1, win 64, options [nop,nop,TS val 2031433920 ecr 3555474040], length 0
+12:50:23.859613 IP 192.168.0.1.38732 > 10.99.99.10.554: Flags [F.], seq 1, ack 2, win 63, options [nop,nop,TS val 3555474041 ecr 2031433920], length 0
+12:50:23.859669 IP 10.99.99.10.554 > 192.168.0.1.38732: Flags [.], ack 2, win 64, options [nop,nop,TS val 2031433921 ecr 3555474041], length 0

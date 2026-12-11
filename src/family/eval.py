@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
@@ -18,13 +19,27 @@ from src.family.query import impact_from_objects
 __all__ = [
     "baseline_model_prefix",
     "build_report",
+    "build_integrity_report",
+    "detect_corpus_clusters",
     "evaluate",
     "load_labels",
+    "load_label_rows",
     "load_features",
     "objects_full",
+    "render_integrity_report",
+    "validate_label_rows",
 ]
 
 NEGATIVE_FAMILIES = frozenset({"OpenWrt", "NEG"})
+LABEL_REQUIRED_FIELDS = (
+    "id",
+    "family_id",
+    "label_source",
+    "source_version",
+    "labeled_at",
+    "reviewer",
+    "approval_status",
+)
 
 
 def load_labels(path: str | Path) -> dict[str, str]:
@@ -37,6 +52,256 @@ def load_labels(path: str | Path) -> dict[str, str]:
                 raise ValueError(f"labels.csv 缺列: {row}")
             out[fid] = fam
     return out
+
+
+def load_label_rows(path: str | Path) -> list[dict[str, str]]:
+    with Path(path).open(encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None:
+            raise ValueError("labels.csv 缺少表头")
+        return [dict(row) for row in reader]
+
+
+def _parse_label_time(value: str) -> datetime | None:
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed
+
+
+def validate_label_rows(
+    rows: Sequence[dict[str, str]],
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """检查标签来源、版本、时间和审批链；不把占位值当成真人复核。"""
+
+    current = now or datetime.now().astimezone()
+    seen: set[str] = set()
+    invalid: list[dict[str, Any]] = []
+    approvals = 0
+    fresh = 0
+    for index, row in enumerate(rows, start=2):
+        missing = [
+            field
+            for field in LABEL_REQUIRED_FIELDS
+            if not (row.get(field) or "").strip()
+        ]
+        errors: list[str] = []
+        if missing:
+            errors.append("缺少字段: " + ",".join(missing))
+        fid = (row.get("id") or "").strip()
+        if not fid:
+            errors.append("id 为空")
+        elif fid in seen:
+            errors.append(f"id 重复: {fid}")
+        else:
+            seen.add(fid)
+        raw_time = (row.get("labeled_at") or "").strip()
+        if raw_time:
+            labeled_at = _parse_label_time(raw_time)
+            if labeled_at is None:
+                errors.append("labeled_at 不是带时区的 ISO-8601")
+            elif labeled_at > current:
+                errors.append("labeled_at 晚于审计时间")
+            else:
+                fresh += 1
+        approval = (row.get("approval_status") or "").strip()
+        if approval:
+            if approval not in {"pending", "approved", "rejected"}:
+                errors.append("approval_status 只接受 pending/approved/rejected")
+            elif approval == "approved":
+                approvals += 1
+                digest = (row.get("approval_sha256") or "").strip()
+                if len(digest) != 64 or any(
+                    char not in "0123456789abcdef" for char in digest.lower()
+                ):
+                    errors.append("approved 标签缺少 approval_sha256")
+        if errors:
+            invalid.append({"row": index, "id": fid, "errors": errors})
+    return {
+        "total": len(rows),
+        "valid": len(rows) - len(invalid),
+        "invalid": len(invalid),
+        "approval_complete": approvals,
+        "approval_pending": sum(
+            (row.get("approval_status") or "").strip() == "pending"
+            for row in rows
+        ),
+        "timestamp_valid": fresh,
+        "release_ready": bool(rows)
+        and not invalid
+        and approvals == len(rows),
+        "invalid_rows": invalid,
+    }
+
+
+def detect_corpus_clusters(
+    features: Sequence[dict[str, Any]],
+    *,
+    min_shared_files: int = 2,
+) -> dict[str, Any]:
+    """检测重复固件与高频共享文件簇；输出只作复核线索，不改 verdict。"""
+
+    if min_shared_files < 2:
+        raise ValueError("min_shared_files 必须 >= 2")
+    by_hash: dict[str, list[str]] = {}
+    file_sets: dict[str, set[str]] = {}
+    file_owners: dict[str, set[str]] = {}
+    for feature in features:
+        fid = str(feature["firmware_id"])
+        digest = str(feature.get("sha256") or "")
+        if digest:
+            by_hash.setdefault(digest, []).append(fid)
+        hashes = {
+            str(item.get("sha256"))
+            for item in feature.get("files", [])
+            if item.get("sha256")
+        }
+        file_sets[fid] = hashes
+        for value in hashes:
+            file_owners.setdefault(value, set()).add(fid)
+
+    shared_pairs: dict[tuple[str, str], set[str]] = {}
+    ids = sorted(file_sets)
+    for index, left in enumerate(ids):
+        for right in ids[index + 1 :]:
+            shared = file_sets[left] & file_sets[right]
+            if len(shared) >= min_shared_files:
+                shared_pairs[(left, right)] = shared
+
+    exact_duplicates = [
+        ids
+        for ids in by_hash.values()
+        if len(ids) >= 2
+    ]
+    suspicious_families: list[dict[str, Any]] = []
+    for left, right in shared_pairs:
+        fw_left = next(item for item in features if item["firmware_id"] == left)
+        fw_right = next(item for item in features if item["firmware_id"] == right)
+        if fw_left.get("family") != fw_right.get("family"):
+            suspicious_families.append(
+                {
+                    "left": left,
+                    "right": right,
+                    "left_family": fw_left.get("family"),
+                    "right_family": fw_right.get("family"),
+                    "shared_files": len(shared_pairs[(left, right)]),
+                }
+            )
+    return {
+        "firmware_count": len(features),
+        "exact_duplicate_clusters": exact_duplicates,
+        "shared_file_pair_count": len(shared_pairs),
+        "shared_file_pairs": [
+            {
+                "left": left,
+                "right": right,
+                "shared_files": len(shared),
+            }
+            for (left, right), shared in sorted(
+                shared_pairs.items(),
+                key=lambda item: (-len(item[1]), item[0]),
+            )[:50]
+        ],
+        "cross_family_shared_clusters": suspicious_families[:50],
+        "cross_family_cluster_count": len(suspicious_families),
+        "warnings": (
+            ["存在完全相同的固件哈希，需核对是否重复上传"]
+            if exact_duplicates
+            else []
+        )
+        + (
+            ["存在跨族高频共享文件，需核对公共 SDK 或复制夹具"]
+            if suspicious_families
+            else []
+        ),
+        "action": "review_candidates_only",
+    }
+
+
+def build_integrity_report(
+    feature_dir: str | Path,
+    labels_path: str | Path,
+    *,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    features = load_features(feature_dir)
+    rows = load_label_rows(labels_path)
+    feature_ids = {str(item["firmware_id"]) for item in features}
+    label_ids = {
+        value
+        for row in rows
+        if (value := (row.get("id") or "").strip())
+    }
+    labels = validate_label_rows(rows, now=now)
+    labels["features_without_labels"] = sorted(feature_ids - label_ids)
+    labels["labels_without_features"] = sorted(label_ids - feature_ids)
+    labels["release_ready"] = (
+        labels["release_ready"]
+        and not labels["features_without_labels"]
+    )
+    return {
+        "schema": "firmware-admission.family-integrity/1",
+        "generated_at": (now or datetime.now().astimezone()).isoformat(),
+        "corpus": detect_corpus_clusters(features),
+        "labels": labels,
+        "label_schema": list(LABEL_REQUIRED_FIELDS),
+        "limitations": [
+            "重复簇与跨族共享只生成复核线索，不改变同族归属或固件 verdict。",
+            "缺少来源、版本、时间和审批链的现有标签不得作为发布级人工真值。",
+            "合成夹具审批不能冒充真实人工审批。",
+        ],
+    }
+
+
+def render_integrity_report(report: dict[str, Any]) -> str:
+    corpus = report["corpus"]
+    labels = report["labels"]
+    lines = [
+        "# P1-06 同族语料与标签完整性审计",
+        "",
+        f"- 语料固件：{corpus['firmware_count']}",
+        f"- 完全重复固件簇：{len(corpus['exact_duplicate_clusters'])}",
+        f"- 至少两个共享文件的固件对：{corpus['shared_file_pair_count']}",
+        f"- 跨族共享复核线索：{corpus['cross_family_cluster_count']}",
+        f"- 标签记录：{labels['total']}",
+        f"- 标签字段有效：{labels['valid']}",
+        f"- 带批准哈希：{labels['approval_complete']}",
+        f"- 特征无标签：{len(labels['features_without_labels'])}",
+        f"- 标签无特征：{len(labels['labels_without_features'])}",
+        f"- 发布级标签就绪：{'是' if labels['release_ready'] else '否'}",
+        "",
+        "## 标签审批缺口",
+        "",
+    ]
+    if labels["invalid_rows"]:
+        lines.extend(
+            [
+                "| 行 | ID | 问题 |",
+                "|---:|---|---|",
+                *[
+                    f"| {item['row']} | `{item['id']}` | "
+                    f"{'; '.join(item['errors'])} |"
+                    for item in labels["invalid_rows"][:50]
+                ],
+            ]
+        )
+    else:
+        lines.append("无字段级缺失。")
+    lines.extend(
+        [
+            "",
+            "## 解释边界",
+            "",
+            *[f"- {item}" for item in report["limitations"]],
+            "",
+        ]
+    )
+    return "\n".join(lines)
 
 
 def load_features(feature_dir: str | Path) -> list[dict[str, Any]]:

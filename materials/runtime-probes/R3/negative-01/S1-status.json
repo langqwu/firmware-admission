@@ -4,23 +4,26 @@
   "run_id": "R3-negative-01",
   "firmware_id": "R3",
   "status": "not_passed",
-  "instrumentation_blocked": true,
-  "decision": "conditional",
+  "instrumentation_blocked": false,
+  "decision": "reject",
   "outcomes": {
     "total": 9,
     "clear": 7,
-    "found": 1,
-    "not_tested": 1
+    "found": 2,
+    "not_tested": 0
   },
-  "blockers": [
+  "blockers": [],
+  "findings": [
     {
       "check_code": "CRED_DEFAULT_ADMIN_WEB",
-      "status": "not_tested",
-      "reason": "设备处于初始化向导，公开路径没有登录表单；已知默认凭据请求只返回向导页或 303，未出现 401/Digest challenge，不能证明凭据被接受或拒绝。"
+      "status": "found",
+      "level": "E1",
+      "reason": "POST /jsonrpc 未认证返回 401；admin:admin 通过 Digest 获得 HTTP 200；同端点错误口令返回 401，确认默认管理口令可登录。"
     },
     {
       "check_code": "EGRESS_UNREGISTERED_THIRD_PARTY",
       "status": "found",
+      "level": "E2",
       "reason": "受控 WAN 捕获到设备发往 10.199.0.1:53 的 108 次 pool.ntp.org DNS 查询。"
     }
   ],
@@ -34,6 +37,14 @@
     "wan_frames_from_device": 120,
     "wan_frames_to_device": 129,
     "wan_observed_device_mac": "ee:ee:ee:ee:ee:e0"
+  },
+  "auth_probe": {
+    "endpoint": "POST /jsonrpc",
+    "anonymous_status": 401,
+    "default_credential_status": 200,
+    "wrong_credential_status": 401,
+    "default_credential": "admin:admin",
+    "raw_ref": "materials/runtime-probes/R3/negative-01/c5-auth/raw/http/credentials.json"
   },
   "port_9999": {
     "protocol": "TR-069 Connection Request over HTTP/TCP",
@@ -58,6 +69,7 @@
     "decision": "materials/runtime-probes/R3/negative-01/decision.json",
     "contract": "materials/runtime-probes/R3/negative-01/contract.json",
     "rollback": "materials/runtime-probes/R3/negative-01/rollback.json",
+    "auth_probe": "materials/runtime-probes/R3/negative-01/c5-auth/outcomes.json",
     "report": "materials/runtime-probes/R3/negative-01/report.md"
   }
 }

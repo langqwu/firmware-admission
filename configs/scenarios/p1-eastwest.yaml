@@ -1,0 +1,157 @@
+# P1-04 东西向协议验证场景。
+# 仅用于隔离 netns/FirmAE 受控链路，不表示真实摄像头、NVR 或控制器已接入。
+
+meta:
+  id: p1-eastwest
+  name: 企业东西向协议验证
+  version: 1
+  profile: enterprise_intranet
+
+guest:
+  ip: 192.168.0.1
+  prefix: 24
+  sink_ip: 192.168.0.250
+  deny_sink_ip: 192.168.0.251
+  unknown_sink_ip: 192.168.0.252
+  tap_pattern: "tap*_0"
+  ownership: firmae
+
+segments:
+  - id: iot
+    cidr: 192.168.0.0/24
+    gateway: 192.168.0.2
+    role: guest
+    attach: firmware
+  - id: mgmt
+    cidr: 10.10.10.0/24
+    gateway: 10.10.10.1
+    role: management
+    attach: none
+  - id: shadow
+    cidr: 10.99.0.0/24
+    gateway: 10.99.0.1
+    role: services
+    attach: none
+  - id: internet
+    cidr: 10.99.99.0/24
+    gateway: 10.99.99.1
+    role: internet
+    attach: none
+
+services:
+  - name: dns
+    listen: 10.99.0.53
+    port: 53
+    proto: udp
+    kind: dns
+    records:
+      update.vendor.example: 10.99.0.10
+      api.vendor.example: 10.99.0.20
+  - name: ntp
+    listen: 10.99.0.123
+    port: 123
+    proto: udp
+    kind: ntp
+  - name: http
+    listen: 10.99.0.10
+    port: 80
+    proto: tcp
+    kind: http
+  - name: https
+    listen: 10.99.0.10
+    port: 443
+    proto: tcp
+    kind: https
+  - name: nvr-rtsp
+    listen: 10.99.99.10
+    port: 554
+    proto: tcp
+    kind: rtsp
+  - name: nvr-onvif
+    listen: 10.99.99.10
+    port: 8000
+    proto: tcp
+    kind: onvif
+  - name: controller-mqtt
+    listen: 10.99.0.30
+    port: 1883
+    proto: tcp
+    kind: mqtt
+
+ingress:
+  default: deny
+  rules:
+    - id: in-https
+      action: allow
+      src: mgmt
+      dst: iot
+      proto: tcp
+      port: 443
+
+egress:
+  default: deny
+  allow:
+    - id: nvr-rtsp
+      host: 10.99.99.10
+      port: 554
+      scheme: http
+      reason: camera-to-nvr-rtsp
+    - id: nvr-onvif
+      host: 10.99.99.10
+      port: 8000
+      scheme: http
+      reason: camera-to-nvr-onvif
+    - id: controller-mqtt
+      host: 10.99.0.30
+      port: 1883
+      scheme: http
+      reason: controller-to-device-mqtt
+    - id: update-server
+      host: update.vendor.example
+      port: 443
+      scheme: https
+      reason: update
+      vendor: vendor
+      asn: AS64500
+  deny:
+    - id: vendor-cloud
+      host: api.vendor.example
+      port: 443
+      scheme: https
+      reason: vendor-cloud-blocked
+    - id: telemetry
+      host: telemetry.thirdparty.example
+      port: 443
+      scheme: https
+      reason: telemetry
+
+compliance:
+  profile: enterprise_intranet
+  assurance_min: 0.7
+  required_checks:
+    - EGRESS_FIXED_CLOUD_ENDPOINT
+    - EGRESS_PLAINTEXT_CHANNEL
+    - UNAUTH_MGMT_ENDPOINT
+
+risk:
+  overrides:
+    EGRESS_FIXED_CLOUD_ENDPOINT:
+      severity: High
+      weight: 0.8
+    EGRESS_UNREGISTERED_THIRD_PARTY:
+      severity: High
+      weight: 0.8
+    EGRESS_PLAINTEXT_CHANNEL:
+      severity: Critical
+      weight: 1.0
+  unknown_egress: deny
+
+capture:
+  ifaces:
+    - guest_tap
+  snaplen: 0
+  filter: "ip or arp"
+
+limits:
+  boot_timeout_s: 600
+  capture_timeout_s: 120

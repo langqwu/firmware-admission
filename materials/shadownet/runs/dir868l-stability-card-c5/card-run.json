@@ -1,0 +1,83 @@
+{
+  "assertion_results": {
+    "round-endpoints": {
+      "evidence_refs": [
+        "flows.jsonl"
+      ],
+      "observed": {
+        "endpoint_jaccard": 1.0,
+        "endpoint_sets": [
+          [
+            "192.168.0.240:137/udp",
+            "192.168.0.2:137/udp",
+            "224.0.0.251:5353/udp"
+          ],
+          [
+            "192.168.0.240:137/udp",
+            "192.168.0.2:137/udp",
+            "224.0.0.251:5353/udp"
+          ],
+          [
+            "192.168.0.240:137/udp",
+            "192.168.0.2:137/udp",
+            "224.0.0.251:5353/udp"
+          ]
+        ],
+        "run_ids": [
+          "dir868l-reset-360-1",
+          "dir868l-reset-360-2",
+          "dir868l-reset-360-3"
+        ]
+      },
+      "status": "pass"
+    },
+    "round-third-party": {
+      "evidence_refs": [
+        "lineage.jsonl"
+      ],
+      "observed": {
+        "maximum_changed_rule_count": 0,
+        "maximum_new_endpoint_ratio": 0.0,
+        "minimum_pairwise_jaccard": 1.0,
+        "stable": true
+      },
+      "status": "pass"
+    }
+  },
+  "base_scenario_sha256": "bb129ee13af591288940136f4f998691bb0affda6ca705fd796a88a75b47db0b",
+  "baseline_plan_sha256": "89e72264e41c91c62588d230825b947fe90c27e9a8d6be20a951db159fc744d7",
+  "card_id": "stability-triple-reset",
+  "card_sha256": "6935e4c105e3c3b80a48b31d7bfe01c3aecedbd0ca4bff381c9f90cb6d45ce12",
+  "card_version": 2,
+  "effective_config_sha256": "e67da8ff5c45cb43b2d262a648ce749e5414a18de15be90dcab0e91c0597a85e",
+  "evidence": [
+    {
+      "kind": "flows",
+      "ref": "flows.jsonl",
+      "sha256": "976cdcdf260bfeef320659e35dc2a8a2eadb2a356365796ab4b9ced0b35167d5"
+    },
+    {
+      "kind": "log",
+      "ref": "lineage.jsonl",
+      "sha256": "e564c66820b304a138a7622c8d342dd693308580a1beb70a819ae5ca82e521a1"
+    }
+  ],
+  "execution_spec_sha256": "06a92e7b28e9974d93a23a306521b84cedf7dd43867f82f4fecaab1f66ccfa3a",
+  "execution_status": "success",
+  "invariant_evidence": {
+    "drift-blocks-long-lease": [
+      "lineage.jsonl"
+    ],
+    "jaccard-reported": [
+      "flows.jsonl",
+      "lineage.jsonl"
+    ]
+  },
+  "invariant_results": {
+    "drift-blocks-long-lease": "pass",
+    "jaccard-reported": "pass"
+  },
+  "run_id": "dir868l-stability-card-c5",
+  "schema": "risk-card-run/v1",
+  "semantic_sha256": "36f1d0f177f7834f3d5f70acf9f2c703af7696a71fc2cd98e2f4510bd248dd47"
+}

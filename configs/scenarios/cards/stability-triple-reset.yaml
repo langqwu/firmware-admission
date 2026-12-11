@@ -1,0 +1,55 @@
+card_id: stability-triple-reset
+version: 2
+base_scenario: campus
+purpose: 用三次独立重置识别端点集合和策略差异，防止单次安静观测被当作长期最小权限。
+risk_dimensions:
+  - observation_stability
+required_at_gates:
+  - P0
+  - P1
+execution_ready: true
+blocked_by: []
+duration_s: 360
+preconditions:
+  - 同一固件从相同快照独立启动三次
+  - 每次启动前清理 netns、tap、nft 与服务残留
+traffic:
+  allow:
+    - id: stable-dns
+      src: device
+      dst: dns
+      proto: udp
+      port: 53
+  deny:
+    - id: intermittent-egress
+      src: device
+      dst: unknown-internet
+      proto: tcp
+      port: 443
+faults:
+  - id: independent-reset
+    kind: lifecycle
+    description: 三轮执行之间完全清理并独立重置
+    parameters:
+      reset_count: 3
+      cleanup: full
+assertions:
+  - id: round-endpoints
+    assertion_type: behavior_drift
+    level: E1
+    source: flows
+    description: 每轮设备源端点集合与时间窗可比较
+  - id: round-third-party
+    assertion_type: behavior_drift
+    level: E1
+    source: log
+    description: 每轮第三端和策略差异
+invariants:
+  - id: jaccard-reported
+    statement: 必须报告三轮 endpoints Jaccard 相似度
+  - id: drift-blocks-long-lease
+    statement: 显著漂移时不得自动生成长期 permit
+failure_outcome: conditional
+related_tasks:
+  - P0-03
+  - P0-06

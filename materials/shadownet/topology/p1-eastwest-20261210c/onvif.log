@@ -1,0 +1,2 @@
+{"ts": "2026-12-10T21:25:43.604+08:00", "event": "onvif", "peer": "10.99.99.1", "path": "/onvif/device_service", "soap_action": "\"http://www.onvif.org/ver10/device/wsdl/GetSystemDateAndTime\"", "body_bytes": 208}
+{"ts": "2026-12-10T21:26:04.248+08:00", "event": "onvif", "peer": "10.99.99.1", "path": "/onvif/device_service", "soap_action": "\"http://www.onvif.org/ver10/device/wsdl/GetSystemDateAndTime\"", "body_bytes": 208}

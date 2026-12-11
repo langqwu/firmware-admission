@@ -1,0 +1,14 @@
+{
+  "commands": [],
+  "execution_status": "not_tested",
+  "note": "当前产物未下发到网络；执行回滚前必须用当时活动策略重新生成具体命令。",
+  "policy_fingerprint": "b4f00e3dce587da479bba18d884cd5eee50d8a498d71c1ab39c0057adceb6d83",
+  "reference": "nft delete table inet admission_p0_06_dir825e",
+  "rules_to_remove": [],
+  "schema": "firmware-admission.policy-rollback-plan/1",
+  "source_run_ids": [
+    "dir825e-reset-360-1",
+    "dir825e-reset-360-2",
+    "dir825e-reset-360-3"
+  ]
+}

@@ -1,0 +1,91 @@
+evidence_id,label,note
+EVAL-0001,support,配置将 HNAP1 映射到管理服务路径
+EVAL-0002,reject,仅为客户端调度失败错误文本
+EVAL-0003,support,passwd 中存在 root 口令哈希条目
+EVAL-0004,support,包含明确的 LuCI CGI 管理路径
+EVAL-0005,support,shadow 中存在 root 口令哈希条目
+EVAL-0006,reject,仅为构建日期元数据
+EVAL-0007,support,包含明确的 DownloadCfg 管理路径
+EVAL-0008,support,passwd 中存在 root 口令哈希条目
+EVAL-0009,reject,仅为程序权限提示文本
+EVAL-0010,support,shadow 中存在 root 口令哈希条目
+EVAL-0011,support,包含明确的 DownloadFlash 管理路径
+EVAL-0012,support,包含明确的 DownloadFlash 管理路径
+EVAL-0013,reject,仅为 UPnP 版本配置
+EVAL-0014,reject,仅为 scanf 格式串
+EVAL-0015,reject,仅为 UPnP 系统版本配置
+EVAL-0016,support,包含明确的 DownloadCfg 管理路径
+EVAL-0017,support,包含明确的 DownloadFlash 管理路径
+EVAL-0018,reject,仅为 UPnP 设备名称配置
+EVAL-0019,reject,仅为文件不存在错误文本
+EVAL-0020,support,配置项直接给出 Web 默认口令
+EVAL-0021,support,配置项直接给出 Web 默认口令
+EVAL-0022,reject,仅为套接字端口错误信息
+EVAL-0023,support,包含明确的厂商云服务域名
+EVAL-0024,reject,仅为厂商官网地址配置
+EVAL-0025,support,包含明确的 LuCI CGI 管理路径
+EVAL-0026,reject,仅为 HTTP 协议错误提示
+EVAL-0027,reject,仅为文件系统挂载配置
+EVAL-0028,reject,仅为固件版本字符串
+EVAL-0029,reject,仅为厂商官网地址配置
+EVAL-0030,reject,仅为 JSON 结束括号
+EVAL-0031,reject,仅为厂商帮助文档链接
+EVAL-0032,support,包含明确的 UploadCfg 管理路径
+EVAL-0033,reject,仅为固件版本字符串
+EVAL-0034,reject,仅为配置节标题
+EVAL-0035,reject,仅为无线网络模式配置键
+EVAL-0036,reject,仅为通用首页跳转链接
+EVAL-0037,reject,guest 账号口令字段为禁用标记
+EVAL-0038,support,配置项直接给出 Web 默认口令
+EVAL-0039,support,包含明确的厂商服务域名
+EVAL-0040,reject,仅为 JSON 起始括号
+EVAL-0041,reject,仅为无线功率配置
+EVAL-0042,support,包含明确的厂商服务域名
+EVAL-0043,support,passwd 中存在 root 口令哈希条目
+EVAL-0044,reject,仅为设备主机名配置
+EVAL-0045,support,passwd 中存在 root 口令哈希条目
+EVAL-0046,reject,仅为通用 HTTP 监听提示
+EVAL-0047,reject,仅为通用首页跳转链接
+EVAL-0048,reject,仅为固件版本字符串
+EVAL-0049,reject,仅为通用首页跳转链接
+EVAL-0050,reject,仅为本地化邮件文本资源路径
+EVAL-0051,uncertain,仅见默认用户名但缺少口令信息
+EVAL-0052,support,包含明确的厂商云服务域名
+EVAL-0053,reject,仅为时间同步配置
+EVAL-0054,reject,仅为日志开关配置
+EVAL-0055,reject,仅为厂商帮助文档链接
+EVAL-0056,reject,仅为会话不存在错误文本
+EVAL-0057,reject,仅为内存不足错误文本
+EVAL-0058,uncertain,仅比较测试口令环境变量但无硬编码值
+EVAL-0059,reject,仅为请求类型错误提示
+EVAL-0060,uncertain,仅比较测试口令环境变量但无硬编码值
+EVAL-0061,reject,仅为无线功率配置
+EVAL-0062,support,包含明确的 DownloadCfg 管理路径
+EVAL-0063,support,包含明确的 goform 管理路径
+EVAL-0064,reject,nobody 账号口令字段为禁用标记
+EVAL-0065,support,包含明确的 LuCI CGI 管理路径
+EVAL-0066,support,passwd 中存在 root 口令哈希条目
+EVAL-0067,reject,仅为厂商帮助文档链接
+EVAL-0068,support,shadow 中存在 root 口令哈希条目
+EVAL-0069,reject,仅为厂商名称配置
+EVAL-0070,reject,仅为告警开关配置
+EVAL-0071,support,配置项直接给出 Web 默认口令
+EVAL-0072,reject,仅为 HTTP 请求错误提示
+EVAL-0073,reject,仅为本地化邮件文本资源路径
+EVAL-0074,support,包含明确的 DownloadFlash 管理路径
+EVAL-0075,reject,仅为无线网络模式配置键
+EVAL-0076,reject,仅为 TLS 插件加载提示
+EVAL-0077,support,包含明确的动态域名服务地址
+EVAL-0078,reject,仅为厂商帮助文档链接
+EVAL-0079,reject,仅为厂商官网地址配置
+EVAL-0080,reject,仅为脚本循环结束标记
+EVAL-0081,reject,仅为通用套接字端口提示
+EVAL-0082,reject,仅为厂商官网地址配置
+EVAL-0083,reject,admin 账号口令字段为禁用标记
+EVAL-0084,support,包含明确的升级 CGI 管理路径
+EVAL-0085,support,包含明确的 DownloadCfg 管理路径
+EVAL-0086,reject,仅为厂商帮助文档链接
+EVAL-0087,support,配置项直接给出 Web 默认口令
+EVAL-0088,reject,仅为通用首页跳转链接
+EVAL-0089,reject,仅为日志分隔提示文本
+EVAL-0090,reject,仅为命令行帮助文本

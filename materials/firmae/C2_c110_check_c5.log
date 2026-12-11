@@ -1,0 +1,13 @@
+[*] /mnt/e/dsh_talking/firmware-admission/data/firmware/Tapo_C110v1_en_1.3.11_Build_231117_Rel.47346n_up_boot-signed_1700807920197.bin emulation start!!!
+[*] Extract done!!!
+[+] get architecture done!!!
+[+] Start emulation!!!
+
+[IID] 10
+[[33mMODE[0m] check
+mke2fs 1.46.5 (30-Dec-2021)
+e2fsck 1.46.5 (30-Dec-2021)
+[*] infer network start!!!
+[[32m+[0m] Network reachable on 192.168.0.1!
+[*] cleanup
+======================================

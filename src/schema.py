@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, TypeVar
 
@@ -129,7 +129,18 @@ class Policy:
     rules: list[str]
     asn_fallback: bool = False
     rollback_ref: str | None = None
+    lease_expires_at: str | None = None
+    source_run_ids: list[str] = field(default_factory=list)
+    approval_status: str = "not_requested"
+    approval_ref: str | None = None
 
     def __post_init__(self) -> None:
         self.granularity = _to_enum(self.granularity, Granularity, "Policy.granularity")
         self.rule_format = _to_enum(self.rule_format, RuleFormat, "Policy.rule_format")
+        if self.approval_status not in {"not_requested", "pending", "approved", "rejected"}:
+            raise ValueError(
+                "Policy.approval_status 只接受 "
+                "not_requested/pending/approved/rejected"
+            )
+        if len(self.source_run_ids) != len(set(self.source_run_ids)):
+            raise ValueError("Policy.source_run_ids 不能重复")

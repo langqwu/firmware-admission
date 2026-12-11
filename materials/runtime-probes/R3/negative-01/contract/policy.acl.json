@@ -2,7 +2,7 @@
   "asn_fallback": false,
   "granularity": "fqdn",
   "rules": [
-    "permit udp any host pool.ntp.org eq 53"
+    "deny udp any host pool.ntp.org eq 53"
   ],
   "schema": "admission.acl/1"
 }

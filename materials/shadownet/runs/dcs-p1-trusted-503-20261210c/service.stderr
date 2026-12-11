@@ -1,0 +1,32 @@
+----------------------------------------
+Exception occurred during processing of request from ('192.168.0.1', 35902)
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/http/server.py", line 293, in parse_request
+    raise ValueError
+ValueError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/lib/python3.10/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/lib/python3.10/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/usr/lib/python3.10/http/server.py", line 433, in handle
+    self.handle_one_request()
+  File "/usr/lib/python3.10/http/server.py", line 411, in handle_one_request
+    if not self.parse_request():
+  File "/usr/lib/python3.10/http/server.py", line 306, in parse_request
+    self.send_error(
+  File "/usr/lib/python3.10/http/server.py", line 488, in send_error
+    self.wfile.write(body)
+  File "/usr/lib/python3.10/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+  File "/usr/lib/python3.10/ssl.py", line 1266, in sendall
+    v = self.send(byte_view[count:])
+  File "/usr/lib/python3.10/ssl.py", line 1235, in send
+    return self._sslobj.write(data)
+ssl.SSLEOFError: EOF occurred in violation of protocol (_ssl.c:2437)
+----------------------------------------

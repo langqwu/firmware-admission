@@ -31,10 +31,16 @@
   },
   "generated_at": "2026-12-08T12:00:00+08:00",
   "policy": {
+    "approval_ref": null,
+    "approval_status": "not_requested",
     "asn_fallback": false,
     "granularity": "fqdn",
+    "lease_expires_at": null,
+    "may_expand_permissions": false,
+    "provenance_file": "policy.provenance.json",
     "rollback_ref": "remove admission contract A2",
-    "rule_format": "acl"
+    "rule_format": "acl",
+    "source_run_ids": []
   },
   "scenario": "campus",
   "schema": "admission.contract/1"

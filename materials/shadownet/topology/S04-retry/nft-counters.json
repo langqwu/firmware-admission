@@ -1,0 +1,26 @@
+{
+  "allow-established": {
+    "packets": 21,
+    "bytes": 4101
+  },
+  "allow-update": {
+    "packets": 1,
+    "bytes": 60
+  },
+  "deny-cloud": {
+    "packets": 3,
+    "bytes": 180
+  },
+  "deny-management": {
+    "packets": 2,
+    "bytes": 120
+  },
+  "allow-east-west": {
+    "packets": 1,
+    "bytes": 60
+  },
+  "deny-default": {
+    "packets": 0,
+    "bytes": 0
+  }
+}

@@ -1,0 +1,13 @@
+[*] /mnt/e/dsh_talking/firmware-admission/data/firmware/Tapo_C210v1_en_1.3.11_Build_231117_Rel.36789n_up_boot-signed_1701154342867.bin emulation start!!!
+[*] Extract done!!!
+[+] get architecture done!!!
+[+] Start emulation!!!
+
+[IID] 12
+[[33mMODE[0m] check
+mke2fs 1.46.5 (30-Dec-2021)
+e2fsck 1.46.5 (30-Dec-2021)
+[*] infer network start!!!
+kill: usage: kill [-s sigspec | -n signum | -sigspec] pid | jobspec ... or kill -l [sigspec]
+[*] cleanup
+======================================
