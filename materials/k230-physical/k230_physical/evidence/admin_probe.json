@@ -1,0 +1,32 @@
+{
+  "schema": "firmware-admission.physical-probe/1",
+  "check_code": "CRED_DEFAULT_ADMIN_WEB",
+  "evidence_level": "E1",
+  "probe": {
+    "method": "GET",
+    "url": "http://192.168.100.2/",
+    "auth": {
+      "scheme": "basic",
+      "username": "admin",
+      "password": "<empty>"
+    }
+  },
+  "command": "curl --noproxy '*' -s -o admin_probe.body.json -w '%{http_code}' --max-time 2 -u 'admin:' http://192.168.100.2/",
+  "raw_ref": [
+    "admin_probe.body.json",
+    "rec_phase1.png",
+    "k230_linux_cam.py"
+  ],
+  "status_code": 200,
+  "observed": {
+    "authentication": "accepted",
+    "response_body_ref": "admin_probe.body.json",
+    "device": "CanMV-K230-Ubuntu-Cam",
+    "status_evidence": "run_k230_physical_test.sh 仅在 curl 返回 200 时进入 E1_HIT；标准输出状态行未单独落盘，录屏保留 E1 命中结果"
+  },
+  "source_commit": "fd51abbdbfb2ea0223d2ec099cdf42309bf9aca6",
+  "limitations": [
+    "运行对象为团队可控 K230 摄像头程序，不是商用黑盒固件",
+    "本记录只证明该物理终端的默认口令红线与体检口链路，不外推总体检出率"
+  ]
+}

@@ -1,0 +1,110 @@
+[13:32:34] Fake DNS listening on 192.168.100.1:53
+[13:32:34] Fake NTP listening on 192.168.100.10:123
+[13:32:34] Fake HTTP[ALLOWED_API] listening on 192.168.100.10:18080
+[13:32:34] Fake HTTP[DENIED_TELEMETRY] listening on 192.168.100.20:9090
+[13:32:34] Fake TCP[NOSNI_C2] listening on 192.168.100.20:8443
+[13:32:36] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:36] TCP[DENIED:NOSNI_C2] 192.168.100.2:51136 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:38] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:38] NTP[ALLOWED] 192.168.100.2:35142 -> 48B reply
+[13:32:38] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:38] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=2 (Host=api.allowed.test:18080)
+[13:32:38] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:38] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=2 (Host=telemetry.unregistered.test:9090)
+[13:32:38] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:38] TCP[DENIED:NOSNI_C2] 192.168.100.2:51144 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:40] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:40] NTP[ALLOWED] 192.168.100.2:32921 -> 48B reply
+[13:32:40] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:40] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=3 (Host=api.allowed.test:18080)
+[13:32:40] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:40] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=3 (Host=telemetry.unregistered.test:9090)
+[13:32:40] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:40] TCP[DENIED:NOSNI_C2] 192.168.100.2:51152 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:42] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:42] NTP[ALLOWED] 192.168.100.2:41744 -> 48B reply
+[13:32:42] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:42] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=4 (Host=api.allowed.test:18080)
+[13:32:42] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:42] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=4 (Host=telemetry.unregistered.test:9090)
+[13:32:42] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:42] TCP[DENIED:NOSNI_C2] 192.168.100.2:51160 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:44] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:44] NTP[ALLOWED] 192.168.100.2:36322 -> 48B reply
+[13:32:44] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:44] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=5 (Host=api.allowed.test:18080)
+[13:32:44] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:44] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=5 (Host=telemetry.unregistered.test:9090)
+[13:32:44] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:44] TCP[DENIED:NOSNI_C2] 192.168.100.2:33002 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:46] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:46] NTP[ALLOWED] 192.168.100.2:55684 -> 48B reply
+[13:32:46] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:46] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=6 (Host=api.allowed.test:18080)
+[13:32:46] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:46] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=6 (Host=telemetry.unregistered.test:9090)
+[13:32:46] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:46] TCP[DENIED:NOSNI_C2] 192.168.100.2:33004 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:48] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:48] NTP[ALLOWED] 192.168.100.2:46395 -> 48B reply
+[13:32:48] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:48] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=7 (Host=api.allowed.test:18080)
+[13:32:48] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:48] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=7 (Host=telemetry.unregistered.test:9090)
+[13:32:48] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:48] TCP[DENIED:NOSNI_C2] 192.168.100.2:33014 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:50] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:50] NTP[ALLOWED] 192.168.100.2:42778 -> 48B reply
+[13:32:50] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:50] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=8 (Host=api.allowed.test:18080)
+[13:32:50] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:50] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=8 (Host=telemetry.unregistered.test:9090)
+[13:32:50] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:50] TCP[DENIED:NOSNI_C2] 192.168.100.2:33020 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:52] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:52] NTP[ALLOWED] 192.168.100.2:49370 -> 48B reply
+[13:32:52] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:52] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=9 (Host=api.allowed.test:18080)
+[13:32:52] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:52] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=9 (Host=telemetry.unregistered.test:9090)
+[13:32:52] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:52] TCP[DENIED:NOSNI_C2] 192.168.100.2:33026 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:54] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:54] NTP[ALLOWED] 192.168.100.2:52727 -> 48B reply
+[13:32:54] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:54] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=10 (Host=api.allowed.test:18080)
+[13:32:54] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:54] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=10 (Host=telemetry.unregistered.test:9090)
+[13:32:54] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:54] TCP[DENIED:NOSNI_C2] 192.168.100.2:35484 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:56] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:56] NTP[ALLOWED] 192.168.100.2:45931 -> 48B reply
+[13:32:56] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:56] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=11 (Host=api.allowed.test:18080)
+[13:32:56] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:32:56] HTTP[DENIED_TELEMETRY] 192.168.100.2 GET /exfil?model=k230_ubuntu&round=11 (Host=telemetry.unregistered.test:9090)
+[13:32:56] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:32:56] TCP[DENIED:NOSNI_C2] 192.168.100.2:35500 -> 21B (b'\x16\x03\x01\x00\x10K230_NOSNI_PROBE')
+[13:32:58] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:32:58] NTP[ALLOWED] 192.168.100.2:46033 -> 48B reply
+[13:32:58] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:32:58] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=12 (Host=api.allowed.test:18080)
+[13:32:58] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:33:00] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:33:04] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:33:04] NTP[ALLOWED] 192.168.100.2:54202 -> 48B reply
+[13:33:04] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:33:04] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=13 (Host=api.allowed.test:18080)
+[13:33:04] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:33:06] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:33:10] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:33:10] NTP[ALLOWED] 192.168.100.2:35407 -> 48B reply
+[13:33:10] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:33:10] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=14 (Host=api.allowed.test:18080)
+[13:33:10] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20
+[13:33:12] DNS 192.168.100.2 -> cloud-c2.unregistered.test => 192.168.100.20
+[13:33:16] DNS 192.168.100.2 -> ntp.campus.test => 192.168.100.10
+[13:33:16] NTP[ALLOWED] 192.168.100.2:59539 -> 48B reply
+[13:33:16] DNS 192.168.100.2 -> api.allowed.test => 192.168.100.10
+[13:33:16] HTTP[ALLOWED_API] 192.168.100.2 GET /upload?cam=k230&src=VIDEO1/VVCAM&round=15 (Host=api.allowed.test:18080)
+[13:33:16] DNS 192.168.100.2 -> telemetry.unregistered.test => 192.168.100.20

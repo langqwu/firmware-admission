@@ -1,0 +1,7 @@
+[23:31:04] Fake DNS listening on 192.0.2.2:53
+[23:31:04] Fake HTTP[ALLOWED_API] listening on 192.0.2.10:8080
+[23:31:04] Fake HTTP[UNREG_TELEMETRY] listening on 192.0.2.20:9090
+[23:31:07] DNS 192.0.2.1:51551 -> api.allowed.test => 192.0.2.10
+[23:31:07] HTTP[ALLOWED_API] 192.0.2.1 GET /health (Host=api.allowed.test:8080, UA=Zephyr-RISCV-IoT/1.0)
+[23:31:07] DNS 192.0.2.1:51551 -> telemetry.unregistered.test => 192.0.2.20
+[23:31:07] HTTP[UNREG_TELEMETRY] 192.0.2.1 GET /upload (Host=telemetry.unregistered.test:9090, UA=Zephyr-RISCV-IoT/1.0)

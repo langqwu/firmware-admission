@@ -1,0 +1,16 @@
+{
+  "schema": "firmware-admission.outcomes/1",
+  "firmware_id": "CanMV-K230-Ubuntu-Cam",
+  "run_id": "k230-physical-20261213",
+  "generated_at": "2026-12-13T13:32:35+08:00",
+  "checks": {
+    "CRED_DEFAULT_ADMIN_WEB": {
+      "status": "found",
+      "probe": "default-web-credentials",
+      "command": "curl --noproxy '*' -s -o admin_probe.body.json -w '%{http_code}' --max-time 2 -u 'admin:' http://192.168.100.2/",
+      "raw_ref": "materials/k230-physical/k230_physical/evidence/admin_probe.body.json",
+      "observed": "admin 空密码请求管理口返回 HTTP 200；原始响应体记录 default_admin_empty_ok",
+      "reason": ""
+    }
+  }
+}

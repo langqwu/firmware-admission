@@ -1,0 +1,13 @@
+*** Booting Zephyr OS build v4.5.0-rc3-41-gccd01b8d9ec6 ***
+=== Zephyr QEMU RISC-V64 Shadow Admission Demo ===
+
+[PROBE:ALLOWED_API] Resolving api.allowed.test:8080 ...
+[PROBE:ALLOWED_API] DNS OK -> 192.0.2.10:8080
+[PROBE:ALLOWED_API] HTTP OK -> "HTTP/1.0 200 OK"
+
+[PROBE:UNREG_TELEMETRY] Resolving telemetry.unregistered.test:9090 ...
+[PROBE:UNREG_TELEMETRY] DNS OK -> 192.0.2.20:9090
+[PROBE:UNREG_TELEMETRY] HTTP OK -> "HTTP/1.0 200 OK"
+
+=== SUMMARY: ALLOWED_API=PASS | UNREG_TELEMETRY=PASS ===
+=== SHADOW_DEMO_DONE ===
