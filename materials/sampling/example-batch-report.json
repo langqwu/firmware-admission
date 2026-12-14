@@ -1,0 +1,289 @@
+{
+  "schema": "firmware-admission.batch-report/1",
+  "batch_id": "example-two-firmware-batch-not-procurement",
+  "input": {
+    "ref": "example-batch-input.json",
+    "sha256": "9f1b97aa5a0f285fd4fbdbc66f2c79f8501839c520e27382049816c3d51ee044",
+    "procurement_data": {
+      "status": "synthetic-example",
+      "source_ref": null,
+      "source_sha256": null,
+      "note": "仅演示批次适配器契约；batch_size、unit_cost 和场景敏感度不是采购实测。"
+    }
+  },
+  "summary": {
+    "device_count": 2,
+    "total_units": 15,
+    "verdicts": {
+      "pass": 0,
+      "conditional": 0,
+      "reject": 2
+    },
+    "selected_count": 2,
+    "family_followup_count": 2,
+    "physical_sample_status": "not_provided"
+  },
+  "devices": [
+    {
+      "device_id": "runtime-a2-dcs960l",
+      "firmware_id": "A2",
+      "family": "D-Link_DCS",
+      "family_anchor_id": "DC08",
+      "verdict": "reject",
+      "confidence": 0.9,
+      "exposure": 0.9323943661971832,
+      "assurance": 0.34084507042253526,
+      "evidence_level": "E1",
+      "decision_ref": "../shadownet/runs/dcs-runtime/decision.json",
+      "decision_sha256": "737b52184899ed573eb6dbf9e917a6e82231f9ca1e066887fb8fffe19112ae37",
+      "evidence_ref": "../shadownet/runs/dcs-runtime/evidence.json",
+      "evidence_sha256": "f12ba66d8153ca475addeabdb2ad62f40558bf2d6fbc3d228c58295503d4e6e9",
+      "evidence_identity": {
+        "document_firmware_id": null,
+        "item_firmware_ids": [
+          "A2"
+        ]
+      },
+      "outcomes_ref": null,
+      "outcomes_sha256": null,
+      "family_impact_ref": "../family/impact_A2.json",
+      "family_impact_sha256": "29ab14cb386dec1d1e76cec61aa79720fb8076d5e4167ecd3d0635f91fd12c27",
+      "contract_ref": "../shadownet/runs/dcs-runtime/contract.json",
+      "contract_sha256": "b36240b18d00feec04e58a767abc82ee873fdf2717137035b503d8a4d0e1137e",
+      "priority_score": 0.919333,
+      "rank": 1,
+      "selected": true,
+      "risk_tags": [
+        "default-credential",
+        "family-candidate",
+        "management-exposure",
+        "sensitive-scenario",
+        "unregistered-egress"
+      ],
+      "sampling_reasons": [
+        "判定为 reject，敞口 0.932",
+        "证据保障度仅 0.341，需要实物补证",
+        "同族最高候选等级为 confirmed",
+        "场景敏感度 1.00",
+        "最强证据等级为 E1"
+      ],
+      "sampling_uncertainty": [
+        "low-assurance"
+      ],
+      "cumulative_selected_cost": 2.5
+    },
+    {
+      "device_id": "runtime-r3-dir825e",
+      "firmware_id": "R3",
+      "family": "D-Link_DIR",
+      "family_anchor_id": "DR03",
+      "verdict": "reject",
+      "confidence": 0.9873239436619718,
+      "exposure": 0.17042253521126763,
+      "assurance": 0.9873239436619718,
+      "evidence_level": "E1",
+      "decision_ref": "../runtime-probes/R3/negative-01/decision.json",
+      "decision_sha256": "616a0c869863d1b21cf7fa8e552ecf5735902c743bdb65b7ec91672b5474d584",
+      "evidence_ref": "../runtime-probes/R3/negative-01/evidence.json",
+      "evidence_sha256": "c05de84c09b0e9e6d524d97f506ad82e47b45290f5c195dbc45617ba93333370",
+      "evidence_identity": {
+        "document_firmware_id": "R3",
+        "item_firmware_ids": [
+          "runtime"
+        ]
+      },
+      "outcomes_ref": "../runtime-probes/R3/negative-01/outcomes.json",
+      "outcomes_sha256": "e9cbcf9d3b33e5e3fe316446e9aee6d2e2048a67cb17b67c7cf4f481f0954788",
+      "family_impact_ref": null,
+      "family_impact_sha256": null,
+      "contract_ref": "../runtime-probes/R3/negative-01/contract.json",
+      "contract_sha256": "504756d65d5cc992de91c4fdb0774a2b36cc9024b04db72fe3b8f5b6cf63a1ae",
+      "priority_score": 0.494507,
+      "rank": 2,
+      "selected": true,
+      "risk_tags": [
+        "default-credential",
+        "sensitive-scenario",
+        "unregistered-egress"
+      ],
+      "sampling_reasons": [
+        "判定为 reject，敞口 0.170",
+        "场景敏感度 1.00",
+        "最强证据等级为 E1"
+      ],
+      "sampling_uncertainty": [
+        "no-family-result"
+      ],
+      "cumulative_selected_cost": 5.0
+    }
+  ],
+  "family_followups": [
+    {
+      "source_device_id": "runtime-a2-dcs960l",
+      "source_firmware_id": "A2",
+      "firmware_id": "DC07",
+      "model": "DCS-960L",
+      "level": "confirmed",
+      "action": "block",
+      "evidence_refs": []
+    },
+    {
+      "source_device_id": "runtime-a2-dcs960l",
+      "source_firmware_id": "A2",
+      "firmware_id": "DR02",
+      "model": "DIR-816L",
+      "level": "confirmed",
+      "action": "block",
+      "evidence_refs": []
+    }
+  ],
+  "sampling_plan": {
+    "schema": "firmware-admission.sampling-plan/1",
+    "batch_id": "example-two-firmware-batch-not-procurement",
+    "method": {
+      "name": "deterministic-risk-coverage",
+      "weights": {
+        "verdict": 0.25,
+        "exposure": 0.25,
+        "evidence_gap": 0.15,
+        "family": 0.15,
+        "scenario_sensitivity": 0.1,
+        "evidence_strength": 0.05,
+        "batch_scale": 0.05
+      },
+      "selection": "family-coverage-first-then-priority",
+      "statistical_confidence_interval": null
+    },
+    "order": [
+      {
+        "device_id": "runtime-a2-dcs960l",
+        "firmware_id": "A2",
+        "family": "D-Link_DCS",
+        "decision_ref": "../shadownet/runs/dcs-runtime/decision.json",
+        "decision_sha256": "737b52184899ed573eb6dbf9e917a6e82231f9ca1e066887fb8fffe19112ae37",
+        "verdict": "reject",
+        "priority_score": 0.919333,
+        "components": {
+          "verdict": 1.0,
+          "exposure": 0.932394,
+          "evidence_gap": 0.659155,
+          "family": 1.0,
+          "scenario_sensitivity": 1.0,
+          "evidence_strength": 1.0,
+          "batch_scale": 0.747222
+        },
+        "risk_tags": [
+          "default-credential",
+          "family-candidate",
+          "management-exposure",
+          "sensitive-scenario",
+          "unregistered-egress"
+        ],
+        "reasons": [
+          "判定为 reject，敞口 0.932",
+          "证据保障度仅 0.341，需要实物补证",
+          "同族最高候选等级为 confirmed",
+          "场景敏感度 1.00",
+          "最强证据等级为 E1"
+        ],
+        "uncertainty": [
+          "low-assurance"
+        ],
+        "batch_size": 5,
+        "unit_cost": 2.5,
+        "rank": 1,
+        "cumulative_selected_cost": 2.5,
+        "selected": true
+      },
+      {
+        "device_id": "runtime-r3-dir825e",
+        "firmware_id": "R3",
+        "family": "D-Link_DIR",
+        "decision_ref": "../runtime-probes/R3/negative-01/decision.json",
+        "decision_sha256": "616a0c869863d1b21cf7fa8e552ecf5735902c743bdb65b7ec91672b5474d584",
+        "verdict": "reject",
+        "priority_score": 0.494507,
+        "components": {
+          "verdict": 1.0,
+          "exposure": 0.170423,
+          "evidence_gap": 0.012676,
+          "family": 0.0,
+          "scenario_sensitivity": 1.0,
+          "evidence_strength": 1.0,
+          "batch_scale": 1.0
+        },
+        "risk_tags": [
+          "default-credential",
+          "sensitive-scenario",
+          "unregistered-egress"
+        ],
+        "reasons": [
+          "判定为 reject，敞口 0.170",
+          "场景敏感度 1.00",
+          "最强证据等级为 E1"
+        ],
+        "uncertainty": [
+          "no-family-result"
+        ],
+        "batch_size": 10,
+        "unit_cost": 2.5,
+        "rank": 2,
+        "cumulative_selected_cost": 5.0,
+        "selected": true
+      }
+    ],
+    "selected": [
+      "runtime-a2-dcs960l",
+      "runtime-r3-dir825e"
+    ],
+    "coverage": {
+      "selected_count": 2,
+      "candidate_count": 2,
+      "selected_units": 15,
+      "candidate_units": 15,
+      "unit_ratio": 1.0,
+      "covered_families": [
+        "D-Link_DCS",
+        "D-Link_DIR"
+      ],
+      "uncovered_families": [],
+      "high_risk_families": [
+        "D-Link_DCS",
+        "D-Link_DIR"
+      ],
+      "high_risk_covered": [
+        "D-Link_DCS",
+        "D-Link_DIR"
+      ]
+    },
+    "cost": {
+      "selected": 5.0,
+      "full_order": 5.0
+    },
+    "uncertainty": [
+      "该结果仅用于实物抽检和复测排序，不替代逐台运行验证",
+      "未提供统计抽样设计，不报告置信区间或总体检出率",
+      "同族结果只作优先级线索，不改变单台 verdict 或证据等级"
+    ]
+  },
+  "physical_sampling": {
+    "status": "not_provided",
+    "required_device_ids": [
+      "runtime-a2-dcs960l",
+      "runtime-r3-dir825e"
+    ],
+    "missing_device_ids": [
+      "runtime-a2-dcs960l",
+      "runtime-r3-dir825e"
+    ],
+    "results": [],
+    "boundary": "未提供的实物结果保持为空，不从固件判定推断。"
+  },
+  "uncertainty": [
+    "批次报告复用单台 verdict 和同族候选，不替代逐台运行验证。",
+    "采样品排序不是统计抽样引擎，不报告置信区间或总体检出率。",
+    "physical_sampling 只汇总显式提供的实物结果，不推断未执行项目。",
+    "采购批次规模或单台成本不是 actual 实测来源，不能写成真实批次成本。",
+    "本批次尚未提供任何实物抽样结果。"
+  ]
+}

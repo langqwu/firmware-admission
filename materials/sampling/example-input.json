@@ -1,0 +1,64 @@
+{
+  "batch_id": "schema-example-not-an-experiment",
+  "note": "示例只展示输入契约；批次规模和成本不是实测值。",
+  "sample_capacity": 2,
+  "candidates": [
+    {
+      "device_id": "dlink-dir825e-runtime-example",
+      "firmware_id": "R3",
+      "family": "D-Link_DIR",
+      "verdict": "reject",
+      "exposure": 0.17042253521126763,
+      "assurance": 0.9873239436619718,
+      "evidence_level": "E1",
+      "scenario_sensitivity": 1.0,
+      "batch_size": 1,
+      "unit_cost": 1.0,
+      "decision_ref": "../runtime-probes/R3/negative-01/decision.json",
+      "per_check": {
+        "CRED_DEFAULT_ADMIN_WEB": {
+          "status": "found",
+          "severity": "Critical",
+          "level": "E1"
+        },
+        "EGRESS_UNREGISTERED_THIRD_PARTY": {
+          "status": "found",
+          "severity": "Low",
+          "level": "E2"
+        }
+      },
+      "family_candidates": []
+    },
+    {
+      "device_id": "dlink-dcs960l-runtime-example",
+      "firmware_id": "A2",
+      "family": "D-Link_DCS",
+      "verdict": "reject",
+      "exposure": 0.9323943661971832,
+      "assurance": 0.341,
+      "evidence_level": "E1",
+      "scenario_sensitivity": 1.0,
+      "batch_size": 1,
+      "unit_cost": 1.0,
+      "decision_ref": "../shadownet/runs/dcs-runtime/decision.json",
+      "per_check": {
+        "CRED_DEFAULT_ADMIN_WEB": {
+          "status": "found",
+          "severity": "Critical",
+          "level": "E1"
+        },
+        "UNAUTH_MGMT_ENDPOINT": {
+          "status": "found",
+          "severity": "Critical",
+          "level": "E2"
+        },
+        "EGRESS_UNREGISTERED_THIRD_PARTY": {
+          "status": "found",
+          "severity": "Low",
+          "level": "E1"
+        }
+      },
+      "family_candidates": []
+    }
+  ]
+}

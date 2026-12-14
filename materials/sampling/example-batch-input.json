@@ -1,0 +1,37 @@
+{
+  "schema": "firmware-admission.batch-input/1",
+  "batch_id": "example-two-firmware-batch-not-procurement",
+  "sample_capacity": 2,
+  "procurement_data": {
+    "status": "synthetic-example",
+    "source_ref": null,
+    "note": "仅演示批次适配器契约；batch_size、unit_cost 和场景敏感度不是采购实测。"
+  },
+  "devices": [
+    {
+      "device_id": "runtime-r3-dir825e",
+      "family": "D-Link_DIR",
+      "family_anchor_id": "DR03",
+      "decision_ref": "../runtime-probes/R3/negative-01/decision.json",
+      "evidence_ref": "../runtime-probes/R3/negative-01/evidence.json",
+      "outcomes_ref": "../runtime-probes/R3/negative-01/outcomes.json",
+      "contract_ref": "../runtime-probes/R3/negative-01/contract.json",
+      "scenario_sensitivity": 1.0,
+      "batch_size": 10,
+      "unit_cost": 2.5
+    },
+    {
+      "device_id": "runtime-a2-dcs960l",
+      "family": "D-Link_DCS",
+      "family_anchor_id": "DC08",
+      "decision_ref": "../shadownet/runs/dcs-runtime/decision.json",
+      "evidence_ref": "../shadownet/runs/dcs-runtime/evidence.json",
+      "family_impact_ref": "../family/impact_A2.json",
+      "contract_ref": "../shadownet/runs/dcs-runtime/contract.json",
+      "scenario_sensitivity": 1.0,
+      "batch_size": 5,
+      "unit_cost": 2.5
+    }
+  ],
+  "physical_samples": []
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "firmware-admission.sampling-plan/1",
+  "batch_id": "schema-example-not-an-experiment",
+  "method": {
+    "name": "deterministic-risk-coverage",
+    "weights": {
+      "verdict": 0.25,
+      "exposure": 0.25,
+      "evidence_gap": 0.15,
+      "family": 0.15,
+      "scenario_sensitivity": 0.1,
+      "evidence_strength": 0.05,
+      "batch_scale": 0.05
+    },
+    "selection": "family-coverage-first-then-priority",
+    "statistical_confidence_interval": null
+  },
+  "order": [
+    {
+      "device_id": "dlink-dcs960l-runtime-example",
+      "firmware_id": "A2",
+      "family": "D-Link_DCS",
+      "decision_ref": "../shadownet/runs/dcs-runtime/decision.json",
+      "decision_sha256": "737b52184899ed573eb6dbf9e917a6e82231f9ca1e066887fb8fffe19112ae37",
+      "verdict": "reject",
+      "priority_score": 0.781949,
+      "components": {
+        "verdict": 1.0,
+        "exposure": 0.932394,
+        "evidence_gap": 0.659,
+        "family": 0.0,
+        "scenario_sensitivity": 1.0,
+        "evidence_strength": 1.0,
+        "batch_scale": 1.0
+      },
+      "risk_tags": [
+        "default-credential",
+        "management-exposure",
+        "sensitive-scenario",
+        "unregistered-egress"
+      ],
+      "reasons": [
+        "判定为 reject，敞口 0.932",
+        "证据保障度仅 0.341，需要实物补证",
+        "场景敏感度 1.00",
+        "最强证据等级为 E1"
+      ],
+      "uncertainty": [
+        "low-assurance",
+        "no-family-result"
+      ],
+      "batch_size": 1,
+      "unit_cost": 1.0,
+      "rank": 1,
+      "cumulative_selected_cost": 1.0,
+      "selected": true
+    },
+    {
+      "device_id": "dlink-dir825e-runtime-example",
+      "firmware_id": "R3",
+      "family": "D-Link_DIR",
+      "decision_ref": "../runtime-probes/R3/negative-01/decision.json",
+      "decision_sha256": "616a0c869863d1b21cf7fa8e552ecf5735902c743bdb65b7ec91672b5474d584",
+      "verdict": "reject",
+      "priority_score": 0.494507,
+      "components": {
+        "verdict": 1.0,
+        "exposure": 0.170423,
+        "evidence_gap": 0.012676,
+        "family": 0.0,
+        "scenario_sensitivity": 1.0,
+        "evidence_strength": 1.0,
+        "batch_scale": 1.0
+      },
+      "risk_tags": [
+        "default-credential",
+        "sensitive-scenario",
+        "unregistered-egress"
+      ],
+      "reasons": [
+        "判定为 reject，敞口 0.170",
+        "场景敏感度 1.00",
+        "最强证据等级为 E1"
+      ],
+      "uncertainty": [
+        "no-family-result"
+      ],
+      "batch_size": 1,
+      "unit_cost": 1.0,
+      "rank": 2,
+      "cumulative_selected_cost": 2.0,
+      "selected": true
+    }
+  ],
+  "selected": [
+    "dlink-dcs960l-runtime-example",
+    "dlink-dir825e-runtime-example"
+  ],
+  "coverage": {
+    "selected_count": 2,
+    "candidate_count": 2,
+    "selected_units": 2,
+    "candidate_units": 2,
+    "unit_ratio": 1.0,
+    "covered_families": [
+      "D-Link_DCS",
+      "D-Link_DIR"
+    ],
+    "uncovered_families": [],
+    "high_risk_families": [
+      "D-Link_DCS",
+      "D-Link_DIR"
+    ],
+    "high_risk_covered": [
+      "D-Link_DCS",
+      "D-Link_DIR"
+    ]
+  },
+  "cost": {
+    "selected": 2.0,
+    "full_order": 2.0
+  },
+  "uncertainty": [
+    "该结果仅用于实物抽检和复测排序，不替代逐台运行验证",
+    "未提供统计抽样设计，不报告置信区间或总体检出率",
+    "同族结果只作优先级线索，不改变单台 verdict 或证据等级"
+  ]
+}
